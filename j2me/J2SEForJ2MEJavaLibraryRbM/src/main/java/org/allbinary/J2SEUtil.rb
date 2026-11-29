@@ -67,10 +67,10 @@ class J2SEUtil
     end
 
     def self.const_missing(name)
-        if name == "J2SEUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            J2SEUtil.java_static_fields
+            return J2SEUtil.const_get(name, false) if J2SEUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -50,10 +50,10 @@ class LayerUtil
     end
 
     def self.const_missing(name)
-        if name == "LayerUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:HASHTABLE].include?(name)
+        if [:HASHTABLE].include?(name)
+            LayerUtil.java_static_fields
+            return LayerUtil.const_get(name, false) if LayerUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

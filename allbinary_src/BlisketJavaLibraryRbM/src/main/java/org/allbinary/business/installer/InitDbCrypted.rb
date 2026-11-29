@@ -52,35 +52,35 @@ class InitDbCrypted < ::Org::Allbinary::Logic::Communication::Sql::AbDatabaseMan
             _CUSTOMERDB = @userDbInitInfo.getName()
             _CUSTOMERDBUSER = @userDbInitInfo.getUserName()
             _CUSTOMERDBPASSWORD = @userDbInitInfo.getPassword()
-            if !self.addDbUser(_CUSTOMERDB, _CUSTOMERDBUSER, _CUSTOMERDBPASSWORD)
+            if !(self.addDbUser(_CUSTOMERDB, _CUSTOMERDBUSER, _CUSTOMERDBPASSWORD))
                 @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _CUSTOMERDBUSER, self, @METHOD_ADD_USERS)
                 return false
             end
             _INVENTORYDB = @inventoryDbInitInfo.getName()
             _INVENTORYDBUSER = @inventoryDbInitInfo.getUserName()
             _INVENTORYDBPASSWORD = @inventoryDbInitInfo.getPassword()
-            if !self.addDbUser(_INVENTORYDB, _INVENTORYDBUSER, _INVENTORYDBPASSWORD)
+            if !(self.addDbUser(_INVENTORYDB, _INVENTORYDBUSER, _INVENTORYDBPASSWORD))
                 @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _INVENTORYDBUSER, self, @METHOD_ADD_USERS)
                 return false
             end
             _HISTORYDB = @historyDbInitInfo.getName()
             _HISTORYDBUSER = @historyDbInitInfo.getUserName()
             _HISTORYDBPASSWORD = @historyDbInitInfo.getPassword()
-            if !self.addDbUser(_HISTORYDB, _HISTORYDBUSER, _HISTORYDBPASSWORD)
+            if !(self.addDbUser(_HISTORYDB, _HISTORYDBUSER, _HISTORYDBPASSWORD))
                 @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _HISTORYDBUSER, self, @METHOD_ADD_USERS)
                 return false
             end
             _STATICPAGESDB = @staticpagesDbInitInfo.getName()
             _STATICPAGESDBUSER = @staticpagesDbInitInfo.getUserName()
             _STATICPAGESDBPASSWORD = @staticpagesDbInitInfo.getPassword()
-            if !self.addDbUser(_STATICPAGESDB, _STATICPAGESDBUSER, _STATICPAGESDBPASSWORD)
+            if !(self.addDbUser(_STATICPAGESDB, _STATICPAGESDBUSER, _STATICPAGESDBPASSWORD))
                 @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _STATICPAGESDBUSER, self, @METHOD_ADD_USERS)
                 return false
             end
             _LOGDB = @logDbInitInfo.getName()
             _LOGDBUSER = @logDbInitInfo.getUserName()
             _LOGDBPASSWORD = @logDbInitInfo.getPassword()
-            if !self.addDbUser(_LOGDB, _LOGDBUSER, _LOGDBPASSWORD)
+            if !(self.addDbUser(_LOGDB, _LOGDBUSER, _LOGDBPASSWORD))
                 @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _LOGDBUSER, self, @METHOD_ADD_USERS)
                 return false
             end
@@ -103,27 +103,27 @@ class InitDbCrypted < ::Org::Allbinary::Logic::Communication::Sql::AbDatabaseMan
             @staticpagesDbInitInfo = ::Org::Allbinary::Business::Init::Db::StaticPagesDbInitInfo.new()
             @logDbInitInfo = ::Org::Allbinary::Business::Init::Db::LogDbInitInfo.new()
             _CUSTOMERDB = @userDbInitInfo.getName()
-            if !self.addDb(_CUSTOMERDB)
+            if !(self.addDb(_CUSTOMERDB))
                 @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _CUSTOMERDB, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _INVENTORYDB = @inventoryDbInitInfo.getName()
-            if !self.addDb(_INVENTORYDB)
+            if !(self.addDb(_INVENTORYDB))
                 @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _INVENTORYDB, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _HISTORYDB = @historyDbInitInfo.getName()
-            if !self.addDb(_HISTORYDB)
+            if !(self.addDb(_HISTORYDB))
                 @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _HISTORYDB, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _STATICPAGESDB = @staticpagesDbInitInfo.getName()
-            if !self.addDb(_STATICPAGESDB)
+            if !(self.addDb(_STATICPAGESDB))
                 @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _STATICPAGESDB, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _LOGDB = @logDbInitInfo.getName()
-            if !self.addDb(_LOGDB)
+            if !(self.addDb(_LOGDB))
                 @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _LOGDB, self, @METHOD_ADD_DATABASES)
                 return false
             end

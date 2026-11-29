@@ -14,7 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
-# require "java/io/File"
+require "java/lang/JavaClass"
 # require "java/io/StringBufferInputStream"
 # require "javax/xml/transform/Templates"
 # require "javax/xml/transform/Transformer"
@@ -160,16 +160,17 @@ class XslHelper
     end
 
     def self.const_missing(name)
-        if name == "XslHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            XslHelper.java_static_fields
+            return XslHelper.const_get(name, false) if XslHelper.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
 module ::Java; module Io; autoload :ByteArrayOutputStream, "java/io/ByteArrayOutputStream" unless const_defined?(:ByteArrayOutputStream, false); end; end
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :OutputStream, "java/io/OutputStream" unless const_defined?(:OutputStream, false); end; end
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; module Document; autoload :XmlDocumentHelper, "org/allbinary/data/tree/dom/document/XmlDocumentHelper" unless const_defined?(:XmlDocumentHelper, false); end; end; end; end; end; end
 module ::Org; module W3c; module Dom; autoload :Document, "org/w3c/dom/Document" unless const_defined?(:Document, false); end; end; end

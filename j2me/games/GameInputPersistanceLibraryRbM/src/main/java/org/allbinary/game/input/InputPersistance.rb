@@ -108,7 +108,7 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
             end
         end
     end
-    java_overload :loadAll, 1
+    java_overload :loadAll, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     # throws Exception
@@ -151,7 +151,7 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
             end
         end
     end
-    java_overload :save, 2
+    java_overload :save, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::ABHashtable)) end
 end
 
 module ::Java; module Io; autoload :ByteArrayInputStream, "java/io/ByteArrayInputStream" unless const_defined?(:ByteArrayInputStream, false); end; end

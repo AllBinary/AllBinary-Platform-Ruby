@@ -145,7 +145,7 @@ class AbPathUtilOld
     
 
     def adjustStart(path)
-        if !self.isValidStart(path)
+        if !(self.isValidStart(path))
             path = (@abPathData.SEPARATOR).to_s + path
         end
         return path
@@ -153,7 +153,7 @@ class AbPathUtilOld
     
 
     def adjustEnd(path)
-        if !self.isValidEnd(path)
+        if !(self.isValidEnd(path))
             path = path + (@abPathData.SEPARATOR).to_s
         end
         return path
@@ -233,10 +233,10 @@ class AbPathUtilOld
     end
 
     def self.const_missing(name)
-        if name == "AbPathUtilOld"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MIN].include?(name)
+        if [:MIN].include?(name)
+            AbPathUtilOld.java_static_fields
+            return AbPathUtilOld.const_get(name, false) if AbPathUtilOld.const_defined?(name, false)
+            return nil
         end
         super
     end

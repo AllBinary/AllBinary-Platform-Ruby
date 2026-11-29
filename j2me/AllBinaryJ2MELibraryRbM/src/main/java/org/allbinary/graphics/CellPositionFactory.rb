@@ -100,10 +100,10 @@ class CellPositionFactory
     end
 
     def self.const_missing(name)
-        if name == "CellPositionFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            CellPositionFactory.java_static_fields
+            return CellPositionFactory.const_get(name, false) if CellPositionFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

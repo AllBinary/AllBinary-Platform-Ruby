@@ -50,13 +50,13 @@ class DestroyedEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObjec
     def setAllBinaryGameCanvas(allBinaryGameCanvas)
         @allBinaryGameCanvas = allBinaryGameCanvas
     end
-    java_overload :setAllBinaryGameCanvas, 1
+    java_overload :setAllBinaryGameCanvas, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Displayable::Canvas::AllBinaryGameCanvas)) end
     
 
     def setLayerInterfaceForCircularStaticPool(allBinaryLayerInterface)
         @allBinaryLayerInterface = allBinaryLayerInterface
     end
-    java_overload :setLayerInterfaceForCircularStaticPool, 1
+    java_overload :setLayerInterfaceForCircularStaticPool, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
     
 
     def toString()

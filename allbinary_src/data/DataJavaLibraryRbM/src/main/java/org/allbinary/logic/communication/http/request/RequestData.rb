@@ -38,10 +38,10 @@ class RequestData
     end
 
     def self.const_missing(name)
-        if name == "RequestData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:REQUEST, :PARAMETER, :VIEWS, :VISITORS].include?(name)
+        if [:REQUEST, :PARAMETER, :VIEWS, :VISITORS].include?(name)
+            RequestData.java_static_fields
+            return RequestData.const_get(name, false) if RequestData.const_defined?(name, false)
+            return nil
         end
         super
     end

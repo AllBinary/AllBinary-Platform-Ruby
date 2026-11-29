@@ -69,10 +69,10 @@ class PlatformInputMappingFactory
     end
 
     def self.const_missing(name)
-        if name == "PlatformInputMappingFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PlatformInputMappingFactory.java_static_fields
+            return PlatformInputMappingFactory.const_get(name, false) if PlatformInputMappingFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

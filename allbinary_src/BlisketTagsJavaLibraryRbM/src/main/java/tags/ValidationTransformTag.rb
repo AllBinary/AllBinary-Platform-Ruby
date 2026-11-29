@@ -44,13 +44,13 @@ class ValidationTransformTag < TransformTag
         @xslFile = value
         self.setTemplateFile(@xslFile)
     end
-    java_overload :setXsl, 1
+    java_overload :setXsl, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setLogic(logic)
         @logic = logic
     end
-    java_overload :setLogic, 1
+    java_overload :setLogic, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws Exception

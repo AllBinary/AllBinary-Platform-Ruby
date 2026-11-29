@@ -62,7 +62,7 @@ class CellPositionsUtil
             surroundingGeographicMapCellPositionList = self.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, @reusableSingleThreadedSurroundingList)
             (surroundingGeographicMapCellPositionList.size() - 1).step(0, -(1)) do |index2|
                 geographicMapCellPosition = surroundingGeographicMapCellPositionList.get(index2)
-                if !reusableList.contains(geographicMapCellPosition) && !occupyList.contains(geographicMapCellPosition)
+                if !(reusableList.contains(geographicMapCellPosition)) && !(occupyList.contains(geographicMapCellPosition))
                     reusableList.add(geographicMapCellPosition)
                 end
             end
@@ -111,10 +111,10 @@ class CellPositionsUtil
     end
 
     def self.const_missing(name)
-        if name == "CellPositionsUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CellPositionsUtil.java_static_fields
+            return CellPositionsUtil.const_get(name, false) if CellPositionsUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

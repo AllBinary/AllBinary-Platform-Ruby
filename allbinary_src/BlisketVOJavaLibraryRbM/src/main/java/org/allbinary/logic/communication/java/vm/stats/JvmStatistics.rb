@@ -27,7 +27,7 @@ class JvmStatistics
 
     def initialize()
         jfields_org_allbinary_logic_communication_java_vm_stats_JvmStatistics
-        @runtime = Runtime.getRuntime()
+        @runtime = ::Java::Lang::Runtime.getRuntime()
     end
     
 
@@ -187,6 +187,7 @@ class JvmStatistics
 end
 
 require "java/lang/Thread"
+require "java/lang/Runtime"
 
 end; end; end; end; end; end; end
 

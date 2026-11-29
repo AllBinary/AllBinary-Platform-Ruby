@@ -56,10 +56,10 @@ class UserData
     end
 
     def self.const_missing(name)
-        if name == "UserData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAXLEN, :NAME, :USERNAME, :PASSWORD, :PREFIXNAME, :FIRSTNAME, :LASTNAME, :MIDDLENAME, :SUFFIXNAME, :COMPANY, :POSITIONATCOMPANY, :MAINEMAIL, :SECONDARYEMAIL, :HOMEPHONE, :CELLPHONE, :WORKPHONE, :OTHERCONTACT, :ELECTRONICDEVICE, :FAX, :SECRET, :PERMISSIONS, :CONFIGURATION].include?(name)
+        if [:MAXLEN, :NAME, :USERNAME, :PASSWORD, :PREFIXNAME, :FIRSTNAME, :LASTNAME, :MIDDLENAME, :SUFFIXNAME, :COMPANY, :POSITIONATCOMPANY, :MAINEMAIL, :SECONDARYEMAIL, :HOMEPHONE, :CELLPHONE, :WORKPHONE, :OTHERCONTACT, :ELECTRONICDEVICE, :FAX, :SECRET, :PERMISSIONS, :CONFIGURATION].include?(name)
+            UserData.java_static_fields
+            return UserData.const_get(name, false) if UserData.const_defined?(name, false)
+            return nil
         end
         super
     end

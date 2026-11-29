@@ -58,10 +58,10 @@ class AdvertisementCampaignData
     end
 
     def self.const_missing(name)
-        if name == "AdvertisementCampaignData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AdvertisementCampaignData.java_static_fields
+            return AdvertisementCampaignData.const_get(name, false) if AdvertisementCampaignData.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -34,7 +34,7 @@ module RunnableInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setRunning, 1
+    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws Exception
@@ -42,7 +42,7 @@ module RunnableInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setThread, 1
+    java_overload :setThread, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 require "java/lang/Thread"

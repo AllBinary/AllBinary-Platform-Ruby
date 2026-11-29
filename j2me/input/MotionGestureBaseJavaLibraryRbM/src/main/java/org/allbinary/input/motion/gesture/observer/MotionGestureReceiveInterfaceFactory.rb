@@ -22,7 +22,7 @@ class MotionGestureReceiveInterfaceFactory
 
     def self.getInstance()
         configuration = ::Org::Allbinary::Input::Motion::Gesture::Configuration::MotionGestureConfigurationFactory.getInstance()
-        if !configuration.isExecutingActionsAllowed()
+        if !(configuration.isExecutingActionsAllowed())
             return NullCompleteMotionGestureReceiver.new()
         else
             return ResolveCompleteMotionGestureListener.new()

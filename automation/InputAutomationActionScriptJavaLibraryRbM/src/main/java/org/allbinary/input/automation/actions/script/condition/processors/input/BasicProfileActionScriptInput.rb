@@ -80,7 +80,7 @@ class BasicProfileActionScriptInput < ::Org::Allbinary::Input::Automation::Actio
     def setTime(time)
         @time = time
     end
-    java_overload :setTime, 1
+    java_overload :setTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def BasicProfileActionScriptInput_toHashMap()
@@ -98,13 +98,13 @@ class BasicProfileActionScriptInput < ::Org::Allbinary::Input::Automation::Actio
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData::NAME, self.BasicProfileActionScriptInput_toHashMap())
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def setInputRobotInterface(inputRobotInterface)
         @inputRobotInterface = inputRobotInterface
     end
-    java_overload :setInputRobotInterface, 1
+    java_overload :setInputRobotInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::InputRobotInterface)) end
     
 
     def getInputRobotInterface()

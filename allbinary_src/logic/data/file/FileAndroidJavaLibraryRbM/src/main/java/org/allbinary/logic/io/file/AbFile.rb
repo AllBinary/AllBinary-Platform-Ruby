@@ -17,9 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
-# require "java/io/File"
 # require "java/io/FileFilter"
-# require "java/io/FilenameFilter"
 # require "java/io/IOException"
 # require "java/net/URI"
 require "org/allbinary/logic/io/file/AbFileInterface"
@@ -37,29 +35,29 @@ class AbFile
 
     # throws Exception
     def self.createAbFileWithChild(file, childPathName)
-        return AbFile.new(File.new(file.getFile(), childPathName))
+        return AbFile.new(::Java::Io::File.new(file.getFile(), childPathName))
     end
     
 
     # throws Exception
     def self.createAbFile(filePath)
-        return AbFile.new(File.new(::Org::Allbinary::Logic::Io::Path::AbPath.new(filePath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING).toFileSystemString()))
+        return AbFile.new(::Java::Io::File.new(::Org::Allbinary::Logic::Io::Path::AbPath.new(filePath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING).toFileSystemString()))
     end
     
 
     # throws Exception
     def self.createAbFilePathAndName(filePath, fileName)
-        return AbFile.new(File.new(::Org::Allbinary::Logic::Io::Path::AbPath.new(filePath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING).toFileSystemString(), fileName))
+        return AbFile.new(::Java::Io::File.new(::Org::Allbinary::Logic::Io::Path::AbPath.new(filePath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING).toFileSystemString(), fileName))
     end
     
 
     def self.createAbFileFromAbPath(abPath)
-        return AbFile.new(File.new(abPath.toFileSystemString()))
+        return AbFile.new(::Java::Io::File.new(abPath.toFileSystemString()))
     end
     
 
     def self.createAbFileFromRawPath(filePath)
-        return AbFile.new(File.new(filePath))
+        return AbFile.new(::Java::Io::File.new(filePath))
     end
     
 
@@ -303,15 +301,17 @@ class AbFile
     end
 
     def self.const_missing(name)
-        if name == "AbFile"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_FILE].include?(name)
+        if [:NULL_FILE].include?(name)
+            AbFile.java_static_fields
+            return AbFile.const_get(name, false) if AbFile.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
+module ::Java; module Io; autoload :FilenameFilter, "java/io/FilenameFilter" unless const_defined?(:FilenameFilter, false); end; end
 module ::Org; module Allbinary; autoload :TsUtil, "org/allbinary/TsUtil" unless const_defined?(:TsUtil, false); end; end
 module ::Org; module Allbinary; module Logic; module Io; module Path; autoload :AbPath, "org/allbinary/logic/io/path/AbPath" unless const_defined?(:AbPath, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

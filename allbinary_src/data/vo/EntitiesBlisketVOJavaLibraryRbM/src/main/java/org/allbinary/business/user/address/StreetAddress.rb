@@ -237,27 +237,27 @@ class StreetAddress
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("Address Failed To Validate - All fields must contain data.<br></br>")
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isValidRequired(self.getName(), StreetAddressData::MIN, StreetAddressData::MAX)
+        if !(stringValidationUtil.isValidRequired(self.getName(), StreetAddressData::MIN, StreetAddressData::MAX))
             stringBuffer.append("Please enter a valid name")
             stringBuffer.append("<br></br>")
         end
-        if !stringValidationUtil.isValidRequired(self.getStreet(), StreetAddressData::MIN, StreetAddressData::MAX)
+        if !(stringValidationUtil.isValidRequired(self.getStreet(), StreetAddressData::MIN, StreetAddressData::MAX))
             stringBuffer.append("Please enter a valid street")
             stringBuffer.append("<br></br>")
         end
-        if !stringValidationUtil.isValidRequired(self.getCity(), StreetAddressData::MIN, StreetAddressData::MAX)
+        if !(stringValidationUtil.isValidRequired(self.getCity(), StreetAddressData::MIN, StreetAddressData::MAX))
             stringBuffer.append("Please enter a valid city")
             stringBuffer.append("<br></br>")
         end
-        if !stringValidationUtil.isValidRequired(self.getState(), StreetAddressData::MIN, StreetAddressData::MAX)
+        if !(stringValidationUtil.isValidRequired(self.getState(), StreetAddressData::MIN, StreetAddressData::MAX))
             stringBuffer.append("Please enter a valid state")
             stringBuffer.append("<br></br>")
         end
-        if !stringValidationUtil.isValidRequired(self.getCode(), StreetAddressData::MIN, StreetAddressData::MAX)
+        if !(stringValidationUtil.isValidRequired(self.getCode(), StreetAddressData::MIN, StreetAddressData::MAX))
             stringBuffer.append("Please enter a valid zipcode")
             stringBuffer.append("<br></br>")
         end
-        if !stringValidationUtil.isValidRequired(self.getCountry(), StreetAddressData::MIN, StreetAddressData::MAX)
+        if !(stringValidationUtil.isValidRequired(self.getCountry(), StreetAddressData::MIN, StreetAddressData::MAX))
             stringBuffer.append("Please enter a valid country")
             stringBuffer.append("<br></br>")
         end

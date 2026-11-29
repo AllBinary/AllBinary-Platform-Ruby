@@ -66,10 +66,10 @@ class InputAutomationGenericModuleServiceFactory < ::Org::Allbinary::Input::Auto
     end
 
     def self.const_missing(name)
-        if name == "InputAutomationGenericModuleServiceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InputAutomationGenericModuleServiceFactory.java_static_fields
+            return InputAutomationGenericModuleServiceFactory.const_get(name, false) if InputAutomationGenericModuleServiceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

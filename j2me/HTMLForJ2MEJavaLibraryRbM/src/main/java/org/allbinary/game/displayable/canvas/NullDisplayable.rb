@@ -30,7 +30,7 @@ class NullDisplayable < ::Javax::Microedition::Lcdui::Canvas
     def paint(graphics)
         @baseGameStatistics.nextRefresh()
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -44,10 +44,10 @@ class NullDisplayable < ::Javax::Microedition::Lcdui::Canvas
     end
 
     def self.const_missing(name)
-        if name == "NullDisplayable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            NullDisplayable.java_static_fields
+            return NullDisplayable.const_get(name, false) if NullDisplayable.const_defined?(name, false)
+            return nil
         end
         super
     end

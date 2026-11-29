@@ -47,7 +47,7 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         
 
         # throws Exception
-        def process()
+        define_method(:process) do ||
             @pathFindingThreadPool.runAPriorityTask()
         end
         java_overload :process, 0
@@ -74,24 +74,24 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         @gauge.setHeight(font.getHeight() + 2)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def init(gameMidlet)
         @allbinaryMidlet = gameMidlet
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Midlet::AllBinaryMidlet)) end
     
 
     # throws Exception
     def update(graphics)
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def initCommands(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def getMaxValue()
@@ -124,7 +124,7 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         @inGameProcessor = ::Org::Allbinary::Canvas::Processor.getInstance()
         @paintable = @GAUGE_PAINTABLE
     end
-    java_overload :startBackground, 1
+    java_overload :startBackground, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def endActual()
@@ -177,7 +177,7 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         self.setText(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(text).append(::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(index).to_s).to_s)
         @gauge.setValue(@gauge.getValue() + self.getMaxValue() / (value).to_f)
     end
-    java_overload :addEarlyPortion, 3
+    java_overload :addEarlyPortion, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def addPortion(value, text, index)
@@ -185,7 +185,7 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@text, self, @ADD_PORTION)
         @gauge.setValue(@gauge.getValue() + self.getMaxValue() / (value).to_f)
     end
-    java_overload :addPortion, 3
+    java_overload :addPortion, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def addNormalPortion(value, text)
@@ -195,20 +195,20 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         self.setText(text)
         @gauge.setValue(@gauge.getValue() + self.getMaxValue() / (value).to_f)
     end
-    java_overload :addNormalPortion, 2
+    java_overload :addNormalPortion, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def setValue(value)
         @value = (value).to_f
         @gauge.setValue((value).to_f)
     end
-    java_overload :setValue, 1
+    java_overload :setValue, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint(graphics)
         @paintable.paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paint2(graphics)
@@ -218,12 +218,12 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         @gauge.paintXY(graphics, 0, 0)
         @hasPainted = true
     end
-    java_overload :paint2, 1
+    java_overload :paint2, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
     end
-    java_overload :paintThreed, 1
+    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getValue()
@@ -235,7 +235,7 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setText(text)
         @text = text
     end
-    java_overload :setText, 1
+    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getText()
@@ -247,7 +247,7 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setBackground(background)
         @background = background
     end
-    java_overload :setBackground, 1
+    java_overload :setBackground, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isBackground()

@@ -57,13 +57,13 @@ class BasicTextJDialog < JDialog
     def setText(text)
         @textJLabel.setText(text)
     end
-    java_overload :setText, 1
+    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def addCloseListener(closeListenerInterface)
         @closeListenerInterface = closeListenerInterface
     end
-    java_overload :addCloseListener, 1
+    java_overload :addCloseListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CloseJDialogListenerInterface)) end
     
 
     def jnew_org_allbinary_gui_dialog_BasicTextJDialog_1(text)
@@ -83,7 +83,7 @@ class BasicTextJDialog < JDialog
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 jButton1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -104,7 +104,7 @@ class BasicTextJDialog < JDialog
             @closeListenerInterface.onClose()
         end
     end
-    java_overload :jButton1ActionPerformed, 1
+    java_overload :jButton1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def self.main(args)
@@ -112,7 +112,7 @@ class BasicTextJDialog < JDialog
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 BasicTextJDialog.new(JFrame.new(), true, "Test").setVisible(true)
             end
             java_overload :run, 0

@@ -207,10 +207,10 @@ class BlisketBackupFactory
     end
 
     def self.const_missing(name)
-        if name == "BlisketBackupFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BlisketBackupFactory.java_static_fields
+            return BlisketBackupFactory.const_get(name, false) if BlisketBackupFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

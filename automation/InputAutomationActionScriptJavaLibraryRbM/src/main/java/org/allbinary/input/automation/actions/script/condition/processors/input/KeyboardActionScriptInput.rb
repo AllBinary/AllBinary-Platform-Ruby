@@ -27,7 +27,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
 
     def jfields_org_allbinary_input_automation_actions_script_condition_processors_input_KeyboardActionScriptInput
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @keyArray = [::Org::Allbinary::Input::KeySingletonFactory.getInstance(KeyEvent::VK_0)]
+        @keyArray = [::Org::Allbinary::Input::KeySingletonFactory.getInstance(48)]
         @keyboardActionScriptInputJPanel = nil unless instance_variable_defined?(:@keyboardActionScriptInputJPanel)
         @press = false unless instance_variable_defined?(:@press)
         @release = false unless instance_variable_defined?(:@release)
@@ -74,7 +74,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
             raise StandardError.new("Action Script Input Node Null")
         end
         self.setAllowsChildren(false)
-        if !self.isPress() && !self.isRelease()
+        if !(self.isPress()) && !(self.isRelease())
             self.setNormal()
         end
         @keyboardActionScriptInputJPanel = KeyboardActionScriptInputJPanel.new(self)
@@ -84,7 +84,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     def jnew_org_allbinary_input_automation_actions_script_condition_processors_input_KeyboardActionScriptInput_0()
         KeyboardActionScriptInput.superclass.instance_method(:initialize).bind(self).call(NAME)
         jfields_org_allbinary_input_automation_actions_script_condition_processors_input_KeyboardActionScriptInput
-        if !self.isPress() && !self.isRelease()
+        if !(self.isPress()) && !(self.isRelease())
             self.setNormal()
         end
         self.setAllowsChildren(false)
@@ -102,7 +102,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     def setDelayBetweenKeys(delayBetweenKeys)
         @delayBetweenKeys = delayBetweenKeys
     end
-    java_overload :setDelayBetweenKeys, 1
+    java_overload :setDelayBetweenKeys, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isPress()
@@ -114,7 +114,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     def setPress(press)
         @press = press
     end
-    java_overload :setPress, 1
+    java_overload :setPress, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isRelease()
@@ -126,7 +126,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     def setRelease(release)
         @release = release
     end
-    java_overload :setRelease, 1
+    java_overload :setRelease, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isNormal()
@@ -154,7 +154,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
         end
         @keyArray = keyArray
     end
-    java_overload :setKeyArray, 1
+    java_overload :setKeyArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def showDialog()
@@ -174,7 +174,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
         integerArray = self.integerArrayValue(text)
         self.setKeyArray(integerArray)
     end
-    java_overload :setText, 1
+    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def self.getText(integerArray)
@@ -217,7 +217,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
         integerArray = vector.toArrayType(Array.new(vector.size(), nil))
         return integerArray
     end
-    java_overload :integerArrayValue, 1
+    java_overload :integerArrayValue, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def toHashMap()
@@ -240,14 +240,14 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
         node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData::NAME, self.toHashMap()))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
     def process(frame)
         KeyboardInputAutomationProcessor.process(self)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def log()
@@ -284,10 +284,10 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     end
 
     def self.const_missing(name)
-        if name == "KeyboardActionScriptInput"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            KeyboardActionScriptInput.java_static_fields
+            return KeyboardActionScriptInput.const_get(name, false) if KeyboardActionScriptInput.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -54,7 +54,7 @@ class XmlRpcAbeLicenseRetrievalClient < ::Org::Allbinary::Logic::Communication::
             result = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, cryptInterface)
             @logUtil.putF((RESULT).to_s + result.to_s, self, @commonStrings.GET)
             resultHashtable = result
-            if !::Org::Allbinary::Logic::System::Security::Licensing::AbeClientLicense.hasRequiredKeys(resultHashtable)
+            if !(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientLicense.hasRequiredKeys(resultHashtable))
                 @logUtil.putF(INVALID, self, @commonStrings.GET)
                 return self.tryAnother(anyType)
             end
@@ -65,7 +65,7 @@ class XmlRpcAbeLicenseRetrievalClient < ::Org::Allbinary::Logic::Communication::
         rescue IOError => e
             @logUtil.put(EXCEPTION_IN_CLIENT, self, @commonStrings.GET, e)
             @logUtil.putF(TRYING_OTHER_SERVERS + ::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e), self, @commonStrings.GET)
-            if !e.message.startsWith(HOST_NOT_RESOLVED)
+            if !(e.message.startsWith(HOST_NOT_RESOLVED))
                 return self.tryAnother(anyType)
             else
                 @isOnline = false
@@ -79,7 +79,7 @@ class XmlRpcAbeLicenseRetrievalClient < ::Org::Allbinary::Logic::Communication::
             return self.tryAnother(anyType)
         end
     end
-    java_overload :get, 2
+    java_overload :get, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

@@ -87,10 +87,10 @@ class InputImageType
     end
 
     def self.const_missing(name)
-        if name == "InputImageType"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TYPE_VECTOR, :CAPTURE, :COMPARISON, :MOTION].include?(name)
+        if [:TYPE_VECTOR, :CAPTURE, :COMPARISON, :MOTION].include?(name)
+            InputImageType.java_static_fields
+            return InputImageType.const_get(name, false) if InputImageType.const_defined?(name, false)
+            return nil
         end
         super
     end

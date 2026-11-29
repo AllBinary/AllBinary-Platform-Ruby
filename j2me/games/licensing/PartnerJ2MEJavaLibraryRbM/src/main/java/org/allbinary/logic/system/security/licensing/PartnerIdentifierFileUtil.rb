@@ -14,7 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
-# require "java/io/InputStreamReader"
+require "java/lang/JavaClass"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
 
@@ -40,7 +40,7 @@ class PartnerIdentifierFileUtil
         begin
             resourceUtil = ::Org::Allbinary::DataPackage::Resource::ResourceUtil.getInstance()
             inputStream = resourceUtil.getResourceAsStream(@FILE_NAME)
-            inputStreamReader = InputStreamReader.new(inputStream)
+            inputStreamReader = ::Java::Io::InputStreamReader.new(inputStream)
             chars = (Array.new(30, "\0")).tap { |java_array| java_array.instance_variable_set(:@java_component, :C) }
             size = inputStreamReader.read(chars)
             partnerString = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
@@ -78,16 +78,17 @@ class PartnerIdentifierFileUtil
     end
 
     def self.const_missing(name)
-        if name == "PartnerIdentifierFileUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PartnerIdentifierFileUtil.java_static_fields
+            return PartnerIdentifierFileUtil.const_get(name, false) if PartnerIdentifierFileUtil.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
 module ::Java; module Io; autoload :InputStream, "java/io/InputStream" unless const_defined?(:InputStream, false); end; end
+module ::Java; module Io; autoload :InputStreamReader, "java/io/InputStreamReader" unless const_defined?(:InputStreamReader, false); end; end
 module ::Org; module Allbinary; module DataPackage; module Resource; autoload :ResourceUtil, "org/allbinary/data/resource/ResourceUtil" unless const_defined?(:ResourceUtil, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

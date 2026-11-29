@@ -37,7 +37,7 @@ class CommonGameInitialization < BaseGameInitialization
     def init(abeClientInformation, commandListener, level)
         CommonGameInitialization.superclass.java_super_method(:init, 3).bind(self).call(abeClientInformation, commandListener, level)
         resourceLoadingLevelFactory = ::Org::Allbinary::Game::Resource::ResourceLoadingLevelFactory.getInstance()
-        if !self.isGameInitialized() && level == resourceLoadingLevelFactory.LOAD_ALL.getLevel()
+        if !(self.isGameInitialized()) && level == resourceLoadingLevelFactory.LOAD_ALL.getLevel()
             self.setGameInitialized(true)
             progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
             ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().init()
@@ -51,7 +51,7 @@ class CommonGameInitialization < BaseGameInitialization
         end
         CommonGameInitialization.superclass.java_super_method(:resourceInitialization, 1).bind(self).call(level)
     end
-    java_overload :init, 3
+    java_overload :init, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::CommandListener)) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception

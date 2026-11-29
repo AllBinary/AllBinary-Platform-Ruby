@@ -56,7 +56,7 @@ class HealPickedUpLayerInterfaceFactory < ::Org::Allbinary::Game::Layer::Pickup:
     def process(sourceLayerInterface)
         @pool.visit(sourceLayerInterface)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 
     def self.pickedUpLayerInterfaceFactoryInterface()
         HealPickedUpLayerInterfaceFactory.java_static_fields unless @java_static_fields_started
@@ -80,10 +80,10 @@ class HealPickedUpLayerInterfaceFactory < ::Org::Allbinary::Game::Layer::Pickup:
     end
 
     def self.const_missing(name)
-        if name == "HealPickedUpLayerInterfaceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            HealPickedUpLayerInterfaceFactory.java_static_fields
+            return HealPickedUpLayerInterfaceFactory.const_get(name, false) if HealPickedUpLayerInterfaceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

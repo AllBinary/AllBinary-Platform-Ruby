@@ -14,10 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io
 
-# require "java/io/BufferedReader"
 # require "java/io/BufferedWriter"
 # require "java/io/FileReader"
-# require "java/io/FileWriter"
 
 module ::Org; module Allbinary; module Logic; module Io
 
@@ -27,8 +25,8 @@ class BufferedIOUtil
     # throws Exception
     def self.copy(backupFile, backupFileBak)
         line = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
-        tmpOut = BufferedWriter.new(FileWriter.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(backupFileBak)))
-        tmpIn = BufferedReader.new(FileReader.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(backupFile)))
+        tmpOut = BufferedWriter.new(::Java::Io::FileWriter.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(backupFileBak)))
+        tmpIn = ::Java::Io::BufferedReader.new(FileReader.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(backupFile)))
         while tmpIn.ready()
             line = tmpIn.readLine()
             tmpOut.write(line, 0, line.length)
@@ -38,6 +36,8 @@ class BufferedIOUtil
     end
 end
 
+module ::Java; module Io; autoload :BufferedReader, "java/io/BufferedReader" unless const_defined?(:BufferedReader, false); end; end
+module ::Java; module Io; autoload :FileWriter, "java/io/FileWriter" unless const_defined?(:FileWriter, false); end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFileNativeUtil, "org/allbinary/logic/io/file/AbFileNativeUtil" unless const_defined?(:AbFileNativeUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

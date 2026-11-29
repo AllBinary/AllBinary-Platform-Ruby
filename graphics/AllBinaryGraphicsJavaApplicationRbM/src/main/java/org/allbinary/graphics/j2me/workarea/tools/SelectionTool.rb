@@ -142,7 +142,7 @@ class SelectionTool
                 if ::Org::Allbinary::MathPackage::RectangleCollisionPointUtil.allPointsInsideCell(xRect, yRect, xRect2, yRect2, item.getPointsInterface().getPoints(), @canvasJPanel.getXPixelsPerWorkAreaPixel(), @canvasJPanel.getYPixelsPerWorkAreaPixel())
                     item.setColor(Color::YELLOW)
                     item.activate()
-                elsif !@controlIdDown
+                elsif !(@controlIdDown)
                     item.setColor(Color::WHITE)
                     item.deactivate()
                 end
@@ -296,10 +296,10 @@ class SelectionTool
     end
 
     def self.const_missing(name)
-        if name == "SelectionTool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            SelectionTool.java_static_fields
+            return SelectionTool.const_get(name, false) if SelectionTool.const_defined?(name, false)
+            return nil
         end
         super
     end

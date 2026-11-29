@@ -36,10 +36,10 @@ class AlwaysActionScriptConditionData
     end
 
     def self.const_missing(name)
-        if name == "AlwaysActionScriptConditionData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :IS_ON].include?(name)
+        if [:NAME, :IS_ON].include?(name)
+            AlwaysActionScriptConditionData.java_static_fields
+            return AlwaysActionScriptConditionData.const_get(name, false) if AlwaysActionScriptConditionData.const_defined?(name, false)
+            return nil
         end
         super
     end

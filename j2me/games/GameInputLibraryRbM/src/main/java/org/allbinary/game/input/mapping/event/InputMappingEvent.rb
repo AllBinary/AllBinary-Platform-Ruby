@@ -36,7 +36,7 @@ class InputMappingEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventOb
     def setInputToGameKeyMapping(inputToGameKeyMapping)
         @inputToGameKeyMapping = inputToGameKeyMapping
     end
-    java_overload :setInputToGameKeyMapping, 1
+    java_overload :setInputToGameKeyMapping, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Mapping::InputToGameKeyMapping)) end
     
 
     def getInputToGameKeyMapping()

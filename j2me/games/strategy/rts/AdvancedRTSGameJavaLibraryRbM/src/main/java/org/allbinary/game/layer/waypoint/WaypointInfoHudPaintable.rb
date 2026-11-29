@@ -42,7 +42,7 @@ class WaypointInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         font = graphics.getFont()
         @textLine2Y = (@y + font.getHeight())
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def updateSelectionInfo()
@@ -57,7 +57,7 @@ class WaypointInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
     def setRtsLayer(rtsLayer)
         @rtsLayerP = rtsLayer
     end
-    java_overload :setRtsLayer, 1
+    java_overload :setRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     def getRtsLayer()
@@ -71,7 +71,7 @@ class WaypointInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         @keyvalueDrawString.paint(graphics, @textLine2Y)
         self.getAnimationInterface().paintXY(graphics, @imageX, @y)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

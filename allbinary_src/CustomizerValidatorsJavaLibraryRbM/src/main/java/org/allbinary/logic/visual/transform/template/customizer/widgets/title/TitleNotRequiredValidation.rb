@@ -66,7 +66,7 @@ class TitleNotRequiredValidation < TitleView
                 @logUtil.putF(@commonStrings.START, self, @commonStrings.IS_VALID)
             end
             valid = true
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidNotRequired(self.getTitle(), 0, TitleData.getInstance().MAXLEN)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidNotRequired(self.getTitle(), 0, TitleData.getInstance().MAXLEN))
                 valid = false
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -112,7 +112,7 @@ class TitleNotRequiredValidation < TitleView
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

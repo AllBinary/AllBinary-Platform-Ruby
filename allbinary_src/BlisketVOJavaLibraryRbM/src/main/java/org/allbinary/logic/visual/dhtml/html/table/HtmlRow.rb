@@ -21,6 +21,8 @@ module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; modul
 
 class HtmlRow < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     attr_accessor :END, :START, :ENDTAG, :numberOfColumns, :before, :after, :htmlCellsVector
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_visual_dhtml_html_table_HtmlRow
         @END = ">"
@@ -46,7 +48,7 @@ class HtmlRow < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         @htmlCellsVector.add(htmlCell)
         @numberOfColumns += 1
     end
-    java_overload :addCell, 1
+    java_overload :addCell, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HtmlCell)) end
     
 
     def getNumberOfColumns()

@@ -57,13 +57,13 @@ class GameNotificationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handl
 
     # throws Exception
     def process(eventObject, eventListenerInterface)
-        if !@enabled
+        if !(@enabled)
             return
         end
         gameNotificationListenerInterface = eventListenerInterface
         gameNotificationListenerInterface.onGameNotificationEvent(eventObject)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.instance()
         GameNotificationEventHandler.java_static_fields unless @java_static_fields_started
@@ -87,10 +87,10 @@ class GameNotificationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handl
     end
 
     def self.const_missing(name)
-        if name == "GameNotificationEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameNotificationEventHandler.java_static_fields
+            return GameNotificationEventHandler.const_get(name, false) if GameNotificationEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

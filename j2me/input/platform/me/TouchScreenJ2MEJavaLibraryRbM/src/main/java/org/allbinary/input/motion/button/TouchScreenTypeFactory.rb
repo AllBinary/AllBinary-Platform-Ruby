@@ -52,10 +52,10 @@ class TouchScreenTypeFactory
     end
 
     def self.const_missing(name)
-        if name == "TouchScreenTypeFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TouchScreenTypeFactory.java_static_fields
+            return TouchScreenTypeFactory.const_get(name, false) if TouchScreenTypeFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

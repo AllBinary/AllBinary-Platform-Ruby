@@ -50,10 +50,10 @@ class ScaleBaseProcessor
     end
 
     def self.const_missing(name)
-        if name == "ScaleBaseProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ScaleBaseProcessor.java_static_fields
+            return ScaleBaseProcessor.const_get(name, false) if ScaleBaseProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

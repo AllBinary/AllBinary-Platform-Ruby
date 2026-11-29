@@ -46,10 +46,10 @@ class BasketRequestHelperFactory
     end
 
     def self.const_missing(name)
-        if name == "BasketRequestHelperFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASSNAME, :FACTORYNAME].include?(name)
+        if [:CLASSNAME, :FACTORYNAME].include?(name)
+            BasketRequestHelperFactory.java_static_fields
+            return BasketRequestHelperFactory.const_get(name, false) if BasketRequestHelperFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

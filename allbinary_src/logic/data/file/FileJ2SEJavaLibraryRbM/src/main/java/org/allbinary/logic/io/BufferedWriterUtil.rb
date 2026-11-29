@@ -15,7 +15,6 @@
 # package org.allbinary.logic.io
 
 # require "java/io/BufferedWriter"
-# require "java/io/FileWriter"
 
 module ::Org; module Allbinary; module Logic; module Io
 
@@ -94,7 +93,7 @@ class BufferedWriterUtil
 
     # throws Exception
     def write(abFile, data)
-        fileOut = BufferedWriter.new(FileWriter.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(abFile)))
+        fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(abFile)))
         fileOut.write(data, 0, data.length)
         fileOut.newLine()
         fileOut.flush()
@@ -122,15 +121,16 @@ class BufferedWriterUtil
     end
 
     def self.const_missing(name)
-        if name == "BufferedWriterUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BufferedWriterUtil.java_static_fields
+            return BufferedWriterUtil.const_get(name, false) if BufferedWriterUtil.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :FileWriter, "java/io/FileWriter" unless const_defined?(:FileWriter, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFileNativeUtil, "org/allbinary/logic/io/file/AbFileNativeUtil" unless const_defined?(:AbFileNativeUtil, false); end; end; end; end; end

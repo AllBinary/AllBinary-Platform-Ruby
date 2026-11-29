@@ -38,7 +38,7 @@ class HttpFileUploadUtil
 
     # throws Exception
     def isValid(anyType)
-        if anyType != nil && !anyType.is_a?(String)
+        if anyType != nil && !(anyType.is_a?(String))
             if anyType.is_a?(::Org::Apache::Commons::Fileupload::FileItem)
                 return true
             else
@@ -127,10 +127,10 @@ class HttpFileUploadUtil
     end
 
     def self.const_missing(name)
-        if name == "HttpFileUploadUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            HttpFileUploadUtil.java_static_fields
+            return HttpFileUploadUtil.const_get(name, false) if HttpFileUploadUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

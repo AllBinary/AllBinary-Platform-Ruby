@@ -93,7 +93,7 @@ class GlobalsValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Val
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -102,7 +102,7 @@ class GlobalsValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Val
         node.appendChild(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontView.new(@storeFrontInterface).toXmlNode(document))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefront; autoload :StoreFrontFactory, "org/allbinary/business/context/modules/storefront/StoreFrontFactory" unless const_defined?(:StoreFrontFactory, false); end; end; end; end; end; end

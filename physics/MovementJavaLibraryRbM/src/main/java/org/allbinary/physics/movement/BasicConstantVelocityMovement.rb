@@ -44,7 +44,7 @@ class BasicConstantVelocityMovement < Movement
         angleFactory = ::Org::Allbinary::MathPackage::AngleFactory.getInstance()
         @velocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
     end
-    java_overload :init, 3
+    java_overload :init, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def moveOutsideRadius(layer, radius, angle, otherAngle)
@@ -54,14 +54,14 @@ class BasicConstantVelocityMovement < Movement
         zVector = (((@axisMathVectorUtil.calculateZ(radius, otherAngle) / scaleFactorValue)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
         layer.moveDXYZ(xVector, yVector, zVector)
     end
-    java_overload :moveOutsideRadius, 4
+    java_overload :moveOutsideRadius, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
     def process(layer)
         layer.moveDXYZ(@velocityProperties.getVelocityXBasicDecimalP().getScaled(), @velocityProperties.getVelocityYBasicDecimalP().getScaled(), @velocityProperties.getVelocityZBasicDecimalP().getScaled())
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
     
 
     def toString()
@@ -86,13 +86,13 @@ class BasicConstantVelocityMovement < Movement
     def setVelocityProperties(velocityProperties)
         @velocityProperties = velocityProperties
     end
-    java_overload :setVelocityProperties, 1
+    java_overload :setVelocityProperties, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::BasicVelocityProperties)) end
     
 
     def setSpeedBasicDecimal(speedBasicDecimal)
         @speedBasicDecimal = speedBasicDecimal
     end
-    java_overload :setSpeedBasicDecimal, 1
+    java_overload :setSpeedBasicDecimal, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
     
 
     def getSpeedBasicDecimal()

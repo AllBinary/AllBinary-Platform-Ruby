@@ -37,10 +37,10 @@ class GenericProfileActionScriptInputData
     end
 
     def self.const_missing(name)
-        if name == "GenericProfileActionScriptInputData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :TYPE, :DELAY].include?(name)
+        if [:NAME, :TYPE, :DELAY].include?(name)
+            GenericProfileActionScriptInputData.java_static_fields
+            return GenericProfileActionScriptInputData.const_get(name, false) if GenericProfileActionScriptInputData.const_defined?(name, false)
+            return nil
         end
         super
     end

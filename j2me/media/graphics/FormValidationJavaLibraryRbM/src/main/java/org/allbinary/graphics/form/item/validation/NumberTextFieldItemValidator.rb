@@ -43,13 +43,13 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
     def isNumberValid(value)
         return ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().TRUE
     end
-    java_overload :isNumberValid, 1
+    java_overload :isNumberValid, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def toNumberVector(value)
         return ::Org::Allbinary::Util::BasicArrayListD.new()
     end
-    java_overload :toNumberVector, 1
+    java_overload :toNumberVector, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def isValid()

@@ -48,10 +48,10 @@ class SimpleShaderInitializer < ShaderInitializer
     end
 
     def self.const_missing(name)
-        if name == "SimpleShaderInitializer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SimpleShaderInitializer.java_static_fields
+            return SimpleShaderInitializer.const_get(name, false) if SimpleShaderInitializer.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -65,7 +65,7 @@ class GenericCssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Valid
     # throws Exception
     def getFormData(hashMap)
     end
-    java_overload :getFormData, 1
+    java_overload :getFormData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def isValid()
@@ -111,7 +111,7 @@ class GenericCssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Valid
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -119,7 +119,7 @@ class GenericCssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Valid
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().NAME, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

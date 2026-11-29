@@ -60,7 +60,7 @@ class InventoryUploadMediaUtil
         stringBuffer.append(@itemInterface.getCategory())
         fullPath = stringBuffer.to_s
         imageDirectoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(fullPath)
-        if !imageDirectoryFile.isDirectory()
+        if !(imageDirectoryFile.isDirectory())
             raise StandardError.new("Unable to save file to non existant directory")
         end
         stringBuffer.delete(0, stringBuffer.length())

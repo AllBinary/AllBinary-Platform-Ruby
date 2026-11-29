@@ -89,10 +89,10 @@ class GameConfigurationTextInput
     end
 
     def self.const_missing(name)
-        if name == "GameConfigurationTextInput"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SIMULATOR_IP, :SIMULATOR_PORT].include?(name)
+        if [:SIMULATOR_IP, :SIMULATOR_PORT].include?(name)
+            GameConfigurationTextInput.java_static_fields
+            return GameConfigurationTextInput.const_get(name, false) if GameConfigurationTextInput.const_defined?(name, false)
+            return nil
         end
         super
     end

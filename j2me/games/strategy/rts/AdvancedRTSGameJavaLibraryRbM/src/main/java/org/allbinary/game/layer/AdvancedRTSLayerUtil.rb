@@ -52,10 +52,10 @@ class AdvancedRTSLayerUtil
     end
 
     def self.const_missing(name)
-        if name == "AdvancedRTSLayerUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AdvancedRTSLayerUtil.java_static_fields
+            return AdvancedRTSLayerUtil.const_get(name, false) if AdvancedRTSLayerUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

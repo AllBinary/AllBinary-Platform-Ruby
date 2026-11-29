@@ -28,7 +28,7 @@ class HttpFilePermissionsUtil
     # throws Exception
     def create(path)
         file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(path)
-        if !file.isFile()
+        if !(file.isFile())
             file.createNewFile()
         end
     end
@@ -55,10 +55,10 @@ class HttpFilePermissionsUtil
     end
 
     def self.const_missing(name)
-        if name == "HttpFilePermissionsUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            HttpFilePermissionsUtil.java_static_fields
+            return HttpFilePermissionsUtil.const_get(name, false) if HttpFilePermissionsUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

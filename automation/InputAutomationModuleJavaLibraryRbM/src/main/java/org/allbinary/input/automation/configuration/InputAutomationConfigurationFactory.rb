@@ -14,7 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.configuration
 
-# require "java/io/File"
+require "java/lang/JavaClass"
 # require "java/util/List"
 # require "javax/xml/bind/JAXBContext"
 # require "javax/xml/bind/JAXBElement"
@@ -93,15 +93,16 @@ class InputAutomationConfigurationFactory
     end
 
     def self.const_missing(name)
-        if name == "InputAutomationConfigurationFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InputAutomationConfigurationFactory.java_static_fields
+            return InputAutomationConfigurationFactory.const_get(name, false) if InputAutomationConfigurationFactory.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :FileInputStream, "java/io/FileInputStream" unless const_defined?(:FileInputStream, false); end; end
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Configuration; autoload :InputAutomationModuleConfiguration, "org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration" unless const_defined?(:InputAutomationModuleConfiguration, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

@@ -41,19 +41,19 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
     def getAsTextureSize(textureSize)
         raise RuntimeError.new()
     end
-    java_overload :getAsTextureSize, 1
+    java_overload :getAsTextureSize, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getCellSize(cellSize)
         raise RuntimeError.new()
     end
-    java_overload :getCellSize, 1
+    java_overload :getCellSize, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFontBitmap(filename, fontSize, cellSize, basicColor)
         raise RuntimeError.new()
     end
-    java_overload :getFontBitmap, 4
+    java_overload :getFontBitmap, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def saveFontAtlasAsFile()
@@ -64,13 +64,13 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
     def getFontBitmapGL(gl, filename, cellSize, basicColor)
         raise RuntimeError.new()
     end
-    java_overload :getFontBitmapGL, 4
+    java_overload :getFontBitmapGL, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getFontWidths(filename, fontSize)
         raise RuntimeError.new()
     end
-    java_overload :getFontWidths, 2
+    java_overload :getFontWidths, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.instance()
         TrueTypeFontUtil.java_static_fields unless @java_static_fields_started
@@ -94,10 +94,10 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
     end
 
     def self.const_missing(name)
-        if name == "TrueTypeFontUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TrueTypeFontUtil.java_static_fields
+            return TrueTypeFontUtil.const_get(name, false) if TrueTypeFontUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

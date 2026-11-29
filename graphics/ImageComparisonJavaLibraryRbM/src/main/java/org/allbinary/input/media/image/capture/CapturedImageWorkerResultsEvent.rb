@@ -46,7 +46,7 @@ class CapturedImageWorkerResultsEvent < ::Org::Allbinary::Logic::Util::Event::Al
     def setBufferedImage(bufferedImage)
         @bufferedImage = bufferedImage
     end
-    java_overload :setBufferedImage, 1
+    java_overload :setBufferedImage, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getFrame()

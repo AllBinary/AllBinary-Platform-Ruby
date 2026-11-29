@@ -86,7 +86,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return node
     end
-    java_overload :createPackageNode, 3
+    java_overload :createPackageNode, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Java::Util::HashMap)) end
     
 
     # throws Exception
@@ -107,7 +107,7 @@ class NameSpaceRequestParams < RequestParams
         nextNode.appendChild(indexNode)
         return nextNode
     end
-    java_overload :createPackageMultiNode, 4
+    java_overload :createPackageMultiNode, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(NameSpaceRequestParam)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Java::Util::HashMap)) end
     
 
     # throws Exception
@@ -130,7 +130,7 @@ class NameSpaceRequestParams < RequestParams
             return rootNode
         end
     end
-    java_overload :getRootNode, 3
+    java_overload :getRootNode, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Util::HashMap)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -166,7 +166,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return node
     end
-    java_overload :addNewProperties, 3
+    java_overload :addNewProperties, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Java::Util::HashMap)) end
     
 
     # throws Exception
@@ -189,7 +189,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return false
     end
-    java_overload :isElementValueTextNodeEqual, 2
+    java_overload :isElementValueTextNodeEqual, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) end
     
 
     # throws Exception
@@ -206,7 +206,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return -1
     end
-    java_overload :isElementValueTextNodeUnique, 2
+    java_overload :isElementValueTextNodeUnique, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -225,7 +225,7 @@ class NameSpaceRequestParams < RequestParams
                 @logUtil.putF("\nDocument Contains " + (elementNodeVector.size()).to_s + " Node(s) With Same Name", self, "addChildren")
             end
             isElementValueTextNodeUniqueIndex = self.isElementValueTextNodeUnique(nextPackagePropertiesHashMap, elementNodeVector)
-            if (elementNodeVector.size() == 0 || isElementValueTextNodeUniqueIndex == -1) && !nextPackageName.end_with?(::Org::Allbinary::StringPackage::CommonSeps.getInstance().BRACKET_CLOSE)
+            if (elementNodeVector.size() == 0 || isElementValueTextNodeUniqueIndex == -1) && !(nextPackageName.end_with?(::Org::Allbinary::StringPackage::CommonSeps.getInstance().BRACKET_CLOSE))
                 nextNode = self.createPackageNode(document, nextPackageName, nextPackagePropertiesHashMap)
                 node.appendChild(nextNode)
                 node = nextNode
@@ -256,7 +256,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return document
     end
-    java_overload :addChildren, 3
+    java_overload :addChildren, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(NameSpaceRequestParam)) end
     
 
     # throws Exception
@@ -277,7 +277,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return document
     end
-    java_overload :addNameSpace, 3
+    java_overload :addNameSpace, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception

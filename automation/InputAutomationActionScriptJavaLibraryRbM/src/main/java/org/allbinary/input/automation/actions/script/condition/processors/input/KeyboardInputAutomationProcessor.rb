@@ -54,7 +54,7 @@ class KeyboardInputAutomationProcessor
                 end
                 timeHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(keyActionScriptInputInterface.getDelayBetweenKeys())
                 toLong = 0
-                while !timeHelper.isTimeTNT() || toLong > 6000
+                while !(timeHelper.isTimeTNT()) || toLong > 6000
                     toLong += 1
                     sleep((50) / 1000.0)
                 end

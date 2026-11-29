@@ -39,10 +39,10 @@ class NullDemoPaintable
     end
 
     def self.const_missing(name)
-        if name == "NullDemoPaintable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_DEMO_PAINTABLE].include?(name)
+        if [:NULL_DEMO_PAINTABLE].include?(name)
+            NullDemoPaintable.java_static_fields
+            return NullDemoPaintable.const_get(name, false) if NullDemoPaintable.const_defined?(name, false)
+            return nil
         end
         super
     end

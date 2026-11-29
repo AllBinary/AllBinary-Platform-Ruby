@@ -57,10 +57,10 @@ class ThirdPartyMessageFactory
     end
 
     def self.const_missing(name)
-        if name == "ThirdPartyMessageFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ThirdPartyMessageFactory.java_static_fields
+            return ThirdPartyMessageFactory.const_get(name, false) if ThirdPartyMessageFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

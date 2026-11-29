@@ -66,10 +66,10 @@ class GeographicMapCellType
     end
 
     def self.const_missing(name)
-        if name == "GeographicMapCellType"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, :NULL_GEOGRAPHIC_MAP_CELL_TYPE].include?(name)
+        if [:NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, :NULL_GEOGRAPHIC_MAP_CELL_TYPE].include?(name)
+            GeographicMapCellType.java_static_fields
+            return GeographicMapCellType.const_get(name, false) if GeographicMapCellType.const_defined?(name, false)
+            return nil
         end
         super
     end

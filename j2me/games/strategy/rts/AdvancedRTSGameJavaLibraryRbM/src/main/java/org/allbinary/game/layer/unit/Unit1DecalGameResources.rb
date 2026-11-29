@@ -47,7 +47,7 @@ class Unit1DecalGameResources < ::Org::Allbinary::Game::Layer::Resources::BasicG
     def append(_ROOT, sizeString)
         Unit1DecalGameResources.superclass.java_super_method(:append, 2).bind(self).call(_ROOT, sizeString)
     end
-    java_overload :append, 2
+    java_overload :append, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -82,10 +82,10 @@ class Unit1DecalGameResources < ::Org::Allbinary::Game::Layer::Resources::BasicG
     end
 
     def self.const_missing(name)
-        if name == "Unit1DecalGameResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            Unit1DecalGameResources.java_static_fields
+            return Unit1DecalGameResources.const_get(name, false) if Unit1DecalGameResources.const_defined?(name, false)
+            return nil
         end
         super
     end

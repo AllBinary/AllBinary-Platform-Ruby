@@ -76,10 +76,10 @@ class Driver
     end
 
     def self.const_missing(name)
-        if name == "Driver"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_DRIVER].include?(name)
+        if [:NULL_DRIVER].include?(name)
+            Driver.java_static_fields
+            return Driver.const_get(name, false) if Driver.const_defined?(name, false)
+            return nil
         end
         super
     end

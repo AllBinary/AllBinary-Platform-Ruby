@@ -16,7 +16,6 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
-# require "java/io/File"
 # require "java/util/Set"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface"
@@ -41,7 +40,7 @@ class GenericProfiles
         @fileName = fileName
         @profilesDefaultListModelHelper = ::Org::Allbinary::Input::Automation::ModulePackage::DefaultListModelHelper.new()
         @hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
-        if File.new(fileName).isFile()
+        if ::Java::Io::File.new(fileName).isFile()
             bytes = (Array.new(100000, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
             idFile = ::Java::Io::FileInputStream.new(fileName)
             length = idFile.read(bytes)
@@ -164,16 +163,17 @@ class GenericProfiles
     end
 
     def self.const_missing(name)
-        if name == "GenericProfiles"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DEFAULT_PROFILES_PATH, :DEFAULT_PROFILE_ACTIONS_PATH, :DEFAULT_FILE].include?(name)
+        if [:DEFAULT_PROFILES_PATH, :DEFAULT_PROFILE_ACTIONS_PATH, :DEFAULT_FILE].include?(name)
+            GenericProfiles.java_static_fields
+            return GenericProfiles.const_get(name, false) if GenericProfiles.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
 module ::Java; module Io; autoload :DataOutputStream, "java/io/DataOutputStream" unless const_defined?(:DataOutputStream, false); end; end
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :FileInputStream, "java/io/FileInputStream" unless const_defined?(:FileInputStream, false); end; end
 module ::Java; module Io; autoload :FileOutputStream, "java/io/FileOutputStream" unless const_defined?(:FileOutputStream, false); end; end
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

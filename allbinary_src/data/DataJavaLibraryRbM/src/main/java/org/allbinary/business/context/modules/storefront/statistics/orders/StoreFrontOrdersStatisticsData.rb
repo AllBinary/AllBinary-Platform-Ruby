@@ -56,10 +56,10 @@ class StoreFrontOrdersStatisticsData
     end
 
     def self.const_missing(name)
-        if name == "StoreFrontOrdersStatisticsData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            StoreFrontOrdersStatisticsData.java_static_fields
+            return StoreFrontOrdersStatisticsData.const_get(name, false) if StoreFrontOrdersStatisticsData.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -75,10 +75,10 @@ class InputProbability
     end
 
     def self.const_missing(name)
-        if name == "InputProbability"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INPUT_PROBABILITY].include?(name)
+        if [:INPUT_PROBABILITY].include?(name)
+            InputProbability.java_static_fields
+            return InputProbability.const_get(name, false) if InputProbability.const_defined?(name, false)
+            return nil
         end
         super
     end

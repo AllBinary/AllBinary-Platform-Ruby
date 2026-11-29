@@ -37,13 +37,13 @@ class IconLayer < ::Org::Allbinary::Layer::AllBinaryLayer
     def paint(graphics)
         @animationInterface.paintXY(graphics, @x, @y)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
         @animationInterface.paintThreedXYZ(graphics, @x, @y, @z)
     end
-    java_overload :paintThreed, 1
+    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getAnimationInterface()
@@ -63,10 +63,10 @@ class IconLayer < ::Org::Allbinary::Layer::AllBinaryLayer
     end
 
     def self.const_missing(name)
-        if name == "IconLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ICON_LAYER].include?(name)
+        if [:NULL_ICON_LAYER].include?(name)
+            IconLayer.java_static_fields
+            return IconLayer.const_get(name, false) if IconLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

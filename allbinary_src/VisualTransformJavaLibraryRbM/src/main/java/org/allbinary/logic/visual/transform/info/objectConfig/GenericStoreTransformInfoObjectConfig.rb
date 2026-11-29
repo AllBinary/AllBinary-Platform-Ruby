@@ -90,7 +90,7 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         hashMap.put(transformInfoObjectConfigData.VARKEY + ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL, pageName)
         return hashMap
     end
-    java_overload :createReplaceHashMap, 2
+    java_overload :createReplaceHashMap, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -115,7 +115,7 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         end
         return hashMap
     end
-    java_overload :createHashMap, 2
+    java_overload :createHashMap, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -131,6 +131,8 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
     def generate(*java_overload_args)
         return generate_j1(*java_overload_args) if java_overload_args.length == 1
         return generate_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method generate takes #{java_overload_args.length} arguments"
     end
 end

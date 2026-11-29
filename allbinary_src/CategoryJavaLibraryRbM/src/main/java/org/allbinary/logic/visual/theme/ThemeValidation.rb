@@ -177,13 +177,13 @@ class ThemeValidation
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF(@commonStrings.START, self, @commonStrings.IS_VALID)
             end
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@categoryAbPath.to_s, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MINSTRING, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@categoryAbPath.to_s, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MINSTRING, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING))
                 isValid = false
             end
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@themeName, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MINSTRING, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@themeName, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MINSTRING, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING))
                 isValid = false
             end
-            if !self.getCssStyleValidation().isValid()
+            if !(self.getCssStyleValidation().isValid())
                 isValid = false
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)

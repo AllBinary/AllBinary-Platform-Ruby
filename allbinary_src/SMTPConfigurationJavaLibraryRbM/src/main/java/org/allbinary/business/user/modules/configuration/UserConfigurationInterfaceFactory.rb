@@ -78,10 +78,10 @@ class UserConfigurationInterfaceFactory
     end
 
     def self.const_missing(name)
-        if name == "UserConfigurationInterfaceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            UserConfigurationInterfaceFactory.java_static_fields
+            return UserConfigurationInterfaceFactory.const_get(name, false) if UserConfigurationInterfaceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

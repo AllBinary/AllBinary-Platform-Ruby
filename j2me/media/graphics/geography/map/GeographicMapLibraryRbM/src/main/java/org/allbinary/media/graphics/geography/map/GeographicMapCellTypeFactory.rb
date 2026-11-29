@@ -86,10 +86,10 @@ class GeographicMapCellTypeFactory
     end
 
     def self.const_missing(name)
-        if name == "GeographicMapCellTypeFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GeographicMapCellTypeFactory.java_static_fields
+            return GeographicMapCellTypeFactory.const_get(name, false) if GeographicMapCellTypeFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

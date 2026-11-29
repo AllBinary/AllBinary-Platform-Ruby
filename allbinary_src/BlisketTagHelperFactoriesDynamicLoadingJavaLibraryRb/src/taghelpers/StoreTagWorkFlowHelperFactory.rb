@@ -47,10 +47,10 @@ class StoreTagWorkFlowHelperFactory
     end
 
     def self.const_missing(name)
-        if name == "StoreTagWorkFlowHelperFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASSNAME, :FACTORYNAME].include?(name)
+        if [:CLASSNAME, :FACTORYNAME].include?(name)
+            StoreTagWorkFlowHelperFactory.java_static_fields
+            return StoreTagWorkFlowHelperFactory.const_get(name, false) if StoreTagWorkFlowHelperFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

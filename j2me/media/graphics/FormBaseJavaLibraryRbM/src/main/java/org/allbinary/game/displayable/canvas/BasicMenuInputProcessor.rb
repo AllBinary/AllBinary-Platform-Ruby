@@ -40,18 +40,18 @@ class BasicMenuInputProcessor < ::Org::Allbinary::Game::Input::PlayerGameInput
     def onMotionGestureEvent(motionGestureEvent)
         @motionGestureEventList.add(motionGestureEvent)
     end
-    java_overload :onMotionGestureEvent, 1
+    java_overload :onMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
     
 
     def onScrolledMotionGestureEvent(motionGestureEvent)
     end
-    java_overload :onScrolledMotionGestureEvent, 1
+    java_overload :onScrolledMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
     
 
     def setCanvas(canvas)
         @canvas = canvas
     end
-    java_overload :setCanvas, 1
+    java_overload :setCanvas, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::MyCanvas)) end
     
 
     def getCanvas()

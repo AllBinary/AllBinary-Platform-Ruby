@@ -37,10 +37,10 @@ class OrderData
     end
 
     def self.const_missing(name)
-        if name == "OrderData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ORDERS, :ORDER, :ID, :CUSTOMERCOMMENT, :CUSTOMERCANCELCOMMENT, :STORECOMMENT, :STORECANCELCOMMENT].include?(name)
+        if [:ORDERS, :ORDER, :ID, :CUSTOMERCOMMENT, :CUSTOMERCANCELCOMMENT, :STORECOMMENT, :STORECANCELCOMMENT].include?(name)
+            OrderData.java_static_fields
+            return OrderData.const_get(name, false) if OrderData.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -56,10 +56,10 @@ class RightOrientationInputToGameKeyEventAction < ::Org::Allbinary::Game::Input:
     end
 
     def self.const_missing(name)
-        if name == "RightOrientationInputToGameKeyEventAction"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            RightOrientationInputToGameKeyEventAction.java_static_fields
+            return RightOrientationInputToGameKeyEventAction.const_get(name, false) if RightOrientationInputToGameKeyEventAction.const_defined?(name, false)
+            return nil
         end
         super
     end

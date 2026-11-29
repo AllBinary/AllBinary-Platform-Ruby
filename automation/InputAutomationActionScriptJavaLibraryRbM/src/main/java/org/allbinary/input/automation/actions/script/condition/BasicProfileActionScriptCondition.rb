@@ -75,7 +75,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
             end
         end
     end
-    java_overload :addProcessorNodes, 1
+    java_overload :addProcessorNodes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
     
 
     def jnew_org_allbinary_input_automation_actions_script_condition_BasicProfileActionScriptCondition_1(label)
@@ -142,7 +142,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         self.getProfileActionProcessorInterfaceVector().add(profileActionProcessorInterface)
         self.add(profileActionProcessorInterface)
     end
-    java_overload :addProcessor, 1
+    java_overload :addProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface)) end
     
 
     def removeProcessor(profileActionProcessorInterface)
@@ -150,7 +150,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         self.getProfileActionProcessorInterfaceVector().remove(profileActionProcessorInterface)
         self.remove(profileActionProcessorInterface)
     end
-    java_overload :removeProcessor, 1
+    java_overload :removeProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface)) end
     
 
     def removeCondition(profileActionScriptNodeInterface)
@@ -158,7 +158,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         self.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
         self.remove(profileActionScriptNodeInterface)
     end
-    java_overload :removeCondition, 1
+    java_overload :removeCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
     
 
     def addCondition(profileActionScriptNodeInterface)
@@ -166,7 +166,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         self.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
         self.add(profileActionScriptNodeInterface)
     end
-    java_overload :addCondition, 1
+    java_overload :addCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
     
 
     # throws Exception
@@ -186,7 +186,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         end
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def getProfileActionConditionInterfaceVector()
@@ -198,7 +198,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
     def setProfileActionConditionInterfaceVector(profileActionConditionInterfaceVector)
         @profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
     end
-    java_overload :setProfileActionConditionInterfaceVector, 1
+    java_overload :setProfileActionConditionInterfaceVector, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def actionPerformed(actionEvent)
@@ -233,7 +233,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
             @logUtil.put("Error", self, "actionPerformed", e)
         end
     end
-    java_overload :actionPerformed, 1
+    java_overload :actionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getProfileActionProcessorInterfaceVector()
@@ -245,7 +245,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
     def setProfileActionProcessorInterfaceVector(profileActionProcessorInterfaceVector)
         @profileActionProcessorInterfaceVector = profileActionProcessorInterfaceVector
     end
-    java_overload :setProfileActionProcessorInterfaceVector, 1
+    java_overload :setProfileActionProcessorInterfaceVector, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def updateTree()
@@ -262,13 +262,13 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         size = profileActionConditionInterfaceVector.size()
         (0...size).each do |index|
             profileActionScriptConditionInterface = profileActionConditionInterfaceVector.get(index)
-            if !profileActionScriptConditionInterface.shouldProcess(frame)
+            if !(profileActionScriptConditionInterface.shouldProcess(frame))
                 return false
             end
         end
         return true
     end
-    java_overload :shouldProcess, 1
+    java_overload :shouldProcess, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     # throws Exception
@@ -281,7 +281,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
             profileActionScriptProcessorInterface.process(frame)
         end
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

@@ -41,10 +41,10 @@ class TestRemoteHighScoresNotFinished
     end
 
     def self.const_missing(name)
-        if name == "TestRemoteHighScoresNotFinished"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PATH].include?(name)
+        if [:PATH].include?(name)
+            TestRemoteHighScoresNotFinished.java_static_fields
+            return TestRemoteHighScoresNotFinished.const_get(name, false) if TestRemoteHighScoresNotFinished.const_defined?(name, false)
+            return nil
         end
         super
     end

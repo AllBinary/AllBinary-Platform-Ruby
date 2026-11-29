@@ -35,7 +35,7 @@ class VertexAttributePointerOpenGLProcessor < ::Org::Allbinary::Graphics::Threed
     def process(gl, anyType)
         raise RuntimeError.new()
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
 
     def self.instance()
         VertexAttributePointerOpenGLProcessor.java_static_fields unless @java_static_fields_started
@@ -59,10 +59,10 @@ class VertexAttributePointerOpenGLProcessor < ::Org::Allbinary::Graphics::Threed
     end
 
     def self.const_missing(name)
-        if name == "VertexAttributePointerOpenGLProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            VertexAttributePointerOpenGLProcessor.java_static_fields
+            return VertexAttributePointerOpenGLProcessor.const_get(name, false) if VertexAttributePointerOpenGLProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

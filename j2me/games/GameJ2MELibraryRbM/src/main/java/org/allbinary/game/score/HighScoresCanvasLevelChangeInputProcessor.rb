@@ -45,7 +45,7 @@ class HighScoresCanvasLevelChangeInputProcessor < HighScoresCanvasInputProcessor
         @fontHeight = font.getHeight()
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def open()
@@ -86,7 +86,7 @@ class HighScoresCanvasLevelChangeInputProcessor < HighScoresCanvasInputProcessor
         topScoresWidth = (graphics.getFont().stringWidth(@INSTRUCTIONS) >> 1)
         graphics.drawString(@INSTRUCTIONS, (width >> 1) - topScoresWidth, @fontHeight * 2, @anchor)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

@@ -48,7 +48,7 @@ module WorkAreaJPanelInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :changeZoom, 1
+    java_overload :changeZoom, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def explodeAll()
@@ -63,7 +63,7 @@ module WorkAreaJPanelInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :autoRotate, 2
+    java_overload :autoRotate, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -71,7 +71,7 @@ module WorkAreaJPanelInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :autoExplode, 2
+    java_overload :autoExplode, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception

@@ -86,7 +86,7 @@ class GeographicMapCellHistory
     
 
     def track(geographicMapCellPosition)
-        if !@list.contains(geographicMapCellPosition)
+        if !(@list.contains(geographicMapCellPosition))
             @list.add(geographicMapCellPosition)
             @visitedList.add(@booleanFactory.FALSE)
         end
@@ -155,7 +155,7 @@ class GeographicMapCellHistory
         geographicMapCellPosition = nil
         (0...size).each do |index|
             geographicMapCellPosition = pathList.get(index)
-            if !localList.contains(geographicMapCellPosition)
+            if !(localList.contains(geographicMapCellPosition))
                 inPathButNotTrackedList.add(geographicMapCellPosition)
             end
         end
@@ -269,7 +269,7 @@ class GeographicMapCellHistory
             while (index -= 1) >= 0
                 geographicMapCellPosition = @list.get(index)
                 isCellVisitedBoolean = localVisitedList.get(index)
-                if !isCellVisitedBoolean
+                if !(isCellVisitedBoolean)
                     self.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition.getPoint())
                 end
             end
@@ -300,10 +300,10 @@ class GeographicMapCellHistory
     end
 
     def self.const_missing(name)
-        if name == "GeographicMapCellHistory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY].include?(name)
+        if [:NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY].include?(name)
+            GeographicMapCellHistory.java_static_fields
+            return GeographicMapCellHistory.const_get(name, false) if GeographicMapCellHistory.const_defined?(name, false)
+            return nil
         end
         super
     end

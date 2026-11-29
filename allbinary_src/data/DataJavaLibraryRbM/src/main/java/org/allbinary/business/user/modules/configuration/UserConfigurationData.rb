@@ -37,10 +37,10 @@ class UserConfigurationData
     end
 
     def self.const_missing(name)
-        if name == "UserConfigurationData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :UNCRYPTED_EXTENSION, :ENCRYPTED_EXTENSION].include?(name)
+        if [:NAME, :UNCRYPTED_EXTENSION, :ENCRYPTED_EXTENSION].include?(name)
+            UserConfigurationData.java_static_fields
+            return UserConfigurationData.const_get(name, false) if UserConfigurationData.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -45,7 +45,7 @@ class AbeLicenseClient
             isNewLicenseId = false
             isBetterServerList = false
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if stringValidationUtil.isEmpty(abeClientInformation.getLicenseId()) && !abeClientInformation.isSameId(licenseId)
+            if stringValidationUtil.isEmpty(abeClientInformation.getLicenseId()) && !(abeClientInformation.isSameId(licenseId))
                 isNewLicenseId = true
             end
             if servers.size() >= @MINSERVERS && abeClientInformation.isLargerOrDifferentServerList(servers)

@@ -59,7 +59,7 @@ class DirectoryOrIncludeFileExtensionBooleanFileVisitor < ::Org::Allbinary::Logi
             return false
         end
     end
-    java_overload :visit, 1
+    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end

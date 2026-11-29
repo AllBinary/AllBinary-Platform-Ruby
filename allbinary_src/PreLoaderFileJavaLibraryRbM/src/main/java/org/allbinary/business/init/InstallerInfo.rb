@@ -101,7 +101,7 @@ class InstallerInfo
     # throws Exception
     def updateIfNeeded()
         java_monitor.synchronize do
-        if !@@hasRead
+        if !(@@hasRead)
             @@hasRead = true
             self.read()
             if @@userName == nil || @@password == nil
@@ -194,10 +194,10 @@ class InstallerInfo
     end
 
     def self.const_missing(name)
-        if name == "InstallerInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INITFILENAME, :PACKAGE].include?(name)
+        if [:INITFILENAME, :PACKAGE].include?(name)
+            InstallerInfo.java_static_fields
+            return InstallerInfo.const_get(name, false) if InstallerInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

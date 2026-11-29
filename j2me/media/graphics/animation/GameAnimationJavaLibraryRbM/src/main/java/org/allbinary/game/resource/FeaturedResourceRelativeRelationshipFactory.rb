@@ -53,7 +53,7 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
         end
         raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Not available for current feature selection or Resource: ").append(resource).to_s)
     end
-    java_overload :getRelativeRelationshipList, 2
+    java_overload :getRelativeRelationshipList, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
     
 
     # throws Exception
@@ -67,7 +67,7 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
         end
         return newList
     end
-    java_overload :duplicate, 2
+    java_overload :duplicate, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -81,10 +81,10 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
     end
 
     def self.const_missing(name)
-        if name == "FeaturedResourceRelativeRelationshipFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INSTANCE].include?(name)
+        if [:INSTANCE].include?(name)
+            FeaturedResourceRelativeRelationshipFactory.java_static_fields
+            return FeaturedResourceRelativeRelationshipFactory.const_get(name, false) if FeaturedResourceRelativeRelationshipFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

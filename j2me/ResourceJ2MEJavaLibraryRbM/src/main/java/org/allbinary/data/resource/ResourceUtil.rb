@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.data.resource
 
+require "java/lang/JavaClass"
 
 module ::Org; module Allbinary; module DataPackage; module Resource
 
@@ -138,10 +139,10 @@ class ResourceUtil
     end
 
     def self.const_missing(name)
-        if name == "ResourceUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ResourceUtil.java_static_fields
+            return ResourceUtil.const_get(name, false) if ResourceUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

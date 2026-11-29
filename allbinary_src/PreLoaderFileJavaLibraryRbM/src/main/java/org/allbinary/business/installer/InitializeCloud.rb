@@ -90,10 +90,10 @@ class InitializeCloud
     end
 
     def self.const_missing(name)
-        if name == "InitializeCloud"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLOUD, :CLOUD_UPDATE].include?(name)
+        if [:CLOUD, :CLOUD_UPDATE].include?(name)
+            InitializeCloud.java_static_fields
+            return InitializeCloud.const_get(name, false) if InitializeCloud.const_defined?(name, false)
+            return nil
         end
         super
     end

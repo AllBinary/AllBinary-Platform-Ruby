@@ -78,12 +78,12 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.INIT, e)
         end
     end
-    java_overload :initActivity, 1
+    java_overload :initActivity, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def updateCurrent()
         begin
-            if !self.isBackground()
+            if !(self.isBackground())
                 @animation = ::Org::Allbinary::Animation::NullAnimationFactory.getFactoryInstance().getInstance(0)
             elsif @@background != 0
                 displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
@@ -109,7 +109,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onDisplayChangeEvent(displayChangeEvent)
@@ -121,7 +121,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             @animation = ::Org::Allbinary::Animation::NullAnimationFactory.getFactoryInstance().getInstance(0)
         end
     end
-    java_overload :onDisplayChangeEvent, 1
+    java_overload :onDisplayChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     def loadProgressImages()
@@ -190,7 +190,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @ADD_PORTION, e)
         end
     end
-    java_overload :addEarlyPortion, 3
+    java_overload :addEarlyPortion, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def addPortion(value, text, index)
@@ -202,7 +202,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @ADD_PORTION, e)
         end
     end
-    java_overload :addPortion, 3
+    java_overload :addPortion, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def addNormalPortion(value, text)
@@ -214,7 +214,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @ADD_PORTION, e)
         end
     end
-    java_overload :addNormalPortion, 2
+    java_overload :addNormalPortion, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def setValue(value)
@@ -225,7 +225,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, "setValue", e)
         end
     end
-    java_overload :setValue, 1
+    java_overload :setValue, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def waitUntilDisplayed()
@@ -249,7 +249,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             end
         end
     end
-    java_overload :setImages, 3
+    java_overload :setImages, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -265,7 +265,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
         end
         self.updateCurrent()
     end
-    java_overload :initOpenGL, 1
+    java_overload :initOpenGL, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -281,7 +281,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             end
         end
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -294,7 +294,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
         end
         return image
     end
-    java_overload :getImage, 1
+    java_overload :getImage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint2(graphics)
@@ -305,7 +305,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @canvasStrings.PAINT, e)
         end
     end
-    java_overload :paint2, 1
+    java_overload :paint2, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def self.setBackgroundResource(background)
@@ -317,13 +317,13 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
         AndroidBasicTitleProgressBar.superclass.java_super_method(:setBackground, 1).bind(self).call(background)
         self.updateCurrent()
     end
-    java_overload :setBackground, 1
+    java_overload :setBackground, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def setPortion(portion)
         @portion = portion
     end
-    java_overload :setPortion, 1
+    java_overload :setPortion, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getPortion()
@@ -354,10 +354,10 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
     end
 
     def self.const_missing(name)
-        if name == "AndroidBasicTitleProgressBar"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:RESOURCE].include?(name)
+        if [:RESOURCE].include?(name)
+            AndroidBasicTitleProgressBar.java_static_fields
+            return AndroidBasicTitleProgressBar.const_get(name, false) if AndroidBasicTitleProgressBar.const_defined?(name, false)
+            return nil
         end
         super
     end

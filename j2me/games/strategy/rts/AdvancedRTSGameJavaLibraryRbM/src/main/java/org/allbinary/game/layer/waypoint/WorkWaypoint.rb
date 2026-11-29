@@ -53,7 +53,7 @@ class WorkWaypoint < Waypoint
             if @ownerLayer == waypointInfoHudPaintable.getRtsLayer()
                 waypointInfoHudPaintable.updateSelectionInfo()
             end
-            if !outOfResources
+            if !(outOfResources)
                 unitWaypointBehavior = unitLayer.getWaypointBehavior()
                 rtsLayer = nil
                 while self.getConnectedWaypointList().size() > 0
@@ -68,7 +68,7 @@ class WorkWaypoint < Waypoint
             end
         end
     end
-    java_overload :visit, 1
+    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Unit::UnitLayer)) end
     
 
     def getType()
@@ -88,10 +88,10 @@ class WorkWaypoint < Waypoint
     end
 
     def self.const_missing(name)
-        if name == "WorkWaypoint"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ID].include?(name)
+        if [:ID].include?(name)
+            WorkWaypoint.java_static_fields
+            return WorkWaypoint.const_get(name, false) if WorkWaypoint.const_defined?(name, false)
+            return nil
         end
         super
     end

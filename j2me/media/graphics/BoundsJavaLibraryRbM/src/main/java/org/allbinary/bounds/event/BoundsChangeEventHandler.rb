@@ -37,7 +37,7 @@ class BoundsChangeEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
         boundsChangeEventListener = eventListenerInterface
         boundsChangeEventListener.onBoundsChangeEvent(eventObject)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -51,10 +51,10 @@ class BoundsChangeEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     end
 
     def self.const_missing(name)
-        if name == "BoundsChangeEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            BoundsChangeEventHandler.java_static_fields
+            return BoundsChangeEventHandler.const_get(name, false) if BoundsChangeEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

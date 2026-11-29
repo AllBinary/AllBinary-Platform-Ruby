@@ -15,7 +15,6 @@
 # package org.allbinary.logic.system.security.licensing
 
 require "java/lang/Object"
-# require "java/io/File"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"
 
@@ -37,7 +36,7 @@ class LicenseClientAndServerTest
             @vector.add(options[index])
         end
         if options.length < 2
-            file = File.new((PrintLicenseInitInfo::PATH).to_s + "testlicenseservers.txt")
+            file = ::Java::Io::File.new((PrintLicenseInitInfo::PATH).to_s + "testlicenseservers.txt")
             reader = FileReader.new(file)
             lineNumberReader = LineNumberReader.new(reader)
             while lineNumberReader.ready()
@@ -98,6 +97,7 @@ class LicenseClientAndServerTest
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
 module ::Org; module Allbinary; module Business; module Init; autoload :LicenseInitInfo, "org/allbinary/business/init/LicenseInitInfo" unless const_defined?(:LicenseInitInfo, false); end; end; end; end
 module ::Org; module Allbinary; module Business; module Init; autoload :LicenseInitInfoUtil, "org/allbinary/business/init/LicenseInitInfoUtil" unless const_defined?(:LicenseInitInfoUtil, false); end; end; end; end

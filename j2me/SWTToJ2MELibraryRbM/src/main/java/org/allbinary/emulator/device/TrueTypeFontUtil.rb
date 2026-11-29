@@ -15,6 +15,7 @@
 # package org.allbinary.emulator.device
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaClass"
 require "org/allbinary/emulator/device/TrueTypeFontUtilBase"
 
 module ::Org; module Allbinary; module Emulator; module Device
@@ -79,7 +80,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
             raise RuntimeError.new()
         end
     end
-    java_overload :getFontBitmapGL, 4
+    java_overload :getFontBitmapGL, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def saveFontAtlasAsFile()
@@ -154,7 +155,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         end
         return image
     end
-    java_overload :getFontBitmap, 3
+    java_overload :getFontBitmap, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getFontWidths(filename, fontSize)
@@ -190,7 +191,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         end
         return @_characterWidth
     end
-    java_overload :getFontWidths, 2
+    java_overload :getFontWidths, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.instance()
         TrueTypeFontUtil.java_static_fields unless @java_static_fields_started
@@ -214,10 +215,10 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
     end
 
     def self.const_missing(name)
-        if name == "TrueTypeFontUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TrueTypeFontUtil.java_static_fields
+            return TrueTypeFontUtil.const_get(name, false) if TrueTypeFontUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

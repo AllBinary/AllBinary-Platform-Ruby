@@ -39,11 +39,11 @@ class GeographicMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler:
     
 
     def addListener(gameLayer)
-        if !@list.contains(gameLayer)
+        if !(@list.contains(gameLayer))
             @list.add(gameLayer)
         end
     end
-    java_overload :addListener, 1
+    java_overload :addListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
     
 
     def removeAllListeners()
@@ -57,7 +57,7 @@ class GeographicMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler:
         @list.remove(eventListenerInterface)
         GeographicMapEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
     end
-    java_overload :removeListener, 1
+    java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     def fireEvent()
@@ -95,10 +95,10 @@ class GeographicMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler:
     end
 
     def self.const_missing(name)
-        if name == "GeographicMapEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GeographicMapEventHandler.java_static_fields
+            return GeographicMapEventHandler.const_get(name, false) if GeographicMapEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -111,7 +111,7 @@ class ApplicationConfiguration
         if gameFeature == ::Org::Allbinary::Game::Configuration::Feature::MainFeatureFactory.getInstance().FULL_SCREEN
             features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
             if features.isFeature(gameFeature)
-                if !self.isFullscreen()
+                if !(self.isFullscreen())
                     self.setFullscreen(true)
                     self.write()
                 end
@@ -189,10 +189,10 @@ class ApplicationConfiguration
     end
 
     def self.const_missing(name)
-        if name == "ApplicationConfiguration"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ApplicationConfiguration.java_static_fields
+            return ApplicationConfiguration.const_get(name, false) if ApplicationConfiguration.const_defined?(name, false)
+            return nil
         end
         super
     end

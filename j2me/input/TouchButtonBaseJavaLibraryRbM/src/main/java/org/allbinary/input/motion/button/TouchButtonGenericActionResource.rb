@@ -53,10 +53,10 @@ class TouchButtonGenericActionResource < TouchButtonResource
     end
 
     def self.const_missing(name)
-        if name == "TouchButtonGenericActionResource"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TouchButtonGenericActionResource.java_static_fields
+            return TouchButtonGenericActionResource.const_get(name, false) if TouchButtonGenericActionResource.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -87,7 +87,7 @@ class AlwaysActionScriptConditionJPanel < JPanel
     def setAlwaysActionJDialog(alwaysActionJDialog)
         @alwaysActionJDialog = alwaysActionJDialog
     end
-    java_overload :setAlwaysActionJDialog, 1
+    java_overload :setAlwaysActionJDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -105,7 +105,7 @@ class AlwaysActionScriptConditionJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -122,7 +122,7 @@ class AlwaysActionScriptConditionJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 alwaysActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -140,13 +140,13 @@ class AlwaysActionScriptConditionJPanel < JPanel
         self.update()
         self.getAlwaysActionJDialog().setVisible(false)
     end
-    java_overload :okJButtonActionPerformed, 1
+    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def alwaysActionJButtonActionPerformed(evt)
         self.getAlwaysActionJDialog().setVisible(true)
     end
-    java_overload :alwaysActionJButtonActionPerformed, 1
+    java_overload :alwaysActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

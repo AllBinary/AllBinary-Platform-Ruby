@@ -64,10 +64,10 @@ class GameSkillType
     end
 
     def self.const_missing(name)
-        if name == "GameSkillType"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MANA, :REPLENISH, :TIMED, :ATTACK, :TRANSPORT].include?(name)
+        if [:MANA, :REPLENISH, :TIMED, :ATTACK, :TRANSPORT].include?(name)
+            GameSkillType.java_static_fields
+            return GameSkillType.const_get(name, false) if GameSkillType.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -101,7 +101,7 @@ class MultipartRequestParams < RequestParams
             MultipartRequestParams.superclass.java_super_method(:setMap, 1).bind(self).call(request.getParameterMap())
         end
     end
-    java_overload :processMultipartRequest, 1
+    java_overload :processMultipartRequest, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception

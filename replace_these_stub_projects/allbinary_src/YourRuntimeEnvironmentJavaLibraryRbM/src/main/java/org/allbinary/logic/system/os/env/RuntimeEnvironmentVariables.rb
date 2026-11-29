@@ -3,9 +3,6 @@
 # package org.allbinary.logic.system.os.env
 
 require "java/lang/JavaClass"
-# require "java/io/BufferedReader"
-# require "java/io/InputStreamReader"
-# require "java/util/Properties"
 
 module ::Org; module Allbinary; module Logic; module System; module Os; module Env
 
@@ -37,7 +34,7 @@ class RuntimeEnvironmentVariables
     def get()
         begin
             process = nil
-            environmentVariables = Properties.new()
+            environmentVariables = ::Java::Util::Properties.new()
             operatingSystemInterface = ::Org::Allbinary::Logic::System::Os::OperatingSystemFactory.getInstance().getOperatingSystemInstance()
             osName = operatingSystemInterface.getName()
             linuxCommand = "env"
@@ -45,16 +42,16 @@ class RuntimeEnvironmentVariables
             solarisCommand = linuxCommand
             operatingSystems = ::Org::Allbinary::Logic::System::Os::OperatingSystems.getInstance()
             if (osName <=> operatingSystems.LINUX) == 0
-                process = Runtime.getRuntime().exec(linuxCommand)
+                process = ::Java::Lang::Runtime.getRuntime().exec(linuxCommand)
             elsif (osName.index(operatingSystems.WINDOWS) || -1) >= 0
-                process = Runtime.getRuntime().exec(windowsCommand)
+                process = ::Java::Lang::Runtime.getRuntime().exec(windowsCommand)
             elsif (osName <=> operatingSystems.SOLARIS) == 0
-                process = Runtime.getRuntime().exec(solarisCommand)
+                process = ::Java::Lang::Runtime.getRuntime().exec(solarisCommand)
             else
                 raise StandardError.new()
             end
-            processInputStreamReader = InputStreamReader.new(process.getInputStream())
-            bufferedReader = BufferedReader.new(processInputStreamReader)
+            processInputStreamReader = ::Java::Io::InputStreamReader.new(process.getInputStream())
+            bufferedReader = ::Java::Io::BufferedReader.new(processInputStreamReader)
             keyValuePair = nil
             while ((keyValuePair = bufferedReader.readLine())) != nil
                 index = (keyValuePair.index("=") || -1)
@@ -164,7 +161,7 @@ class RuntimeEnvironmentVariables
             if (osName <=> operatingSystems.LINUX) == 0
                 raise StandardError.new()
             elsif (osName.index(operatingSystems.WINDOWS) || -1) >= 0
-                process = Runtime.getRuntime().exec(windowsCommand)
+                process = ::Java::Lang::Runtime.getRuntime().exec(windowsCommand)
             elsif (osName <=> operatingSystems.SOLARIS) == 0
                 raise StandardError.new()
             else
@@ -178,6 +175,9 @@ class RuntimeEnvironmentVariables
     end
 end
 
+module ::Java; module Io; autoload :BufferedReader, "java/io/BufferedReader" unless const_defined?(:BufferedReader, false); end; end
+module ::Java; module Io; autoload :InputStreamReader, "java/io/InputStreamReader" unless const_defined?(:InputStreamReader, false); end; end
+module ::Java; module Util; autoload :Properties, "java/util/Properties" unless const_defined?(:Properties, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module System; module Os; autoload :GenericOperatingSystem, "org/allbinary/logic/system/os/GenericOperatingSystem" unless const_defined?(:GenericOperatingSystem, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module System; module Os; autoload :OperatingSystemFactory, "org/allbinary/logic/system/os/OperatingSystemFactory" unless const_defined?(:OperatingSystemFactory, false); end; end; end; end; end
@@ -186,6 +186,7 @@ module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
 require "java/lang/System"
+require "java/lang/Runtime"
 
 end; end; end; end; end; end
 

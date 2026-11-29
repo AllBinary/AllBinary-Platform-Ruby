@@ -38,6 +38,8 @@ module WorkFlowEntityInterface
     def get(*java_overload_args)
         return get_j1(*java_overload_args) if java_overload_args.length == 1
         return get_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method get takes #{java_overload_args.length} arguments"
     end
     
@@ -46,21 +48,21 @@ module WorkFlowEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :delete, 2
+    java_overload :delete, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def insert(values)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def update(updatedValues)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

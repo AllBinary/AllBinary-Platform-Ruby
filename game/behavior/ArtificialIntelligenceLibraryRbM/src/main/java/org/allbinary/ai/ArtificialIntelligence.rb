@@ -66,10 +66,10 @@ class ArtificialIntelligence
     end
 
     def self.const_missing(name)
-        if name == "ArtificialIntelligence"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:AI_ID].include?(name)
+        if [:AI_ID].include?(name)
+            ArtificialIntelligence.java_static_fields
+            return ArtificialIntelligence.const_get(name, false) if ArtificialIntelligence.const_defined?(name, false)
+            return nil
         end
         super
     end

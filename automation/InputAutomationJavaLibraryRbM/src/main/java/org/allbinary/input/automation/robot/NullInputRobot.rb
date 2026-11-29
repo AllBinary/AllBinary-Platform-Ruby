@@ -61,13 +61,13 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def keyPress(keycode)
         @logUtil.putF("KeyCode: " + (keycode).to_s, self, "keyPress")
     end
-    java_overload :keyPress, 1
+    java_overload :keyPress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def keyRelease(keycode)
         @logUtil.putF("KeyCode: " + (keycode).to_s, self, "keyRelease")
     end
-    java_overload :keyRelease, 1
+    java_overload :keyRelease, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def mouseMove_j2(x, y)
@@ -78,24 +78,24 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def mousePress(buttons)
         @logUtil.putF("Buttons: " + (buttons).to_s, self, "mousePress")
     end
-    java_overload :mousePress, 1
+    java_overload :mousePress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def mouseRelease(buttons)
         @logUtil.putF("Buttons: " + (buttons).to_s, self, "mouseRelease")
     end
-    java_overload :mouseRelease, 1
+    java_overload :mouseRelease, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def createScreenCapture(screenRect)
         return nil
     end
-    java_overload :createScreenCapture, 1
+    java_overload :createScreenCapture, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def delay(ms)
     end
-    java_overload :delay, 1
+    java_overload :delay, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def getAutoDelay()
@@ -107,7 +107,7 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def getPixelColor(x, y)
         return nil
     end
-    java_overload :getPixelColor, 2
+    java_overload :getPixelColor, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def isAutoWaitForIdle()
@@ -118,17 +118,17 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
 
     def mouseWheel(wheelAmt)
     end
-    java_overload :mouseWheel, 1
+    java_overload :mouseWheel, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def setAutoDelay(ms)
     end
-    java_overload :setAutoDelay, 1
+    java_overload :setAutoDelay, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def setAutoWaitForIdle(isOn)
     end
-    java_overload :setAutoWaitForIdle, 1
+    java_overload :setAutoWaitForIdle, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def toString()
@@ -150,6 +150,8 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def mouseMove(*java_overload_args)
         return mouseMove_j2(*java_overload_args) if java_overload_args.length == 2
         return mouseMove_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method mouseMove takes #{java_overload_args.length} arguments"
     end
     
@@ -168,6 +170,8 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def mouseMoveToTarget(*java_overload_args)
         return mouseMoveToTarget_j1(*java_overload_args) if java_overload_args.length == 1
         return mouseMoveToTarget_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method mouseMoveToTarget takes #{java_overload_args.length} arguments"
     end
 
@@ -184,10 +188,10 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     end
 
     def self.const_missing(name)
-        if name == "NullInputRobot"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:LIBRARY_NAME, :NAME].include?(name)
+        if [:LIBRARY_NAME, :NAME].include?(name)
+            NullInputRobot.java_static_fields
+            return NullInputRobot.const_get(name, false) if NullInputRobot.const_defined?(name, false)
+            return nil
         end
         super
     end

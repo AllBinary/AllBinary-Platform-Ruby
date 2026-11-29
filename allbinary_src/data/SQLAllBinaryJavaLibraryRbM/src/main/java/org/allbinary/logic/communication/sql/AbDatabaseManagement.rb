@@ -112,6 +112,8 @@ class AbDatabaseManagement < AbSqlBean
     def addDbUser(*java_overload_args)
         return addDbUser_j4(*java_overload_args) if java_overload_args.length == 4
         return addDbUser_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method addDbUser takes #{java_overload_args.length} arguments"
     end
     
@@ -128,7 +130,7 @@ class AbDatabaseManagement < AbSqlBean
             return false
         end
     end
-    java_overload :addDb, 1
+    java_overload :addDb, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::Org; module Allbinary; module Business; module Init; module Db; autoload :DatabaseConnectionInfoInterface, "org/allbinary/business/init/db/DatabaseConnectionInfoInterface" unless const_defined?(:DatabaseConnectionInfoInterface, false); end; end; end; end; end

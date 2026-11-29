@@ -63,7 +63,7 @@ class WaypointRTSFormInput < RTSFormInput
         @newWaypointGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         @noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -79,17 +79,17 @@ class WaypointRTSFormInput < RTSFormInput
                 geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y)
                 self.processCellPosition(rtsPlayerLayerInterface, layerManager, geographicMapCellPosition)
             else
-                if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                     ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@dragToSpotGameNotificationEvent)
                 end
             end
         else
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@spotTakenGameNotificationEvent)
             end
         end
     end
-    java_overload :processAtPoint, 4
+    java_overload :processAtPoint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::GPoint)) end
     
 
     # throws Exception
@@ -107,7 +107,7 @@ class WaypointRTSFormInput < RTSFormInput
         end
         self.attemptBuild(rtsPlayerLayerInterface, layerManager, @newUnconstructedRTSLayerInterfaceArray[itemIndex], itemIndex)
     end
-    java_overload :processCellPosition, 3
+    java_overload :processCellPosition, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -119,7 +119,7 @@ class WaypointRTSFormInput < RTSFormInput
         @stickyAssociatedRtsLayer = associatedRtsLayer
         self.getHashtable().put(::Org::Allbinary::Layer::Layer::ID, associatedRtsLayer)
     end
-    java_overload :processStickyGameSpecific, 5
+    java_overload :processStickyGameSpecific, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[4].is_a?(::Integer) end
     
 
     # throws Exception
@@ -133,7 +133,7 @@ class WaypointRTSFormInput < RTSFormInput
         list = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
         if ::Org::Allbinary::Media::Graphics::Geography::Map::Drop::DropCellPositionHistory.getInstance().anyCellPositionWithDrop(list) || ::Org::Allbinary::Game::Layer::Waypoint::WaypointCellPositionHistory.getInstance().anyCellPositionWithDrop(list)
             rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@buildingCollisionGameNotificationEvent)
             end
             return false
@@ -147,7 +147,7 @@ class WaypointRTSFormInput < RTSFormInput
             geographicMapCellType = geographicMapInterface.getCellTypeAt(list.get(index))
             if raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)
                 rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-                if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                     ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@roadCollisionGameNotificationEvent)
                 end
                 return false
@@ -178,19 +178,19 @@ class WaypointRTSFormInput < RTSFormInput
             layerManager.append(layerInterface)
             waypointAvancedRTSGameLayer = waypointLayer
             rtsPlayerLayerInterface.add(waypointAvancedRTSGameLayer.getWaypointBehavior().getWaypoint().getSound())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@newWaypointGameNotificationEvent)
             end
             return true
         else
             rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@noMoneyGameNotificationEvent)
             end
             return false
         end
     end
-    java_overload :attemptBuild, 4
+    java_overload :attemptBuild, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -205,7 +205,7 @@ class WaypointRTSFormInput < RTSFormInput
         @WAYPOINT_EVENT.setRtsLayer(layerInterface)
         ::Org::Allbinary::Game::Layer::Waypoint::Event::WaypointEventHandlerFactory.getInstance(layerInterface.getGroupInterface()[0]).fireEvent(@WAYPOINT_EVENT)
     end
-    java_overload :addWayPoint, 1
+    java_overload :addWayPoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Waypoint::WaypointLayer)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end

@@ -18,7 +18,6 @@ require "java/lang/JavaOverload"
 # require "java/awt/Graphics"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"
-# require "java/io/File"
 # require "java/io/IOException"
 # require "javax/imageio/ImageIO"
 require "org/allbinary/media/image/ImageProcessedVisitor"
@@ -78,28 +77,28 @@ class SpriteSplitterImageJPanel < JPanel
     
 
     def process()
-        Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
+        ->(java_outer_self) { Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
             include(::Java::Lang::JavaThread) unless ::Java::Lang::JavaThread.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
                     spriteSplitterUtil = ::Org::Allbinary::Media::Image::SpriteSplitterUtil.getInstance()
-                    spriteType = @spriteTypeJComboBox.getSelectedItem()
-                    totalFrames = (@totalFramesJComboBox.getSelectedItem()).to_s
-                    totalAnimations = (@totalAnimationsJComboBox.getSelectedItem()).to_s
-                    widthReduction = (@widthReductionTextField.getText()).to_s
-                    heightReduction = (@heightReductionTextField.getText()).to_s
-                    increaseWidth = (@increaseWidthTextField.getText()).to_s
-                    increaseHeight = (@increaseHeightTextField.getText()).to_s
-                    spriteSplitterUtil.process(self.getImageProcessorInput(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, self)
+                    spriteType = java_outer_self.spriteTypeJComboBox.getSelectedItem()
+                    totalFrames = (java_outer_self.totalFramesJComboBox.getSelectedItem()).to_s
+                    totalAnimations = (java_outer_self.totalAnimationsJComboBox.getSelectedItem()).to_s
+                    widthReduction = (java_outer_self.widthReductionTextField.getText()).to_s
+                    heightReduction = (java_outer_self.heightReductionTextField.getText()).to_s
+                    increaseWidth = (java_outer_self.increaseWidthTextField.getText()).to_s
+                    increaseHeight = (java_outer_self.increaseHeightTextField.getText()).to_s
+                    spriteSplitterUtil.process(java_outer_self.getImageProcessorInput(), totalFrames, totalAnimations, widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, java_outer_self)
                 rescue StandardError => e
-                    logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
+                    logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
                 end
             end
             java_overload :run, 0
-        end.new().start()
+        end.new() }.call(self).start()
     end
     java_overload :process, 0
     
@@ -108,17 +107,17 @@ class SpriteSplitterImageJPanel < JPanel
         @writeOverOriginalJCheckBox = JCheckBox.new()
         @widthReductionTextField = JTextField.new()
         @jLabel5 = JLabel.new()
-        @jPanel1 = Class.new(JPanel.is_a?(Class) ? JPanel : Object) do
+        @jPanel1 = ->(java_outer_self) { Class.new(JPanel.is_a?(Class) ? JPanel : Object) do
             include(JPanel) unless JPanel.is_a?(Class)
             
 
-            def paint(graphics)
+            define_method(:paint) do |graphics|
                 if @result != nil
                     graphics.drawImage(@result, 0, 0, @result.getWidth(nil), @result.getHeight(nil), nil)
                 end
             end
             java_overload :paint, 1
-        end.new()
+        end.new() }.call(self)
         @jLabel4 = JLabel.new()
         @jLabel6 = JLabel.new()
         @heightReductionTextField = JTextField.new()
@@ -151,7 +150,7 @@ class SpriteSplitterImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 writeOverOriginalJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -161,7 +160,7 @@ class SpriteSplitterImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 widthReductionTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -179,7 +178,7 @@ class SpriteSplitterImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -190,7 +189,7 @@ class SpriteSplitterImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 totalFramesJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -201,7 +200,7 @@ class SpriteSplitterImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 totalAnimationsJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -211,7 +210,7 @@ class SpriteSplitterImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 spriteTypeJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -226,7 +225,7 @@ class SpriteSplitterImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 increaseWidthTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -243,13 +242,13 @@ class SpriteSplitterImageJPanel < JPanel
 
     def writeOverOriginalJCheckBoxActionPerformed(evt)
     end
-    java_overload :writeOverOriginalJCheckBoxActionPerformed, 1
+    java_overload :writeOverOriginalJCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def generateJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :generateJButtonActionPerformed, 1
+    java_overload :generateJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def spriteTypeJComboBoxActionPerformed(evt)
@@ -257,27 +256,27 @@ class SpriteSplitterImageJPanel < JPanel
         @jLabel1.setText(spriteSplitterUtil.ANIMATIONS_LABELS[@spriteTypeJComboBox.getSelectedIndex()])
         @jLabel2.setText(spriteSplitterUtil.ANIMATIONS_LABELS[@spriteTypeJComboBox.getSelectedIndex() + 1])
     end
-    java_overload :spriteTypeJComboBoxActionPerformed, 1
+    java_overload :spriteTypeJComboBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def totalAnimationsJComboBoxActionPerformed(evt)
     end
-    java_overload :totalAnimationsJComboBoxActionPerformed, 1
+    java_overload :totalAnimationsJComboBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def totalFramesJComboBoxActionPerformed(evt)
     end
-    java_overload :totalFramesJComboBoxActionPerformed, 1
+    java_overload :totalFramesJComboBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def widthReductionTextFieldActionPerformed(evt)
     end
-    java_overload :widthReductionTextFieldActionPerformed, 1
+    java_overload :widthReductionTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def increaseWidthTextFieldActionPerformed(evt)
     end
-    java_overload :increaseWidthTextFieldActionPerformed, 1
+    java_overload :increaseWidthTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getImageProcessorInput()
@@ -289,7 +288,7 @@ class SpriteSplitterImageJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1
+    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
     
 
     # throws IOException
@@ -298,18 +297,19 @@ class SpriteSplitterImageJPanel < JPanel
         @result = generatedBufferedImage
         self.getParent().repaint()
         file = @imageProcessorInput.getFiles()[index]
-        if !@writeOverOriginalJCheckBox.isSelected()
+        if !(@writeOverOriginalJCheckBox.isSelected())
             filePath = file.getAbsolutePath()
             extensionIndex = (filePath.index(@imageStrings.PNG_EXTENSION) || -1)
             filePath = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(filePath[0...extensionIndex]).append(@commonSeps.UNDERSCORE).append(name).append(@imageStrings.PNG_EXTENSION).to_s
-            file = File.new(filePath)
+            file = ::Java::Io::File.new(filePath)
         end
         isWritten = ImageIO.write(@result, @imageStrings.PNG, file)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("File: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(file)).append(" Wrote: ").appendboolean(isWritten).to_s, self, @commonStrings.RUN)
     end
-    java_overload :visit, 3
+    java_overload :visit, 3 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

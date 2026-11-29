@@ -59,10 +59,10 @@ class MobileClientInformation < AbeClientInformation
     end
 
     def self.const_missing(name)
-        if name == "MobileClientInformation"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DESC, :ANDROID_DESC].include?(name)
+        if [:DESC, :ANDROID_DESC].include?(name)
+            MobileClientInformation.java_static_fields
+            return MobileClientInformation.const_get(name, false) if MobileClientInformation.const_defined?(name, false)
+            return nil
         end
         super
     end

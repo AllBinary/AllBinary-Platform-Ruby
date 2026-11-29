@@ -28,7 +28,7 @@ class ImageCache < ImageCacheBase
         
 
         def process()
-            @concurrentImageLoadingProcessor.runTask()
+            @java_enclosing_instance.concurrentImageLoadingProcessor.runTask()
         end
         java_overload :process, 0
     end
@@ -45,14 +45,14 @@ class ImageCache < ImageCacheBase
         
 
         def process()
-            size = @gdResources.currentLayoutRequiredTotal
+            size = @java_enclosing_instance.gdResources.currentLayoutRequiredTotal
             if size == 0
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-            elsif @totalLoaded > size / 12
+            elsif @java_enclosing_instance.totalLoaded > size / 12
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-                @endProcessor = NotHTMLEndProcessor.new()
+                @java_enclosing_instance.endProcessor = NotHTMLEndProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
             end
         end
         java_overload :process, 0
@@ -61,7 +61,7 @@ class ImageCache < ImageCacheBase
         
 
         def process()
-            self.firstProcess()
+            @java_enclosing_instance.firstProcess()
         end
         java_overload :process, 0
     end
@@ -83,7 +83,7 @@ class ImageCache < ImageCacheBase
         @totalLoaded = 0
         @progressEnded = false
         @hasAnyLazyAnimationFactories = false
-        @processor = FirstProcessor.new()
+        @processor = FirstProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
         @endProcessor = ::Org::Allbinary::Canvas::Processor.getInstance()
         @LOAD_IMAGE_FOR_ANIMATION = "Load Image Animation"
     end
@@ -100,10 +100,10 @@ class ImageCache < ImageCacheBase
         isHTML = ::Org::Allbinary::J2MEUtil.isHTML()
         if isHTML
             @processor = ::Org::Allbinary::Canvas::Processor.getInstance()
-            @endProcessor = HTMLEndProcessor.new()
+            @endProcessor = HTMLEndProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
         else
-            @processor = NotHTMLProcessor.new()
-            @endProcessor = NotHTMLEndProcessor.new()
+            @processor = NotHTMLProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
+            @endProcessor = NotHTMLEndProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
             begin
                 self.runTask()
             rescue StandardError => e
@@ -116,7 +116,7 @@ class ImageCache < ImageCacheBase
 
     def addListener(renderer)
     end
-    java_overload :addListener, 1
+    java_overload :addListener, 1 do |java_overload_args| true end
     
 
     # throws Exception
@@ -124,7 +124,7 @@ class ImageCache < ImageCacheBase
         if @firstTime
             abToGBUtil = ::Org::Allbinary::Game::Canvas::ABToGBUtil.getInstance()
             abCanvas = abToGBUtil.abCanvas
-            while @loadNowList.isEmpty() && (!abCanvas.isInitialized() || (abCanvas.isInitialized() && @hasAnyLazyAnimationFactories)) && !@progressEnded
+            while @loadNowList.isEmpty() && (!(abCanvas.isInitialized()) || (abCanvas.isInitialized() && @hasAnyLazyAnimationFactories)) && !(@progressEnded)
                 sleep((120) / 1000.0)
             end
             @firstTime = false
@@ -178,7 +178,7 @@ class ImageCache < ImageCacheBase
             end
             progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
             isHTML = ::Org::Allbinary::J2MEUtil.isHTML()
-            if @loadNowList.isEmpty() && (!isHTML || @firstTime)
+            if @loadNowList.isEmpty() && (!(isHTML) || @firstTime)
                 progressCanvas.endFromInitialLazyLoadingComplete()
             else
                 if @totalLoaded % 10 == 0
@@ -192,7 +192,7 @@ class ImageCache < ImageCacheBase
 
     # throws Exception
     def loadImages()
-        while !@loadList.isEmpty() || !@loadNowList.isEmpty()
+        while !(@loadList.isEmpty()) || !(@loadNowList.isEmpty())
             self.loadImageForAnimations()
             self.loadNextImage()
         end
@@ -202,7 +202,7 @@ class ImageCache < ImageCacheBase
 
     # throws Exception
     def loadImageForAnimations()
-        while !@loadNowList.isEmpty()
+        while !(@loadNowList.isEmpty())
             self.loadImageForAnimation()
         end
     end
@@ -211,13 +211,13 @@ class ImageCache < ImageCacheBase
 
     # throws Exception
     def loadRemainingAnimations()
-        while !@loadAfterList.isEmpty() || !@loadNowList.isEmpty()
-            while !@loadNowList.isEmpty()
+        while !(@loadAfterList.isEmpty()) || !(@loadNowList.isEmpty())
+            while !(@loadNowList.isEmpty())
                 self.loadImageForAnimation()
             end
             lazyImageRotationAnimation = nil
             (@lock).java_monitor.synchronize do
-                if !@loadAfterList.isEmpty()
+                if !(@loadAfterList.isEmpty())
                     lazyImageRotationAnimation = @loadAfterList.removeAt(0)
                 end
             end
@@ -238,7 +238,7 @@ class ImageCache < ImageCacheBase
         end
         return false
     end
-    java_overload :loadImageForLazyAnimation, 1
+    java_overload :loadImageForLazyAnimation, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     # throws Exception
@@ -280,14 +280,14 @@ class ImageCache < ImageCacheBase
         end
         return false
     end
-    java_overload :loadImage, 1
+    java_overload :loadImage, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) end
     
 
     # throws Exception
     def init(image, image2)
         image.init(image2.getImage())
     end
-    java_overload :init, 2
+    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Image)) end
     
 
     # throws Exception
@@ -297,7 +297,7 @@ class ImageCache < ImageCacheBase
         image.setName(key)
         return image
     end
-    java_overload :creatImage, 1
+    java_overload :creatImage, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -323,7 +323,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :get, 3
+    java_overload :get, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -346,7 +346,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :getWithKey, 1
+    java_overload :getWithKey, 1 do |java_overload_args| true end
     
 
     def getIndex(key)
@@ -361,7 +361,7 @@ class ImageCache < ImageCacheBase
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
     end
-    java_overload :getIndex, 1
+    java_overload :getIndex, 1 do |java_overload_args| true end
     
 
     # throws Exception
@@ -384,14 +384,14 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :createImageFromInputStream, 2
+    java_overload :createImageFromInputStream, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Io::InputStream)) end
     
 
     # throws Exception
     def createImageLater(key, width, height)
         return ::Javax::Microedition::Lcdui::Image.createImageLater(key, width, height)
     end
-    java_overload :createImageLater, 3
+    java_overload :createImageLater, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getAssociated(lazyImageRotationAnimation)
@@ -412,7 +412,7 @@ class ImageCache < ImageCacheBase
         end
         return list
     end
-    java_overload :getAssociated, 1
+    java_overload :getAssociated, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     def add(lazyImageRotationAnimation)
@@ -420,7 +420,7 @@ class ImageCache < ImageCacheBase
             @loadAfterList.add(lazyImageRotationAnimation)
         end
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     # throws Exception
@@ -434,7 +434,7 @@ class ImageCache < ImageCacheBase
         end
         self.runTask()
     end
-    java_overload :insertFirst, 1
+    java_overload :insertFirst, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     def progressEnded()
@@ -475,10 +475,10 @@ class ImageCache < ImageCacheBase
     end
 
     def self.const_missing(name)
-        if name == "ImageCache"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_IMAGE_CACHE].include?(name)
+        if [:NULL_IMAGE_CACHE].include?(name)
+            ImageCache.java_static_fields
+            return ImageCache.const_get(name, false) if ImageCache.const_defined?(name, false)
+            return nil
         end
         super
     end

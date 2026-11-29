@@ -40,10 +40,10 @@ class SimpleGeographicMapCellPositionFactory
     end
 
     def self.const_missing(name)
-        if name == "SimpleGeographicMapCellPositionFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GEOGRAPHIC_MAP_CELL_POSITION].include?(name)
+        if [:NULL_GEOGRAPHIC_MAP_CELL_POSITION].include?(name)
+            SimpleGeographicMapCellPositionFactory.java_static_fields
+            return SimpleGeographicMapCellPositionFactory.const_get(name, false) if SimpleGeographicMapCellPositionFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

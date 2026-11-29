@@ -65,10 +65,10 @@ class CpuInfo
     end
 
     def self.const_missing(name)
-        if name == "CpuInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PROCESSOR, :VENDORID, :CPUFAMILY, :MODEL, :MODELNAME, :STEPPING, :CPUMHZ, :CACHESIZE, :FDIVBUG, :HLTBUG, :F00FBUG, :COMABUG, :FPU, :FPUEXCEPTION, :CPUIDLEVEL, :WP, :FLAGS, :BOGOMIPS].include?(name)
+        if [:PROCESSOR, :VENDORID, :CPUFAMILY, :MODEL, :MODELNAME, :STEPPING, :CPUMHZ, :CACHESIZE, :FDIVBUG, :HLTBUG, :F00FBUG, :COMABUG, :FPU, :FPUEXCEPTION, :CPUIDLEVEL, :WP, :FLAGS, :BOGOMIPS].include?(name)
+            CpuInfo.java_static_fields
+            return CpuInfo.const_get(name, false) if CpuInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

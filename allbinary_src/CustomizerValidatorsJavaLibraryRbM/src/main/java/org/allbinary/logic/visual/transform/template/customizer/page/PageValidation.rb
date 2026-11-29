@@ -68,7 +68,7 @@ class PageValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
     def getFormData(hashMap)
         @title = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleValidation.new(hashMap)
     end
-    java_overload :getFormData, 1
+    java_overload :getFormData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def isValid()
@@ -77,7 +77,7 @@ class PageValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("PageValidation", self, @commonStrings.IS_VALID)
             end
-            if !@title.isValid()
+            if !(@title.isValid())
                 valid = false
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -97,7 +97,7 @@ class PageValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
     def validationInfo()
         begin
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            if !@title.isValid()
+            if !(@title.isValid())
                 stringBuffer.append(@title.validationInfo())
             end
             return stringBuffer.to_s
@@ -120,7 +120,7 @@ class PageValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -129,7 +129,7 @@ class PageValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
         node.appendChild(@title.toXmlNode(document))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

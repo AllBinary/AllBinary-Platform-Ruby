@@ -86,6 +86,8 @@ class ImageCache < ImageCacheBase
     def get(*java_overload_args)
         return get_j3(*java_overload_args) if java_overload_args.length == 3
         return get_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method get takes #{java_overload_args.length} arguments"
     end
     
@@ -102,14 +104,14 @@ class ImageCache < ImageCacheBase
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
     end
-    java_overload :getIndex, 1
+    java_overload :getIndex, 1 do |java_overload_args| true end
     
 
     # throws Exception
     def createImage(key, inputStream)
         return ::Javax::Microedition::Lcdui::Image.createImageLater(key, -1, -1)
     end
-    java_overload :createImage, 2
+    java_overload :createImage, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Io::InputStream)) end
     
 
     def isLazy()
@@ -129,10 +131,10 @@ class ImageCache < ImageCacheBase
     end
 
     def self.const_missing(name)
-        if name == "ImageCache"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_IMAGE_CACHE].include?(name)
+        if [:NULL_IMAGE_CACHE].include?(name)
+            ImageCache.java_static_fields
+            return ImageCache.const_get(name, false) if ImageCache.const_defined?(name, false)
+            return nil
         end
         super
     end

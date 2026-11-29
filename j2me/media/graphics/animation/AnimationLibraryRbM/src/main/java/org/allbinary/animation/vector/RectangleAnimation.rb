@@ -48,19 +48,19 @@ class RectangleAnimation < ::Org::Allbinary::Animation::Animation
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         graphics.drawRect(x, y, @width, @height)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setWidth(width)
         @width = width
     end
-    java_overload :setWidth, 1
+    java_overload :setWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setHeight(height)
         @height = height
     end
-    java_overload :setHeight, 1
+    java_overload :setHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getBasicColorP()
@@ -72,7 +72,7 @@ class RectangleAnimation < ::Org::Allbinary::Animation::Animation
     def setBasicColorP(basicColor)
         RectangleAnimation.superclass.java_super_method(:setBasicColorP, 1).bind(self).call(basicColor)
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

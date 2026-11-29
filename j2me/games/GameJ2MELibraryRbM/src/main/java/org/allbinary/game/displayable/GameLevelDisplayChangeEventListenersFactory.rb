@@ -73,10 +73,10 @@ class GameLevelDisplayChangeEventListenersFactory
     end
 
     def self.const_missing(name)
-        if name == "GameLevelDisplayChangeEventListenersFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameLevelDisplayChangeEventListenersFactory.java_static_fields
+            return GameLevelDisplayChangeEventListenersFactory.const_get(name, false) if GameLevelDisplayChangeEventListenersFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

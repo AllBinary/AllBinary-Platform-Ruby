@@ -69,10 +69,10 @@ class AbIOSystem
     end
 
     def self.const_missing(name)
-        if name == "AbIOSystem"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AbIOSystem.java_static_fields
+            return AbIOSystem.const_get(name, false) if AbIOSystem.const_defined?(name, false)
+            return nil
         end
         super
     end

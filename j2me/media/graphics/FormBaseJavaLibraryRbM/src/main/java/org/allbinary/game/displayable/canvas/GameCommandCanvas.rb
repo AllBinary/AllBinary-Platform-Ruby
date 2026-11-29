@@ -84,20 +84,20 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         end
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onDisplayChangeEvent(displayChangeEvent)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).append(::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance().to_s).to_s, self, @canvasStrings.ON_DISPLAY_CHANGE_EVENT)
         @myFontProcessor = @updateMyFontProcessor
     end
-    java_overload :onDisplayChangeEvent, 1
+    java_overload :onDisplayChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     def initCommands(cmdListener)
@@ -105,7 +105,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         self.addCommand(::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     # throws Exception
@@ -137,7 +137,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         rectangle = ::Org::Allbinary::Graphics::Rectangle.new(pointFactory.createXY(30, startY), @displayInfo.getLastWidth() - 30, startY)
         return rectangle
     end
-    java_overload :createRectangle, 1
+    java_overload :createRectangle, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def open()
@@ -175,32 +175,32 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def keyPressed(keyCode)
         self.keyPressedByDevice(keyCode, 0)
     end
-    java_overload :keyPressed, 1
+    java_overload :keyPressed, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyReleased(keyCode)
         self.keyReleasedByDevice(keyCode, 0)
     end
-    java_overload :keyReleased, 1
+    java_overload :keyReleased, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyRepeated(keyCode)
         self.keyRepeatedByDevice(keyCode, 0)
     end
-    java_overload :keyRepeated, 1
+    java_overload :keyRepeated, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyPressedByDevice(keyCode, deviceId)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).appendint(keyCode).to_s, self, @gameInputStrings.KEY_PRESSED)
         self.addGameKeyEvent(keyCode, 0, false)
     end
-    java_overload :keyPressedByDevice, 2
+    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyReleasedByDevice(keyCode, deviceId)
         self.removeGameKeyEvent(keyCode, deviceId, false)
     end
-    java_overload :keyReleasedByDevice, 2
+    java_overload :keyReleasedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyRepeatedByDevice(keyCode, deviceId)
@@ -208,7 +208,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
             self.addGameKeyEvent(keyCode, deviceId, true)
         end
     end
-    java_overload :keyRepeatedByDevice, 2
+    java_overload :keyRepeatedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def addGameKeyEvent(keyCode, deviceId, repeated)
@@ -225,7 +225,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :addGameKeyEvent, 3
+    java_overload :addGameKeyEvent, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2] == true || java_overload_args[2] == false) end
     
 
     def removeGameKeyEvent(keyCode, deviceId, repeated)
@@ -242,7 +242,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.REMOVE_KEY_EVENT, e)
         end
     end
-    java_overload :removeGameKeyEvent, 3
+    java_overload :removeGameKeyEvent, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2] == true || java_overload_args[2] == false) end
     
 
     def paint(graphics)
@@ -250,13 +250,13 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         @menuPaintable.paint(graphics)
         @repaintBehavior.repaint(self)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setMenuInputProcessor(menuInputProcessor)
         @menuInputProcessor = menuInputProcessor
     end
-    java_overload :setMenuInputProcessor, 1
+    java_overload :setMenuInputProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicMenuInputProcessor)) end
     
 
     def getMenuInputProcessor()
@@ -286,10 +286,10 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     end
 
     def self.const_missing(name)
-        if name == "GameCommandCanvas"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameCommandCanvas.java_static_fields
+            return GameCommandCanvas.const_get(name, false) if GameCommandCanvas.const_defined?(name, false)
+            return nil
         end
         super
     end

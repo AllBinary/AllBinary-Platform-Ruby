@@ -68,10 +68,10 @@ class DemoGameStartupRunnable < ::Org::Allbinary::ThreadPackage::ABRunnable
     end
 
     def self.const_missing(name)
-        if name == "DemoGameStartupRunnable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TYPE].include?(name)
+        if [:TYPE].include?(name)
+            DemoGameStartupRunnable.java_static_fields
+            return DemoGameStartupRunnable.const_get(name, false) if DemoGameStartupRunnable.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -69,10 +69,10 @@ class InventoryEntityFactory
     end
 
     def self.const_missing(name)
-        if name == "InventoryEntityFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InventoryEntityFactory.java_static_fields
+            return InventoryEntityFactory.const_get(name, false) if InventoryEntityFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

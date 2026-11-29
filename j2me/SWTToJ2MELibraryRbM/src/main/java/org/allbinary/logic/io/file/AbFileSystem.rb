@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
-# require "java/io/File"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -38,18 +37,18 @@ class AbFileSystem
     
 
     def isDirectoryOrFile(path)
-        file = File.new(path)
+        file = ::Java::Io::File.new(path)
         return file.isDirectory() || file.isFile()
     end
     
 
     def isDirectory(path)
-        return File.new(path).isDirectory()
+        return ::Java::Io::File.new(path).isDirectory()
     end
     
 
     def getFilesAsStringArrayForPath(currentDirPath)
-        file = File.new(currentDirPath)
+        file = ::Java::Io::File.new(currentDirPath)
         if file.exists()
             return file.list()
         else
@@ -123,15 +122,16 @@ class AbFileSystem
     end
 
     def self.const_missing(name)
-        if name == "AbFileSystem"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AbFileSystem.java_static_fields
+            return AbFileSystem.const_get(name, false) if AbFileSystem.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :FileInputStream, "java/io/FileInputStream" unless const_defined?(:FileInputStream, false); end; end
 module ::Java; module Io; autoload :InputStream, "java/io/InputStream" unless const_defined?(:InputStream, false); end; end
 module ::Org; module Allbinary; module Logic; autoload :NullUtil, "org/allbinary/logic/NullUtil" unless const_defined?(:NullUtil, false); end; end; end

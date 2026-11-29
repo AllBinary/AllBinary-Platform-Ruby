@@ -51,10 +51,10 @@ class InventoryDbInitInfo < DbInitInfo
     end
 
     def self.const_missing(name)
-        if name == "InventoryDbInitInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INITFILE].include?(name)
+        if [:INITFILE].include?(name)
+            InventoryDbInitInfo.java_static_fields
+            return InventoryDbInitInfo.const_get(name, false) if InventoryDbInitInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

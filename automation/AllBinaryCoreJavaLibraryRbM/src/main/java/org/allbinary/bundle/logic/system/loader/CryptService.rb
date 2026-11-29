@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.bundle.logic.system.loader
 
+require "java/lang/JavaClass"
 
 module ::Org; module Allbinary; module Bundle; module Logic; module System; module Loader
 

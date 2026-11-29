@@ -111,7 +111,7 @@ class CompoundContextTransformInfoObjectConfig < ::Org::Allbinary::Logic::Visual
         completeTemplateViewBytes = self.get().getBytes()
         bais = ::Java::Io::ByteArrayInputStream.new(completeTemplateViewBytes)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Template: " + completeTemplateViewBytes.pack("c*").force_encoding("UTF-8").to_s, self, "createInputStream()")
+            @logUtil.putF("Template: " + completeTemplateViewBytes.pack("c*").force_encoding("UTF-8"), self, "createInputStream()")
         end
         return bais
     end

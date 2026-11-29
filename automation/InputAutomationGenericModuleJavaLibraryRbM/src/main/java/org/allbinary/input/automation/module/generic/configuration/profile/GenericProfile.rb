@@ -71,7 +71,7 @@ class GenericProfile
     
 
     def add(genericProfileDataWorkerType)
-        if !@vector.contains(genericProfileDataWorkerType)
+        if !(@vector.contains(genericProfileDataWorkerType))
             @vector.add(genericProfileDataWorkerType)
         end
     end

@@ -97,10 +97,10 @@ class BasicViewData
     end
 
     def self.const_missing(name)
-        if name == "BasicViewData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BasicViewData.java_static_fields
+            return BasicViewData.const_get(name, false) if BasicViewData.const_defined?(name, false)
+            return nil
         end
         super
     end

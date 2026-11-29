@@ -101,10 +101,10 @@ class UniqueIdGenerator
     end
 
     def self.const_missing(name)
-        if name == "UniqueIdGenerator"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:EXT].include?(name)
+        if [:EXT].include?(name)
+            UniqueIdGenerator.java_static_fields
+            return UniqueIdGenerator.const_get(name, false) if UniqueIdGenerator.const_defined?(name, false)
+            return nil
         end
         super
     end

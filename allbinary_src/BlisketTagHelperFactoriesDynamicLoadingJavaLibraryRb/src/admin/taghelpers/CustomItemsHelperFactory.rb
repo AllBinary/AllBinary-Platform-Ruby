@@ -46,10 +46,10 @@ class CustomItemsHelperFactory
     end
 
     def self.const_missing(name)
-        if name == "CustomItemsHelperFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASSNAME, :FACTORYNAME].include?(name)
+        if [:CLASSNAME, :FACTORYNAME].include?(name)
+            CustomItemsHelperFactory.java_static_fields
+            return CustomItemsHelperFactory.const_get(name, false) if CustomItemsHelperFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

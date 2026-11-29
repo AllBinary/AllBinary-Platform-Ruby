@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
-# require "java/io/File"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -26,6 +25,7 @@ class AbFileNativeUtil
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false)
 
 end; end; end; end; end

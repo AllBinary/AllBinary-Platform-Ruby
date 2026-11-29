@@ -11,7 +11,7 @@ class PathParser
 
     def self.tokenize(d)
         tokens = ::Org::Allbinary::Util::BasicArrayListD.new()
-        sb = String.new()
+        sb = ::Java::Lang::StringBuilder.new()
         (0...d.length).each do |i|
             c = d[i]
             if c == " " || c == "," || c == "\t" || c == "\n" || c == "\r"
@@ -110,7 +110,7 @@ class PathParser
                 outY[count[0]] = curY
                 count[0] += 1
             end
-            while idx < tokens.length && !PathParser.isCommand(tokens[idx])
+            while idx < tokens.length && !(PathParser.isCommand(tokens[idx]))
                 if cmd == "M" || cmd == "m" || cmd == "L" || cmd == "l"
                     x = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
                     y = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))

@@ -27,28 +27,28 @@ module StaticPagesEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getFile, 2
+    java_overload :getFile, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def delete(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def insert(values)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def update(updatedValues)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

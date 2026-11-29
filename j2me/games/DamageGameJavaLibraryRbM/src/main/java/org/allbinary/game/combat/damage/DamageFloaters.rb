@@ -29,7 +29,7 @@ class DamageFloaters < ::Org::Allbinary::Graphics::Paint::Paintable
 
     def add(damage)
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -43,10 +43,10 @@ class DamageFloaters < ::Org::Allbinary::Graphics::Paint::Paintable
     end
 
     def self.const_missing(name)
-        if name == "DamageFloaters"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            DamageFloaters.java_static_fields
+            return DamageFloaters.const_get(name, false) if DamageFloaters.const_defined?(name, false)
+            return nil
         end
         super
     end

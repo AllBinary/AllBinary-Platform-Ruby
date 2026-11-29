@@ -89,7 +89,7 @@ class LogoValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
             @logUtil.putF(stringBuffer.to_s, self, "getFormData()")
         end
     end
-    java_overload :getFormData, 1
+    java_overload :getFormData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def isValid()
@@ -99,13 +99,13 @@ class LogoValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("LogoValidation", self, @commonStrings.IS_VALID)
             end
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@logoAbPath.to_s, 0, 512)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@logoAbPath.to_s, 0, 512))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                     @logUtil.putF("logoPath is invalid: " + @logoAbPath.to_s, self, @commonStrings.IS_VALID)
                 end
                 return false
             end
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@logoFile, fileData.MINLEN, fileData.MAXLEN)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@logoFile, fileData.MINLEN, fileData.MAXLEN))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                     @logUtil.putF("logoFile is invalid: " + @logoFile, self, @commonStrings.IS_VALID)
                 end
@@ -160,7 +160,7 @@ class LogoValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def toHashMap()
@@ -184,7 +184,7 @@ class LogoValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
         hashMap = self.toHashMap()
         return ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, LogoData.getInstance().NAME, hashMap)
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception

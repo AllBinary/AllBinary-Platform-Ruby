@@ -41,7 +41,7 @@ class QuoteRequestTag < TableTag
     def setStoreName(storeName)
         @storeName = storeName
     end
-    java_overload :setStoreName, 1
+    java_overload :setStoreName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws LicensingException

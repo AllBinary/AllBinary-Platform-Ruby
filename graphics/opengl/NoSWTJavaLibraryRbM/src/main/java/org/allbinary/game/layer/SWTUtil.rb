@@ -42,10 +42,10 @@ class SWTUtil
     end
 
     def self.const_missing(name)
-        if name == "SWTUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SWT].include?(name)
+        if [:SWT].include?(name)
+            SWTUtil.java_static_fields
+            return SWTUtil.const_get(name, false) if SWTUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -65,7 +65,7 @@ class CustomizersView < ::Views::Business::Context::Modules::Storefront::HttpSto
             return nil
         end
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def addDomNodeInterfaces()

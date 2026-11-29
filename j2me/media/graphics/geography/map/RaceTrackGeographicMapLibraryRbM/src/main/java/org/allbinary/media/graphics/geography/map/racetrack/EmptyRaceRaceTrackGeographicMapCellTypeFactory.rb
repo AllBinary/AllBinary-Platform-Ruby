@@ -57,10 +57,10 @@ class EmptyRaceRaceTrackGeographicMapCellTypeFactory < RaceTrackGeographicMapCel
     end
 
     def self.const_missing(name)
-        if name == "EmptyRaceRaceTrackGeographicMapCellTypeFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            EmptyRaceRaceTrackGeographicMapCellTypeFactory.java_static_fields
+            return EmptyRaceRaceTrackGeographicMapCellTypeFactory.const_get(name, false) if EmptyRaceRaceTrackGeographicMapCellTypeFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

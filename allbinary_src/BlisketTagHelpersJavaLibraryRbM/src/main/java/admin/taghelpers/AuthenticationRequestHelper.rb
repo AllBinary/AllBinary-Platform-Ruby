@@ -123,7 +123,7 @@ class AuthenticationRequestHelper < TagHelper
                 @logUtil.putF("Changing Password For User: " + userName, self, "changePassword()")
             end
             password = ::Org::Allbinary::Business::User::Password::Password.new(newPassword)
-            if !password.isValid()
+            if !(password.isValid())
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
                     @logUtil.putF("New Password Is Not Valid", self, "changePassword()")
                 end
@@ -199,7 +199,7 @@ class AuthenticationRequestHelper < TagHelper
             return false
         end
     end
-    java_overload :isRoleValid, 3
+    java_overload :isRoleValid, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

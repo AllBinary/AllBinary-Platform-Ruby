@@ -50,10 +50,10 @@ class GenericModuleFactory < ::Org::Allbinary::Input::Automation::ModulePackage:
     end
 
     def self.const_missing(name)
-        if name == "GenericModuleFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            GenericModuleFactory.java_static_fields
+            return GenericModuleFactory.const_get(name, false) if GenericModuleFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

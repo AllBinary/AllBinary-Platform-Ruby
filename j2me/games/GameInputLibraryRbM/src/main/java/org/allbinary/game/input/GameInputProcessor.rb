@@ -75,10 +75,10 @@ class GameInputProcessor
     end
 
     def self.const_missing(name)
-        if name == "GameInputProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameInputProcessor.java_static_fields
+            return GameInputProcessor.const_get(name, false) if GameInputProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

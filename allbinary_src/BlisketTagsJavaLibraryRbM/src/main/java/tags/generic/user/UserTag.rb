@@ -38,7 +38,7 @@ class UserTag < ::Tags::StoreValidationTransformTag
         @role = value
         self.getPropertiesHashMap().put(::Org::Allbinary::Business::User::Role::UserRoleData::NAME, @role)
     end
-    java_overload :setRole, 1
+    java_overload :setRole, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws JspTagException

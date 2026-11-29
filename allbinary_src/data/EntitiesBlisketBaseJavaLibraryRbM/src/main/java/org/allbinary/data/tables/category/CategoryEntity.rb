@@ -82,7 +82,7 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -111,7 +111,7 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def update(updatedValues)
         CategoryEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, updatedValues.get(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME), updatedValues)
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def dropTable()
@@ -126,6 +126,8 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
 
     def insert(*java_overload_args)
         return insert_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method insert takes #{java_overload_args.length} arguments"
     end
 

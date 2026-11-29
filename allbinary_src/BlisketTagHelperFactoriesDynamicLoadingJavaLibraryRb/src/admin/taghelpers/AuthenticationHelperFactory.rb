@@ -62,10 +62,10 @@ class AuthenticationHelperFactory
     end
 
     def self.const_missing(name)
-        if name == "AuthenticationHelperFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASSNAME, :FACTORYNAME].include?(name)
+        if [:CLASSNAME, :FACTORYNAME].include?(name)
+            AuthenticationHelperFactory.java_static_fields
+            return AuthenticationHelperFactory.const_get(name, false) if AuthenticationHelperFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

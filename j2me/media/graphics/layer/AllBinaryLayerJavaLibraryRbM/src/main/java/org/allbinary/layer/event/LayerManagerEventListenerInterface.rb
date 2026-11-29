@@ -28,7 +28,7 @@ module LayerManagerEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onCreateLayerManagerEvent, 1
+    java_overload :onCreateLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(LayerManagerEvent)) end
     
 
     # throws Exception
@@ -36,7 +36,7 @@ module LayerManagerEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onDeleteLayerManagerEvent, 1
+    java_overload :onDeleteLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(LayerManagerEvent)) end
 end
 
 autoload :LayerManagerEvent, "org/allbinary/layer/event/LayerManagerEvent" unless const_defined?(:LayerManagerEvent, false)

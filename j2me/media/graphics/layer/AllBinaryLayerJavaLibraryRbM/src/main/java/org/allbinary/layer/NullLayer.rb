@@ -34,7 +34,7 @@ class NullLayer < Layer
 
     def paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.instance()
         NullLayer.java_static_fields unless @java_static_fields_started
@@ -58,10 +58,10 @@ class NullLayer < Layer
     end
 
     def self.const_missing(name)
-        if name == "NullLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            NullLayer.java_static_fields
+            return NullLayer.const_get(name, false) if NullLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

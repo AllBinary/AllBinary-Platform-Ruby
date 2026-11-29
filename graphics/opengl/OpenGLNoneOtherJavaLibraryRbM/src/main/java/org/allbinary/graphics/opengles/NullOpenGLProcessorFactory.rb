@@ -34,10 +34,10 @@ class NullOpenGLProcessorFactory
     end
 
     def self.const_missing(name)
-        if name == "NullOpenGLProcessorFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            NullOpenGLProcessorFactory.java_static_fields
+            return NullOpenGLProcessorFactory.const_get(name, false) if NullOpenGLProcessorFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

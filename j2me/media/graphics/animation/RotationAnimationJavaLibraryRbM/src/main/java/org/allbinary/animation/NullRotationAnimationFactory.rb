@@ -70,10 +70,10 @@ class NullRotationAnimationFactory
     end
 
     def self.const_missing(name)
-        if name == "NullRotationAnimationFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ROTATION_ANIMATION_FACTORY].include?(name)
+        if [:NULL_ROTATION_ANIMATION_FACTORY].include?(name)
+            NullRotationAnimationFactory.java_static_fields
+            return NullRotationAnimationFactory.const_get(name, false) if NullRotationAnimationFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

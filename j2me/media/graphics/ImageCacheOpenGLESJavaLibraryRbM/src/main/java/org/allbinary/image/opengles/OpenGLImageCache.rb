@@ -43,7 +43,7 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
     def addListener(renderer)
         @renderer = renderer
     end
-    java_overload :addListener, 1
+    java_overload :addListener, 1 do |java_overload_args| true end
     
 
     # throws Exception
@@ -58,7 +58,7 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
             end
         end
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
     
 
     # throws Exception
@@ -81,7 +81,7 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
         end
         return image
     end
-    java_overload :createImage, 3
+    java_overload :createImage, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -95,7 +95,7 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
         end
         return image
     end
-    java_overload :createImageFromInputStream, 2
+    java_overload :createImageFromInputStream, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Io::InputStream)) end
     
 
     def getGlP()
@@ -117,7 +117,7 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.INIT, e)
         end
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) end
 end
 
 module ::Java; module Io; autoload :InputStream, "java/io/InputStream" unless const_defined?(:InputStream, false); end; end

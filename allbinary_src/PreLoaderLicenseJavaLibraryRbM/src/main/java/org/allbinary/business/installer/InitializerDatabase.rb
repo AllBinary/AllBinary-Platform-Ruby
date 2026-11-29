@@ -116,14 +116,14 @@ class InitializerDatabase
 
     def isValid()
         isValid = true
-        if !self.isJdbcDriverValid(@adminJdbcDriver)
+        if !(self.isJdbcDriverValid(@adminJdbcDriver))
             isValid = false
         end
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isValidRequired(@adminDbUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@adminDbUserName, MIN, MAX))
             isValid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@adminDbPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@adminDbPassword, MINPASSWORD, MAX))
             isValid = false
         end
         return isValid
@@ -143,18 +143,18 @@ class InitializerDatabase
         isValid = true
         isJdbcDriversValid = true
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        if !self.isJdbcDriverValid(@adminJdbcDriver)
+        if !(self.isJdbcDriverValid(@adminJdbcDriver))
             isJdbcDriversValid = false
             stringBuffer.append(self.getJdbcDriverValidationInfo(self.getAdminJdbcDriver()))
         end
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isValidRequired(@adminDbUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@adminDbUserName, MIN, MAX))
             stringBuffer.append("Admin username should be < " + (MAX).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidNotRequired(@adminDbPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@adminDbPassword, MINPASSWORD, MAX))
             stringBuffer.append("Admin password should be < " + (MAX).to_s + " and > " + (MINPASSWORD).to_s + " characters in length.<br />")
         end
-        if !isJdbcDriversValid
+        if !(isJdbcDriversValid)
             stringBuffer.append(InitializerData.getInstance().getJdbcDriverSolutionInfo())
         end
         return stringBuffer.to_s
@@ -268,10 +268,10 @@ class InitializerDatabase
     end
 
     def self.const_missing(name)
-        if name == "InitializerDatabase"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAXDB, :MAX, :MIN, :MINPASSWORD].include?(name)
+        if [:MAXDB, :MAX, :MIN, :MINPASSWORD].include?(name)
+            InitializerDatabase.java_static_fields
+            return InitializerDatabase.const_get(name, false) if InitializerDatabase.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -34,7 +34,7 @@ class NullRTSLayer < NullPathFindingLayer
     def processInput(layerManager)
         raise RuntimeError.new()
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def initInputProcessors()
@@ -58,7 +58,7 @@ class NullRTSLayer < NullPathFindingLayer
     def setCurrentScrollSelectionForm(currentScrollSelectionForm)
         raise RuntimeError.new()
     end
-    java_overload :setCurrentScrollSelectionForm, 1
+    java_overload :setCurrentScrollSelectionForm, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::ScrollSelectionForm)) end
     
 
     def getBuildingScrollSelectionForm()
@@ -76,21 +76,21 @@ class NullRTSLayer < NullPathFindingLayer
     def onEvent(eventObject)
         raise RuntimeError.new()
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
     def onDestroyed(destroyedEvent)
         raise RuntimeError.new()
     end
-    java_overload :onDestroyed, 1
+    java_overload :onDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
     
 
     # throws Exception
     def processTick(allBinaryLayerManager)
         raise RuntimeError.new()
     end
-    java_overload :processTick, 1
+    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def getCapital()
@@ -108,7 +108,7 @@ class NullRTSLayer < NullPathFindingLayer
     def add(sound)
         raise RuntimeError.new()
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Audio::Sound)) end
     
 
     def getPlayerOwnedRTSLayers()
@@ -134,10 +134,10 @@ class NullRTSLayer < NullPathFindingLayer
     end
 
     def self.const_missing(name)
-        if name == "NullRTSLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_RTS_LAYER].include?(name)
+        if [:NULL_RTS_LAYER].include?(name)
+            NullRTSLayer.java_static_fields
+            return NullRTSLayer.const_get(name, false) if NullRTSLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

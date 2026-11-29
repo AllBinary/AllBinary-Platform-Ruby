@@ -42,11 +42,11 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     
 
     def addListener(layerManagerEventListener)
-        if !@list.contains(layerManagerEventListener)
+        if !(@list.contains(layerManagerEventListener))
             @list.add(layerManagerEventListener)
         end
     end
-    java_overload :addListener, 1
+    java_overload :addListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(LayerManagerEventListener)) end
     
 
     def removeAllListeners()
@@ -60,7 +60,7 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
         @list.remove(eventListenerInterface)
         LayerManagerEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
     end
-    java_overload :removeListener, 1
+    java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     # throws Exception
@@ -76,7 +76,7 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
         end
         LayerManagerEventHandler.superclass.java_super_method(:fireEvent, 1).bind(self).call(eventObject)
     end
-    java_overload :fireEvent, 1
+    java_overload :fireEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -107,7 +107,7 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
         end
         end
     end
-    java_overload :fireDeleteEvent, 1
+    java_overload :fireDeleteEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -115,7 +115,7 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
         layerManagerEventListenerInterface = (eventListenerInterface)
         layerManagerEventListenerInterface.onCreateLayerManagerEvent(eventObject)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.instance()
         LayerManagerEventHandler.java_static_fields unless @java_static_fields_started
@@ -139,10 +139,10 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     end
 
     def self.const_missing(name)
-        if name == "LayerManagerEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LayerManagerEventHandler.java_static_fields
+            return LayerManagerEventHandler.const_get(name, false) if LayerManagerEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -64,7 +64,7 @@ class CategoryRequestHelper < ModifyTable
             if size > 0
                 xmlRequest = keyArray[0]
                 index = 1
-                while index < size && !xmlRequest.start_with?(@@categoryRequest)
+                while index < size && !(xmlRequest.start_with?(@@categoryRequest))
                     xmlRequest = keyArray[index]
                     if xmlRequest.start_with?(@@categoryRequest)
                         break
@@ -128,7 +128,7 @@ class CategoryRequestHelper < ModifyTable
             end
         end
     end
-    java_overload :setCategoryLoader, 1
+    java_overload :setCategoryLoader, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
     
 
     def insert()
@@ -259,10 +259,10 @@ class CategoryRequestHelper < ModifyTable
     end
 
     def self.const_missing(name)
-        if name == "CategoryRequestHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CategoryRequestHelper.java_static_fields
+            return CategoryRequestHelper.const_get(name, false) if CategoryRequestHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

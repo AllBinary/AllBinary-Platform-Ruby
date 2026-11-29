@@ -56,10 +56,10 @@ class AllBinaryEventObject
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryEventObject"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_EVENT].include?(name)
+        if [:NULL_EVENT].include?(name)
+            AllBinaryEventObject.java_static_fields
+            return AllBinaryEventObject.const_get(name, false) if AllBinaryEventObject.const_defined?(name, false)
+            return nil
         end
         super
     end

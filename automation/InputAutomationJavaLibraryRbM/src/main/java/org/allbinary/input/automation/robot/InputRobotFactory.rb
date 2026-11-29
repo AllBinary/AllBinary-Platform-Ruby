@@ -72,7 +72,7 @@ class InputRobotFactory
         helpSet = inputRobotInterface.getHelpSet()
         if @helpSetListenerInterface != nil
             if helpSet != nil
-                if !::Org::Allbinary::Logic::Java::Help::JavaHelpSetNotifier.isNotified(helpSet)
+                if !(::Org::Allbinary::Logic::Java::Help::JavaHelpSetNotifier.isNotified(helpSet))
                     helpSetEvent = HelpSetEvent.new(self, helpSet, HelpSetEvent::HELPSET_ADDED)
                     @helpSetListenerInterface.helpSetAdded(helpSetEvent)
                 end
@@ -177,10 +177,10 @@ class InputRobotFactory
     end
 
     def self.const_missing(name)
-        if name == "InputRobotFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InputRobotFactory.java_static_fields
+            return InputRobotFactory.const_get(name, false) if InputRobotFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

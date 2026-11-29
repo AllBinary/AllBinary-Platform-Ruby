@@ -72,7 +72,7 @@ class RotateJDialog < JDialog
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 jButton1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -101,7 +101,7 @@ class RotateJDialog < JDialog
             @logUtil.putF(commonStrings.EXCEPTION, self, "jButton1ActionPerformed")
         end
     end
-    java_overload :jButton1ActionPerformed, 1
+    java_overload :jButton1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def self.main(args)
@@ -109,13 +109,13 @@ class RotateJDialog < JDialog
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 dialog = RotateJDialog.new(JFrame.new(), true)
                 dialog.addWindowListener(Class.new(WindowAdapter.is_a?(Class) ? WindowAdapter : Object) do
                     include(WindowAdapter) unless WindowAdapter.is_a?(Class)
                     
 
-                    def windowClosing(e)
+                    define_method(:windowClosing) do |e|
                         exit(0)
                     end
                     java_overload :windowClosing, 1

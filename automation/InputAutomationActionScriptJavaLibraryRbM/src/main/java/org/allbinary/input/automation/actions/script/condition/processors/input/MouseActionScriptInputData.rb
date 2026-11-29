@@ -39,10 +39,10 @@ class MouseActionScriptInputData
     end
 
     def self.const_missing(name)
-        if name == "MouseActionScriptInputData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :BUTTONS, :MOVE, :MOVE_X, :MOVE_Y].include?(name)
+        if [:NAME, :BUTTONS, :MOVE, :MOVE_X, :MOVE_Y].include?(name)
+            MouseActionScriptInputData.java_static_fields
+            return MouseActionScriptInputData.const_get(name, false) if MouseActionScriptInputData.const_defined?(name, false)
+            return nil
         end
         super
     end

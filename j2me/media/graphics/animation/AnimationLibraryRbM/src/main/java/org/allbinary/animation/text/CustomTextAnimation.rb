@@ -49,7 +49,7 @@ class CustomTextAnimation < TextAnimation
         CustomTextAnimation.superclass.java_super_method(:paintXYNoUpdate, 3).bind(self).call(graphics, x, y)
         @fontDebugFactory.setFont(existingFont, graphics)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setScale(scaleX, scaleY)
@@ -59,13 +59,13 @@ class CustomTextAnimation < TextAnimation
         @hasChanged = true
         @font = ::Javax::Microedition::Lcdui::Font.getFont(::Javax::Microedition::Lcdui::Font::FACE_SYSTEM, ::Javax::Microedition::Lcdui::Font::STYLE_PLAIN, (((@fontSize).to_f * scaleX)).to_i)
     end
-    java_overload :setScale, 2
+    java_overload :setScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def setTextWithOnMeasure(text, textChangeListener)
         CustomTextAnimation.superclass.java_super_method(:setTextWithOnMeasure, 2).bind(self).call(text, textChangeListener)
     end
-    java_overload :setTextWithOnMeasure, 2
+    java_overload :setTextWithOnMeasure, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(TextChangeListener)) end
     
 
     def setText(text)
@@ -75,7 +75,7 @@ class CustomTextAnimation < TextAnimation
             CustomTextAnimation.superclass.java_super_method(:setText, 1).bind(self).call(text)
         end
     end
-    java_overload :setText, 1
+    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getText()

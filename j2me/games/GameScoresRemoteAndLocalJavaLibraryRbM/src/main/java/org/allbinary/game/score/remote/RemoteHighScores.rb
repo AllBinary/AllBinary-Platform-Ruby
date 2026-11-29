@@ -74,7 +74,7 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
     def addHighScore(newHighScore)
         RemoteHighScoresSubmissionProcessorFactory.getInstance().process(self, @abeClientInformation, newHighScore)
     end
-    java_overload :addHighScore, 1
+    java_overload :addHighScore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Score::HighScore)) end
     
 
     def update(hashtable)
@@ -101,13 +101,13 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
             end
         end
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) end
     
 
     def setAscending(ascending)
         @ascending = ascending
     end
-    java_overload :setAscending, 1
+    java_overload :setAscending, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getAscending()
@@ -143,10 +143,10 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
     end
 
     def self.const_missing(name)
-        if name == "RemoteHighScores"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            RemoteHighScores.java_static_fields
+            return RemoteHighScores.const_get(name, false) if RemoteHighScores.const_defined?(name, false)
+            return nil
         end
         super
     end

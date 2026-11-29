@@ -176,7 +176,7 @@ class WeblisketSession
     def getOrder()
         storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(self.getStoreName())
         basketName = storeFrontInterface.getBasketName()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(basketName)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(basketName))
             orderInterface = @session.getAttribute(basketName)
             if orderInterface == nil
                 orderInterface = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::Order.new(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::Basket.new())
@@ -225,7 +225,7 @@ class WeblisketSession
     def removeBasket()
         storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(self.getStoreName())
         basketName = storeFrontInterface.getBasketName()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(basketName)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(basketName))
             @session.removeAttribute(basketName)
         end
     end

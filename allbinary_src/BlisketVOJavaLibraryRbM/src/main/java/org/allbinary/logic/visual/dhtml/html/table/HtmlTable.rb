@@ -21,6 +21,8 @@ module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; modul
 
 class HtmlTable < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     attr_accessor :END, :START, :ENDTAG, :CLASS, :DIRECTION, :ID, :LANG, :UNITS, :BORDER, :CELLPADDING, :CELLSPACING, :COLS, :FLOAT, :FRAME, :RULES, :STYLE, :BORDERCOLLAPSE, :numberOfColumns, :before, :border, :cellpadding, :cellspacing, :style, :name, :after, :htmlRowsVector
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_visual_dhtml_html_table_HtmlTable
         @END = ">"
@@ -73,7 +75,7 @@ class HtmlTable < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         end
         @htmlRowsVector.add(htmlRow)
     end
-    java_overload :addRow, 1
+    java_overload :addRow, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HtmlRow)) end
     
 
     def toString()

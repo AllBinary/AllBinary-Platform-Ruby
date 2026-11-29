@@ -76,7 +76,7 @@ module SpecialGameInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :fire, 2
+    java_overload :fire, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
@@ -84,7 +84,7 @@ module SpecialGameInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :special1, 2
+    java_overload :special1, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
@@ -92,7 +92,7 @@ module SpecialGameInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :special2, 2
+    java_overload :special2, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
@@ -100,7 +100,7 @@ module SpecialGameInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :special3, 2
+    java_overload :special3, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
@@ -108,7 +108,7 @@ module SpecialGameInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :special4, 2
+    java_overload :special4, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
@@ -116,7 +116,7 @@ module SpecialGameInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :special5, 2
+    java_overload :special5, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; module Event; autoload :GameKeyEvent, "org/allbinary/game/input/event/GameKeyEvent" unless const_defined?(:GameKeyEvent, false); end; end; end; end; end

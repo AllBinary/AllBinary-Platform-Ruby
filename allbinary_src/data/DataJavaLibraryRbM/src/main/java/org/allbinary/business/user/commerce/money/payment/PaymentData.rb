@@ -53,10 +53,10 @@ class PaymentData
     end
 
     def self.const_missing(name)
-        if name == "PaymentData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MIN, :MAX, :ADDNEW, :VIEW, :SELECT, :CHANGE, :PAYMENT, :METHOD, :ID, :NUMBER, :NAME, :TYPE, :EXPIRATION, :TENDERTYPE, :TRANSACTIONTYPE, :ABA, :ACCOUNT, :ACCOUNTTYPE, :AUTHORIZATIONCODE, :CHECKNUMBER, :CHECKTYPE, :DRIVERSLICENSE, :MAGNETICINKCHECKREADER].include?(name)
+        if [:MIN, :MAX, :ADDNEW, :VIEW, :SELECT, :CHANGE, :PAYMENT, :METHOD, :ID, :NUMBER, :NAME, :TYPE, :EXPIRATION, :TENDERTYPE, :TRANSACTIONTYPE, :ABA, :ACCOUNT, :ACCOUNTTYPE, :AUTHORIZATIONCODE, :CHECKNUMBER, :CHECKTYPE, :DRIVERSLICENSE, :MAGNETICINKCHECKREADER].include?(name)
+            PaymentData.java_static_fields
+            return PaymentData.const_get(name, false) if PaymentData.const_defined?(name, false)
+            return nil
         end
         super
     end

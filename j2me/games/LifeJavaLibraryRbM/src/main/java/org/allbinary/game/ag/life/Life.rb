@@ -69,7 +69,7 @@ class Life
     
 
     def add(lives)
-        if !self.reachedLimit()
+        if !(self.reachedLimit())
             if @lives + lives <= self.getMaxlives()
                 @lives = ((((@lives + lives)).to_i + 32768) % 65536 - 32768)
             else
@@ -107,7 +107,7 @@ class Life
     
 
     def deaths(lives)
-        if !self.reachedLimit()
+        if !(self.reachedLimit())
             if @lives - lives >= 0
                 @lives = ((((@lives - lives)).to_i + 32768) % 65536 - 32768)
             else
@@ -141,10 +141,10 @@ class Life
     end
 
     def self.const_missing(name)
-        if name == "Life"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NO_LIFE].include?(name)
+        if [:NO_LIFE].include?(name)
+            Life.java_static_fields
+            return Life.const_get(name, false) if Life.const_defined?(name, false)
+            return nil
         end
         super
     end

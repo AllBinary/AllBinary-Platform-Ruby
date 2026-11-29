@@ -50,7 +50,7 @@ class NullShaderComposite < ShaderComposite
         include(NullShaderComposite) unless NullShaderComposite.is_a?(Class)
         
 
-        def init(gl)
+        define_method(:init) do |gl|
         end
         java_overload :init, 1
     end.new(::Org::Allbinary::Graphics::Opengles::OpenGLCapabilities.getInstance().VERSION_2_0, [Shader.new(), Shader.new()], CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), ::Org::Allbinary::Graphics::Opengles::NullOpenGLProcessorFactory.getInstance(), ::Org::Allbinary::Graphics::Opengles::NullOpenGLProcessorFactory.getInstance(), ::Org::Allbinary::Graphics::Opengles::NullOpenGLProcessorFactory.getInstance())
@@ -61,10 +61,10 @@ class NullShaderComposite < ShaderComposite
     end
 
     def self.const_missing(name)
-        if name == "NullShaderComposite"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            NullShaderComposite.java_static_fields
+            return NullShaderComposite.const_get(name, false) if NullShaderComposite.const_defined?(name, false)
+            return nil
         end
         super
     end

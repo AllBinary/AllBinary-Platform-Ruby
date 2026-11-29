@@ -15,6 +15,7 @@
 # package org.allbinary.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaClass"
 require "org/allbinary/image/ImageCacheBase"
 
 module ::Org; module Allbinary; module Image
@@ -37,7 +38,7 @@ class ImageCache < ImageCacheBase
 
     def addListener(renderer)
     end
-    java_overload :addListener, 1
+    java_overload :addListener, 1 do |java_overload_args| true end
     
 
     def getIndex(key)
@@ -52,7 +53,7 @@ class ImageCache < ImageCacheBase
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
     end
-    java_overload :getIndex, 1
+    java_overload :getIndex, 1 do |java_overload_args| true end
     
 
     # throws Exception
@@ -76,7 +77,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :get, 3
+    java_overload :get, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -103,7 +104,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :getWithKey, 1
+    java_overload :getWithKey, 1 do |java_overload_args| true end
     
 
     def runTask()
@@ -128,10 +129,10 @@ class ImageCache < ImageCacheBase
     end
 
     def self.const_missing(name)
-        if name == "ImageCache"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_IMAGE_CACHE].include?(name)
+        if [:NULL_IMAGE_CACHE].include?(name)
+            ImageCache.java_static_fields
+            return ImageCache.const_get(name, false) if ImageCache.const_defined?(name, false)
+            return nil
         end
         super
     end

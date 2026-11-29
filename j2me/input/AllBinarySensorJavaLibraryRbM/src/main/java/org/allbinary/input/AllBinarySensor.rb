@@ -95,10 +95,10 @@ class AllBinarySensor
     end
 
     def self.const_missing(name)
-        if name == "AllBinarySensor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ALLBINARY_SENSOR].include?(name)
+        if [:NULL_ALLBINARY_SENSOR].include?(name)
+            AllBinarySensor.java_static_fields
+            return AllBinarySensor.const_get(name, false) if AllBinarySensor.const_defined?(name, false)
+            return nil
         end
         super
     end

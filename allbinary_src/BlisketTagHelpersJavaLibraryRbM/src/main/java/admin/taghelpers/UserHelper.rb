@@ -77,7 +77,7 @@ class UserHelper < Table
         begin
             userInterface = ::Org::Allbinary::Business::User::NewUserFactory.getInstance(@request, @hashMap)
             enable = @hashMap.get(::Org::Allbinary::Business::Entry::EntryData.getInstance().ENABLE)
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(enable)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(enable))
                 userInterface.setEnable(enable)
             end
             values = userInterface.toVector()

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/JavaClass"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
 

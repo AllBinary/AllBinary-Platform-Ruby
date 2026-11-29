@@ -46,10 +46,10 @@ class QuoteHelperFactory
     end
 
     def self.const_missing(name)
-        if name == "QuoteHelperFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASSNAME, :FACTORYNAME].include?(name)
+        if [:CLASSNAME, :FACTORYNAME].include?(name)
+            QuoteHelperFactory.java_static_fields
+            return QuoteHelperFactory.const_get(name, false) if QuoteHelperFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

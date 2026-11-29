@@ -39,10 +39,10 @@ class ImageActionScriptOutputData
     end
 
     def self.const_missing(name)
-        if name == "ImageActionScriptOutputData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :SAVE, :DISPLAY, :TYPE, :TYPES].include?(name)
+        if [:NAME, :SAVE, :DISPLAY, :TYPE, :TYPES].include?(name)
+            ImageActionScriptOutputData.java_static_fields
+            return ImageActionScriptOutputData.const_get(name, false) if ImageActionScriptOutputData.const_defined?(name, false)
+            return nil
         end
         super
     end

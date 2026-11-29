@@ -67,7 +67,7 @@ class OpenGLESGL11VBOImage < OpenGLESImage
             ::Org::Allbinary::Graphics::Opengles::OpenGLLogUtil.getInstance().logError(gl10, self)
         end
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
     
 
     def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
@@ -100,7 +100,7 @@ class OpenGLESGL11VBOImage < OpenGLESImage
         gl.glDisableClientState(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_COORD_ARRAY)
         gl.glDisable(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_2D)
     end
-    java_overload :drawRegion, 9
+    java_overload :drawRegion, 9 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && java_overload_args[8].is_a?(::Integer) end
     
 
     def draw(gl, x, y, z)
@@ -125,7 +125,7 @@ class OpenGLESGL11VBOImage < OpenGLESImage
         gl.glDisableClientState(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_COORD_ARRAY)
         gl.glDisable(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_2D)
     end
-    java_overload :draw, 4
+    java_overload :draw, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end

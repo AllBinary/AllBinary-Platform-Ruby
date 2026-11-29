@@ -53,13 +53,13 @@ class AllBinaryLayer < Layer
     def setPosition(x, y, z)
         AllBinaryLayer.superclass.java_super_method(:setPosition, 3).bind(self).call(x, y, z)
     end
-    java_overload :setPosition, 3
+    java_overload :setPosition, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def moveDXYZ(dx, dy, dz)
         AllBinaryLayer.superclass.java_super_method(:moveDXYZ, 3).bind(self).call(dx, dy, dz)
     end
-    java_overload :moveDXYZ, 3
+    java_overload :moveDXYZ, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getXP()
@@ -95,7 +95,7 @@ class AllBinaryLayer < Layer
     def setVisible(visible)
         AllBinaryLayer.superclass.java_super_method(:setVisible, 1).bind(self).call(visible)
     end
-    java_overload :setVisible, 1
+    java_overload :setVisible, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isVisible()
@@ -107,18 +107,18 @@ class AllBinaryLayer < Layer
     def paint(graphics)
         AllBinaryLayer.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
     def onChangeEvent(layerManagerEvent)
     end
-    java_overload :onChangeEvent, 1
+    java_overload :onChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::View::Event::ViewPositionEvent)) end
     
 
     def paintThreed(graphics)
     end
-    java_overload :paintThreed, 1
+    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getX2()
@@ -148,7 +148,7 @@ class AllBinaryLayer < Layer
     def setHalfWidth(halfWidth)
         @halfWidth = halfWidth
     end
-    java_overload :setHalfWidth, 1
+    java_overload :setHalfWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getHalfWidth()
@@ -160,7 +160,7 @@ class AllBinaryLayer < Layer
     def setHalfHeight(halfHeight)
         @halfHeight = halfHeight
     end
-    java_overload :setHalfHeight, 1
+    java_overload :setHalfHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getHalfHeight()
@@ -184,7 +184,7 @@ class AllBinaryLayer < Layer
     def setViewPosition(viewPosition)
         @viewPosition = viewPosition
     end
-    java_overload :setViewPosition, 1
+    java_overload :setViewPosition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::View::ViewPositionBase)) end
     
 
     def getGroupInterface()
@@ -259,7 +259,7 @@ class AllBinaryLayer < Layer
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
         stringBuffer.appendint(self.getHeight())
     end
-    java_overload :toStringAppend, 1
+    java_overload :toStringAppend, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::StringPackage::StringMaker)) end
     
 
     def toString()
@@ -283,10 +283,10 @@ class AllBinaryLayer < Layer
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ALLBINARY_LAYER, :TYPE].include?(name)
+        if [:NULL_ALLBINARY_LAYER, :TYPE].include?(name)
+            AllBinaryLayer.java_static_fields
+            return AllBinaryLayer.const_get(name, false) if AllBinaryLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -84,10 +84,10 @@ class SystemHardwareFactory
     end
 
     def self.const_missing(name)
-        if name == "SystemHardwareFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SystemHardwareFactory.java_static_fields
+            return SystemHardwareFactory.const_get(name, false) if SystemHardwareFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -72,10 +72,10 @@ class DropLayerFactory
     end
 
     def self.const_missing(name)
-        if name == "DropLayerFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DROP_LAYER_FACTORY].include?(name)
+        if [:DROP_LAYER_FACTORY].include?(name)
+            DropLayerFactory.java_static_fields
+            return DropLayerFactory.const_get(name, false) if DropLayerFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

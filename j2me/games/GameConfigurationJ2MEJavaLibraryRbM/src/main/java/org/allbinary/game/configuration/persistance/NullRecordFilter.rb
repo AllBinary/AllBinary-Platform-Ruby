@@ -40,10 +40,10 @@ class NullRecordFilter
     end
 
     def self.const_missing(name)
-        if name == "NullRecordFilter"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_RECORD_FILTER].include?(name)
+        if [:NULL_RECORD_FILTER].include?(name)
+            NullRecordFilter.java_static_fields
+            return NullRecordFilter.const_get(name, false) if NullRecordFilter.const_defined?(name, false)
+            return nil
         end
         super
     end

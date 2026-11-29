@@ -21,6 +21,8 @@ module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; modul
 
 class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     attr_accessor :END, :STARTSELECT, :ENDSELECT, :SIZE, :NAME, :STARTOPTION, :SELETED, :ENDOPTION, :before, :name, :after, :size, :selected, :options, :multiple, :isMultipleSelect
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_visual_dhtml_html_select_HtmlSelect
         @END = ">"
@@ -56,7 +58,7 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def addOption(key)
         @options.add(key)
     end
-    java_overload :addOption, 1
+    java_overload :addOption, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def addOptions(fileName)
@@ -70,13 +72,13 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
             self.addOption("Error")
         end
     end
-    java_overload :addOptions, 1
+    java_overload :addOptions, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSelected(selected)
         @selected = selected
     end
-    java_overload :setSelected, 1
+    java_overload :setSelected, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def isMultiple()
@@ -88,7 +90,7 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def setMultiple(value)
         @isMultipleSelect = value
     end
-    java_overload :setMultiple, 1
+    java_overload :setMultiple, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getOptions()

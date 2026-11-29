@@ -84,10 +84,10 @@ class AngleInfo
     end
 
     def self.const_missing(name)
-        if name == "AngleInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ANGLE].include?(name)
+        if [:ANGLE].include?(name)
+            AngleInfo.java_static_fields
+            return AngleInfo.const_get(name, false) if AngleInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

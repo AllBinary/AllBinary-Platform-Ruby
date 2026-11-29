@@ -70,32 +70,32 @@ class GameInputMappingCanvas < GameCommandCanvas
         self.addCommand(GameInputMappingInstructionsCanvas::DISPLAY)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def keyPressed(keyCode)
         self.keyPressedByDevice(keyCode, 0)
     end
-    java_overload :keyPressed, 1
+    java_overload :keyPressed, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyReleased(keyCode)
         self.keyReleasedByDevice(keyCode, 0)
     end
-    java_overload :keyReleased, 1
+    java_overload :keyReleased, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyRepeated(keyCode)
         self.keyRepeatedByDevice(keyCode, 0)
     end
-    java_overload :keyRepeated, 1
+    java_overload :keyRepeated, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyPressedByDevice(keyCode, deviceId)
         self.addGameKey(keyCode, false)
         GameInputMappingCanvas.superclass.java_super_method(:keyPressedByDevice, 2).bind(self).call(keyCode, 0)
     end
-    java_overload :keyPressedByDevice, 2
+    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def addGameKey(keyCode, repeated)
@@ -108,7 +108,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :addGameKey, 2
+    java_overload :addGameKey, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     # throws Exception
@@ -125,7 +125,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             self.setSelectedAction(gameKey)
         end
     end
-    java_overload :processInputMapping, 2
+    java_overload :processInputMapping, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     def setSelectedAction(gameKey)
@@ -135,7 +135,7 @@ class GameInputMappingCanvas < GameCommandCanvas
         @helpPaintable.update(@selectedGameKey, @selectedInput)
         @repaintBehavior.onChangeRepaint(self)
     end
-    java_overload :setSelectedAction, 1
+    java_overload :setSelectedAction, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) end
     
 
     # throws Exception
@@ -163,7 +163,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             self.setSelectedAction(gameKey)
         end
     end
-    java_overload :gameActionCrud, 2
+    java_overload :gameActionCrud, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     # throws Exception
@@ -171,7 +171,7 @@ class GameInputMappingCanvas < GameCommandCanvas
         _METHOD_NAME = "addNewMapping"
         @logUtil.putF(@commonStrings.START, self, _METHOD_NAME)
         isInputAlreadyMapped = @inputMapping.getInputMapping().isMapped(input)
-        if !isInputAlreadyMapped && !@inputMapping.isSystemInput(input)
+        if !(isInputAlreadyMapped) && !(@inputMapping.isSystemInput(input))
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append("Add Key Mapping : GameKey: ")
             stringBuffer.append(@stringUtil.toString(@selectedGameKey))
@@ -186,7 +186,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             self.setSelectedAction(gameKey)
         end
     end
-    java_overload :addNewMapping, 2
+    java_overload :addNewMapping, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     # throws Exception
@@ -235,7 +235,7 @@ class GameInputMappingCanvas < GameCommandCanvas
         @paintable.paint(graphics)
         GameInputMappingCanvas.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -251,10 +251,10 @@ class GameInputMappingCanvas < GameCommandCanvas
     end
 
     def self.const_missing(name)
-        if name == "GameInputMappingCanvas"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :DISPLAY, :DEFAULT].include?(name)
+        if [:NAME, :DISPLAY, :DEFAULT].include?(name)
+            GameInputMappingCanvas.java_static_fields
+            return GameInputMappingCanvas.const_get(name, false) if GameInputMappingCanvas.const_defined?(name, false)
+            return nil
         end
         super
     end

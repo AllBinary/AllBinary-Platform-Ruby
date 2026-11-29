@@ -65,14 +65,14 @@ class OneRowSpriteIndexedAnimationFactory < ::Org::Allbinary::Animation::Image::
         @animationFactoryInitializationVisitor.dx = dx
         @animationFactoryInitializationVisitor.dy = dy
     end
-    java_overload :init, 2
+    java_overload :init, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def initW(dx)
         self.init(dx, 0)
         @animationFactoryInitializationVisitor.dx += -@animationFactoryInitializationVisitor.width >> 2
     end
-    java_overload :initW, 1
+    java_overload :initW, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -84,7 +84,7 @@ class OneRowSpriteIndexedAnimationFactory < ::Org::Allbinary::Animation::Image::
             return SpriteIndexedAnimation.new(sprite, self.getImage(), ::Org::Allbinary::Graphics::Color::BasicColorUtil.getInstance().ZERO_ARRAY, @animationBehaviorFactory.getOrCreateInstance())
         end
     end
-    java_overload :getInstance, 1
+    java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end

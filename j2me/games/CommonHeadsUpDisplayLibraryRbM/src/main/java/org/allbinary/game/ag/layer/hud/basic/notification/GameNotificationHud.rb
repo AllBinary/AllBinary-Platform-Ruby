@@ -39,7 +39,7 @@ class GameNotificationHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -50,12 +50,12 @@ class GameNotificationHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         end
         self.add(gameNotificationEvent.getString(), gameNotificationEvent.getSeconds(), gameNotificationEvent.getBasicColorP(), gameNotificationEvent.getPermanent())
     end
-    java_overload :onGameNotificationEvent, 1
+    java_overload :onGameNotificationEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEvent)) end
     
 
     def add(string, seconds, basicColor, permanent)
     end
-    java_overload :add, 4
+    java_overload :add, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) && (java_overload_args[3].nil? || java_overload_args[3] == true || java_overload_args[3] == false) end
     
 
     # throws Exception
@@ -66,7 +66,7 @@ class GameNotificationHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
 
     def paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def clear()
@@ -85,10 +85,10 @@ class GameNotificationHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     end
 
     def self.const_missing(name)
-        if name == "GameNotificationHud"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GAME_NOTIFICATION].include?(name)
+        if [:NULL_GAME_NOTIFICATION].include?(name)
+            GameNotificationHud.java_static_fields
+            return GameNotificationHud.const_get(name, false) if GameNotificationHud.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -38,13 +38,13 @@ class OpenGLESDeviceImageTranslate < OpenGLESImageTranslate
     def translate(gl, openGLESImage, x, y)
         openGLESImage.imageProcessor.translate(gl, @translateX + (openGLESImage.openGLESImageProperties.scaleX * x), @translateY + (openGLESImage.openGLESImageProperties.scaleY * y))
     end
-    java_overload :translate, 4
+    java_overload :translate, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(OpenGLESImage)) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) end
     
 
     def translate2(gl, openGLESImage)
         openGLESImage.imageProcessor.translate(gl, @translateX2, @translateY2)
     end
-    java_overload :translate2, 2
+    java_overload :translate2, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(OpenGLESImage)) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL10, "javax/microedition/khronos/opengles/GL10" unless const_defined?(:GL10, false); end; end; end; end

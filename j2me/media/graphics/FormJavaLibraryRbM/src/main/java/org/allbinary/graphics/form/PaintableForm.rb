@@ -42,7 +42,7 @@ class PaintableForm < ABCustomForm
         @y = point.getY()
         @formType = formType
     end
-    java_overload :init, 2
+    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(FormType)) end
     
 
     def getWidth()
@@ -62,10 +62,10 @@ class PaintableForm < ABCustomForm
     end
 
     def self.const_missing(name)
-        if name == "PaintableForm"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_PAINTABLE_FORM].include?(name)
+        if [:NULL_PAINTABLE_FORM].include?(name)
+            PaintableForm.java_static_fields
+            return PaintableForm.const_get(name, false) if PaintableForm.const_defined?(name, false)
+            return nil
         end
         super
     end

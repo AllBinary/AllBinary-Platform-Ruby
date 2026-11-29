@@ -65,10 +65,10 @@ class InitInfo2
     end
 
     def self.const_missing(name)
-        if name == "InitInfo2"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InitInfo2.java_static_fields
+            return InitInfo2.const_get(name, false) if InitInfo2.const_defined?(name, false)
+            return nil
         end
         super
     end

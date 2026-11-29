@@ -40,10 +40,10 @@ class AbSqlData
     end
 
     def self.const_missing(name)
-        if name == "AbSqlData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ANYSINGLECHARACTERMATCH, :ANYMULTICHARACTERMATCH, :MAXNUM, :MINSTRING, :MAXSTRING, :MAXBLOB].include?(name)
+        if [:ANYSINGLECHARACTERMATCH, :ANYMULTICHARACTERMATCH, :MAXNUM, :MINSTRING, :MAXSTRING, :MAXBLOB].include?(name)
+            AbSqlData.java_static_fields
+            return AbSqlData.const_get(name, false) if AbSqlData.const_defined?(name, false)
+            return nil
         end
         super
     end

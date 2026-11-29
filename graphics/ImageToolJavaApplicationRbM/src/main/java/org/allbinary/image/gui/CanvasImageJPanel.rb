@@ -18,7 +18,6 @@ require "java/lang/JavaOverload"
 # require "java/awt/Graphics"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"
-# require "java/io/File"
 # require "java/io/IOException"
 # require "javax/imageio/ImageIO"
 require "org/allbinary/media/image/ImageProcessedVisitor"
@@ -70,47 +69,47 @@ class CanvasImageJPanel < JPanel
     
 
     def process()
-        Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
+        ->(java_outer_self) { Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
             include(::Java::Lang::JavaThread) unless ::Java::Lang::JavaThread.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
                     canvasTrimUtil = ::Org::Allbinary::Media::Image::CanvasTrimUtil.getInstance()
                     canvasExpandUtil = ::Org::Allbinary::Media::Image::CanvasExpandUtil.getInstance()
-                    leftReduction = (@widthReductionTextField1.getText()).to_s
-                    topReduction = (@heightReductionTextField1.getText()).to_s
-                    widthReduction = (@widthReductionTextField.getText()).to_s
-                    heightReduction = (@heightReductionTextField.getText()).to_s
+                    leftReduction = (java_outer_self.widthReductionTextField1.getText()).to_s
+                    topReduction = (java_outer_self.heightReductionTextField1.getText()).to_s
+                    widthReduction = (java_outer_self.widthReductionTextField.getText()).to_s
+                    heightReduction = (java_outer_self.heightReductionTextField.getText()).to_s
                     if leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0
-                        canvasTrimUtil.process(self.getImageProcessorInput(), -leftReduction, -topReduction, -widthReduction, -heightReduction, self)
+                        canvasTrimUtil.process(java_outer_self.getImageProcessorInput(), -leftReduction, -topReduction, -widthReduction, -heightReduction, java_outer_self)
                     else
-                        canvasExpandUtil.process(self.getImageProcessorInput(), leftReduction, topReduction, self)
+                        canvasExpandUtil.process(java_outer_self.getImageProcessorInput(), leftReduction, topReduction, java_outer_self)
                     end
                 rescue StandardError => e
-                    logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
+                    logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
                 end
             end
             java_overload :run, 0
-        end.new().start()
+        end.new() }.call(self).start()
     end
     java_overload :process, 0
     
 
     def initComponents()
         @writeOverOriginalJCheckBox = JCheckBox.new()
-        @jPanel1 = Class.new(JPanel.is_a?(Class) ? JPanel : Object) do
+        @jPanel1 = ->(java_outer_self) { Class.new(JPanel.is_a?(Class) ? JPanel : Object) do
             include(JPanel) unless JPanel.is_a?(Class)
             
 
-            def paint(graphics)
+            define_method(:paint) do |graphics|
                 if @result != nil
                     graphics.drawImage(@result, 0, 0, @result.getWidth(nil), @result.getHeight(nil), nil)
                 end
             end
             java_overload :paint, 1
-        end.new()
+        end.new() }.call(self)
         @generateJButton = JButton.new()
         @jLabel4 = JLabel.new()
         @jPanel2 = JPanel.new()
@@ -128,7 +127,7 @@ class CanvasImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 writeOverOriginalJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -142,7 +141,7 @@ class CanvasImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -154,7 +153,7 @@ class CanvasImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 widthReductionTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -166,7 +165,7 @@ class CanvasImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 widthReductionTextField1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -188,23 +187,23 @@ class CanvasImageJPanel < JPanel
 
     def writeOverOriginalJCheckBoxActionPerformed(evt)
     end
-    java_overload :writeOverOriginalJCheckBoxActionPerformed, 1
+    java_overload :writeOverOriginalJCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def generateJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :generateJButtonActionPerformed, 1
+    java_overload :generateJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def widthReductionTextFieldActionPerformed(evt)
     end
-    java_overload :widthReductionTextFieldActionPerformed, 1
+    java_overload :widthReductionTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def widthReductionTextField1ActionPerformed(evt)
     end
-    java_overload :widthReductionTextField1ActionPerformed, 1
+    java_overload :widthReductionTextField1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getImageProcessorInput()
@@ -216,7 +215,7 @@ class CanvasImageJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1
+    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
     
 
     # throws IOException
@@ -225,18 +224,19 @@ class CanvasImageJPanel < JPanel
         @result = generatedBufferedImage
         self.getParent().repaint()
         file = @imageProcessorInput.getFiles()[index]
-        if !@writeOverOriginalJCheckBox.isSelected()
+        if !(@writeOverOriginalJCheckBox.isSelected())
             filePath = file.getAbsolutePath()
             extensionIndex = (filePath.index(@imageStrings.PNG_EXTENSION) || -1)
             filePath = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(filePath[0...extensionIndex]).append(@commonSeps.UNDERSCORE).append(name).append(@imageStrings.PNG_EXTENSION).to_s
-            file = File.new(filePath)
+            file = ::Java::Io::File.new(filePath)
         end
         isWritten = ImageIO.write(@result, @imageStrings.PNG, file)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("File: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(file)).append(" Wrote: ").appendboolean(isWritten).to_s, self, @commonStrings.RUN)
     end
-    java_overload :visit, 3
+    java_overload :visit, 3 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

@@ -68,13 +68,13 @@ class CustomMapGenerator < CustomMapGeneratorBase
                 return emptyType
             end
             rtsLayer = layer
-            if !rtsLayer.getType() == ::Org::Allbinary::Game::Layer::Waypoint::WaypointLayer.getStaticType()
+            if !(rtsLayer.getType() == ::Org::Allbinary::Game::Layer::Waypoint::WaypointLayer.getStaticType())
                 return emptyType
             end
         end
         return currentType
     end
-    java_overload :getCustomType, 3
+    java_overload :getCustomType, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getCustomMapArray()

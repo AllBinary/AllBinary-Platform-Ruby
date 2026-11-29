@@ -47,7 +47,7 @@ class Features
     # throws Exception
     def addDefault(gameFeature)
         self.add(gameFeature)
-        if !@defaultList.contains(gameFeature)
+        if !(@defaultList.contains(gameFeature))
             @defaultList.add(gameFeature)
         end
     end
@@ -55,7 +55,7 @@ class Features
 
     # throws Exception
     def add(gameFeature)
-        if !@list.contains(gameFeature)
+        if !(@list.contains(gameFeature))
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).append(gameFeature.to_s).to_s, self, @commonStrings.ADD)
             @list.add(gameFeature)
             ::Org::Allbinary::Game::Configuration::Event::GameFeatureEventHandler.getInstance().fireEvent(::Org::Allbinary::Game::Configuration::Event::GameFeatureEvent.new(gameFeature, gameFeature.to_s))
@@ -143,10 +143,10 @@ class Features
     end
 
     def self.const_missing(name)
-        if name == "Features"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            Features.java_static_fields
+            return Features.const_get(name, false) if Features.const_defined?(name, false)
+            return nil
         end
         super
     end

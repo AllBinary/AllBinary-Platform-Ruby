@@ -69,7 +69,7 @@ class BasicEventHandler
     
 
     def addListenerSingleThreaded(eventListenerInterface)
-        if !@eventListenerInterfaceList.contains(eventListenerInterface)
+        if !(@eventListenerInterfaceList.contains(eventListenerInterface))
             @eventListenerInterfaceList.add(eventListenerInterface)
         end
     end
@@ -78,7 +78,7 @@ class BasicEventHandler
 
     def addListenerInterface(eventListenerInterface)
         java_monitor.synchronize do
-        if !@eventListenerInterfaceList.contains(eventListenerInterface)
+        if !(@eventListenerInterfaceList.contains(eventListenerInterface))
             @eventListenerInterfaceList.add(eventListenerInterface)
         end
         end
@@ -144,10 +144,10 @@ class BasicEventHandler
     end
 
     def self.const_missing(name)
-        if name == "BasicEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PERFORMANCE_MESSAGE].include?(name)
+        if [:PERFORMANCE_MESSAGE].include?(name)
+            BasicEventHandler.java_static_fields
+            return BasicEventHandler.const_get(name, false) if BasicEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

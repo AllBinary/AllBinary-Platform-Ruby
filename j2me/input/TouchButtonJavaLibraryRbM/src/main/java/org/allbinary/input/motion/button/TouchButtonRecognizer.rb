@@ -96,7 +96,7 @@ class TouchButtonRecognizer
             point = rectangle.getPoint()
             if @rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y)
                 touchButtonInput = touchButton.getTouchButtonInput()
-                if !@currentlyPressedTouchButtonSingleton.contains(touchButtonInput)
+                if !(@currentlyPressedTouchButtonSingleton.contains(touchButtonInput))
                     @releaseHelper.release(touchButtonInput, deviceId)
                     @lastPressedTouchButtonInput = touchButtonInput
                     @currentlyPressedTouchButtonSingleton.add(touchButtonInput)

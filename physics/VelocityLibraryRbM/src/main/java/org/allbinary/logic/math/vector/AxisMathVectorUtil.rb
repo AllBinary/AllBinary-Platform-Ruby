@@ -70,10 +70,10 @@ class AxisMathVectorUtil
     end
 
     def self.const_missing(name)
-        if name == "AxisMathVectorUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AxisMathVectorUtil.java_static_fields
+            return AxisMathVectorUtil.const_get(name, false) if AxisMathVectorUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

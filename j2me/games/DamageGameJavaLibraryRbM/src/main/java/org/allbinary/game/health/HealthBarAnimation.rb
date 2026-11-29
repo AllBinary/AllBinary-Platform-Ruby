@@ -67,7 +67,7 @@ class HealthBarAnimation < ::Org::Allbinary::Animation::Animation
             @colorP = @basicColor.to_i
         end
     end
-    java_overload :onHealthChange, 1
+    java_overload :onHealthChange, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getY()

@@ -172,10 +172,10 @@ class BasicDecimal
     end
 
     def self.const_missing(name)
-        if name == "BasicDecimal"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ZERO_BIGDECIMAL].include?(name)
+        if [:ZERO_BIGDECIMAL].include?(name)
+            BasicDecimal.java_static_fields
+            return BasicDecimal.const_get(name, false) if BasicDecimal.const_defined?(name, false)
+            return nil
         end
         super
     end

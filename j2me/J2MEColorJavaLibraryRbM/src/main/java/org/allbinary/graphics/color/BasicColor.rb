@@ -71,6 +71,7 @@ class BasicColor
     def intValue()
         return @value
     end
+    alias_method :to_i, :intValue
     
 
     def toInt()

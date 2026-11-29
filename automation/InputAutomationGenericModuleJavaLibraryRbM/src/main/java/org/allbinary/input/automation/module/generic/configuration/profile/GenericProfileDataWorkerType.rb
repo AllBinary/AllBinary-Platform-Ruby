@@ -94,10 +94,10 @@ class GenericProfileDataWorkerType
     end
 
     def self.const_missing(name)
-        if name == "GenericProfileDataWorkerType"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SAVED_CAPTURE, :SCREEN_CAPTURE, :COMPARISON, :MOTION].include?(name)
+        if [:SAVED_CAPTURE, :SCREEN_CAPTURE, :COMPARISON, :MOTION].include?(name)
+            GenericProfileDataWorkerType.java_static_fields
+            return GenericProfileDataWorkerType.const_get(name, false) if GenericProfileDataWorkerType.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -16,7 +16,6 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
-# require "java/util/Random"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/money/payment/PaymentEntityInterface"
 
@@ -42,7 +41,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def getLastId(userName)
         return PaymentEntity.superclass.java_super_method(:getLargestIntegerInColumnWhere, 3).bind(self).call(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentData::ID, ::Org::Allbinary::Business::User::UserData::USERNAME, userName)
     end
-    java_overload :getLastId, 1
+    java_overload :getLastId, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDefault(userName, index)
@@ -68,7 +67,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :setDefault, 2
+    java_overload :setDefault, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def get(userName)
@@ -93,7 +92,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return nil
         end
     end
-    java_overload :get, 1
+    java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getDefault(userName)
@@ -119,7 +118,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return nil
         end
     end
-    java_overload :getDefault, 1
+    java_overload :getDefault, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def remove(userName, index)
@@ -137,7 +136,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :remove, 2
+    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def add(userName, paymentInterface)
@@ -149,7 +148,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             vector.add(paymentInterface.getName())
             vector.add(paymentInterface.getType())
             vector.add(paymentInterface.getExpiration())
-            random = Random.new().nextInt(::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt::KEYMAX)
+            random = ::Java::Util::Random.new().nextInt(::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt::KEYMAX)
             vector.add(::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt.new(random).encrypt(paymentInterface.getNumber()))
             vector.add(random.to_s)
             calendar = ::Java::Util::Calendar.getInstance()
@@ -165,7 +164,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :add, 2
+    java_overload :add, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentInterface)) end
     
 
     def createTableStatement()
@@ -192,7 +191,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def insert(values)
         PaymentEntity.superclass.java_super_method(:insert, 1).bind(self).call(values)
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def dropTable()
@@ -203,6 +202,7 @@ end
 
 module ::Java; module Util; autoload :Calendar, "java/util/Calendar" unless const_defined?(:Calendar, false); end; end
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end
+module ::Java; module Util; autoload :Random, "java/util/Random" unless const_defined?(:Random, false); end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end
 module ::Org; module Allbinary; module Business; module Entry; autoload :EntryData, "org/allbinary/business/entry/EntryData" unless const_defined?(:EntryData, false); end; end; end; end

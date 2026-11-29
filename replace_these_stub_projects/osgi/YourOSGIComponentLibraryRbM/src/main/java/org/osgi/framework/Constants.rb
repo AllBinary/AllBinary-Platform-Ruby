@@ -19,10 +19,10 @@ module Constants
     end
 
     def self.const_missing(name)
-        if name == "Constants"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:BUNDLE_SYMBOLICNAME].include?(name)
+        if [:BUNDLE_SYMBOLICNAME].include?(name)
+            Constants.java_static_fields
+            return Constants.const_get(name, false) if Constants.const_defined?(name, false)
+            return nil
         end
         super
     end

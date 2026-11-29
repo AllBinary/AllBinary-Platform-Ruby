@@ -36,19 +36,19 @@ class PrimaryThreadPool < ThreadPool
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).appendlong((((::Time.now.to_f * 1000).to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @threadPoolStrings.ADD_TASK)
         PrimaryThreadPool.superclass.java_super_method(:runTask, 1).bind(self).call(task)
     end
-    java_overload :runTask, 1
+    java_overload :runTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::Runnable)) end
     
 
     def startTask(task)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@threadPoolStrings.START_TASK).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).to_s, self, @commonStrings.RUN)
     end
-    java_overload :startTask, 1
+    java_overload :startTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::Runnable)) end
     
 
     def completedTask(task)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@threadPoolStrings.COMPLETE_TASK).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).to_s, self, @commonStrings.RUN)
     end
-    java_overload :completedTask, 1
+    java_overload :completedTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::Runnable)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -62,10 +62,10 @@ class PrimaryThreadPool < ThreadPool
     end
 
     def self.const_missing(name)
-        if name == "PrimaryThreadPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:THREAD_POOL].include?(name)
+        if [:THREAD_POOL].include?(name)
+            PrimaryThreadPool.java_static_fields
+            return PrimaryThreadPool.const_get(name, false) if PrimaryThreadPool.const_defined?(name, false)
+            return nil
         end
         super
     end

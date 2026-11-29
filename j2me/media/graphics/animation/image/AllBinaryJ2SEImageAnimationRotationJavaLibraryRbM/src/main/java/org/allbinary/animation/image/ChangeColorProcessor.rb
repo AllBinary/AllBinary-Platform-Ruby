@@ -30,7 +30,7 @@ class ChangeColorProcessor < ModifierBaseProcessor
     def updateColor(imageModifierUtil, originalImage, imageToShow, index, basicColor)
         imageModifierUtil.changeColor(originalImage, imageToShow, index, basicColor)
     end
-    java_overload :updateColor, 5
+    java_overload :updateColor, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageModifierUtil)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Javax::Microedition::Lcdui::Image)) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 
     def self.instanceC()
         ChangeColorProcessor.java_static_fields unless @java_static_fields_started
@@ -54,10 +54,10 @@ class ChangeColorProcessor < ModifierBaseProcessor
     end
 
     def self.const_missing(name)
-        if name == "ChangeColorProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ChangeColorProcessor.java_static_fields
+            return ChangeColorProcessor.const_get(name, false) if ChangeColorProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

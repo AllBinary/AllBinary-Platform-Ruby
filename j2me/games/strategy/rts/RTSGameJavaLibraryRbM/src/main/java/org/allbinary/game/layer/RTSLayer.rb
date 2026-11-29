@@ -115,14 +115,14 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
         viewPosition2.setTiledLayer(tiledLayer)
         self.updateWaypointBehavior(geographicMapInterface)
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayerManager)) end
     
 
     # throws Exception
     def updateWaypointBehavior(geographicMapInterface)
         @geographicMapCellPositionAreaBase.update(geographicMapInterface)
     end
-    java_overload :updateWaypointBehavior, 1
+    java_overload :updateWaypointBehavior, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     # throws Exception
@@ -131,7 +131,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
         @animationInterface = @buildAnimationInterface
         @hackVerticleBuild = 0
     end
-    java_overload :construct, 1
+    java_overload :construct, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSPlayerLayerInterface)) end
     
 
     def select()
@@ -154,7 +154,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def setSelected(selected)
         @selected = selected
     end
-    java_overload :setSelected, 1
+    java_overload :setSelected, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isSelected()
@@ -185,7 +185,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def processBuiltTick(allBinaryLayerManager)
         @animationInterface = @indexedButShouldBeRotationAnimationInterface
     end
-    java_overload :processBuiltTick, 1
+    java_overload :processBuiltTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def processTick(allBinaryLayerManager)
@@ -199,13 +199,13 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
             @logUtil.put(@commonStrings.EXCEPTION, self, "processTick", e)
         end
     end
-    java_overload :processTick, 1
+    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
     def processInput(layerManager)
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def reload()
@@ -215,13 +215,13 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
 
     def onMovement(trackingEvent)
     end
-    java_overload :onMovement, 1
+    java_overload :onMovement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
     
 
     # throws Exception
     def onMovementFound(trackingEvent)
     end
-    java_overload :onMovementFound, 1
+    java_overload :onMovementFound, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
     
 
     def paint(graphics)
@@ -231,13 +231,13 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
         viewY = viewPosition.getY()
         self.getAnimationInterface().paintXY(graphics, viewX, viewY)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
     def damage(damage, damageType)
     end
-    java_overload :damage, 2
+    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getSourceId()
@@ -334,7 +334,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def setLevel(level)
         @level = level
     end
-    java_overload :setLevel, 1
+    java_overload :setLevel, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getVerticleBuildAnimationInterface()
@@ -352,7 +352,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def setAnimationInterface(animationInterface)
         @animationInterface = animationInterface
     end
-    java_overload :setAnimationInterface, 1
+    java_overload :setAnimationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Animation)) end
     
 
     # throws Exception
@@ -361,7 +361,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
         waypointBehaviorBase = self.getWaypointBehavior()
         waypointBehaviorBase.setTargetWithDistance(targetGameLayer, anotherTargetDistance)
     end
-    java_overload :setTarget, 1
+    java_overload :setTarget, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def createHudPaintable()
@@ -385,7 +385,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def setMaxLevel(maxLevel)
         @maxLevel = maxLevel
     end
-    java_overload :setMaxLevel, 1
+    java_overload :setMaxLevel, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getHealthInterface()
@@ -397,7 +397,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def setHealthInterface(healthInterface)
         @healthInterface = healthInterface
     end
-    java_overload :setHealthInterface, 1
+    java_overload :setHealthInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Health::Health)) end
     
 
     def getRTSFormInput()
@@ -421,7 +421,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
             ::Org::Allbinary::View::Event::ViewPositionEventHandler.getInstance().removeListener(self)
         end
     end
-    java_overload :setDestroyed, 1
+    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getEndGeographicMapCellPositionList()
@@ -445,7 +445,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     # throws Exception
     def handleCost(ownerLayer)
     end
-    java_overload :handleCost, 1
+    java_overload :handleCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def getWaypointBehavior()
@@ -505,7 +505,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     # throws Exception
     def init(geographicMapCellHistory, geographicMapCellPositionBasicArrayList)
     end
-    java_overload :init, 2
+    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -525,24 +525,24 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def getMoveOutOfBuildAreaPath(geographicMapCellPosition)
         raise RuntimeError.new()
     end
-    java_overload :getMoveOutOfBuildAreaPath, 1
+    java_overload :getMoveOutOfBuildAreaPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
     def setClosestGeographicMapCellHistory(pathsList)
     end
-    java_overload :setClosestGeographicMapCellHistory, 1
+    java_overload :setClosestGeographicMapCellHistory, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def teleportTo(geographicMapCellPosition)
     end
-    java_overload :teleportTo, 1
+    java_overload :teleportTo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
     def setLoad(resource)
     end
-    java_overload :setLoad, 1
+    java_overload :setLoad, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -555,13 +555,13 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     # throws Exception
     def trackTo(reason)
     end
-    java_overload :trackTo, 1
+    java_overload :trackTo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
     def trackToDXY(dx, dy)
     end
-    java_overload :trackToDXY, 2
+    java_overload :trackToDXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def isWaypointListEmptyOrOnlyTargets()
@@ -580,7 +580,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def buildingChase(allbinaryLayer, cellPosition)
         return false
     end
-    java_overload :buildingChase, 2
+    java_overload :buildingChase, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def allStop()
@@ -633,13 +633,13 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     def setFrame(index)
         self.getRotationAnimationInterface().setFrame(index)
     end
-    java_overload :setFrame, 1
+    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setRotationAnimationInterface(rotationAnimationInterface)
         @indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
     end
-    java_overload :setRotationAnimationInterface, 1
+    java_overload :setRotationAnimationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::RotationAnimation)) end
 
     def self.id()
         RTSLayer.java_static_fields unless @java_static_fields_started
@@ -665,10 +665,10 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     end
 
     def self.const_missing(name)
-        if name == "RTSLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAIN_INDEX, :SECONDARY_INDEX].include?(name)
+        if [:MAIN_INDEX, :SECONDARY_INDEX].include?(name)
+            RTSLayer.java_static_fields
+            return RTSLayer.const_get(name, false) if RTSLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

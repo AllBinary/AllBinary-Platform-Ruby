@@ -29,14 +29,14 @@ module ProfileActionScriptNodeInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :addCondition, 1
+    java_overload :addCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ProfileActionScriptNodeInterface)) end
     
 
     def removeCondition(profileActionConditionInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :removeCondition, 1
+    java_overload :removeCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ProfileActionScriptNodeInterface)) end
 end
 
 end; end; end; end; end; end

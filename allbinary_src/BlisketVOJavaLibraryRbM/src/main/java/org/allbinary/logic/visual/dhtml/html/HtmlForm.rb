@@ -19,6 +19,8 @@ module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; modul
 
 class HtmlForm
     attr_accessor :FORMBEGIN, :END, :FORMEND, :ACTION, :GET, :POST, :METHODS, :METHOD, :method, :action, :inputs
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_visual_dhtml_html_HtmlForm
         @FORMBEGIN = "<form "

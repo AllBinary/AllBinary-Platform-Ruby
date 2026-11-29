@@ -42,7 +42,7 @@ class MultitouchReleaseHelper < ReleaseHelper
             end
         end
     end
-    java_overload :release, 2
+    java_overload :release, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) && java_overload_args[1].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; module Event; autoload :GameKeyEvent, "org/allbinary/game/input/event/GameKeyEvent" unless const_defined?(:GameKeyEvent, false); end; end; end; end; end

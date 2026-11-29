@@ -68,7 +68,7 @@ class GameDifficultyOptions < ::Org::Allbinary::Graphics::Displayable::Screen::C
         self.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     # throws Exception
@@ -87,7 +87,7 @@ class GameDifficultyOptions < ::Org::Allbinary::Graphics::Displayable::Screen::C
         end
         @meUtil.appendItem(self, choiceGroup)
     end
-    java_overload :add, 3
+    java_overload :add, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getChoiceGroup(list, name, option)
@@ -103,14 +103,14 @@ class GameDifficultyOptions < ::Org::Allbinary::Graphics::Displayable::Screen::C
         end
         return choiceGroup
     end
-    java_overload :getChoiceGroup, 3
+    java_overload :getChoiceGroup, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setSelectedId(id)
         choiceGroup = self.get(0)
         choiceGroup.setSelectedIndex(id, true)
     end
-    java_overload :setSelectedId, 1
+    java_overload :setSelectedId, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getSelectedId()

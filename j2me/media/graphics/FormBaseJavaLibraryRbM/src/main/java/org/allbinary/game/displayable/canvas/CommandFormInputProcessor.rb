@@ -56,7 +56,7 @@ class CommandFormInputProcessor < BasicMenuInputProcessor
         end
         return 0
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def processCommand()
@@ -144,7 +144,7 @@ class CommandFormInputProcessor < BasicMenuInputProcessor
                 end
             end
             if @hasPressed
-                if !@doubleClickTimeHelper.isTimeTNT()
+                if !(@doubleClickTimeHelper.isTimeTNT())
                     @logUtil.putF("Double Press", self, @gameInputStrings.PROCESS_MOTION_INPUT)
                     self.processCommand()
                 end
@@ -157,7 +157,7 @@ class CommandFormInputProcessor < BasicMenuInputProcessor
             @hasPressed = true
         end
     end
-    java_overload :processMotionInput, 1
+    java_overload :processMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
     
 
     def toString()

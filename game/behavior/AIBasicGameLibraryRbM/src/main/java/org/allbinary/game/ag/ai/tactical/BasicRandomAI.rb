@@ -48,7 +48,7 @@ class BasicRandomAI < ::Org::Allbinary::Game::Ai::BasicAI
             if self.getLastKey() != -1 && repeatLikelyhoodIntegerArray[self.getLastKey()].to_i >= @i_random
                 repeat = true
             end
-            if !repeat
+            if !(repeat)
                 likelyhoodIntegerArray = @inputProbability.getLikelyhoodIntegerArray()
                 @i_random = @myRandomFactory.getAbsoluteNextInt(@inputProbability.getMax())
                 size = @keyArray.length
@@ -67,7 +67,7 @@ class BasicRandomAI < ::Org::Allbinary::Game::Ai::BasicAI
             @visitor.visit(self)
         end
     end
-    java_overload :processAI, 1
+    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

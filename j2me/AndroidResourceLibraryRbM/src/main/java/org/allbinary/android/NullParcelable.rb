@@ -45,10 +45,10 @@ class NullParcelable
     end
 
     def self.const_missing(name)
-        if name == "NullParcelable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_PARCELABLE].include?(name)
+        if [:NULL_PARCELABLE].include?(name)
+            NullParcelable.java_static_fields
+            return NullParcelable.const_get(name, false) if NullParcelable.const_defined?(name, false)
+            return nil
         end
         super
     end

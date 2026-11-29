@@ -56,10 +56,10 @@ class TableDataFactory
     end
 
     def self.const_missing(name)
-        if name == "TableDataFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TableDataFactory.java_static_fields
+            return TableDataFactory.const_get(name, false) if TableDataFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

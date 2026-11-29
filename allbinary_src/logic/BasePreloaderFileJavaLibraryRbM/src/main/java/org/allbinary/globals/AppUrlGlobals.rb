@@ -49,12 +49,12 @@ class AppUrlGlobals < UrlGlobalsInterface
     def setWebappPath(path)
         java_monitor.synchronize do
         @path = path
-        if !@path.end_with?("\\") || @path.end_with?("/")
+        if !(@path.end_with?("\\") || @path.end_with?("/"))
             @path = @path + "\\"
         end
         end
     end
-    java_overload :setWebappPath, 1
+    java_overload :setWebappPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getTestHtmlPath()
@@ -81,10 +81,10 @@ class AppUrlGlobals < UrlGlobalsInterface
     end
 
     def self.const_missing(name)
-        if name == "AppUrlGlobals"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_APP_URL_GLOBALS].include?(name)
+        if [:NULL_APP_URL_GLOBALS].include?(name)
+            AppUrlGlobals.java_static_fields
+            return AppUrlGlobals.const_get(name, false) if AppUrlGlobals.const_defined?(name, false)
+            return nil
         end
         super
     end

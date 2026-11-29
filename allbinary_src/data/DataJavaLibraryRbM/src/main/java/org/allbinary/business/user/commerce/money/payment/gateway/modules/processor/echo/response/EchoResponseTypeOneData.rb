@@ -35,10 +35,10 @@ class EchoResponseTypeOneData
     end
 
     def self.const_missing(name)
-        if name == "EchoResponseTypeOneData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            EchoResponseTypeOneData.java_static_fields
+            return EchoResponseTypeOneData.const_get(name, false) if EchoResponseTypeOneData.const_defined?(name, false)
+            return nil
         end
         super
     end

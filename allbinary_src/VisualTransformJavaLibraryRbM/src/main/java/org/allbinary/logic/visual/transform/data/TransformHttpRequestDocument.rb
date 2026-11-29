@@ -146,10 +146,10 @@ class TransformHttpRequestDocument
     end
 
     def self.const_missing(name)
-        if name == "TransformHttpRequestDocument"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TransformHttpRequestDocument.java_static_fields
+            return TransformHttpRequestDocument.const_get(name, false) if TransformHttpRequestDocument.const_defined?(name, false)
+            return nil
         end
         super
     end

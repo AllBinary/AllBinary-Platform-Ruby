@@ -104,10 +104,10 @@ class MathUtil
     end
 
     def self.const_missing(name)
-        if name == "MathUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            MathUtil.java_static_fields
+            return MathUtil.const_get(name, false) if MathUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

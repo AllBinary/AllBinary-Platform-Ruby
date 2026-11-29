@@ -101,24 +101,24 @@ class ImageModifierUtil
             if image3.isReady() || image3.width() + image3.height() <= 0 || image.getName() == @resourceCallbackStrings.FROM_DATA
                 self.copy(imageArray, index, image, image3)
             else
-                callback = Class.new(::Playn::Core::Util::Callback.is_a?(Class) ? ::Playn::Core::Util::Callback : Object) do
+                callback = ->(java_outer_self) { Class.new(::Playn::Core::Util::Callback.is_a?(Class) ? ::Playn::Core::Util::Callback : Object) do
                     include(::Playn::Core::Util::Callback) unless ::Playn::Core::Util::Callback.is_a?(Class)
                     
 
-                    def onSuccess(resource)
+                    define_method(:onSuccess) do |resource|
                         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-                        logUtil.putF((@resourceCallbackStrings.DONE).to_s + image.getName(), self, @resourceCallbackStrings.HANDLE_IMAGE)
+                        logUtil.putF((java_outer_self.resourceCallbackStrings.DONE).to_s + image.getName(), self, java_outer_self.resourceCallbackStrings.HANDLE_IMAGE)
                         copy(imageArray, index, image, image3)
                     end
                     java_overload :onSuccess, 1
                     
 
-                    def onFailure(e)
+                    define_method(:onFailure) do |e|
                         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-                        logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.EXCEPTION_LABEL).append(@resourceCallbackStrings.ERROR).append(image.getName()).to_s, self, @resourceCallbackStrings.HANDLE_IMAGE)
+                        logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(java_outer_self.commonStrings.EXCEPTION_LABEL).append(java_outer_self.resourceCallbackStrings.ERROR).append(image.getName()).to_s, self, java_outer_self.resourceCallbackStrings.HANDLE_IMAGE)
                     end
                     java_overload :onFailure, 1
-                end.new()
+                end.new() }.call(self)
                 image3.addCallback(callback)
             end
         else

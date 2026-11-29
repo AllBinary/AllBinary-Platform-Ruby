@@ -35,7 +35,7 @@ module LayerProcessorInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :processAt, 3
+    java_overload :processAt, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AllBinaryLayer)) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -43,7 +43,7 @@ module LayerProcessorInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :isProcessorLayer, 1
+    java_overload :isProcessorLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
 end
 
 autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false)

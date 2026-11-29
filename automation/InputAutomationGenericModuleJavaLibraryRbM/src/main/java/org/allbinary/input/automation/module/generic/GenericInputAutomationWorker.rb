@@ -106,7 +106,7 @@ class GenericInputAutomationWorker < ::Org::Allbinary::Input::Automation::Module
     def setGenericProfile(genericProfile)
         @genericProfile = genericProfile
     end
-    java_overload :setGenericProfile, 1
+    java_overload :setGenericProfile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfile)) end
     
 
     def getFrame()
@@ -118,7 +118,7 @@ class GenericInputAutomationWorker < ::Org::Allbinary::Input::Automation::Module
     def setFrame(frame)
         @frame = frame
     end
-    java_overload :setFrame, 1
+    java_overload :setFrame, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

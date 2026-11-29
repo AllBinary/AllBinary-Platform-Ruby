@@ -32,10 +32,10 @@ class XmlOptionItemData
     end
 
     def self.const_missing(name)
-        if name == "XmlOptionItemData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:XML_FILE_STATUS, :OPTION_XML_FILE].include?(name)
+        if [:XML_FILE_STATUS, :OPTION_XML_FILE].include?(name)
+            XmlOptionItemData.java_static_fields
+            return XmlOptionItemData.const_get(name, false) if XmlOptionItemData.const_defined?(name, false)
+            return nil
         end
         super
     end

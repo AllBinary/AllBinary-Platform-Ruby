@@ -47,7 +47,7 @@ class VelocityProperties < BasicVelocityProperties
     def setMaxForwardVelocity(maxForwardVelocity)
         @maxForwardVelocity = maxForwardVelocity
     end
-    java_overload :setMaxForwardVelocity, 1
+    java_overload :setMaxForwardVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getMaxReverseVelocity()
@@ -59,7 +59,7 @@ class VelocityProperties < BasicVelocityProperties
     def setMaxReverseVelocity(maxReverseVelocity)
         @maxReverseVelocity = maxReverseVelocity
     end
-    java_overload :setMaxReverseVelocity, 1
+    java_overload :setMaxReverseVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def limitMaxXYForwardVelocity()
@@ -121,7 +121,7 @@ class VelocityProperties < BasicVelocityProperties
         self.limitMaxXVelocity(maxVelocity)
         self.limitMaxYVelocity(maxVelocity)
     end
-    java_overload :limitMaxXYVelocity, 1
+    java_overload :limitMaxXYVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def limitMaxPositiveYVelocity(maxVelocity)
@@ -129,7 +129,7 @@ class VelocityProperties < BasicVelocityProperties
             @velocityYBasicDecimal.setint(maxVelocity)
         end
     end
-    java_overload :limitMaxPositiveYVelocity, 1
+    java_overload :limitMaxPositiveYVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def limitMaxNegativeYVelocity(maxVelocity)
@@ -137,14 +137,14 @@ class VelocityProperties < BasicVelocityProperties
             @velocityYBasicDecimal.setint(-maxVelocity)
         end
     end
-    java_overload :limitMaxNegativeYVelocity, 1
+    java_overload :limitMaxNegativeYVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def limitMaxYVelocity(maxVelocity)
         self.limitMaxPositiveYVelocity(maxVelocity)
         self.limitMaxNegativeYVelocity(maxVelocity)
     end
-    java_overload :limitMaxYVelocity, 1
+    java_overload :limitMaxYVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def limitMaxXVelocity(maxVelocity)
@@ -155,7 +155,7 @@ class VelocityProperties < BasicVelocityProperties
             @velocityXBasicDecimal.setint(-maxVelocity)
         end
     end
-    java_overload :limitMaxXVelocity, 1
+    java_overload :limitMaxXVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isOverXYMaxVelocity(maxVelocity)
@@ -173,21 +173,21 @@ class VelocityProperties < BasicVelocityProperties
         end
         return false
     end
-    java_overload :isOverXYMaxVelocity, 1
+    java_overload :isOverXYMaxVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setVelocityi(magnitude, angle, otherAngle)
         VelocityProperties.superclass.java_super_method(:setVelocityi, 3).bind(self).call(magnitude, angle, otherAngle)
         self.limitXYToForwardAndReverseMaxVelocity()
     end
-    java_overload :setVelocityi, 3
+    java_overload :setVelocityi, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def addVelocityi(magnitude, angle, otherAngle)
         VelocityProperties.superclass.java_super_method(:addVelocityi, 3).bind(self).call(magnitude, angle, otherAngle)
         self.limitXYToForwardAndReverseMaxVelocity()
     end
-    java_overload :addVelocityi, 3
+    java_overload :addVelocityi, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -201,10 +201,10 @@ class VelocityProperties < BasicVelocityProperties
     end
 
     def self.const_missing(name)
-        if name == "VelocityProperties"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_VELOCITY_PROPERTIES].include?(name)
+        if [:NULL_VELOCITY_PROPERTIES].include?(name)
+            VelocityProperties.java_static_fields
+            return VelocityProperties.const_get(name, false) if VelocityProperties.const_defined?(name, false)
+            return nil
         end
         super
     end

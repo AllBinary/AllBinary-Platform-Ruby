@@ -37,13 +37,13 @@ class DownKeyEventHandler < DownKeyEventHandlerBase
         playerInputId = @playerInputIdFactory.getPlayerForDevice(deviceId)
         return @@instanceArray[playerInputId]
     end
-    java_overload :getInstanceForDevice, 1
+    java_overload :getInstanceForDevice, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getInstanceForPlayer(playerInputId)
         return @@instanceArray[playerInputId]
     end
-    java_overload :getInstanceForPlayer, 1
+    java_overload :getInstanceForPlayer, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def initialize()
@@ -67,7 +67,7 @@ class DownKeyEventHandler < DownKeyEventHandlerBase
             @@instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
         end
     end
-    java_overload :removeListenerSingleThreaded, 1
+    java_overload :removeListenerSingleThreaded, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     def removeListener(eventListenerInterface)
@@ -78,7 +78,7 @@ class DownKeyEventHandler < DownKeyEventHandlerBase
         end
         end
     end
-    java_overload :removeListener, 1
+    java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.instance()
         DownKeyEventHandler.java_static_fields unless @java_static_fields_started
@@ -113,10 +113,10 @@ class DownKeyEventHandler < DownKeyEventHandlerBase
     end
 
     def self.const_missing(name)
-        if name == "DownKeyEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            DownKeyEventHandler.java_static_fields
+            return DownKeyEventHandler.const_get(name, false) if DownKeyEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

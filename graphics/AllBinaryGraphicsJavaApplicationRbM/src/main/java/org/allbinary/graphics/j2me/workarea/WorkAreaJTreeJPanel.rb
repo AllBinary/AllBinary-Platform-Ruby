@@ -63,7 +63,7 @@ class WorkAreaJTreeJPanel < JPanel
     def add(treeNode)
         @rootTreeNode.add(treeNode)
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def updateTree()
@@ -72,7 +72,7 @@ class WorkAreaJTreeJPanel < JPanel
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 workAreaJTreeMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -107,6 +107,8 @@ class WorkAreaJTreeJPanel < JPanel
 
     def getNode(*java_overload_args)
         return getNode_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getNode takes #{java_overload_args.length} arguments"
     end
 
@@ -134,21 +136,21 @@ class WorkAreaJTreeJPanel < JPanel
         @highlightedBasicArrayList.add(node)
         ::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventService.fire(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEvent.new(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventSource.new(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventService::SELECT, node)))
     end
-    java_overload :selectGraphicItem, 1
+    java_overload :selectGraphicItem, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
     def removeGraphicItem(node)
         ::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventService.fire(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEvent.new(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventSource.new(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventService::DELETE, node)))
     end
-    java_overload :removeGraphicItem, 1
+    java_overload :removeGraphicItem, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
     def removeCanvas(node)
         ::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventService.fire(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent.new(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventSource.new(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventService::DELETE, node)))
     end
-    java_overload :removeCanvas, 1
+    java_overload :removeCanvas, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
@@ -164,7 +166,7 @@ class WorkAreaJTreeJPanel < JPanel
         parent = node.getParent()
         parent.remove(node)
     end
-    java_overload :remove, 1
+    java_overload :remove, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
@@ -192,6 +194,8 @@ class WorkAreaJTreeJPanel < JPanel
     def copy(*java_overload_args)
         return copy_j0(*java_overload_args) if java_overload_args.length == 0
         return copy_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method copy takes #{java_overload_args.length} arguments"
     end
     
@@ -207,7 +211,7 @@ class WorkAreaJTreeJPanel < JPanel
             end
         end
     end
-    java_overload :rotate, 2
+    java_overload :rotate, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def getRootTreeNode()
@@ -229,6 +233,8 @@ class WorkAreaJTreeJPanel < JPanel
     def expand(*java_overload_args)
         return expand_j0(*java_overload_args) if java_overload_args.length == 0
         return expand_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method expand takes #{java_overload_args.length} arguments"
     end
     
@@ -244,18 +250,18 @@ class WorkAreaJTreeJPanel < JPanel
             include(PopupMenuListener) unless PopupMenuListener.is_a?(Class)
             
 
-            def popupMenuCanceled(evt)
+            define_method(:popupMenuCanceled) do |evt|
             end
             java_overload :popupMenuCanceled, 1
             
 
-            def popupMenuWillBecomeInvisible(evt)
+            define_method(:popupMenuWillBecomeInvisible) do |evt|
                 itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
             end
             java_overload :popupMenuWillBecomeInvisible, 1
             
 
-            def popupMenuWillBecomeVisible(evt)
+            define_method(:popupMenuWillBecomeVisible) do |evt|
                 itemJPopupMenuPopupMenuWillBecomeVisible(evt)
             end
             java_overload :popupMenuWillBecomeVisible, 1
@@ -265,7 +271,7 @@ class WorkAreaJTreeJPanel < JPanel
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 deleteJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -276,7 +282,7 @@ class WorkAreaJTreeJPanel < JPanel
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 copyJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -287,7 +293,7 @@ class WorkAreaJTreeJPanel < JPanel
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 rotateJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -298,7 +304,7 @@ class WorkAreaJTreeJPanel < JPanel
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 workAreaPropertiesJPanelMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -321,7 +327,7 @@ class WorkAreaJTreeJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "rotateJMenuItemMousePressed", e)
         end
     end
-    java_overload :rotateJMenuItemMousePressed, 1
+    java_overload :rotateJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def workAreaJTreeMousePressed(evt)
@@ -355,17 +361,17 @@ class WorkAreaJTreeJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "workAreaJTreeMousePressed", e)
         end
     end
-    java_overload :workAreaJTreeMousePressed, 1
+    java_overload :workAreaJTreeMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
     end
-    java_overload :itemJPopupMenuPopupMenuWillBecomeInvisible, 1
+    java_overload :itemJPopupMenuPopupMenuWillBecomeInvisible, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def itemJPopupMenuPopupMenuWillBecomeVisible(evt)
     end
-    java_overload :itemJPopupMenuPopupMenuWillBecomeVisible, 1
+    java_overload :itemJPopupMenuPopupMenuWillBecomeVisible, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def copyJMenuItemMousePressed(evt)
@@ -375,7 +381,7 @@ class WorkAreaJTreeJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "copyJMenuItemMousePressed", e)
         end
     end
-    java_overload :copyJMenuItemMousePressed, 1
+    java_overload :copyJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def deleteJMenuItemMousePressed(evt)
@@ -392,12 +398,12 @@ class WorkAreaJTreeJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "deleteJMenuItemMousePressed", e)
         end
     end
-    java_overload :deleteJMenuItemMousePressed, 1
+    java_overload :deleteJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def workAreaPropertiesJPanelMousePressed(evt)
     end
-    java_overload :workAreaPropertiesJPanelMousePressed, 1
+    java_overload :workAreaPropertiesJPanelMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Canvas; autoload :CanvasTreeLabel, "org/allbinary/graphics/j2me/workarea/canvas/CanvasTreeLabel" unless const_defined?(:CanvasTreeLabel, false); end; end; end; end; end; end

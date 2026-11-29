@@ -44,7 +44,7 @@ class VirtualKeyboardEventHandler < ::Org::Allbinary::Logic::Util::Event::Handle
         virtualKeyboardEventListenerInterface = eventListenerInterface
         virtualKeyboardEventListenerInterface.onVirtualKeyboardEvent(eventObject)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     def open()
@@ -91,10 +91,10 @@ class VirtualKeyboardEventHandler < ::Org::Allbinary::Logic::Util::Event::Handle
     end
 
     def self.const_missing(name)
-        if name == "VirtualKeyboardEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            VirtualKeyboardEventHandler.java_static_fields
+            return VirtualKeyboardEventHandler.const_get(name, false) if VirtualKeyboardEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

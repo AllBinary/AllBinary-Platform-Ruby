@@ -22,7 +22,7 @@ class EnableFacesShaderOpenGLProcessor < ::Org::Allbinary::Graphics::Threed::Min
 
     def process(gl, anyType)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
 
     def self.instance()
         EnableFacesShaderOpenGLProcessor.java_static_fields unless @java_static_fields_started
@@ -46,10 +46,10 @@ class EnableFacesShaderOpenGLProcessor < ::Org::Allbinary::Graphics::Threed::Min
     end
 
     def self.const_missing(name)
-        if name == "EnableFacesShaderOpenGLProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            EnableFacesShaderOpenGLProcessor.java_static_fields
+            return EnableFacesShaderOpenGLProcessor.const_get(name, false) if EnableFacesShaderOpenGLProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

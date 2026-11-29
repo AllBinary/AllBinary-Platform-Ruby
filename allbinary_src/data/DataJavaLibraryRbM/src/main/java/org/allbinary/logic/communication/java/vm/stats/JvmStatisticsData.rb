@@ -47,10 +47,10 @@ class JvmStatisticsData
     end
 
     def self.const_missing(name)
-        if name == "JvmStatisticsData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:JVM_STATISTICS, :NAME, :TOTAL_MEMORY_BYTES, :TOTAL_MEMORY_KILOBYTES, :TOTAL_MEMORY_MEGABYTES, :FREE_MEMORY_BYTES, :FREE_MEMORY_KILOBYTES, :FREE_MEMORY_MEGABYTES, :MAX_MEMORY_BYTES, :MAX_MEMORY_KILOBYTES, :MAX_MEMORY_MEGABYTES, :NUMBER_OF_THREADS].include?(name)
+        if [:JVM_STATISTICS, :NAME, :TOTAL_MEMORY_BYTES, :TOTAL_MEMORY_KILOBYTES, :TOTAL_MEMORY_MEGABYTES, :FREE_MEMORY_BYTES, :FREE_MEMORY_KILOBYTES, :FREE_MEMORY_MEGABYTES, :MAX_MEMORY_BYTES, :MAX_MEMORY_KILOBYTES, :MAX_MEMORY_MEGABYTES, :NUMBER_OF_THREADS].include?(name)
+            JvmStatisticsData.java_static_fields
+            return JvmStatisticsData.const_get(name, false) if JvmStatisticsData.const_defined?(name, false)
+            return nil
         end
         super
     end

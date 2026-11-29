@@ -76,7 +76,7 @@ class ProfileActionScriptItem < DefaultMutableTreeNode
     def process(frame)
         raise RuntimeError.new()
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def getJPopupMenu()
@@ -96,13 +96,13 @@ class ProfileActionScriptItem < DefaultMutableTreeNode
             self.showDialog()
         end
     end
-    java_overload :actionPerformed, 1
+    java_overload :actionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def setJPopupMenu(jPopupMenu)
         @jPopupMenu = jPopupMenu
     end
-    java_overload :setJPopupMenu, 1
+    java_overload :setJPopupMenu, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -127,10 +127,10 @@ class ProfileActionScriptItem < DefaultMutableTreeNode
     end
 
     def self.const_missing(name)
-        if name == "ProfileActionScriptItem"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:EDIT, :DELETE, :NEW_CONDITION, :NEW_INPUT, :NEW_OUTPUT, :NEW_COLOR_AT, :NEW_TIME_INTERVAL, :NEW_ALWAYS, :NEW_KEY_INPUT, :NEW_MOUSE_INPUT, :NEW_JOYSTICK_INPUT, :NEW_IMAGE_OUTPUT].include?(name)
+        if [:EDIT, :DELETE, :NEW_CONDITION, :NEW_INPUT, :NEW_OUTPUT, :NEW_COLOR_AT, :NEW_TIME_INTERVAL, :NEW_ALWAYS, :NEW_KEY_INPUT, :NEW_MOUSE_INPUT, :NEW_JOYSTICK_INPUT, :NEW_IMAGE_OUTPUT].include?(name)
+            ProfileActionScriptItem.java_static_fields
+            return ProfileActionScriptItem.const_get(name, false) if ProfileActionScriptItem.const_defined?(name, false)
+            return nil
         end
         super
     end

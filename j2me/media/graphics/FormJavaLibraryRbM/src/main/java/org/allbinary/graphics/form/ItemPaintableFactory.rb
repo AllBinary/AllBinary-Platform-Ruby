@@ -31,7 +31,7 @@ class ItemPaintableFactory < ItemPaintable
     def getInstanceItemPaintable(paintableForm)
         return @@instance
     end
-    java_overload :getInstanceItemPaintable, 1
+    java_overload :getInstanceItemPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PaintableForm)) end
 
     def self.instance()
         ItemPaintableFactory.java_static_fields unless @java_static_fields_started
@@ -55,10 +55,10 @@ class ItemPaintableFactory < ItemPaintable
     end
 
     def self.const_missing(name)
-        if name == "ItemPaintableFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ItemPaintableFactory.java_static_fields
+            return ItemPaintableFactory.const_get(name, false) if ItemPaintableFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

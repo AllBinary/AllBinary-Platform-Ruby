@@ -70,10 +70,10 @@ class RandomRotationFactory
     end
 
     def self.const_missing(name)
-        if name == "RandomRotationFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            RandomRotationFactory.java_static_fields
+            return RandomRotationFactory.const_get(name, false) if RandomRotationFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

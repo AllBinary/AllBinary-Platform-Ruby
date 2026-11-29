@@ -28,7 +28,7 @@ module CollidableInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :isCollidable, 1
+    java_overload :isCollidable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -36,7 +36,7 @@ module CollidableInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :isCollision, 2
+    java_overload :isCollision, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -44,14 +44,14 @@ module CollidableInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :collide, 2
+    java_overload :collide, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     def getCollisionTypeWith(layerInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getCollisionTypeWith, 1
+    java_overload :getCollisionTypeWith, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :CollidableCompositeLayer, "org/allbinary/game/layer/CollidableCompositeLayer" unless const_defined?(:CollidableCompositeLayer, false); end; end; end; end

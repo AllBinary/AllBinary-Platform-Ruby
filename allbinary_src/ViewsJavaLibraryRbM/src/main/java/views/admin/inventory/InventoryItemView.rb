@@ -150,7 +150,7 @@ class InventoryItemView < ::Views::Business::Context::Modules::Storefront::HttpS
     def setRequestHashMap(requestHashMap)
         @requestHashMap = requestHashMap
     end
-    java_overload :setRequestHashMap, 1
+    java_overload :setRequestHashMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getRequestHashMap()
@@ -170,10 +170,10 @@ class InventoryItemView < ::Views::Business::Context::Modules::Storefront::HttpS
     end
 
     def self.const_missing(name)
-        if name == "InventoryItemView"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TYPE_ID].include?(name)
+        if [:TYPE_ID].include?(name)
+            InventoryItemView.java_static_fields
+            return InventoryItemView.const_get(name, false) if InventoryItemView.const_defined?(name, false)
+            return nil
         end
         super
     end

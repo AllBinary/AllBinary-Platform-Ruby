@@ -55,10 +55,10 @@ class SWTProcessorUtil
     end
 
     def self.const_missing(name)
-        if name == "SWTProcessorUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SWTProcessorUtil.java_static_fields
+            return SWTProcessorUtil.const_get(name, false) if SWTProcessorUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

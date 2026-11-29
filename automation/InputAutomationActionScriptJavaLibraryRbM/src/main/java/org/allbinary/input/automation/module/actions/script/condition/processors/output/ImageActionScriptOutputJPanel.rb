@@ -127,7 +127,7 @@ class ImageActionScriptOutputJPanel < JPanel
     def setCapturedImageActionJDialog(capturedImageActionJDialog)
         @capturedImageActionJDialog = capturedImageActionJDialog
     end
-    java_overload :setCapturedImageActionJDialog, 1
+    java_overload :setCapturedImageActionJDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -147,7 +147,7 @@ class ImageActionScriptOutputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -162,7 +162,7 @@ class ImageActionScriptOutputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 displayJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -172,13 +172,13 @@ class ImageActionScriptOutputJPanel < JPanel
             @strings = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
             
 
-            def getSize()
+            define_method(:getSize) do ||
                 return strings.length
             end
             java_overload :getSize, 0
             
 
-            def getElementAt(i)
+            define_method(:getElementAt) do |i|
                 return strings[i]
             end
             java_overload :getElementAt, 1
@@ -194,7 +194,7 @@ class ImageActionScriptOutputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 capturedImageActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -210,20 +210,20 @@ class ImageActionScriptOutputJPanel < JPanel
 
     def displayJCheckBoxActionPerformed(evt)
     end
-    java_overload :displayJCheckBoxActionPerformed, 1
+    java_overload :displayJCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def okJButtonActionPerformed(evt)
         self.update()
         self.getCapturedImageActionJDialog().setVisible(false)
     end
-    java_overload :okJButtonActionPerformed, 1
+    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def capturedImageActionJButtonActionPerformed(evt)
         self.getCapturedImageActionJDialog().setVisible(true)
     end
-    java_overload :capturedImageActionJButtonActionPerformed, 1
+    java_overload :capturedImageActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

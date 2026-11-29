@@ -77,7 +77,7 @@ class TransformInfo
         transformInfoData = TransformInfoData.getInstance()
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
         aName = hashMap.get(transformInfoData.NAME)
-        if !stringValidationUtil.isEmpty(aName)
+        if !(stringValidationUtil.isEmpty(aName))
             @name = aName
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -89,11 +89,11 @@ class TransformInfo
             @logUtil.putF(stringBuffer.to_s, self, "override(HashMap hashMap)")
         end
         aStoreName = hashMap.get(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME)
-        if !stringValidationUtil.isEmpty(aStoreName)
+        if !(stringValidationUtil.isEmpty(aStoreName))
             @storeName = aStoreName
         end
         aObjectFileName = hashMap.get(transformInfoData.OBJECTFILENAME)
-        if !stringValidationUtil.isEmpty(aObjectFileName)
+        if !(stringValidationUtil.isEmpty(aObjectFileName))
             @objectFileName = aObjectFileName
         end
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
@@ -103,7 +103,7 @@ class TransformInfo
         stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
         fileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         aObject = hashMap.get(transformInfoData.OBJECT)
-        if !stringValidationUtil.isEmpty(aObject)
+        if !(stringValidationUtil.isEmpty(aObject))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("TransformInfo override view Object for: " + self.getName(), self, "override(HashMap hashMap)")
             end
@@ -112,51 +112,51 @@ class TransformInfo
                 @anyType = fileDataString
             end
         end
-        if !stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIG))
+        if !(stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIG)))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("TransformInfo override ObjectConfig for: " + self.getName(), self, "override(HashMap hashMap)")
             end
             self.setObjectConfig(hashMap.get(transformInfoData.OBJECTCONFIG))
         end
         objectConfigFileName = hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)
-        if !stringValidationUtil.isEmpty(objectConfigFileName)
+        if !(stringValidationUtil.isEmpty(objectConfigFileName))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("TransformInfo override ObjectConfig File for: " + self.getName(), self, "override(HashMap hashMap)")
             end
             self.setObjectConfigFile(objectConfigFileName)
         end
         type = hashMap.get(::Org::Allbinary::Logic::Io::OutputTypeData.getInstance().NAME)
-        if !stringValidationUtil.isEmpty(type)
+        if !(stringValidationUtil.isEmpty(type))
             if self.getObjectConfigInterface() == nil
                 self.setObjectConfigInterface(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfig.new(self))
             end
             self.getObjectConfigInterface().setOutputTypeName(type)
         end
         aTemplateFileName = hashMap.get(transformInfoData.TEMPLATEFILENAME)
-        if !stringValidationUtil.isEmpty(aTemplateFileName)
+        if !(stringValidationUtil.isEmpty(aTemplateFileName))
             @templateFileName = aTemplateFileName
         end
         aTemplate = hashMap.get(transformInfoData.TEMPLATE)
-        if !stringValidationUtil.isEmpty(aTemplate)
+        if !(stringValidationUtil.isEmpty(aTemplate))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("TransformInfo override Template for: " + self.getName(), self, "override(HashMap hashMap)")
             end
             fileDataString = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::Template::TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::Template::TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(::Org::Allbinary::Logic::Io::Path::AbPath.new(fileAbPath.to_s, aTemplate))
-            if !stringValidationUtil.isEmpty(fileDataString)
+            if !(stringValidationUtil.isEmpty(fileDataString))
                 @template = fileDataString
             end
         end
         aDataFileName = hashMap.get(transformInfoData.DATAFILENAME)
-        if !stringValidationUtil.isEmpty(aDataFileName)
+        if !(stringValidationUtil.isEmpty(aDataFileName))
             @dataFileName = aDataFileName
         end
         aData = hashMap.get(transformInfoData.DATA)
-        if !stringValidationUtil.isEmpty(aData)
+        if !(stringValidationUtil.isEmpty(aData))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("TransformInfo override Data for: " + self.getName(), self, "override(HashMap hashMap)")
             end
             fileDataString = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(::Org::Allbinary::Logic::Io::Path::AbPath.new(fileAbPath.to_s, aData))
-            if !stringValidationUtil.isEmpty(fileDataString)
+            if !(stringValidationUtil.isEmpty(fileDataString))
                 @data = fileDataString
             end
         end
@@ -346,10 +346,10 @@ class TransformInfo
     def getData()
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
         dataFileString = self.getDataFile()
-        if !stringValidationUtil.isEmpty(dataFileString)
+        if !(stringValidationUtil.isEmpty(dataFileString))
             begin
                 fileData = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(self.getDataFilePath())
-                if !stringValidationUtil.isEmpty(@data)
+                if !(stringValidationUtil.isEmpty(@data))
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                         @logUtil.putF("Data File overriding existing data: " + (self.getDataFilePath()).to_s, self, "getData()")
                     end
@@ -362,7 +362,7 @@ class TransformInfo
             end
         end
         begin
-            if !stringValidationUtil.isEmpty(@data)
+            if !(stringValidationUtil.isEmpty(@data))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
                     @logUtil.putF("Data: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(@data)), self, "getData()")
                 end

@@ -33,7 +33,7 @@ module StoreThemeCategoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :addTheme, 1
+    java_overload :addTheme, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Theme::ThemeValidation)) end
     
 
     def getThemes()

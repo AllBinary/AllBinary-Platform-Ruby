@@ -31,7 +31,7 @@ class LimitCommandsVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
         super()
         jfields_org_allbinary_graphics_form_item_LimitCommandsVisitor
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
-        @isNotSmallDisplay = (displayInfo.isPortrait() && displayInfo.getLastHeight() > ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().SMALL_WIDTH) || (!displayInfo.isPortrait() && displayInfo.getLastHeight() > ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().SMALL_HEIGHT)
+        @isNotSmallDisplay = (displayInfo.isPortrait() && displayInfo.getLastHeight() > ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().SMALL_WIDTH) || (!(displayInfo.isPortrait()) && displayInfo.getLastHeight() > ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().SMALL_HEIGHT)
     end
     
 
@@ -44,7 +44,7 @@ class LimitCommandsVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
             return booleanFactory.FALSE
         end
     end
-    java_overload :visit, 1
+    java_overload :visit, 1 do |java_overload_args| true end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Command, "javax/microedition/lcdui/Command" unless const_defined?(:Command, false); end; end; end

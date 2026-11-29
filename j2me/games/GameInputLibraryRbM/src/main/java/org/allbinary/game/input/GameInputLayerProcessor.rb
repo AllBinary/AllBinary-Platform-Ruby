@@ -32,7 +32,7 @@ class GameInputLayerProcessor < ::Org::Allbinary::Layer::LayerProcessor
         gameInputInterface = layerInterface
         gameInputInterface.processInput(allBinaryLayerManager)
     end
-    java_overload :processAt, 3
+    java_overload :processAt, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def isProcessorLayer(layerInterface)
@@ -42,7 +42,7 @@ class GameInputLayerProcessor < ::Org::Allbinary::Layer::LayerProcessor
             return false
         end
     end
-    java_overload :isProcessorLayer, 1
+    java_overload :isProcessorLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 end
 
 module ::Org; module Allbinary; module Layer; autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false); end; end; end

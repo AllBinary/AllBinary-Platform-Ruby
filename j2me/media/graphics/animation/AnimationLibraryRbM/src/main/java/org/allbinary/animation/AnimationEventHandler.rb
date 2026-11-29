@@ -56,10 +56,10 @@ class AnimationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     end
 
     def self.const_missing(name)
-        if name == "AnimationEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AnimationEventHandler.java_static_fields
+            return AnimationEventHandler.const_get(name, false) if AnimationEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -31,40 +31,40 @@ class InGameMenuBehavior < BaseMenuBehavior
     def onDisplayChangeEvent(allBinaryGameCanvas, displayChangeEvent)
         allBinaryGameCanvas.updateMenuFromEvent(displayChangeEvent)
     end
-    java_overload :onDisplayChangeEvent, 2
+    java_overload :onDisplayChangeEvent, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     def initSpecialPaint(allBinaryGameCanvas)
         allBinaryGameCanvas.setNonBotPaintableP(GameCanvasNonBotPaintable.new(allBinaryGameCanvas))
     end
-    java_overload :initSpecialPaint, 1
+    java_overload :initSpecialPaint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def initMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.initMenu2()
     end
-    java_overload :initMenu, 1
+    java_overload :initMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def updateMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.initMenu2()
     end
-    java_overload :updateMenu, 1
+    java_overload :updateMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def popupMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.popupMenu2()
     end
-    java_overload :popupMenu, 1
+    java_overload :popupMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     def closeMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.closeMenu2()
     end
-    java_overload :closeMenu, 1
+    java_overload :closeMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
 
     def self.instanceC()
         InGameMenuBehavior.java_static_fields unless @java_static_fields_started
@@ -88,10 +88,10 @@ class InGameMenuBehavior < BaseMenuBehavior
     end
 
     def self.const_missing(name)
-        if name == "InGameMenuBehavior"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InGameMenuBehavior.java_static_fields
+            return InGameMenuBehavior.const_get(name, false) if InGameMenuBehavior.const_defined?(name, false)
+            return nil
         end
         super
     end

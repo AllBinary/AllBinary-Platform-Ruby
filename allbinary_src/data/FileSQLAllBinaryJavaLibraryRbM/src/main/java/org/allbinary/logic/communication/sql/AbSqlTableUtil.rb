@@ -23,6 +23,8 @@ module ::Org; module Allbinary; module Logic; module Communication; module Sql
 
 class AbSqlTableUtil
     attr_accessor :logUtil, :EXTENSION, :END, :SAVING_BACKUP_PATH, :FILE_LABEL, :METHOD_RESTORE_TABLE, :METHOD_BACKUP_TABLE, :METHOD_BACKUP_FILE, :METHOD_GET_OUTPUT_STREAM, :TABLE_CREATION_SUCCESS, :DROPPED_SUCCESS, :SAVING, :APPENDING, :TABLE_LABEL, :BACKUP_SUCCESS, :ERROR_CREATING, :TOTAL_LABEL, :SECTION_LABEL, :DASH, :PORTION_RESTORED, :specialCharArray, :NEW_LINE, :stringUtil, :commonStrings, :commonSeps, :sqlStrings
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_communication_sql_AbSqlTableUtil
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
@@ -153,7 +155,7 @@ class AbSqlTableUtil
             count = 0
             sqlStatement = (@sqlStrings.SELECT_ALL_FROM).to_s + tableName
             path = ::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH
-            if !::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path))
+            if !(::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path)))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
                     @logUtil.putF(@ERROR_CREATING + (path).to_s, self, @METHOD_BACKUP_TABLE)
                 end
@@ -161,7 +163,7 @@ class AbSqlTableUtil
             rset = abSqlTable.executeSQLStatement(sqlStatement)
             rsmd = rset.getMetaData()
             colNum = rsmd.getColumnCount()
-            _QUERY_START = String.new().append(@sqlStrings.INSERT_INTO).append(tableName).append(@sqlStrings.VALUES).to_s
+            _QUERY_START = ::Java::Lang::StringBuilder.new().append(@sqlStrings.INSERT_INTO).append(tableName).append(@sqlStrings.VALUES).to_s
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             outputStream = self.getOutputStream(path, tableName)
             while rset.next_()
@@ -272,10 +274,10 @@ class AbSqlTableUtil
     end
 
     def self.const_missing(name)
-        if name == "AbSqlTableUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AbSqlTableUtil.java_static_fields
+            return AbSqlTableUtil.const_get(name, false) if AbSqlTableUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

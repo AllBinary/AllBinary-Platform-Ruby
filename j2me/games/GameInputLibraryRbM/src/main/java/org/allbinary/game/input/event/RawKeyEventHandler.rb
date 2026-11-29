@@ -53,14 +53,14 @@ class RawKeyEventHandler
     
 
     def addListenerSingleThreaded(eventListenerInterface)
-        if !@eventListenerInterfaceList.contains(eventListenerInterface)
+        if !(@eventListenerInterfaceList.contains(eventListenerInterface))
             @eventListenerInterfaceList.add(eventListenerInterface)
         end
     end
     
 
     def addListener(eventListenerInterface)
-        if !@eventListenerInterfaceList.contains(eventListenerInterface)
+        if !(@eventListenerInterfaceList.contains(eventListenerInterface))
             @eventListenerInterfaceList.add(eventListenerInterface)
         end
     end
@@ -149,10 +149,10 @@ class RawKeyEventHandler
     end
 
     def self.const_missing(name)
-        if name == "RawKeyEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TOTAL_LISTENERS, :LISTENER_LABEL].include?(name)
+        if [:TOTAL_LISTENERS, :LISTENER_LABEL].include?(name)
+            RawKeyEventHandler.java_static_fields
+            return RawKeyEventHandler.const_get(name, false) if RawKeyEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

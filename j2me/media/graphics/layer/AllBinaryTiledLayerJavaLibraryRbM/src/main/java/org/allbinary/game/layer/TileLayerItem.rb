@@ -38,7 +38,7 @@ class TileLayerItem < ::Org::Allbinary::Graphics::Form::Item::ABCustomItem
 
     def setOwner(owner)
     end
-    java_overload :setOwner, 1
+    java_overload :setOwner, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Screen)) end
     
 
     def getMinimumWidth()
@@ -68,25 +68,25 @@ class TileLayerItem < ::Org::Allbinary::Graphics::Form::Item::ABCustomItem
     def getPrefContentHeight(width)
         return @tiledLayer.getHeight()
     end
-    java_overload :getPrefContentHeight, 1
+    java_overload :getPrefContentHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getPrefContentWidth(height)
         return @tiledLayer.getWidth()
     end
-    java_overload :getPrefContentWidth, 1
+    java_overload :getPrefContentWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paintXY(graphics, x, y)
         @tiledLayer.setPosition(x, y, @tiledLayer.getZP())
         @tiledLayer.paint(graphics)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintUnselected(graphics, x, y)
     end
-    java_overload :paintUnselected, 3
+    java_overload :paintUnselected, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getLabel()

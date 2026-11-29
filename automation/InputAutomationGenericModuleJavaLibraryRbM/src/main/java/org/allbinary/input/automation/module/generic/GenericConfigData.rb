@@ -40,10 +40,10 @@ class GenericConfigData
     end
 
     def self.const_missing(name)
-        if name == "GenericConfigData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:RELATIVE_PATH, :CONFIG_PATH, :MODULE_RELATIVE_PATH, :GAME_MODULE_RELATIVE_PATH, :MMO_GAME_MODULE_RELATIVE_PATH, :FREE_MMO_GAME_MODULE_RELATIVE_PATH].include?(name)
+        if [:RELATIVE_PATH, :CONFIG_PATH, :MODULE_RELATIVE_PATH, :GAME_MODULE_RELATIVE_PATH, :MMO_GAME_MODULE_RELATIVE_PATH, :FREE_MMO_GAME_MODULE_RELATIVE_PATH].include?(name)
+            GenericConfigData.java_static_fields
+            return GenericConfigData.const_get(name, false) if GenericConfigData.const_defined?(name, false)
+            return nil
         end
         super
     end

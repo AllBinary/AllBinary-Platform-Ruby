@@ -80,10 +80,10 @@ class LapInfo
     end
 
     def self.const_missing(name)
-        if name == "LapInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_LAP_INFO].include?(name)
+        if [:NULL_LAP_INFO].include?(name)
+            LapInfo.java_static_fields
+            return LapInfo.const_get(name, false) if LapInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

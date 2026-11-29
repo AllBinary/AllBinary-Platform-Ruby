@@ -35,7 +35,7 @@ class OpenGLBitmapFactory < ::Org::Allbinary::Platform::Graphics::PlatformBitmap
     def decodeStream(inputStream)
         return OpenGLBitmap.new(::Android::Graphics::BitmapFactory.decodeStream(inputStream))
     end
-    java_overload :decodeStream, 1
+    java_overload :decodeStream, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Io::InputStream)) end
     
 
     def createBitmap_j1(image)
@@ -45,6 +45,8 @@ class OpenGLBitmapFactory < ::Org::Allbinary::Platform::Graphics::PlatformBitmap
     def createBitmap(*java_overload_args)
         return createBitmap_j3(*java_overload_args) if java_overload_args.length == 3
         return createBitmap_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method createBitmap takes #{java_overload_args.length} arguments"
     end
 
@@ -70,10 +72,10 @@ class OpenGLBitmapFactory < ::Org::Allbinary::Platform::Graphics::PlatformBitmap
     end
 
     def self.const_missing(name)
-        if name == "OpenGLBitmapFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            OpenGLBitmapFactory.java_static_fields
+            return OpenGLBitmapFactory.const_get(name, false) if OpenGLBitmapFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

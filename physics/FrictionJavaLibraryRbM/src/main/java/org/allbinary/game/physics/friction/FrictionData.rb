@@ -40,10 +40,10 @@ class FrictionData
     end
 
     def self.const_missing(name)
-        if name == "FrictionData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:FRICTION_DENOMINATOR].include?(name)
+        if [:FRICTION_DENOMINATOR].include?(name)
+            FrictionData.java_static_fields
+            return FrictionData.const_get(name, false) if FrictionData.const_defined?(name, false)
+            return nil
         end
         super
     end

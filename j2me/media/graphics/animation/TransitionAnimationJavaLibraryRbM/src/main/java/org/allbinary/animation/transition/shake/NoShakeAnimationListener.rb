@@ -33,10 +33,10 @@ class NoShakeAnimationListener < ShakeAnimationListener
     end
 
     def self.const_missing(name)
-        if name == "NoShakeAnimationListener"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NO_SHAKE_ANIMATION_LISTENER].include?(name)
+        if [:NO_SHAKE_ANIMATION_LISTENER].include?(name)
+            NoShakeAnimationListener.java_static_fields
+            return NoShakeAnimationListener.const_get(name, false) if NoShakeAnimationListener.const_defined?(name, false)
+            return nil
         end
         super
     end

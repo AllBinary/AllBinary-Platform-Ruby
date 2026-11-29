@@ -37,7 +37,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
 
         def initialize(label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement)
             super(label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
-            jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable
+            jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable_BuildingNumberHud
             @baseTextX = baseTextX
             @baseY = baseY
             @row = row
@@ -47,7 +47,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         
 
         def updateMeasurement(graphics)
-            if !@positionBeforeMeasurement
+            if !(@positionBeforeMeasurement)
                 BuildingInfoHudPaintable.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
             end
             font = graphics.getFont()
@@ -57,7 +57,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
                 BuildingInfoHudPaintable.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
             end
         end
-        java_overload :updateMeasurement, 1
+        java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     end
 
     def jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable
@@ -111,7 +111,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         @maxHealthHud.setX(@textX + ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultStringWidth(font, totalLength))
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setBasicColorP(basicColor)
@@ -121,7 +121,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         @healthHud.setBasicColorP(basicColor)
         @maxHealthHud.setBasicColorP(basicColor)
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def paint(graphics)
@@ -133,7 +133,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         @maxHealthHud.paint(graphics)
         self.getAnimationInterface().paintXY(graphics, @imageX, @y)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def updateSelectionInfo()
@@ -153,7 +153,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
     def setRtsLayer(rtsLayer)
         @rtsLayer = rtsLayer
     end
-    java_overload :setRtsLayer, 1
+    java_overload :setRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
 
     def self.instance()
         BuildingInfoHudPaintable.java_static_fields unless @java_static_fields_started
@@ -177,10 +177,10 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
     end
 
     def self.const_missing(name)
-        if name == "BuildingInfoHudPaintable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BuildingInfoHudPaintable.java_static_fields
+            return BuildingInfoHudPaintable.const_get(name, false) if BuildingInfoHudPaintable.const_defined?(name, false)
+            return nil
         end
         super
     end

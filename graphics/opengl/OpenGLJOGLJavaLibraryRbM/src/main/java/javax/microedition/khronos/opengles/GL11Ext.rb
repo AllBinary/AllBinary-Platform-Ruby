@@ -19,21 +19,21 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexParameterfv, 4
+    java_overload :glTexParameterfv, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].instance_variable_get(:@java_component) || :F) == :F && (java_overload_args[2].empty? || java_overload_args[2][0].is_a?(::Numeric)))) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glCurrentPaletteMatrixOES(matrixpaletteindex)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCurrentPaletteMatrixOES, 1
+    java_overload :glCurrentPaletteMatrixOES, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glDrawTexfOES(x, y, z, width, height)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexfOES, 5
+    java_overload :glDrawTexfOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) end
     
 
     def glDrawTexfvOES_j2(coords, offset)
@@ -50,6 +50,8 @@ module GL11Ext
     def glDrawTexfvOES(*java_overload_args)
         return glDrawTexfvOES_j2(*java_overload_args) if java_overload_args.length == 2
         return glDrawTexfvOES_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glDrawTexfvOES takes #{java_overload_args.length} arguments"
     end
     
@@ -58,7 +60,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexiOES, 5
+    java_overload :glDrawTexiOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def glDrawTexivOES_j2(coords, offset)
@@ -75,6 +77,8 @@ module GL11Ext
     def glDrawTexivOES(*java_overload_args)
         return glDrawTexivOES_j2(*java_overload_args) if java_overload_args.length == 2
         return glDrawTexivOES_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glDrawTexivOES takes #{java_overload_args.length} arguments"
     end
     
@@ -83,7 +87,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexsOES, 5
+    java_overload :glDrawTexsOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def glDrawTexsvOES_j2(coords, offset)
@@ -100,6 +104,8 @@ module GL11Ext
     def glDrawTexsvOES(*java_overload_args)
         return glDrawTexsvOES_j2(*java_overload_args) if java_overload_args.length == 2
         return glDrawTexsvOES_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glDrawTexsvOES takes #{java_overload_args.length} arguments"
     end
     
@@ -108,7 +114,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexxOES, 5
+    java_overload :glDrawTexxOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def glDrawTexxvOES_j2(coords, offset)
@@ -125,6 +131,8 @@ module GL11Ext
     def glDrawTexxvOES(*java_overload_args)
         return glDrawTexxvOES_j2(*java_overload_args) if java_overload_args.length == 2
         return glDrawTexxvOES_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glDrawTexxvOES takes #{java_overload_args.length} arguments"
     end
     
@@ -133,14 +141,14 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glEnable, 1
+    java_overload :glEnable, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glEnableClientState(array)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glEnableClientState, 1
+    java_overload :glEnableClientState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glLoadPaletteFromModelViewMatrixOES()
@@ -163,6 +171,8 @@ module GL11Ext
 
     def glMatrixIndexPointerOES(*java_overload_args)
         return glMatrixIndexPointerOES_j4(*java_overload_args) if java_overload_args.length == 4
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glMatrixIndexPointerOES takes #{java_overload_args.length} arguments"
     end
 
@@ -185,6 +195,8 @@ module GL11Ext
 
     def glWeightPointerOES(*java_overload_args)
         return glWeightPointerOES_j4(*java_overload_args) if java_overload_args.length == 4
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glWeightPointerOES takes #{java_overload_args.length} arguments"
     end
 
@@ -220,10 +232,10 @@ module GL11Ext
     end
 
     def self.const_missing(name)
-        if name == "GL11Ext"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES, :GL_MATRIX_INDEX_ARRAY_OES, :GL_MATRIX_INDEX_ARRAY_POINTER_OES, :GL_MATRIX_INDEX_ARRAY_SIZE_OES, :GL_MATRIX_INDEX_ARRAY_STRIDE_OES, :GL_MATRIX_INDEX_ARRAY_TYPE_OES, :GL_MATRIX_PALETTE_OES, :GL_MAX_PALETTE_MATRICES_OES, :GL_MAX_VERTEX_UNITS_OES, :GL_TEXTURE_CROP_RECT_OES, :GL_WEIGHT_ARRAY_BUFFER_BINDING_OES, :GL_WEIGHT_ARRAY_OES, :GL_WEIGHT_ARRAY_POINTER_OES, :GL_WEIGHT_ARRAY_SIZE_OES, :GL_WEIGHT_ARRAY_STRIDE_OES, :GL_WEIGHT_ARRAY_TYPE_OES].include?(name)
+        if [:GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES, :GL_MATRIX_INDEX_ARRAY_OES, :GL_MATRIX_INDEX_ARRAY_POINTER_OES, :GL_MATRIX_INDEX_ARRAY_SIZE_OES, :GL_MATRIX_INDEX_ARRAY_STRIDE_OES, :GL_MATRIX_INDEX_ARRAY_TYPE_OES, :GL_MATRIX_PALETTE_OES, :GL_MAX_PALETTE_MATRICES_OES, :GL_MAX_VERTEX_UNITS_OES, :GL_TEXTURE_CROP_RECT_OES, :GL_WEIGHT_ARRAY_BUFFER_BINDING_OES, :GL_WEIGHT_ARRAY_OES, :GL_WEIGHT_ARRAY_POINTER_OES, :GL_WEIGHT_ARRAY_SIZE_OES, :GL_WEIGHT_ARRAY_STRIDE_OES, :GL_WEIGHT_ARRAY_TYPE_OES].include?(name)
+            GL11Ext.java_static_fields
+            return GL11Ext.const_get(name, false) if GL11Ext.const_defined?(name, false)
+            return nil
         end
         super
     end

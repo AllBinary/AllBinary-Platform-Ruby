@@ -69,10 +69,10 @@ class ViewSwapper
     end
 
     def self.const_missing(name)
-        if name == "ViewSwapper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_VIEW_ARRAY].include?(name)
+        if [:NULL_VIEW_ARRAY].include?(name)
+            ViewSwapper.java_static_fields
+            return ViewSwapper.const_get(name, false) if ViewSwapper.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -60,10 +60,10 @@ class MyFontProcessor
     end
 
     def self.const_missing(name)
-        if name == "MyFontProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            MyFontProcessor.java_static_fields
+            return MyFontProcessor.const_get(name, false) if MyFontProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

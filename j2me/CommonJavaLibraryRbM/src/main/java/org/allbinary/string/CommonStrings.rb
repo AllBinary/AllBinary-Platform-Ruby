@@ -22,6 +22,8 @@ module ::Org; module Allbinary; module StringPackage
 
 class CommonStrings
     attr_accessor :EMPTY, :CREATE_IMAGE, :PLEASE_WAIT, :PLEASE_WAIT_FOR_SERVER, :PERIODS, :LOADING, :CONSTRUCTOR, :START, :END, :EXCEPTION, :EXCEPTION_LABEL, :CLEANUP, :INIT, :CLOSE, :UP, :DOWN, :LEFT, :RIGHT, :DIRECTION_NAME, :CREATE, :REMOVE, :UPDATE, :DELETE, :delete, :LOAD, :SAVE, :ADD, :DROP, :INSERT, :VISIT, :START_METHOD_NAME, :END_METHOD_NAME, :GET, :PROCESS, :GET_INSTANCE, :GET_LIST, :RUN, :START_RUNNABLE, :RUNNING, :END_RUNNABLE, :DISABLE, :ENABLE, :SUCCESS, :FAILURE, :NOT_IMPLEMENTED, :UNKNOWN, :ON_EVENT, :IS_VALID, :TOSTRING, :ADD_LISTENER, :REMOVE_LISTENER, :SIZE
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_string_CommonStrings
         @EMPTY = "Empty"
@@ -109,10 +111,10 @@ class CommonStrings
     end
 
     def self.const_missing(name)
-        if name == "CommonStrings"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CommonStrings.java_static_fields
+            return CommonStrings.const_get(name, false) if CommonStrings.const_defined?(name, false)
+            return nil
         end
         super
     end

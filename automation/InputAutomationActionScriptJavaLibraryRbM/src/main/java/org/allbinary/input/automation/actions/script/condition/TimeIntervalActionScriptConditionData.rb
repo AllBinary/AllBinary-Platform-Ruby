@@ -36,10 +36,10 @@ class TimeIntervalActionScriptConditionData
     end
 
     def self.const_missing(name)
-        if name == "TimeIntervalActionScriptConditionData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :TIME].include?(name)
+        if [:NAME, :TIME].include?(name)
+            TimeIntervalActionScriptConditionData.java_static_fields
+            return TimeIntervalActionScriptConditionData.const_get(name, false) if TimeIntervalActionScriptConditionData.const_defined?(name, false)
+            return nil
         end
         super
     end

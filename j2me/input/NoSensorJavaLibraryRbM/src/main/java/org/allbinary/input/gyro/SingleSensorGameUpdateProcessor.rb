@@ -25,13 +25,13 @@ class SingleSensorGameUpdateProcessor < SensorGameUpdateProcessor
     # throws Exception
     def process(anyType)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true end
     
 
     # throws Exception
     def sendNotifications(anyType)
     end
-    java_overload :sendNotifications, 1
+    java_overload :sendNotifications, 1 do |java_overload_args| true end
 end
 
 end; end; end; end

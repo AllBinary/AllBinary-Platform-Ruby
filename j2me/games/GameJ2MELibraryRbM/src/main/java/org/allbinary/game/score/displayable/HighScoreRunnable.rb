@@ -40,8 +40,8 @@ class HighScoreRunnable < ::Org::Allbinary::ThreadPackage::ARunnable
         highScoresCanvas = @highScoresCanvas
         begin
             isHTML = ::Org::Allbinary::J2MEUtil.isHTML()
-            if !isHTML
-                while !highScoresCanvas.hasPainted
+            if !(isHTML)
+                while !(highScoresCanvas.hasPainted)
                 end
                 highScoresCanvas.hasPainted = false
             end
@@ -50,8 +50,8 @@ class HighScoreRunnable < ::Org::Allbinary::ThreadPackage::ARunnable
             currentTimeMillis = systemWrapper.currentTimeMillis()
             logUtil.putF(stringMaker.append("HighScoresCanvas - Request repaint to be sure: ").appendlong(currentTimeMillis).to_s, self, commonStrings.RUN)
             highScoresCanvas.repaintBehavior.onChangeRepaint(highScoresCanvas)
-            if !isHTML
-                while !highScoresCanvas.hasPainted
+            if !(isHTML)
+                while !(highScoresCanvas.hasPainted)
                 end
             end
             stringMaker.delete(0, stringMaker.length())

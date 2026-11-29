@@ -21,6 +21,8 @@ module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; modul
 
 class HtmlCell < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     attr_accessor :END, :START, :ENDTAG, :HEIGHT, :WIDTH, :height, :width, :before, :body, :after
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_visual_dhtml_html_table_HtmlCell
         @END = ">"
@@ -51,7 +53,7 @@ class HtmlCell < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def addText(body)
         @body = body
     end
-    java_overload :addText, 1
+    java_overload :addText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def toString()

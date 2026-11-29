@@ -39,10 +39,10 @@ class FtpConfigurationData
     end
 
     def self.const_missing(name)
-        if name == "FtpConfigurationData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :SERVER, :PATH, :USERNAME, :PASSWORD].include?(name)
+        if [:NAME, :SERVER, :PATH, :USERNAME, :PASSWORD].include?(name)
+            FtpConfigurationData.java_static_fields
+            return FtpConfigurationData.const_get(name, false) if FtpConfigurationData.const_defined?(name, false)
+            return nil
         end
         super
     end

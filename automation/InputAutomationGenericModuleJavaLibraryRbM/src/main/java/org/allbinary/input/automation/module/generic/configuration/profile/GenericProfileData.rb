@@ -35,10 +35,10 @@ class GenericProfileData
     end
 
     def self.const_missing(name)
-        if name == "GenericProfileData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            GenericProfileData.java_static_fields
+            return GenericProfileData.const_get(name, false) if GenericProfileData.const_defined?(name, false)
+            return nil
         end
         super
     end

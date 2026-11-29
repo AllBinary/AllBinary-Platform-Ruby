@@ -143,10 +143,10 @@ class GameConfiguration
     end
 
     def self.const_missing(name)
-        if name == "GameConfiguration"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MIN_VALUE].include?(name)
+        if [:MIN_VALUE].include?(name)
+            GameConfiguration.java_static_fields
+            return GameConfiguration.const_get(name, false) if GameConfiguration.const_defined?(name, false)
+            return nil
         end
         super
     end

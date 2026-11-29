@@ -17,7 +17,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
-# require "java/io/File"
 # require "javax/swing/filechooser/FileFilter"
 
 module ::Org; module Allbinary; module Media; module Image; module Filter
@@ -40,7 +39,7 @@ class ImageFileFilter < FileFilter
         end
         return false
     end
-    java_overload :accept, 1
+    java_overload :accept, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Io::File)) end
     
 
     def getDescription()
@@ -48,6 +47,8 @@ class ImageFileFilter < FileFilter
     end
     java_overload :getDescription, 0
 end
+
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 
 end; end; end; end; end
 

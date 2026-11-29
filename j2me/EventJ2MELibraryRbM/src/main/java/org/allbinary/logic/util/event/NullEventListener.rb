@@ -39,10 +39,10 @@ class NullEventListener
     end
 
     def self.const_missing(name)
-        if name == "NullEventListener"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_EVENT_LISTENER].include?(name)
+        if [:NULL_EVENT_LISTENER].include?(name)
+            NullEventListener.java_static_fields
+            return NullEventListener.const_get(name, false) if NullEventListener.const_defined?(name, false)
+            return nil
         end
         super
     end

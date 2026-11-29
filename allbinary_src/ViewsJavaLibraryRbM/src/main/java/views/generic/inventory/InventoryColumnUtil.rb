@@ -43,7 +43,7 @@ class InventoryColumnUtil
         (0...size).each do |index|
             hashMap = vectorOfHashMaps.get(index)
             categoryName = hashMap.get(@basicItemData.CATEGORY)
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(categoryName) && categoryName.start_with?(category)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(categoryName)) && categoryName.start_with?(category)
                 keywords.add(hashMap.get(column))
             end
         end
@@ -72,10 +72,10 @@ class InventoryColumnUtil
     end
 
     def self.const_missing(name)
-        if name == "InventoryColumnUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InventoryColumnUtil.java_static_fields
+            return InventoryColumnUtil.const_get(name, false) if InventoryColumnUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

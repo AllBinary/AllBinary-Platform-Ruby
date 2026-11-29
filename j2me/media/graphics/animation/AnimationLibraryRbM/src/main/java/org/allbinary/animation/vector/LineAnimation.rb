@@ -49,7 +49,7 @@ class LineAnimation < ::Org::Allbinary::Animation::Animation
         @line = @newLine
         @newLine = @tempLine
     end
-    java_overload :init, 2
+    java_overload :init, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def setPosition(x, y, z)
@@ -61,7 +61,7 @@ class LineAnimation < ::Org::Allbinary::Animation::Animation
         @line = @newLine
         @newLine = @tempLine
     end
-    java_overload :setPosition, 3
+    java_overload :setPosition, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintXY(graphics, x, y)
@@ -69,7 +69,7 @@ class LineAnimation < ::Org::Allbinary::Animation::Animation
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         graphics.drawLine(currentLine[0][0], currentLine[0][1], currentLine[1][0], currentLine[1][1])
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def nextFrame()
@@ -86,7 +86,7 @@ class LineAnimation < ::Org::Allbinary::Animation::Animation
     def setBasicColorP(basicColor)
         LineAnimation.superclass.java_super_method(:setBasicColorP, 1).bind(self).call(basicColor)
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

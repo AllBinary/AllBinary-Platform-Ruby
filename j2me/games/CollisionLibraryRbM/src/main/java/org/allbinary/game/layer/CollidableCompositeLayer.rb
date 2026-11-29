@@ -62,7 +62,7 @@ class CollidableCompositeLayer < AllBinaryGameLayer
     def setCollidableInferface(collidableInferface)
         @collidableInferface = collidableInferface
     end
-    java_overload :setCollidableInferface, 1
+    java_overload :setCollidableInferface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Collision::CollidableBaseBehavior)) end
     
 
     def implmentsCollidableInterface()
@@ -77,7 +77,7 @@ class CollidableCompositeLayer < AllBinaryGameLayer
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(self.getCollidableInferface().to_s)
     end
-    java_overload :toStringAppend, 1
+    java_overload :toStringAppend, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::StringPackage::StringMaker)) end
     
 
     def toString()
@@ -100,10 +100,10 @@ class CollidableCompositeLayer < AllBinaryGameLayer
     end
 
     def self.const_missing(name)
-        if name == "CollidableCompositeLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_COLLIDABLE_COMPOSITE_LAYER].include?(name)
+        if [:NULL_COLLIDABLE_COMPOSITE_LAYER].include?(name)
+            CollidableCompositeLayer.java_static_fields
+            return CollidableCompositeLayer.const_get(name, false) if CollidableCompositeLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

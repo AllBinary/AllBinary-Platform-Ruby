@@ -60,10 +60,10 @@ class GameKeyCompleteMotionGestureInputEventFactory
     end
 
     def self.const_missing(name)
-        if name == "GameKeyCompleteMotionGestureInputEventFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            GameKeyCompleteMotionGestureInputEventFactory.java_static_fields
+            return GameKeyCompleteMotionGestureInputEventFactory.const_get(name, false) if GameKeyCompleteMotionGestureInputEventFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

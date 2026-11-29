@@ -51,10 +51,10 @@ class ModelViewProjection
     end
 
     def self.const_missing(name)
-        if name == "ModelViewProjection"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ModelViewProjection.java_static_fields
+            return ModelViewProjection.const_get(name, false) if ModelViewProjection.const_defined?(name, false)
+            return nil
         end
         super
     end

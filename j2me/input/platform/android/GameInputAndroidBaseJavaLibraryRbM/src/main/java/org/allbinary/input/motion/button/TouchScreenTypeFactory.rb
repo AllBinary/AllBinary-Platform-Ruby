@@ -33,13 +33,13 @@ class TouchScreenTypeFactory
         touchScreen = configuration.touchscreen
         if touchScreen == ::Android::Content::Res::Configuration::TOUCHSCREEN_FINGER
             touchScreenFactory.setTouchScreenType(touchScreenTypesFactory.FINGER)
-            if !touchScreenFactory.isTouch()
+            if !(touchScreenFactory.isTouch())
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", self, commonStrings.PROCESS)
                 touchScreenFactory.setTouch(true)
             end
         elsif touchScreen == ::Android::Content::Res::Configuration::TOUCHSCREEN_STYLUS
             touchScreenFactory.setTouchScreenType(touchScreenTypesFactory.STYLUS)
-            if !touchScreenFactory.isTouch()
+            if !(touchScreenFactory.isTouch())
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", self, commonStrings.PROCESS)
                 touchScreenFactory.setTouch(true)
             end
@@ -72,10 +72,10 @@ class TouchScreenTypeFactory
     end
 
     def self.const_missing(name)
-        if name == "TouchScreenTypeFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TouchScreenTypeFactory.java_static_fields
+            return TouchScreenTypeFactory.const_get(name, false) if TouchScreenTypeFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

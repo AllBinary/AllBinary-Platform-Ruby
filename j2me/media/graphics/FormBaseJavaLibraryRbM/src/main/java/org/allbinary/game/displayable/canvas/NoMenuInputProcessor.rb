@@ -37,19 +37,19 @@ class NoMenuInputProcessor < BasicMenuInputProcessor
         java_monitor.synchronize do
         end
     end
-    java_overload :onDownGameKeyEvent, 1
+    java_overload :onDownGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onUpGameKeyEvent(gameKeyEvent)
         java_monitor.synchronize do
         end
     end
-    java_overload :onUpGameKeyEvent, 1
+    java_overload :onUpGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onMotionGestureEvent(motionGestureEvent)
     end
-    java_overload :onMotionGestureEvent, 1
+    java_overload :onMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -63,10 +63,10 @@ class NoMenuInputProcessor < BasicMenuInputProcessor
     end
 
     def self.const_missing(name)
-        if name == "NoMenuInputProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            NoMenuInputProcessor.java_static_fields
+            return NoMenuInputProcessor.const_get(name, false) if NoMenuInputProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

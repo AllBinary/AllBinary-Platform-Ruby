@@ -126,7 +126,7 @@ class ImageUtil
             ratioY = heightRatio
         end
         affineTransform = AffineTransform.getScaleInstance(ratioX, ratioY)
-        if !scale && allowTranslate
+        if !(scale) && allowTranslate
             dx = ((newWidth).to_f - width) / 2.0
             dy = ((newHeight).to_f - height) / 2.0
             affineTransform.translate(dx, dy)
@@ -219,10 +219,10 @@ class ImageUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageUtil.java_static_fields
+            return ImageUtil.const_get(name, false) if ImageUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

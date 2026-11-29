@@ -49,10 +49,10 @@ class PostLoadPlatformImage < PlatformImage
     end
 
     def self.const_missing(name)
-        if name == "PostLoadPlatformImage"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PostLoadPlatformImage.java_static_fields
+            return PostLoadPlatformImage.const_get(name, false) if PostLoadPlatformImage.const_defined?(name, false)
+            return nil
         end
         super
     end

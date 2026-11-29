@@ -38,10 +38,10 @@ class NoOperatingSystem < GenericOperatingSystem
     end
 
     def self.const_missing(name)
-        if name == "NoOperatingSystem"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NO_OPERATING_SYSTEM].include?(name)
+        if [:NO_OPERATING_SYSTEM].include?(name)
+            NoOperatingSystem.java_static_fields
+            return NoOperatingSystem.const_get(name, false) if NoOperatingSystem.const_defined?(name, false)
+            return nil
         end
         super
     end

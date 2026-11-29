@@ -76,7 +76,7 @@ class UniqueTokens
                         subKeywordVector = spaceTokenizer.getTokensFromString(cleanString, ::Org::Allbinary::Util::BasicArrayListD.new())
                         (0...subKeywordVector.size()).each do |spaceIndex|
                             subCleanString = subKeywordVector.get(spaceIndex)
-                            if !isSpecialCharacter(subCleanString) && !numberOnly(subCleanString)
+                            if !(isSpecialCharacter(subCleanString)) && !(numberOnly(subCleanString))
                                 hashSet.add(subCleanString)
                             end
                         end

@@ -81,7 +81,7 @@ class LoggingInitInfo
     # throws Exception
     def self.updateIfNeeded()
         java_monitor.synchronize do
-        if !@@hasRead
+        if !(@@hasRead)
             LoggingInitInfo.read()
             @@hasRead = true
             if @@logConfigInfoList == nil
@@ -198,10 +198,10 @@ class LoggingInitInfo
     end
 
     def self.const_missing(name)
-        if name == "LoggingInitInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INITFILENAME, :PACKAGE].include?(name)
+        if [:INITFILENAME, :PACKAGE].include?(name)
+            LoggingInitInfo.java_static_fields
+            return LoggingInitInfo.const_get(name, false) if LoggingInitInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -50,7 +50,7 @@ class InitInfo
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("created entity", "InitInfo", "set()")
             end
-            if !initInfoEntity.is()
+            if !(initInfoEntity.is())
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
                     ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("adding", "InitInfo", "set()")
                 end
@@ -120,7 +120,7 @@ class InitInfo
     def updateIfNeeded()
         java_monitor.synchronize do
         begin
-            if !@hasRead
+            if !(@hasRead)
                 @hasRead = true
                 self.get()
             end
@@ -234,10 +234,10 @@ class InitInfo
     end
 
     def self.const_missing(name)
-        if name == "InitInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InitInfo.java_static_fields
+            return InitInfo.const_get(name, false) if InitInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

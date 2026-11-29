@@ -60,7 +60,7 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
         display = self.getDisplay()
         display.setCurrent(newDisplay)
     end
-    java_overload :setDisplay, 1
+    java_overload :setDisplay, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Displayable)) end
     
 
     def getDisplay()
@@ -78,7 +78,7 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
     def setDestroyed(destroyed)
         @midletDestroyed = destroyed
     end
-    java_overload :setDestroyed, 1
+    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isDestroyed()
@@ -102,7 +102,7 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
 
     def destroyAppInRunnable(unconditional, isProgress)
     end
-    java_overload :destroyAppInRunnable, 2
+    java_overload :destroyAppInRunnable, 2 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     def destroyApp(unconditional)
@@ -115,7 +115,7 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
             @logUtil.put(@commonStrings.EXCEPTION, self, _METHOD_NAME, e)
         end
     end
-    java_overload :destroyApp, 1
+    java_overload :destroyApp, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws Exception
@@ -123,7 +123,7 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(hashtable)).to_s, self, "setStartStateHashtable")
         @hashtable = hashtable
     end
-    java_overload :setStartStateHashtable, 1
+    java_overload :setStartStateHashtable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) end
     
 
     # throws Exception
@@ -144,7 +144,7 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
 
     def commandAction(command, displayable)
     end
-    java_overload :commandAction, 2
+    java_overload :commandAction, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Displayable)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -158,10 +158,10 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryMidlet"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ALLBINARY_MIDLET].include?(name)
+        if [:NULL_ALLBINARY_MIDLET].include?(name)
+            AllBinaryMidlet.java_static_fields
+            return AllBinaryMidlet.const_get(name, false) if AllBinaryMidlet.const_defined?(name, false)
+            return nil
         end
         super
     end

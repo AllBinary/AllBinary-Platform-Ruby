@@ -15,7 +15,6 @@
 # package org.allbinary.logic.io
 
 require "java/lang/JavaOverload"
-# require "java/io/FileNotFoundException"
 # require "java/io/IOException"
 require "java/io/OutputStream"
 # require "java/nio/channels/FileChannel"
@@ -94,6 +93,8 @@ class AbFileOutputStream < ::Java::Io::OutputStream
     def write(*java_overload_args)
         return write_j1(*java_overload_args) if java_overload_args.length == 1
         return write_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method write takes #{java_overload_args.length} arguments"
     end
 
@@ -103,6 +104,7 @@ class AbFileOutputStream < ::Java::Io::OutputStream
     end
 end
 
+module ::Java; module Io; autoload :FileNotFoundException, "java/io/FileNotFoundException" unless const_defined?(:FileNotFoundException, false); end; end
 module ::Java; module Io; autoload :FileOutputStream, "java/io/FileOutputStream" unless const_defined?(:FileOutputStream, false); end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFileNativeUtil, "org/allbinary/logic/io/file/AbFileNativeUtil" unless const_defined?(:AbFileNativeUtil, false); end; end; end; end; end

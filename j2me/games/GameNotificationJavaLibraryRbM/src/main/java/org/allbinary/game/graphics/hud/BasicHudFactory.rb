@@ -65,10 +65,10 @@ class BasicHudFactory
     end
 
     def self.const_missing(name)
-        if name == "BasicHudFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BasicHudFactory.java_static_fields
+            return BasicHudFactory.const_get(name, false) if BasicHudFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

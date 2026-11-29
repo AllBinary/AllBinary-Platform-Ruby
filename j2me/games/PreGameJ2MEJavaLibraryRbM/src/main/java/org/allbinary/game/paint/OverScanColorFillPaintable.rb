@@ -31,7 +31,7 @@ class OverScanColorFillPaintable < ColorFillPaintable
         graphics.setColor(@colorP)
         graphics.fillRect(-graphics.getClipX(), -graphics.getClipY(), @displayInfoSingleton.getLastWidth() + (graphics.getClipX() * 2), @displayInfoSingleton.getLastHeight() + (graphics.getClipY() * 2))
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

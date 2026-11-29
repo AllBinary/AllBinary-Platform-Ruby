@@ -63,7 +63,7 @@ class BaseChangedGameFeatureListener
 
     def setChanged(initialized)
         @changed = initialized
-        if !self.isChanged()
+        if !(self.isChanged())
             @list.clear()
         end
     end

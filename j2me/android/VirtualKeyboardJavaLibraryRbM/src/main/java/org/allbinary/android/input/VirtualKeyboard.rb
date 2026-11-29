@@ -48,10 +48,10 @@ class VirtualKeyboard
     end
 
     def self.const_missing(name)
-        if name == "VirtualKeyboard"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_VIRTUAL_KEYBOARD].include?(name)
+        if [:NULL_VIRTUAL_KEYBOARD].include?(name)
+            VirtualKeyboard.java_static_fields
+            return VirtualKeyboard.const_get(name, false) if VirtualKeyboard.const_defined?(name, false)
+            return nil
         end
         super
     end

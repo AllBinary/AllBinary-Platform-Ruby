@@ -37,7 +37,7 @@ class SequenceAI < ::Org::Allbinary::Game::Ag::Ai::ArrayAI
     def processAI(allBinaryLayerManager)
         self.getArtificialIntelligenceInterface()[@index].processAI(allBinaryLayerManager)
     end
-    java_overload :processAI, 1
+    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def next_()
@@ -60,7 +60,7 @@ class SequenceAI < ::Org::Allbinary::Game::Ag::Ai::ArrayAI
     def setIndex(index)
         @index = index
     end
-    java_overload :setIndex, 1
+    java_overload :setIndex, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getSelectedArtificialIntelligenceInterface()
@@ -97,10 +97,10 @@ class SequenceAI < ::Org::Allbinary::Game::Ag::Ai::ArrayAI
     end
 
     def self.const_missing(name)
-        if name == "SequenceAI"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SEQUENCE_AI].include?(name)
+        if [:SEQUENCE_AI].include?(name)
+            SequenceAI.java_static_fields
+            return SequenceAI.const_get(name, false) if SequenceAI.const_defined?(name, false)
+            return nil
         end
         super
     end

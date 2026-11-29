@@ -28,7 +28,7 @@ module ResourceRelativeRelationshipFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getResourceRelativeRelationshipList, 1
+    java_overload :getResourceRelativeRelationshipList, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -36,7 +36,7 @@ module ResourceRelativeRelationshipFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :addResourceRelativeRelationship, 2
+    java_overload :addResourceRelativeRelationship, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::RelativeRelationship)) end
 end
 
 module ::Org; module Allbinary; module Graphics; autoload :RelativeRelationship, "org/allbinary/graphics/RelativeRelationship" unless const_defined?(:RelativeRelationship, false); end; end; end

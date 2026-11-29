@@ -51,10 +51,10 @@ class UserDbInitInfo < DbInitInfo
     end
 
     def self.const_missing(name)
-        if name == "UserDbInitInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INITFILE].include?(name)
+        if [:INITFILE].include?(name)
+            UserDbInitInfo.java_static_fields
+            return UserDbInitInfo.const_get(name, false) if UserDbInitInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

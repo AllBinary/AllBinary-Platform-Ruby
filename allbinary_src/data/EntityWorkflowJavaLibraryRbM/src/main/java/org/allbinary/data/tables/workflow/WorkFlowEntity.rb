@@ -52,7 +52,7 @@ class WorkFlowEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def delete(name, storeName)
@@ -70,7 +70,7 @@ class WorkFlowEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :delete, 2
+    java_overload :delete, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception, LicensingException
@@ -120,6 +120,8 @@ class WorkFlowEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def get(*java_overload_args)
         return get_j2(*java_overload_args) if java_overload_args.length == 2
         return get_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method get takes #{java_overload_args.length} arguments"
     end
     
@@ -136,7 +138,7 @@ class WorkFlowEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def createTableStatement()

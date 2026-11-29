@@ -31,10 +31,10 @@ class NullThread
     end
 
     def self.const_missing(name)
-        if name == "NullThread"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_THREAD].include?(name)
+        if [:NULL_THREAD].include?(name)
+            NullThread.java_static_fields
+            return NullThread.const_get(name, false) if NullThread.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -61,10 +61,10 @@ class FinalPositionRaceTrackFactory
     end
 
     def self.const_missing(name)
-        if name == "FinalPositionRaceTrackFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:FIRST_POSITION].include?(name)
+        if [:FIRST_POSITION].include?(name)
+            FinalPositionRaceTrackFactory.java_static_fields
+            return FinalPositionRaceTrackFactory.const_get(name, false) if FinalPositionRaceTrackFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -204,10 +204,10 @@ class CategoryProperties
     end
 
     def self.const_missing(name)
-        if name == "CategoryProperties"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAXDEPTH].include?(name)
+        if [:MAXDEPTH].include?(name)
+            CategoryProperties.java_static_fields
+            return CategoryProperties.const_get(name, false) if CategoryProperties.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -52,7 +52,7 @@ class EmailEvent < ::Java::Util::EventObject
     def setAttempts(attempts)
         @attempts = attempts
     end
-    java_overload :setAttempts, 1
+    java_overload :setAttempts, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def toString()

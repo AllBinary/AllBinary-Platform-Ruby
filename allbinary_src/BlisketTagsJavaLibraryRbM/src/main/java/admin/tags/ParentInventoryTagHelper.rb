@@ -31,7 +31,7 @@ class ParentInventoryTagHelper
     def isValid(tagClass, parentTag)
         if parentTag == nil
             raise StandardError.new("Must have parent tag.")
-        elsif !parentTag.is_a?(::Tags::HelperTag)
+        elsif !(parentTag.is_a?(::Tags::HelperTag))
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append("Must have at least a ")
             stringBuffer.append("tags.HelperTag")
@@ -64,10 +64,10 @@ class ParentInventoryTagHelper
     end
 
     def self.const_missing(name)
-        if name == "ParentInventoryTagHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ParentInventoryTagHelper.java_static_fields
+            return ParentInventoryTagHelper.const_get(name, false) if ParentInventoryTagHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -62,10 +62,10 @@ class ImageScaleUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageScaleUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageScaleUtil.java_static_fields
+            return ImageScaleUtil.const_get(name, false) if ImageScaleUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

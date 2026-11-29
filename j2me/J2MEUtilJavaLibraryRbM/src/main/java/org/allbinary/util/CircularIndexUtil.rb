@@ -110,10 +110,10 @@ class CircularIndexUtil
     end
 
     def self.const_missing(name)
-        if name == "CircularIndexUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_CIRCULAR_INDEX_UTIL].include?(name)
+        if [:NULL_CIRCULAR_INDEX_UTIL].include?(name)
+            CircularIndexUtil.java_static_fields
+            return CircularIndexUtil.const_get(name, false) if CircularIndexUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -51,7 +51,7 @@ class XmlRpcRemoteLogClient < ::Org::Allbinary::Logic::Communication::Xmlrpc::Xm
             return result
         rescue IOError => e
             puts("IOException Trying Other Servers")
-            if !e.message.startsWith(HOST_NOT_RESOLVED)
+            if !(e.message.startsWith(HOST_NOT_RESOLVED))
                 return self.tryAnother(anyType)
             else
                 raise StandardError.new(HOST_NOT_RESOLVED_MSG)
@@ -62,7 +62,7 @@ class XmlRpcRemoteLogClient < ::Org::Allbinary::Logic::Communication::Xmlrpc::Xm
             return self.tryAnother(anyType)
         end
     end
-    java_overload :get, 1
+    java_overload :get, 1 do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

@@ -95,13 +95,13 @@ class StoreThemeCategory < ::Org::Allbinary::Business::Category::Category
             end
         end
     end
-    java_overload :addThemes, 1
+    java_overload :addThemes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
     
 
     def addTheme(themeValidation)
         @themeVector.add(themeValidation)
     end
-    java_overload :addTheme, 1
+    java_overload :addTheme, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Theme::ThemeValidation)) end
     
 
     def getThemes()
@@ -112,7 +112,7 @@ class StoreThemeCategory < ::Org::Allbinary::Business::Category::Category
 
     # throws Exception
     def isValid()
-        if !StoreThemeCategory.superclass.java_super_method(:isValid, 0).bind(self).call()
+        if !(StoreThemeCategory.superclass.java_super_method(:isValid, 0).bind(self).call())
             return false
         end
         return true

@@ -191,7 +191,7 @@ class StoreFront
     
 
     def isNameValid()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@name, @MINSTORENAMELENGTH, @MAXCHAR)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@name, @MINSTORENAMELENGTH, @MAXCHAR))
             return false
         else
             isEscapedCharactersContained = false
@@ -219,76 +219,76 @@ class StoreFront
         valid = true
         valid = self.isNameValid()
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isValidRequired(@basketName, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@basketName, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@homeHostName, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@homeHostName, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@homeHostNamePath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@homeHostNamePath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@hostName, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@hostName, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@hostNamePath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@hostNamePath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testHomeHostName, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testHomeHostName, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testHomeHostNamePath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testHomeHostNamePath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testHostName, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testHostName, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testHostNamePath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testHostNamePath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@imagePath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@imagePath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@staticPath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@staticPath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@categoryPath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@categoryPath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@inventoryControl, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@inventoryControl, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@subStores, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@subStores, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@tagLocation, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@tagLocation, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidRequired(@packageLocation, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@packageLocation, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@ftp, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@ftp, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@ftpPath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@ftpPath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@ftpUserName, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@ftpUserName, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@ftpPassword, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@ftpPassword, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testFtp, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testFtp, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testFtpPath.to_s, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testFtpPath.to_s, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testFtpUserName, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testFtpUserName, @MINCHAR, @MAXCHAR))
             valid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@testFtpPassword, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidNotRequired(@testFtpPassword, @MINCHAR, @MAXCHAR))
             valid = false
         end
         if valid == true
@@ -302,7 +302,7 @@ class StoreFront
 
     def nameValidationInfo()
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isValidRequired(@name, @MINCHAR, @MAXCHAR)
+        if !(stringValidationUtil.isValidRequired(@name, @MINCHAR, @MAXCHAR))
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append("Name is invalid. Must be < ")
             stringBuffer.appendint(@MAXCHAR)
@@ -319,86 +319,86 @@ class StoreFront
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append(self.nameValidationInfo())
-            if !stringValidationUtil.isValidRequired(@basketName, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@basketName, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Basket name is invalid. Must be < ")
                 stringBuffer.appendint(@MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@homeHostName, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@homeHostName, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Home host name is invalid. Must be < ")
                 stringBuffer.appendint(@MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@homeHostNamePath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@homeHostNamePath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Home host name path is invalid. Must be < ")
                 stringBuffer.appendint(@MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@hostName, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@hostName, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Host name is invalid. Must be < ")
                 stringBuffer.appendint(@MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@hostNamePath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@hostNamePath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Host name path is invalid. Must be < ")
                 stringBuffer.appendint(@MAXCHAR)
                 stringBuffer.append(" and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testHomeHostName, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testHomeHostName, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test home host name is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testHomeHostNamePath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testHomeHostNamePath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test home host name path is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testHostName, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testHostName, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test host name is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testHostNamePath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testHostNamePath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test host name path is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@imagePath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@imagePath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Image path is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@staticPath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@staticPath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Static path is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@categoryPath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@categoryPath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Category path is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@inventoryControl, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@inventoryControl, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Inventory control is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@subStores, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@subStores, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Sub stores is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@tagLocation, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@tagLocation, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Tag location is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidRequired(@packageLocation, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidRequired(@packageLocation, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Package location is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@ftp, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@ftp, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Ftp is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@ftpPath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@ftpPath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Ftp path is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@ftpUserName, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@ftpUserName, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Ftp username is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@ftpPassword, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@ftpPassword, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Ftp password is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testFtp, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testFtp, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test ftp is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testFtpPath.to_s, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testFtpPath.to_s, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test ftp Path is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testFtpUserName, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testFtpUserName, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test ftp username is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
-            if !stringValidationUtil.isValidNotRequired(@testFtpPassword, @MINCHAR, @MAXCHAR)
+            if !(stringValidationUtil.isValidNotRequired(@testFtpPassword, @MINCHAR, @MAXCHAR))
                 stringBuffer.append("Test ftp password is invalid. Must be < " + (@MAXCHAR).to_s + " and > 0 characters.<br>")
             end
             return stringBuffer.to_s
@@ -813,13 +813,13 @@ class StoreFront
     # throws Exception
     def createDirectories()
         storeAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-        if !@directory.create(storeAbPath)
+        if !(@directory.create(storeAbPath))
             return false
         end
-        if !@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(storeAbPath + self.getCategoryPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
+        if !(@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(storeAbPath + self.getCategoryPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)))
             return false
         end
-        if !@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(storeAbPath + self.getStaticPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
+        if !(@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(storeAbPath + self.getStaticPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)))
             return false
         end
         return true
@@ -830,7 +830,7 @@ class StoreFront
     # throws Exception
     def install(current, total)
         begin
-            if !self.createDirectories()
+            if !(self.createDirectories())
                 raise StandardError.new("Unable to create store directories")
             end
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
@@ -853,7 +853,7 @@ class StoreFront
             stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
             toDirectoryAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             if current == 0
-                if !@directory.create(toDirectoryAbPath)
+                if !(@directory.create(toDirectoryAbPath))
                     raise StandardError.new("Unable to create store view directory: " + toDirectoryAbPath.to_s)
                 end
             end
@@ -1032,10 +1032,10 @@ class StoreFront
     end
 
     def self.const_missing(name)
-        if name == "StoreFront"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:RESOURCES].include?(name)
+        if [:RESOURCES].include?(name)
+            StoreFront.java_static_fields
+            return StoreFront.const_get(name, false) if StoreFront.const_defined?(name, false)
+            return nil
         end
         super
     end

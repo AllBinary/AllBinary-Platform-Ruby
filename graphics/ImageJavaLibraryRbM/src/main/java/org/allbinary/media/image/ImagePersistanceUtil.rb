@@ -7,7 +7,6 @@
 # package org.allbinary.media.image
 
 # require "java/awt/image/BufferedImage"
-# require "java/io/File"
 # require "java/io/IOException"
 # require "javax/imageio/IIOImage"
 # require "javax/imageio/ImageIO"
@@ -50,7 +49,7 @@ class ImagePersistanceUtil
     
 
     def saveWithImageIO_j2_1(filePath, bufferedImage)
-        self.saveWithImageIO(File.new(filePath), bufferedImage)
+        self.saveWithImageIO(::Java::Io::File.new(filePath), bufferedImage)
     end
     
 
@@ -59,7 +58,7 @@ class ImagePersistanceUtil
         ios = nil
         begin
             iter = ImageIO.getImageWritersByFormatName("jpeg")
-            if !iter.hasNext()
+            if !(iter.hasNext())
                 @logUtil.putF("Unable to save image to jpeg file type.", self, @commonStrings.SAVE)
                 return
             end
@@ -127,15 +126,16 @@ class ImagePersistanceUtil
     end
 
     def self.const_missing(name)
-        if name == "ImagePersistanceUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImagePersistanceUtil.java_static_fields
+            return ImagePersistanceUtil.const_get(name, false) if ImagePersistanceUtil.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Util; autoload :Iterator, "java/util/Iterator" unless const_defined?(:Iterator, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; autoload :AbFileOutputStream, "org/allbinary/logic/io/AbFileOutputStream" unless const_defined?(:AbFileOutputStream, false); end; end; end; end

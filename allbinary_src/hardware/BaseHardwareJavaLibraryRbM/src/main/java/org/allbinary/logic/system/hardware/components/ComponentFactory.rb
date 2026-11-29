@@ -67,10 +67,10 @@ class ComponentFactory
     end
 
     def self.const_missing(name)
-        if name == "ComponentFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ComponentFactory.java_static_fields
+            return ComponentFactory.const_get(name, false) if ComponentFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

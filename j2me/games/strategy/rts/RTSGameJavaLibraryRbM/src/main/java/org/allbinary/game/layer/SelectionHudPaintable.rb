@@ -57,7 +57,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
         self.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight())
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def update()
@@ -92,7 +92,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
     def setAnimationInterface(animationInterface)
         @animationInterface = animationInterface
     end
-    java_overload :setAnimationInterface, 1
+    java_overload :setAnimationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Animation)) end
     
 
     def getAnimationInterface()
@@ -104,7 +104,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
     def setName(name)
         @name = name
     end
-    java_overload :setName, 1
+    java_overload :setName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getName()
@@ -117,7 +117,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
         @basicColor = basicColor
         self.setColor(basicColor.to_i)
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getBasicColorP()
@@ -129,7 +129,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
     def setColor(color)
         @color = color
     end
-    java_overload :setColor, 1
+    java_overload :setColor, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getColor()
@@ -147,7 +147,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
     def setHeight(height)
         @height = height
     end
-    java_overload :setHeight, 1
+    java_overload :setHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getHeight()
@@ -169,7 +169,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
         graphics.setColor(self.getColor())
         graphics.drawString(self.getName(), @textX, @y, 0)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

@@ -81,7 +81,7 @@ class GenericProfileActionsJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 okNewProfileActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -95,7 +95,7 @@ class GenericProfileActionsJPanel < JPanel
             include(ListSelectionListener) unless ListSelectionListener.is_a?(Class)
             
 
-            def valueChanged(evt)
+            define_method(:valueChanged) do |evt|
                 genericProfileActionsJListValueChanged(evt)
             end
             java_overload :valueChanged, 1
@@ -106,7 +106,7 @@ class GenericProfileActionsJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 newActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -116,7 +116,7 @@ class GenericProfileActionsJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 deleteActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -126,7 +126,7 @@ class GenericProfileActionsJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 saveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -164,7 +164,7 @@ class GenericProfileActionsJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "saveJButtonActionPerformed", e)
         end
     end
-    java_overload :saveJButtonActionPerformed, 1
+    java_overload :saveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def updateProfileActionUI(profileActionNameString)
@@ -180,7 +180,7 @@ class GenericProfileActionsJPanel < JPanel
             @logUtil.putF("Setting Configuration Profile Actions JPanel", self, "genericProfileActionsJListValueChanged")
         end
     end
-    java_overload :updateProfileActionUI, 1
+    java_overload :updateProfileActionUI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def genericProfileActionsJListValueChanged(evt)
@@ -191,7 +191,7 @@ class GenericProfileActionsJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "genericProfileActionsJListValueChanged", e)
         end
     end
-    java_overload :genericProfileActionsJListValueChanged, 1
+    java_overload :genericProfileActionsJListValueChanged, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def okNewProfileActionJButtonActionPerformed(evt)
@@ -206,7 +206,7 @@ class GenericProfileActionsJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "okNewProfileActionJButtonActionPerformed", e)
         end
     end
-    java_overload :okNewProfileActionJButtonActionPerformed, 1
+    java_overload :okNewProfileActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def deleteActionJButtonActionPerformed(evt)
@@ -221,7 +221,7 @@ class GenericProfileActionsJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "deleteActionJButtonActionPerformed", e)
         end
     end
-    java_overload :deleteActionJButtonActionPerformed, 1
+    java_overload :deleteActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
@@ -247,7 +247,7 @@ class GenericProfileActionsJPanel < JPanel
     def setGenericProfileActionJPanel(genericProfileActionJPanel)
         @genericProfileActionJPanel = genericProfileActionJPanel
     end
-    java_overload :setGenericProfileActionJPanel, 1
+    java_overload :setGenericProfileActionJPanel, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActionJPanel)) end
     
 
     def getGenericProfileActions()
@@ -259,13 +259,13 @@ class GenericProfileActionsJPanel < JPanel
     def setGenericProfileActions(genericProfileActions)
         @genericProfileActions = genericProfileActions
     end
-    java_overload :setGenericProfileActions, 1
+    java_overload :setGenericProfileActions, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActions)) end
     
 
     def newActionJButtonActionPerformed(evt)
         @newProfileActionJDialog.setVisible(true)
     end
-    java_overload :newActionJButtonActionPerformed, 1
+    java_overload :newActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; autoload :DefaultListModelHelper, "org/allbinary/input/automation/module/DefaultListModelHelper" unless const_defined?(:DefaultListModelHelper, false); end; end; end; end; end

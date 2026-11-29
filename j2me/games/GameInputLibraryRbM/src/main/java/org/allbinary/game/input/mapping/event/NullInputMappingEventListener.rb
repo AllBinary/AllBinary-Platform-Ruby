@@ -45,10 +45,10 @@ class NullInputMappingEventListener
     end
 
     def self.const_missing(name)
-        if name == "NullInputMappingEventListener"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_INPUT_MAPPING_EVENT_LISTENER].include?(name)
+        if [:NULL_INPUT_MAPPING_EVENT_LISTENER].include?(name)
+            NullInputMappingEventListener.java_static_fields
+            return NullInputMappingEventListener.const_get(name, false) if NullInputMappingEventListener.const_defined?(name, false)
+            return nil
         end
         super
     end

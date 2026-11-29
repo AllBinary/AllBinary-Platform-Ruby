@@ -48,7 +48,7 @@ class ImageScaleUtil
 
     # throws Exception
     def createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable)
-        if !@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)
+        if !(@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
             @logUtil.putF(@NO_COPY, self, @commonStrings.CONSTRUCTOR)
             return originalImage
         end
@@ -97,10 +97,10 @@ class ImageScaleUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageScaleUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageScaleUtil.java_static_fields
+            return ImageScaleUtil.const_get(name, false) if ImageScaleUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

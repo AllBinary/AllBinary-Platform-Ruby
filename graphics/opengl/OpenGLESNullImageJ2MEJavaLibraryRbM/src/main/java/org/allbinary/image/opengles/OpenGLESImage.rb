@@ -91,10 +91,10 @@ class OpenGLESImage
     end
 
     def self.const_missing(name)
-        if name == "OpenGLESImage"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_OPENGL_IMAGE, :TYPE].include?(name)
+        if [:NULL_OPENGL_IMAGE, :TYPE].include?(name)
+            OpenGLESImage.java_static_fields
+            return OpenGLESImage.const_get(name, false) if OpenGLESImage.const_defined?(name, false)
+            return nil
         end
         super
     end

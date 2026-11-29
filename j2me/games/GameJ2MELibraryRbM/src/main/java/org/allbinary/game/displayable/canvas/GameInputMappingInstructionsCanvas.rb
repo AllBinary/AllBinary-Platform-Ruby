@@ -44,7 +44,7 @@ class GameInputMappingInstructionsCanvas < GameCommandCanvas
         self.addCommand(GameInputMappingInstructionsCanvas::CLOSE)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def paint(graphics)
@@ -57,7 +57,7 @@ class GameInputMappingInstructionsCanvas < GameCommandCanvas
         @drawStringUtil.drawCenterStrings(graphics, @instructions, @displayInfo.getLastWidth(), @fontHeight, halfWidth, 3 * @fontHeight)
         GameInputMappingInstructionsCanvas.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -73,10 +73,10 @@ class GameInputMappingInstructionsCanvas < GameCommandCanvas
     end
 
     def self.const_missing(name)
-        if name == "GameInputMappingInstructionsCanvas"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DISPLAY, :CLOSE, :NAME].include?(name)
+        if [:DISPLAY, :CLOSE, :NAME].include?(name)
+            GameInputMappingInstructionsCanvas.java_static_fields
+            return GameInputMappingInstructionsCanvas.const_get(name, false) if GameInputMappingInstructionsCanvas.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -47,12 +47,12 @@ class AlwaysRepaintBehavior < RepaintBehavior
             thread.start()
         end
     end
-    java_overload :repaint, 1
+    java_overload :repaint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
     
 
     def onChangeRepaint(canvas)
     end
-    java_overload :onChangeRepaint, 1
+    java_overload :onChangeRepaint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
 
     def self.instanceC()
         AlwaysRepaintBehavior.java_static_fields unless @java_static_fields_started
@@ -76,10 +76,10 @@ class AlwaysRepaintBehavior < RepaintBehavior
     end
 
     def self.const_missing(name)
-        if name == "AlwaysRepaintBehavior"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AlwaysRepaintBehavior.java_static_fields
+            return AlwaysRepaintBehavior.const_get(name, false) if AlwaysRepaintBehavior.const_defined?(name, false)
+            return nil
         end
         super
     end

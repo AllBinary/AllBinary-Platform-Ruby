@@ -42,10 +42,10 @@ class KeySpecFactory
     end
 
     def self.const_missing(name)
-        if name == "KeySpecFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DES, :DESEDE].include?(name)
+        if [:DES, :DESEDE].include?(name)
+            KeySpecFactory.java_static_fields
+            return KeySpecFactory.const_get(name, false) if KeySpecFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -78,7 +78,7 @@ class TimeIntervalActionScriptConditionJPanel < JPanel
     def setTimeIntervalJTextField(timeIntervalJTextField)
         @timeIntervalJTextField = timeIntervalJTextField
     end
-    java_overload :setTimeIntervalJTextField, 1
+    java_overload :setTimeIntervalJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getTimeIntervalActionJDialog()
@@ -90,7 +90,7 @@ class TimeIntervalActionScriptConditionJPanel < JPanel
     def setTimeIntervalActionJDialog(timeIntervalActionJDialog)
         @timeIntervalActionJDialog = timeIntervalActionJDialog
     end
-    java_overload :setTimeIntervalActionJDialog, 1
+    java_overload :setTimeIntervalActionJDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -108,7 +108,7 @@ class TimeIntervalActionScriptConditionJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -124,7 +124,7 @@ class TimeIntervalActionScriptConditionJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 timeIntervalActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -142,13 +142,13 @@ class TimeIntervalActionScriptConditionJPanel < JPanel
         self.update()
         self.getTimeIntervalActionJDialog().setVisible(false)
     end
-    java_overload :okJButtonActionPerformed, 1
+    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def timeIntervalActionJButtonActionPerformed(evt)
         self.getTimeIntervalActionJDialog().setVisible(true)
     end
-    java_overload :timeIntervalActionJButtonActionPerformed, 1
+    java_overload :timeIntervalActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

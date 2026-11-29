@@ -92,7 +92,7 @@ class AbeClientLicense
 
     def isValid()
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isEmpty(self.getKey(AbeClientInformationData.getInstance().KEY))
+        if !(stringValidationUtil.isEmpty(self.getKey(AbeClientInformationData.getInstance().KEY)))
             return true
         end
         return false

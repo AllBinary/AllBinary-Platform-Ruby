@@ -32,7 +32,7 @@ class BasicLayerProcessor
     
 
     def add(layerInterface)
-        if !@list.contains(layerInterface)
+        if !(@list.contains(layerInterface))
             @list.add(layerInterface)
         end
     end
@@ -60,10 +60,10 @@ class BasicLayerProcessor
     end
 
     def self.const_missing(name)
-        if name == "BasicLayerProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_LAYER_PROCESSOR].include?(name)
+        if [:NULL_LAYER_PROCESSOR].include?(name)
+            BasicLayerProcessor.java_static_fields
+            return BasicLayerProcessor.const_get(name, false) if BasicLayerProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

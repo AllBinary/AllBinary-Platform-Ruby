@@ -64,10 +64,10 @@ class GameStrings
     end
 
     def self.const_missing(name)
-        if name == "GameStrings"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameStrings.java_static_fields
+            return GameStrings.const_get(name, false) if GameStrings.const_defined?(name, false)
+            return nil
         end
         super
     end

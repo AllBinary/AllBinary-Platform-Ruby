@@ -155,10 +155,10 @@ class Health
     end
 
     def self.const_missing(name)
-        if name == "Health"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_HEALTH, :NAME, :HEALTH_LABEL, :MAX_HEALTH_LABEL].include?(name)
+        if [:NULL_HEALTH, :NAME, :HEALTH_LABEL, :MAX_HEALTH_LABEL].include?(name)
+            Health.java_static_fields
+            return Health.const_get(name, false) if Health.const_defined?(name, false)
+            return nil
         end
         super
     end

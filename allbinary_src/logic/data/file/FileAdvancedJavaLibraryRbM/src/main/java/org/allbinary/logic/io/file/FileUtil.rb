@@ -16,7 +16,6 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
-# require "java/io/File"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -114,7 +113,7 @@ class FileUtil
         begin
             outPath = self.fixPath(file, path, realPath, cloud)
             outFile = AbFile.createAbFileFromAbPath(outPath)
-            if !self.copyPrepare(file, outFile, overwriteNewer, overwriteAll)
+            if !(self.copyPrepare(file, outFile, overwriteNewer, overwriteAll))
                 return
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
@@ -153,7 +152,7 @@ class FileUtil
     def copyToCloud_j4_2(file, outFile, overwriteNewer, overwriteAll)
         begin
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            if !self.copyPrepare(file, outFile, overwriteNewer, overwriteAll)
+            if !(self.copyPrepare(file, outFile, overwriteNewer, overwriteAll))
                 return
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
@@ -260,7 +259,7 @@ class FileUtil
                 stringBuffer.append(toFile.getPath())
                 @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), "copyFile")
             end
-            if !self.copyPrepare(fromFile, toFile, overwriteNewer, overwriteAll)
+            if !(self.copyPrepare(fromFile, toFile, overwriteNewer, overwriteAll))
                 return
             end
             dataOutputStream = ::Org::Allbinary::Logic::Io::DataOutputStreamFactory.getInstance().getInstanceForAbFile(toFile)
@@ -304,7 +303,7 @@ class FileUtil
     # throws Exception
     def copyDirectoryPortion(fromDirectoryAbPath, toDirectoryAbPath, overwriteNewer, overwriteAll, current, total)
         file = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
-        if !file.isDirectory()
+        if !(file.isDirectory())
             raise StandardError.new("Not a directory: " + (file.getPath()).to_s)
         end
         fileList = @directory.search(file, true)
@@ -358,7 +357,7 @@ class FileUtil
             end
             newDirectory = FileUtil.getNewDirectory(fromFile)
             newDirectoryAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((to.getPath() + ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s + newDirectory, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-            if !@directory.create(newDirectoryAbPath)
+            if !(@directory.create(newDirectoryAbPath))
                 raise StandardError.new("Failed to create directory: " + (newDirectoryAbPath).to_s)
             end
             fileArray = FileWrapperUtil.wrapFiles(fromFile.listFiles())
@@ -568,10 +567,10 @@ class FileUtil
     end
 
     def self.const_missing(name)
-        if name == "FileUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            FileUtil.java_static_fields
+            return FileUtil.const_get(name, false) if FileUtil.const_defined?(name, false)
+            return nil
         end
         super
     end
@@ -598,6 +597,7 @@ module ::Org; module Allbinary; module Logic; module StringPackage; autoload :St
 module ::Org; module Allbinary; module StringPackage; autoload :CommonLabels, "org/allbinary/string/CommonLabels" unless const_defined?(:CommonLabels, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
 autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false)
 autoload :FilePathData, "org/allbinary/logic/io/file/FilePathData" unless const_defined?(:FilePathData, false)

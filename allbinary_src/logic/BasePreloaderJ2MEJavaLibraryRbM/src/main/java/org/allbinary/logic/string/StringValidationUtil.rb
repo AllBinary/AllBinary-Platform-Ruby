@@ -48,7 +48,7 @@ class StringValidationUtil
         numberOfDecimalPoints = 0
         (0...value.length).each do |index|
             digit = value[index]
-            if !self.isNumberFromChar(digit) && digit != "."
+            if !(self.isNumberFromChar(digit)) && digit != "."
                 return false
             end
             if digit == "."
@@ -82,7 +82,7 @@ class StringValidationUtil
         if self.isEmpty(value) || value.length < min || value.length > max
             return false
         end
-        if !self.isNumber(value)
+        if !(self.isNumber(value))
             return false
         end
         return true
@@ -104,7 +104,7 @@ class StringValidationUtil
             if @tsUtil.compareTo(value, @stringUtil.NULL_STRING) == 0 || value.length < min || value.length > max
                 return false
             end
-            if !self.isNumber(value)
+            if !(self.isNumber(value))
                 return false
             end
         end
@@ -142,10 +142,10 @@ class StringValidationUtil
     end
 
     def self.const_missing(name)
-        if name == "StringValidationUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            StringValidationUtil.java_static_fields
+            return StringValidationUtil.const_get(name, false) if StringValidationUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

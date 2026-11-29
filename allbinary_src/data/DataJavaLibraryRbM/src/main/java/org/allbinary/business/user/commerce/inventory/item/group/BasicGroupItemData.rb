@@ -40,10 +40,10 @@ class BasicGroupItemData
     end
 
     def self.const_missing(name)
-        if name == "BasicGroupItemData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ITEM_ONE, :ITEM_TWO, :ITEM_THREE, :ITEM_FOUR, :ITEM_FIVE, :ITEM_SIX, :ITEM_SEVEN, :ITEM_EIGHT, :ITEM_NINE, :ITEM_TEN].include?(name)
+        if [:ITEM_ONE, :ITEM_TWO, :ITEM_THREE, :ITEM_FOUR, :ITEM_FIVE, :ITEM_SIX, :ITEM_SEVEN, :ITEM_EIGHT, :ITEM_NINE, :ITEM_TEN].include?(name)
+            BasicGroupItemData.java_static_fields
+            return BasicGroupItemData.const_get(name, false) if BasicGroupItemData.const_defined?(name, false)
+            return nil
         end
         super
     end

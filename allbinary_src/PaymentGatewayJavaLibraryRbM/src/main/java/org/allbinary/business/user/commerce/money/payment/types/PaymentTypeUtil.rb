@@ -102,7 +102,7 @@ class PaymentTypeUtil
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENT)
                     @logUtil.putF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, self, "initDefault")
                 end
-                if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue)
+                if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue))
                     @defaultName = defaultPaymentGatewayNodeValue
                 end
             end
@@ -116,7 +116,7 @@ class PaymentTypeUtil
             @logUtil.putF(@commonStrings.START, self, "getDefault")
         end
         self.initDefault(storeName)
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@defaultName)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@defaultName))
             return self.get(@defaultName)
         end
         raise StandardError.new("No Default: " + @defaultName)
@@ -133,7 +133,7 @@ class PaymentTypeUtil
         size = @paymentTypeVector.size()
         (0...size).each do |i|
             paymentType = @paymentTypeVector.get(i)
-            if !a_PaymentTypeVector.contains(paymentType)
+            if !(a_PaymentTypeVector.contains(paymentType))
                 diff.add(paymentType)
             end
         end
@@ -163,10 +163,10 @@ class PaymentTypeUtil
     end
 
     def self.const_missing(name)
-        if name == "PaymentTypeUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PaymentTypeUtil.java_static_fields
+            return PaymentTypeUtil.const_get(name, false) if PaymentTypeUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

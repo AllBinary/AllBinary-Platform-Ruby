@@ -34,7 +34,7 @@ class WeaponLayerCircularPool < ::Org::Allbinary::Layer::AllBinaryLayerCircularP
         weaponLayer.init(sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable)
         return weaponLayer
     end
-    java_overload :getInstanceWeaponLayer, 8
+    java_overload :getInstanceWeaponLayer, 8 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && (java_overload_args[6].nil? || java_overload_args[6].is_a?(::Org::Allbinary::Game::Combat::Weapon::WeaponProperties)) && (java_overload_args[7].nil? || java_overload_args[7].is_a?(::Org::Allbinary::Game::Score::ScoreableInterface)) end
 end
 
 module ::Org; module Allbinary; module Game; module Combat; module Weapon; autoload :WeaponProperties, "org/allbinary/game/combat/weapon/WeaponProperties" unless const_defined?(:WeaponProperties, false); end; end; end; end; end

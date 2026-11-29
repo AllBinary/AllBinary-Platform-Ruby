@@ -30,7 +30,7 @@ class LinePathRelativeAnimation < LinePathAnimation
     def paint(graphics, point, nextPoint, tiledLayer)
         graphics.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP())
     end
-    java_overload :paint, 4
+    java_overload :paint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::GPoint)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::GPoint)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Layer::Layer)) end
 
     def self.instanceC()
         LinePathRelativeAnimation.java_static_fields unless @java_static_fields_started
@@ -54,10 +54,10 @@ class LinePathRelativeAnimation < LinePathAnimation
     end
 
     def self.const_missing(name)
-        if name == "LinePathRelativeAnimation"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LinePathRelativeAnimation.java_static_fields
+            return LinePathRelativeAnimation.const_get(name, false) if LinePathRelativeAnimation.const_defined?(name, false)
+            return nil
         end
         super
     end

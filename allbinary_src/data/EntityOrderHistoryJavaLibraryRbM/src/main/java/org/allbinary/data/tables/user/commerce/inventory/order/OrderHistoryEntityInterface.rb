@@ -27,21 +27,21 @@ module OrderHistoryEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :insert, 2
+    java_overload :insert, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Inventory::Order::Order)) end
     
 
     def setStatus(orderId, status)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setStatus, 2
+    java_overload :setStatus, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def setPaymentMethod(orderId, status)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPaymentMethod, 2
+    java_overload :setPaymentMethod, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -49,7 +49,7 @@ module OrderHistoryEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getStoreOrders, 1
+    java_overload :getStoreOrders, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
     
 
     # throws Exception
@@ -68,6 +68,8 @@ module OrderHistoryEntityInterface
     def getOrders(*java_overload_args)
         return getOrders_j1(*java_overload_args) if java_overload_args.length == 1
         return getOrders_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getOrders takes #{java_overload_args.length} arguments"
     end
     
@@ -77,7 +79,7 @@ module OrderHistoryEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getOrder, 1
+    java_overload :getOrder, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -85,7 +87,7 @@ module OrderHistoryEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Util::HashMap)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

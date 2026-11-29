@@ -40,7 +40,7 @@ class GraphicsPipeline < BasicGraphicsPipeline
         end
         @pointBasicArrayList = newVector
     end
-    java_overload :rotateTheta, 1
+    java_overload :rotateTheta, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
 end
 
 module ::Org; module Allbinary; module Graphics; autoload :GPoint, "org/allbinary/graphics/GPoint" unless const_defined?(:GPoint, false); end; end; end

@@ -36,19 +36,19 @@ class NoTimeDelayHelper < TimeDelayHelper
     def isTimeSinceTNT(delay)
         return true
     end
-    java_overload :isTimeSinceTNT, 1
+    java_overload :isTimeSinceTNT, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isTime(currentTime)
         return true
     end
-    java_overload :isTime, 1
+    java_overload :isTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isTimeSince(delay, currentTime)
         return true
     end
-    java_overload :isTimeSince, 2
+    java_overload :isTimeSince, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -62,10 +62,10 @@ class NoTimeDelayHelper < TimeDelayHelper
     end
 
     def self.const_missing(name)
-        if name == "NoTimeDelayHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            NoTimeDelayHelper.java_static_fields
+            return NoTimeDelayHelper.const_get(name, false) if NoTimeDelayHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

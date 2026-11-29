@@ -56,7 +56,7 @@ class NewWorkAreaJDialog < JDialog
                 include(ActionListener) unless ActionListener.is_a?(Class)
                 
 
-                def actionPerformed(evt)
+                define_method(:actionPerformed) do |evt|
                     begin
                         disposeNewDialog()
                     rescue StandardError => e
@@ -107,7 +107,7 @@ class NewWorkAreaJDialog < JDialog
             include(WindowAdapter) unless WindowAdapter.is_a?(Class)
             
 
-            def windowClosing(evt)
+            define_method(:windowClosing) do |evt|
                 closeDialog(evt)
             end
             java_overload :windowClosing, 1
@@ -121,7 +121,7 @@ class NewWorkAreaJDialog < JDialog
         setVisible(false)
         dispose()
     end
-    java_overload :closeDialog, 1
+    java_overload :closeDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def self.main(args)

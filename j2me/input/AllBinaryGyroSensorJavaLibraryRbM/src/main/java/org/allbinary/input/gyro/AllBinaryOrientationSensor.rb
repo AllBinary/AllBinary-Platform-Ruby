@@ -31,7 +31,7 @@ class AllBinaryOrientationSensor < ::Org::Allbinary::Input::AllBinarySensor
     def setCompleteMotionGestureInputEventListener(completeMotionGestureInputEventListenerInterface)
         @listener = completeMotionGestureInputEventListenerInterface
     end
-    java_overload :setCompleteMotionGestureInputEventListener, 1
+    java_overload :setCompleteMotionGestureInputEventListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::CompleteMotionGestureInputEventListenerInterface)) end
     
 
     def initialize()
@@ -58,10 +58,10 @@ class AllBinaryOrientationSensor < ::Org::Allbinary::Input::AllBinarySensor
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryOrientationSensor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ALLBINARY_ORIENTATION_SENSOR].include?(name)
+        if [:NULL_ALLBINARY_ORIENTATION_SENSOR].include?(name)
+            AllBinaryOrientationSensor.java_static_fields
+            return AllBinaryOrientationSensor.const_get(name, false) if AllBinaryOrientationSensor.const_defined?(name, false)
+            return nil
         end
         super
     end

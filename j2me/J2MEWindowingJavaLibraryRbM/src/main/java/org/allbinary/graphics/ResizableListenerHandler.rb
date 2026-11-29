@@ -62,10 +62,10 @@ class ResizableListenerHandler
     end
 
     def self.const_missing(name)
-        if name == "ResizableListenerHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ResizableListenerHandler.java_static_fields
+            return ResizableListenerHandler.const_get(name, false) if ResizableListenerHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

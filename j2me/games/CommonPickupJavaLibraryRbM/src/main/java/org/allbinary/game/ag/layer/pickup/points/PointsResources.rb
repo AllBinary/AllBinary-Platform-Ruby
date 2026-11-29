@@ -49,10 +49,10 @@ class PointsResources
     end
 
     def self.const_missing(name)
-        if name == "PointsResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            PointsResources.java_static_fields
+            return PointsResources.const_get(name, false) if PointsResources.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -36,7 +36,7 @@ class OpenGLUtil
 
     def onSurfaceCreated_j1(gl)
         begin
-            if !@created
+            if !(@created)
                 @created = true
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).to_s + OpenGLCapabilities.getInstance().to_s, self, @renderStrings.ON_SURFACE_CREATED)
             end
@@ -64,7 +64,7 @@ class OpenGLUtil
 
     # throws Exception
     def onSurfaceChanged(gl, graphics)
-        if !@surfaceCreatedAndInitialized
+        if !(@surfaceCreatedAndInitialized)
             graphics.init()
             @surfaceCreatedAndInitialized = true
         end
@@ -98,7 +98,7 @@ class OpenGLUtil
 
     def addRunnable(runnable)
         (@lockObject).java_monitor.synchronize do
-            if !@runnableList.contains(runnable)
+            if !(@runnableList.contains(runnable))
                 @runnableList.add(runnable)
                 @displayInfoSingleton.add(@canvasStrings.SCALED_IMAGES)
             end
@@ -151,10 +151,10 @@ class OpenGLUtil
     end
 
     def self.const_missing(name)
-        if name == "OpenGLUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            OpenGLUtil.java_static_fields
+            return OpenGLUtil.const_get(name, false) if OpenGLUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

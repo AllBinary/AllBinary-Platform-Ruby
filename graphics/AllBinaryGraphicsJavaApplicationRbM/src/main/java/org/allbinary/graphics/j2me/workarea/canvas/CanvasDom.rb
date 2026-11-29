@@ -232,10 +232,10 @@ class CanvasDom
     end
 
     def self.const_missing(name)
-        if name == "CanvasDom"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:FRAME, :ROTATE, :SIZE, :X, :Y, :ZOOM, :GRID, :ENABLED, :POSSIBLE, :GRAPHICITEMS, :REAL_SIZE].include?(name)
+        if [:FRAME, :ROTATE, :SIZE, :X, :Y, :ZOOM, :GRID, :ENABLED, :POSSIBLE, :GRAPHICITEMS, :REAL_SIZE].include?(name)
+            CanvasDom.java_static_fields
+            return CanvasDom.const_get(name, false) if CanvasDom.const_defined?(name, false)
+            return nil
         end
         super
     end

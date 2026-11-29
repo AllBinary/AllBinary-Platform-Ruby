@@ -40,7 +40,7 @@ class ImageArrayRotationAnimationPool < ::Org::Allbinary::Logic::Util::Cache::Ba
         imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())
         return cacheableInterface
     end
-    java_overload :remove, 1
+    java_overload :remove, 1 do |java_overload_args| true end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -54,10 +54,10 @@ class ImageArrayRotationAnimationPool < ::Org::Allbinary::Logic::Util::Cache::Ba
     end
 
     def self.const_missing(name)
-        if name == "ImageArrayRotationAnimationPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:IMAGE_ROTATION_ANIMATION_POOL].include?(name)
+        if [:IMAGE_ROTATION_ANIMATION_POOL].include?(name)
+            ImageArrayRotationAnimationPool.java_static_fields
+            return ImageArrayRotationAnimationPool.const_get(name, false) if ImageArrayRotationAnimationPool.const_defined?(name, false)
+            return nil
         end
         super
     end

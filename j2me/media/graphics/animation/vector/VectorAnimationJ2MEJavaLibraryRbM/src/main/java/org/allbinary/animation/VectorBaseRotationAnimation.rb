@@ -53,7 +53,7 @@ class VectorBaseRotationAnimation < RotationAnimation
     def setFrame(index)
         @circularIndexUtil.setIndex(index)
     end
-    java_overload :setFrame, 1
+    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def nextFrame()
@@ -76,7 +76,7 @@ class VectorBaseRotationAnimation < RotationAnimation
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1
+    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -110,20 +110,20 @@ class VectorBaseRotationAnimation < RotationAnimation
             @logUtil.put(@commonStrings.EXCEPTION, self, "paintVectors", e)
         end
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getPoints(frame)
         return @currentPoints[frame]
     end
-    java_overload :getPoints, 1
+    java_overload :getPoints, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setPoints(currentPoints)
         @currentPoints = currentPoints
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstance(@currentPoints.length)
     end
-    java_overload :setPoints, 1
+    java_overload :setPoints, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || (java_overload_args[0][0].nil? || java_overload_args[0][0].is_a?(::Array))))) end
     
 
     def getBasicColorP()
@@ -135,7 +135,7 @@ class VectorBaseRotationAnimation < RotationAnimation
     def setBasicColorP(basicColor)
         VectorBaseRotationAnimation.superclass.java_super_method(:setBasicColorP, 1).bind(self).call(basicColor)
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

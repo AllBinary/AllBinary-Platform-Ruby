@@ -42,7 +42,7 @@ class LicenseRegistrationTextBox < ::Org::Allbinary::Graphics::Form::Item::Custo
         self.addCommand(SUBMIT_COMMAND)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def open()
@@ -78,7 +78,7 @@ class LicenseRegistrationTextBox < ::Org::Allbinary::Graphics::Form::Item::Custo
         LicenseRegistrationTextBox.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
         @paintable.paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def submit()
@@ -100,10 +100,10 @@ class LicenseRegistrationTextBox < ::Org::Allbinary::Graphics::Form::Item::Custo
     end
 
     def self.const_missing(name)
-        if name == "LicenseRegistrationTextBox"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DISPLAY_COMMAND, :SUBMIT_COMMAND].include?(name)
+        if [:DISPLAY_COMMAND, :SUBMIT_COMMAND].include?(name)
+            LicenseRegistrationTextBox.java_static_fields
+            return LicenseRegistrationTextBox.const_get(name, false) if LicenseRegistrationTextBox.const_defined?(name, false)
+            return nil
         end
         super
     end

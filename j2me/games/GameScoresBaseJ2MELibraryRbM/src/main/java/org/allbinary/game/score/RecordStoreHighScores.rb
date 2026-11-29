@@ -65,7 +65,7 @@ class RecordStoreHighScores < HighScores
     def getRecordId(abeClientInformation)
         return @platformRecordIdUtil.getRecordId(abeClientInformation, ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).append(self.getName()).append(@RECORD_ID).to_s)
     end
-    java_overload :getRecordId, 1
+    java_overload :getRecordId, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     def addHighScore(newHighScore)
@@ -99,7 +99,7 @@ class RecordStoreHighScores < HighScores
         end
         end
     end
-    java_overload :addHighScore, 1
+    java_overload :addHighScore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
     
 
     def removeLowestHighScore()
@@ -221,7 +221,7 @@ class RecordStoreHighScores < HighScores
     def isBestScore(newHighScore)
         java_monitor.synchronize do
         begin
-            if !self.isTooManyHighScores()
+            if !(self.isTooManyHighScores())
                 @logUtil.putF("Slot Available for a High Score", self, "isBestScore")
                 return true
             else
@@ -243,7 +243,7 @@ class RecordStoreHighScores < HighScores
         end
         end
     end
-    java_overload :isBestScore, 1
+    java_overload :isBestScore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
     
 
     def toString()
@@ -283,10 +283,10 @@ class RecordStoreHighScores < HighScores
     end
 
     def self.const_missing(name)
-        if name == "RecordStoreHighScores"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            RecordStoreHighScores.java_static_fields
+            return RecordStoreHighScores.const_get(name, false) if RecordStoreHighScores.const_defined?(name, false)
+            return nil
         end
         super
     end

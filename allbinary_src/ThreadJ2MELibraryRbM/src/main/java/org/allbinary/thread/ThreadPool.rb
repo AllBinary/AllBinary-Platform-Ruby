@@ -46,7 +46,7 @@ class ThreadPool
     
 
     def init()
-        if !@isAlive
+        if !(@isAlive)
             @isAlive = true
             @taskQueue = ::Org::Allbinary::Util::BasicArrayListD.new()
             pooledThread = nil
@@ -67,7 +67,7 @@ class ThreadPool
 
     def runTaskWithPriority(task)
         (self).java_monitor.synchronize do
-            if !@isAlive
+            if !(@isAlive)
                 self.init()
             end
             if task != nil
@@ -95,7 +95,7 @@ class ThreadPool
 
     def runTask(task)
         (self).java_monitor.synchronize do
-            if !@isAlive
+            if !(@isAlive)
                 self.init()
             end
             if task != nil
@@ -110,7 +110,7 @@ class ThreadPool
     def getTask()
         (self).java_monitor.synchronize do
             while @taskQueue.size() == 0
-                if !@isAlive
+                if !(@isAlive)
                     return @NULL_RUNNABLE
                 end
                 self.wait()
@@ -150,7 +150,7 @@ class ThreadPool
     
 
     def isBusy()
-        if !@isAlive
+        if !(@isAlive)
             return false
         end
         if @taskQueue.size() > 0
@@ -200,10 +200,10 @@ class ThreadPool
     end
 
     def self.const_missing(name)
-        if name == "ThreadPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ROOT_NAME, :NORMAL_PRIORITY].include?(name)
+        if [:ROOT_NAME, :NORMAL_PRIORITY].include?(name)
+            ThreadPool.java_static_fields
+            return ThreadPool.const_get(name, false) if ThreadPool.const_defined?(name, false)
+            return nil
         end
         super
     end

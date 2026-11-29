@@ -45,7 +45,7 @@ class LevelLayersFinder
             layerHashtableCanBeNull = hashtable.get(@enumerationUtil.nextElement(enumeration))
             integerCanBeNull = layerHashtableCanBeNull.get(::Org::Allbinary::Layer::Layer::ID)
             cachedIntegerCanBeNull = smallIntegerSingletonFactory.getAt(integerCanBeNull.to_i)
-            if !list.contains(cachedIntegerCanBeNull)
+            if !(list.contains(cachedIntegerCanBeNull))
                 list.add(cachedIntegerCanBeNull)
             end
         end
@@ -74,10 +74,10 @@ class LevelLayersFinder
     end
 
     def self.const_missing(name)
-        if name == "LevelLayersFinder"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LevelLayersFinder.java_static_fields
+            return LevelLayersFinder.const_get(name, false) if LevelLayersFinder.const_defined?(name, false)
+            return nil
         end
         super
     end

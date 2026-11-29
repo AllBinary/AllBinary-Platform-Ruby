@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io
 
-# require "java/io/BufferedReader"
 # require "java/io/FileReader"
 
 module ::Org; module Allbinary; module Logic; module Io
@@ -29,7 +28,7 @@ class BufferedLineReader
 
     def initialize(file)
         jfields_org_allbinary_logic_io_BufferedLineReader
-        @tmpIn = BufferedReader.new(FileReader.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(file)))
+        @tmpIn = ::Java::Io::BufferedReader.new(FileReader.new(::Org::Allbinary::Logic::Io::FilePackage::AbFileNativeUtil.get(file)))
     end
     
 
@@ -59,6 +58,7 @@ class BufferedLineReader
     end
 end
 
+module ::Java; module Io; autoload :BufferedReader, "java/io/BufferedReader" unless const_defined?(:BufferedReader, false); end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFileNativeUtil, "org/allbinary/logic/io/file/AbFileNativeUtil" unless const_defined?(:AbFileNativeUtil, false); end; end; end; end; end
 

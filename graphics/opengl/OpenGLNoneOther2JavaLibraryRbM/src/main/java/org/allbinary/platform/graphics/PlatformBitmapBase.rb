@@ -56,10 +56,10 @@ class PlatformBitmapBase
     end
 
     def self.const_missing(name)
-        if name == "PlatformBitmapBase"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_PLATFORM_BITMAP_BASE].include?(name)
+        if [:NULL_PLATFORM_BITMAP_BASE].include?(name)
+            PlatformBitmapBase.java_static_fields
+            return PlatformBitmapBase.const_get(name, false) if PlatformBitmapBase.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -40,31 +40,31 @@ class ABHashMap < ::Java::Util::HashMap
     def get(key)
         return ABHashMap.superclass.java_super_method(:get, 1).bind(self).call(key)
     end
-    java_overload :get, 1
+    java_overload :get, 1 do |java_overload_args| true end
     
 
     def containsKey(key)
         return ABHashMap.superclass.java_super_method(:containsKey, 1).bind(self).call(key)
     end
-    java_overload :containsKey, 1
+    java_overload :containsKey, 1 do |java_overload_args| true end
     
 
     def put(key, value)
         return ABHashMap.superclass.java_super_method(:put, 2).bind(self).call(key, value)
     end
-    java_overload :put, 2
+    java_overload :put, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     def putAll(map)
         ABHashMap.superclass.java_super_method(:putAll, 1).bind(self).call(map)
     end
-    java_overload :putAll, 1
+    java_overload :putAll, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def remove(key)
         return ABHashMap.superclass.java_super_method(:remove, 1).bind(self).call(key)
     end
-    java_overload :remove, 1
+    java_overload :remove, 1 do |java_overload_args| true end
     
 
     def clear()
@@ -76,7 +76,7 @@ class ABHashMap < ::Java::Util::HashMap
     def containsValue(value)
         return ABHashMap.superclass.java_super_method(:containsValue, 1).bind(self).call(value)
     end
-    java_overload :containsValue, 1
+    java_overload :containsValue, 1 do |java_overload_args| true end
     
 
     def keySet()
@@ -94,13 +94,13 @@ class ABHashMap < ::Java::Util::HashMap
     def getOrDefault(key, defaultValue)
         return ABHashMap.superclass.java_super_method(:getOrDefault, 2).bind(self).call(key, defaultValue)
     end
-    java_overload :getOrDefault, 2
+    java_overload :getOrDefault, 2 do |java_overload_args| true && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     def putIfAbsent(key, value)
         return ABHashMap.superclass.java_super_method(:putIfAbsent, 2).bind(self).call(key, value)
     end
-    java_overload :putIfAbsent, 2
+    java_overload :putIfAbsent, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     def clone()

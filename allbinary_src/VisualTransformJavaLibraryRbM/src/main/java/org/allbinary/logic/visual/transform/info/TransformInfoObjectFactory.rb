@@ -106,10 +106,10 @@ class TransformInfoObjectFactory
     end
 
     def self.const_missing(name)
-        if name == "TransformInfoObjectFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TransformInfoObjectFactory.java_static_fields
+            return TransformInfoObjectFactory.const_get(name, false) if TransformInfoObjectFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

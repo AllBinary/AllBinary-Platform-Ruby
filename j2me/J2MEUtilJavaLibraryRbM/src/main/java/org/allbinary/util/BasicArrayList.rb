@@ -37,7 +37,7 @@ class BasicArrayList
             raise IndexError.new(stringBuffer.to_s)
         end
         self.ensureCapacity(@currentIndex + 1)
-        @objectArray[index + 1, @currentIndex - index] = @objectArray[index, @currentIndex - index]
+        ::Java::Lang::System.arraycopy(@objectArray, index, @objectArray, index + 1, @currentIndex - index)
         @objectArray[index] = element
         @currentIndex += 1
     end
@@ -62,7 +62,7 @@ class BasicArrayList
         oldValue = @objectArray[index]
         numMoved = @currentIndex - index - 1
         if numMoved > 0
-            @objectArray[index, numMoved] = @objectArray[index + 1, numMoved]
+            ::Java::Lang::System.arraycopy(@objectArray, index + 1, @objectArray, index, numMoved)
         end
         @objectArray[(@currentIndex -= 1)] = nil
         return oldValue
@@ -75,7 +75,7 @@ class BasicArrayList
                 if @objectArray[index] == nil
                     numMoved = @currentIndex - index - 1
                     if numMoved > 0
-                        @objectArray[index, numMoved] = @objectArray[index + 1, numMoved]
+                        ::Java::Lang::System.arraycopy(@objectArray, index + 1, @objectArray, index, numMoved)
                     end
                     @objectArray[(@currentIndex -= 1)] = nil
                     return true
@@ -86,7 +86,7 @@ class BasicArrayList
                 if anyType == @objectArray[index] || anyType.equals(@objectArray[index])
                     numMoved = @currentIndex - index - 1
                     if numMoved > 0
-                        @objectArray[index, numMoved] = @objectArray[index + 1, numMoved]
+                        ::Java::Lang::System.arraycopy(@objectArray, index + 1, @objectArray, index, numMoved)
                     end
                     @objectArray[(@currentIndex -= 1)] = nil
                     return true
@@ -129,7 +129,7 @@ class BasicArrayList
     def addAll(newObjectArray)
         numSize = newObjectArray.length
         self.ensureCapacity(@currentIndex + numSize)
-        @objectArray[@currentIndex, numSize] = newObjectArray[0, numSize]
+        ::Java::Lang::System.arraycopy(newObjectArray, 0, @objectArray, @currentIndex, numSize)
         @currentIndex += numSize
         return numSize != 0
     end
@@ -251,7 +251,7 @@ class BasicArrayList
         if objectArray.length < @currentIndex
             return @arrayUtil.copyOfType(@objectArray, @currentIndex, objectArray.class)
         end
-        objectArray[0, @currentIndex] = @objectArray[0, @currentIndex]
+        ::Java::Lang::System.arraycopy(@objectArray, 0, objectArray, 0, @currentIndex)
         if objectArray.length > @currentIndex
             objectArray[@currentIndex] = nil
         end
@@ -294,10 +294,10 @@ class BasicArrayList
     end
 
     def self.const_missing(name)
-        if name == "BasicArrayList"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SIZE].include?(name)
+        if [:SIZE].include?(name)
+            BasicArrayList.java_static_fields
+            return BasicArrayList.const_get(name, false) if BasicArrayList.const_defined?(name, false)
+            return nil
         end
         super
     end

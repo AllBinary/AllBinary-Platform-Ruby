@@ -37,7 +37,7 @@ class DemoGameMidletEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler
         demoGameMidletEventListener = eventListenerInterface
         demoGameMidletEventListener.onDemoGameMidletEvent(eventObject)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.gameKeyEventHandler()
         DemoGameMidletEventHandler.java_static_fields unless @java_static_fields_started
@@ -61,10 +61,10 @@ class DemoGameMidletEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler
     end
 
     def self.const_missing(name)
-        if name == "DemoGameMidletEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            DemoGameMidletEventHandler.java_static_fields
+            return DemoGameMidletEventHandler.const_get(name, false) if DemoGameMidletEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

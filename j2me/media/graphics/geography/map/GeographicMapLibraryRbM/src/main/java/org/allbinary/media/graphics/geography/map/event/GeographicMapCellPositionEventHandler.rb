@@ -40,11 +40,11 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
     
 
     def addListener(miniMapLayer)
-        if !@list.contains(miniMapLayer)
+        if !(@list.contains(miniMapLayer))
             @list.add(miniMapLayer)
         end
     end
-    java_overload :addListener, 1
+    java_overload :addListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Geographic::Map::MiniMapLayer)) end
     
 
     def removeAllListeners()
@@ -58,7 +58,7 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
         @list.remove(eventListenerInterface)
         GeographicMapCellPositionEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
     end
-    java_overload :removeListener, 1
+    java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     # throws Exception
@@ -74,7 +74,7 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
         end
         GeographicMapCellPositionEventHandler.superclass.java_super_method(:fireEvent, 1).bind(self).call(eventObject)
     end
-    java_overload :fireEvent, 1
+    java_overload :fireEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -104,7 +104,7 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
         end
         end
     end
-    java_overload :fireRemoveEvent, 1
+    java_overload :fireRemoveEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -112,7 +112,7 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
         geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
         geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent(eventObject)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.instance()
         GeographicMapCellPositionEventHandler.java_static_fields unless @java_static_fields_started
@@ -136,10 +136,10 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
     end
 
     def self.const_missing(name)
-        if name == "GeographicMapCellPositionEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GeographicMapCellPositionEventHandler.java_static_fields
+            return GeographicMapCellPositionEventHandler.const_get(name, false) if GeographicMapCellPositionEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

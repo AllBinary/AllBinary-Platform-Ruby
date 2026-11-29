@@ -124,7 +124,7 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :setStatus, 3
+    java_overload :setStatus, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) end
     
 
     def isEverythingShipped(orderId)
@@ -145,7 +145,7 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return false
         end
     end
-    java_overload :isEverythingShipped, 1
+    java_overload :isEverythingShipped, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getBasketReview(orderId)
@@ -183,7 +183,7 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return nil
         end
     end
-    java_overload :getBasketReview, 1
+    java_overload :getBasketReview, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -305,6 +305,8 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def insert(*java_overload_args)
         return insert_j2(*java_overload_args) if java_overload_args.length == 2
         return insert_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method insert takes #{java_overload_args.length} arguments"
     end
 end

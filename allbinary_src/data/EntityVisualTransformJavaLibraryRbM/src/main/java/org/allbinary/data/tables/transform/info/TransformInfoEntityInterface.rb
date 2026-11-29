@@ -29,7 +29,7 @@ module TransformInfoEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :get, 3
+    java_overload :get, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) end
     
 
     # throws Exception
@@ -37,7 +37,7 @@ module TransformInfoEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getObjectConfigs, 1
+    java_overload :getObjectConfigs, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -45,28 +45,28 @@ module TransformInfoEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getNames, 1
+    java_overload :getNames, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def delete(name)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def insert(values)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def update(updatedValues)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

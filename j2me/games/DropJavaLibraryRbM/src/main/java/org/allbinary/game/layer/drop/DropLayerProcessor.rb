@@ -46,7 +46,7 @@ class DropLayerProcessor < ::Org::Allbinary::Layer::BasicLayerProcessor
         end
         list.clear()
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -60,10 +60,10 @@ class DropLayerProcessor < ::Org::Allbinary::Layer::BasicLayerProcessor
     end
 
     def self.const_missing(name)
-        if name == "DropLayerProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:LAYER_PROCESSOR].include?(name)
+        if [:LAYER_PROCESSOR].include?(name)
+            DropLayerProcessor.java_static_fields
+            return DropLayerProcessor.const_get(name, false) if DropLayerProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

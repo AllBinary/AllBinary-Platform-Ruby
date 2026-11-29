@@ -163,65 +163,65 @@ class Initializer
 
     def isValid()
         isValid = true
-        if !self.isJdbcDriverValid(@userJdbcDriver)
+        if !(self.isJdbcDriverValid(@userJdbcDriver))
             isValid = false
         end
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isValidRequired(@userName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@userName, MIN, MAXDB))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@userUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@userUserName, MIN, MAX))
             isValid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@userPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@userPassword, MINPASSWORD, MAX))
             isValid = false
         end
-        if !self.isJdbcDriverValid(@historyJdbcDriver)
+        if !(self.isJdbcDriverValid(@historyJdbcDriver))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@historyName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@historyName, MIN, MAXDB))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@historyUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@historyUserName, MIN, MAX))
             isValid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@historyPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@historyPassword, MINPASSWORD, MAX))
             isValid = false
         end
-        if !self.isJdbcDriverValid(@logJdbcDriver)
+        if !(self.isJdbcDriverValid(@logJdbcDriver))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@logName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@logName, MIN, MAXDB))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@logUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@logUserName, MIN, MAX))
             isValid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@logPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@logPassword, MINPASSWORD, MAX))
             isValid = false
         end
-        if !self.isJdbcDriverValid(@inventoryJdbcDriver)
+        if !(self.isJdbcDriverValid(@inventoryJdbcDriver))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@inventoryName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@inventoryName, MIN, MAXDB))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@inventoryUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@inventoryUserName, MIN, MAX))
             isValid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@inventoryPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@inventoryPassword, MINPASSWORD, MAX))
             isValid = false
         end
-        if !self.isJdbcDriverValid(@staticPagesJdbcDriver)
+        if !(self.isJdbcDriverValid(@staticPagesJdbcDriver))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@staticPagesName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@staticPagesName, MIN, MAXDB))
             isValid = false
         end
-        if !stringValidationUtil.isValidRequired(@staticPagesUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@staticPagesUserName, MIN, MAX))
             isValid = false
         end
-        if !stringValidationUtil.isValidNotRequired(@staticPagesPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@staticPagesPassword, MINPASSWORD, MAX))
             isValid = false
         end
         return isValid
@@ -255,73 +255,73 @@ class Initializer
     def getInvalidInfo()
         isJdbcDriversValid = true
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        if !self.isJdbcDriverValid(@userJdbcDriver)
+        if !(self.isJdbcDriverValid(@userJdbcDriver))
             isJdbcDriversValid = false
             stringBuffer.append(self.getJdbcDriverValidationInfo(@userJdbcDriver))
         end
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isValidRequired(@userName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@userName, MIN, MAXDB))
             stringBuffer.append("User db name should be < " + (MAXDB).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidRequired(@userUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@userUserName, MIN, MAX))
             stringBuffer.append("User db username should be < " + (MAX).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidNotRequired(@userPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@userPassword, MINPASSWORD, MAX))
             stringBuffer.append("User DB password should be < " + (MAX).to_s + " and > " + (MINPASSWORD).to_s + " characters in length.<br />")
         end
-        if !self.isJdbcDriverValid(@historyJdbcDriver)
+        if !(self.isJdbcDriverValid(@historyJdbcDriver))
             isJdbcDriversValid = false
             stringBuffer.append(self.getJdbcDriverValidationInfo(@historyJdbcDriver))
         end
-        if !stringValidationUtil.isValidRequired(@historyName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@historyName, MIN, MAXDB))
             stringBuffer.append("History db should be < " + (MAXDB).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidRequired(@historyUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@historyUserName, MIN, MAX))
             stringBuffer.append("History db username should be < " + (MAX).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidNotRequired(@historyPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@historyPassword, MINPASSWORD, MAX))
             stringBuffer.append("History db password should be < " + (MAX).to_s + " and > " + (MINPASSWORD).to_s + " characters in length.<br />")
         end
-        if !self.isJdbcDriverValid(@logJdbcDriver)
+        if !(self.isJdbcDriverValid(@logJdbcDriver))
             isJdbcDriversValid = false
             stringBuffer.append(self.getJdbcDriverValidationInfo(@logJdbcDriver))
         end
-        if !stringValidationUtil.isValidRequired(@logName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@logName, MIN, MAXDB))
             stringBuffer.append("Log db should be < " + (MAXDB).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidRequired(@logUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@logUserName, MIN, MAX))
             stringBuffer.append("Log db username should be < " + (MAX).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidNotRequired(@logPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@logPassword, MINPASSWORD, MAX))
             stringBuffer.append("Log db password should be < " + (MAX).to_s + " and > " + (MINPASSWORD).to_s + " characters in length.<br />")
         end
-        if !self.isJdbcDriverValid(@inventoryJdbcDriver)
+        if !(self.isJdbcDriverValid(@inventoryJdbcDriver))
             isJdbcDriversValid = false
             stringBuffer.append(self.getJdbcDriverValidationInfo(@inventoryJdbcDriver))
         end
-        if !stringValidationUtil.isValidRequired(@inventoryName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@inventoryName, MIN, MAXDB))
             stringBuffer.append("Inventory db should be < " + (MAXDB).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidRequired(@inventoryUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@inventoryUserName, MIN, MAX))
             stringBuffer.append("Inventory db username should be < " + (MAX).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidNotRequired(@inventoryPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@inventoryPassword, MINPASSWORD, MAX))
             stringBuffer.append("Inventory DB password should be < " + (MAX).to_s + " and > " + (MINPASSWORD).to_s + " characters in length.<br />")
         end
-        if !self.isJdbcDriverValid(@staticPagesJdbcDriver)
+        if !(self.isJdbcDriverValid(@staticPagesJdbcDriver))
             isJdbcDriversValid = false
             stringBuffer.append(self.getJdbcDriverValidationInfo(@staticPagesJdbcDriver))
         end
-        if !stringValidationUtil.isValidRequired(@staticPagesName, MIN, MAXDB)
+        if !(stringValidationUtil.isValidRequired(@staticPagesName, MIN, MAXDB))
             stringBuffer.append("Static Pages db should be < " + (MAXDB).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidRequired(@staticPagesUserName, MIN, MAX)
+        if !(stringValidationUtil.isValidRequired(@staticPagesUserName, MIN, MAX))
             stringBuffer.append("Static Pages db username should be < " + (MAX).to_s + " and > " + (MIN).to_s + " characters in length.<br />")
         end
-        if !stringValidationUtil.isValidNotRequired(@staticPagesPassword, MINPASSWORD, MAX)
+        if !(stringValidationUtil.isValidNotRequired(@staticPagesPassword, MINPASSWORD, MAX))
             stringBuffer.append("Static Pages DB password should be < " + (MAX).to_s + " and > " + (MINPASSWORD).to_s + " characters in length.<br />")
         end
-        if !isJdbcDriversValid
+        if !(isJdbcDriversValid)
             stringBuffer.append(getJdbcDriverSolutionInfo())
         end
         return stringBuffer.to_s
@@ -399,10 +399,10 @@ class Initializer
     end
 
     def self.const_missing(name)
-        if name == "Initializer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAXDB, :MAX, :MIN, :MINPASSWORD].include?(name)
+        if [:MAXDB, :MAX, :MIN, :MINPASSWORD].include?(name)
+            Initializer.java_static_fields
+            return Initializer.const_get(name, false) if Initializer.const_defined?(name, false)
+            return nil
         end
         super
     end

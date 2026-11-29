@@ -93,9 +93,9 @@ class GameFeatureUtil
             @logUtil.putF(stringBuffer.to_s, self, _METHOD_NAME)
             selectedChoiceLabel = choiceGroup.getString(index)
             gameFeature = Feature.getInstance(selectedChoiceLabel)
-            if !isSelected && features.isFeature(gameFeature)
+            if !(isSelected) && features.isFeature(gameFeature)
                 features.remove(gameFeature)
-            elsif isSelected && !features.isFeature(gameFeature)
+            elsif isSelected && !(features.isFeature(gameFeature))
                 features.add(gameFeature)
             end
         end
@@ -197,10 +197,10 @@ class GameFeatureUtil
     end
 
     def self.const_missing(name)
-        if name == "GameFeatureUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameFeatureUtil.java_static_fields
+            return GameFeatureUtil.const_get(name, false) if GameFeatureUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

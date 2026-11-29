@@ -46,19 +46,19 @@ class NonPlayerTopViewCharacterBehavior < TopViewCharacterBehavior
             end
             @geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)
             hasSolidBlock = self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
-            if !hasSolidBlock
+            if !(hasSolidBlock)
                 terrainEvent = ::Org::Allbinary::Game::Terrain::TerrainEventCircularStaticPool.getInstance().getNext(@CLIFF)
                 ::Org::Allbinary::Game::Terrain::TerrainEventHandler.getInstance(layer).fireEvent(terrainEvent)
             end
         end
     end
-    java_overload :terrainEvent, 7
+    java_overload :terrainEvent, 7 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Direction::Direction)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || (java_overload_args[4].is_a?(::Array) && (java_overload_args[4].empty? || !(java_overload_args[4][0].is_a?(::Numeric) || java_overload_args[4][0].is_a?(::String) || java_overload_args[4][0] == true || java_overload_args[4][0] == false)))) && (java_overload_args[5].nil? || (java_overload_args[5].is_a?(::Array) && (java_overload_args[5].empty? || !(java_overload_args[5][0].is_a?(::Numeric) || java_overload_args[5][0].is_a?(::String) || java_overload_args[5][0] == true || java_overload_args[5][0] == false)))) && (java_overload_args[6].nil? || java_overload_args[6].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def terrainMove(layer, geographicMapInterfaceArray, x, y)
         layer.moveDXY(x, y)
     end
-    java_overload :terrainMove, 4
+    java_overload :terrainMove, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || !(java_overload_args[1][0].is_a?(::Numeric) || java_overload_args[1][0].is_a?(::String) || java_overload_args[1][0] == true || java_overload_args[1][0] == false)))) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; autoload :MultiGeographicMapBehavior, "org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior" unless const_defined?(:MultiGeographicMapBehavior, false); end; end; end; end; end; end

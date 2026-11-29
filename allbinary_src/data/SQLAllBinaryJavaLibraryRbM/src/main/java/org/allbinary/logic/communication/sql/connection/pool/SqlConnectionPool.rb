@@ -83,7 +83,7 @@ class SqlConnectionPool
                 size = connectionVector.size()
                 (0...size).each do |i|
                     sqlConnection = connectionVector.get(i)
-                    if !sqlConnection.isClosed()
+                    if !(sqlConnection.isClosed())
                         connectionVector.remove(sqlConnection)
                         @connectionHashMap.put(url, connectionVector)
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
@@ -115,7 +115,7 @@ class SqlConnectionPool
     # throws SQLException
     def add(url, sqlConnection)
         java_monitor.synchronize do
-        if !sqlConnection.isClosed()
+        if !(sqlConnection.isClosed())
             connectionVector = nil
             if @connectionHashMap == nil
                 @connectionHashMap = @stdUtil.createHashMap()
@@ -167,10 +167,10 @@ class SqlConnectionPool
     end
 
     def self.const_missing(name)
-        if name == "SqlConnectionPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SqlConnectionPool.java_static_fields
+            return SqlConnectionPool.const_get(name, false) if SqlConnectionPool.const_defined?(name, false)
+            return nil
         end
         super
     end

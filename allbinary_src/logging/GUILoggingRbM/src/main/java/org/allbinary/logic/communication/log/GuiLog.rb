@@ -121,7 +121,7 @@ class GuiLog
     end
 
     def put_j4(*java_overload_args)
-        return put_j4_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array))
+        return put_j4_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Exception))
         return put_j4_1(*java_overload_args)
     end
 
@@ -147,10 +147,10 @@ class GuiLog
     end
 
     def self.const_missing(name)
-        if name == "GuiLog"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GuiLog.java_static_fields
+            return GuiLog.const_get(name, false) if GuiLog.const_defined?(name, false)
+            return nil
         end
         super
     end

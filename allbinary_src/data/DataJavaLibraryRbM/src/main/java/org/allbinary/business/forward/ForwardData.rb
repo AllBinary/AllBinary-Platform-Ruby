@@ -58,10 +58,10 @@ class ForwardData
     end
 
     def self.const_missing(name)
-        if name == "ForwardData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ForwardData.java_static_fields
+            return ForwardData.const_get(name, false) if ForwardData.const_defined?(name, false)
+            return nil
         end
         super
     end

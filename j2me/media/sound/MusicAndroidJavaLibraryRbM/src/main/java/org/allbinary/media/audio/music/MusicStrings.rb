@@ -57,10 +57,10 @@ class MusicStrings
     end
 
     def self.const_missing(name)
-        if name == "MusicStrings"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            MusicStrings.java_static_fields
+            return MusicStrings.const_get(name, false) if MusicStrings.const_defined?(name, false)
+            return nil
         end
         super
     end

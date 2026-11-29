@@ -55,13 +55,13 @@ class ScreenCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler:
         @running = running
         end
     end
-    java_overload :setRunning, 1
+    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws Exception
     def setThread(thread)
     end
-    java_overload :setThread, 1
+    java_overload :setThread, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def run()
@@ -109,10 +109,10 @@ class ScreenCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler:
     end
 
     def self.const_missing(name)
-        if name == "ScreenCaptureImagesWorker"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ScreenCaptureImagesWorker.java_static_fields
+            return ScreenCaptureImagesWorker.const_get(name, false) if ScreenCaptureImagesWorker.const_defined?(name, false)
+            return nil
         end
         super
     end

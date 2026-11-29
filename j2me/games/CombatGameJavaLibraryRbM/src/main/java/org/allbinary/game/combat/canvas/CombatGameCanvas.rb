@@ -39,7 +39,7 @@ class CombatGameCanvas < ::Org::Allbinary::Game::Displayable::Canvas::AllBinaryG
         self.CombatGameCanvas_init()
         CombatGameCanvas.superclass.java_super_method(:initApp, 1).bind(self).call(abeClientInformation)
     end
-    java_overload :initApp, 1
+    java_overload :initApp, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     def initConfigurablePortion(portion)
@@ -56,7 +56,7 @@ class CombatGameCanvas < ::Org::Allbinary::Game::Displayable::Canvas::AllBinaryG
             CombatGameCanvas.basicLayerProcessor[0] = ::Org::Allbinary::Game::Combat::Destroy::DestroyedLayerProcessor.getInstance()
         end
     end
-    java_overload :initConfigurablePortion, 1
+    java_overload :initConfigurablePortion, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -113,10 +113,10 @@ class CombatGameCanvas < ::Org::Allbinary::Game::Displayable::Canvas::AllBinaryG
     end
 
     def self.const_missing(name)
-        if name == "CombatGameCanvas"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CombatGameCanvas.java_static_fields
+            return CombatGameCanvas.const_get(name, false) if CombatGameCanvas.const_defined?(name, false)
+            return nil
         end
         super
     end

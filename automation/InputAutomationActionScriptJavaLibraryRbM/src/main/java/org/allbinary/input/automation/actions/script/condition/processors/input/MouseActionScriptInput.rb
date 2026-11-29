@@ -89,7 +89,7 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
     def setPoint(point)
         @point = point
     end
-    java_overload :setPoint, 1
+    java_overload :setPoint, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getPoint()
@@ -107,7 +107,7 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
     def setButtonClicks(buttons)
         @buttons = buttons
     end
-    java_overload :setButtonClicks, 1
+    java_overload :setButtonClicks, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def showDialog()
@@ -136,14 +136,14 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
         mouseNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData::MOVE, hashMap))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
     def process(frame)
         MouseInputAutomationProcessor.process(self)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def log()
@@ -183,10 +183,10 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
     end
 
     def self.const_missing(name)
-        if name == "MouseActionScriptInput"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            MouseActionScriptInput.java_static_fields
+            return MouseActionScriptInput.const_get(name, false) if MouseActionScriptInput.const_defined?(name, false)
+            return nil
         end
         super
     end

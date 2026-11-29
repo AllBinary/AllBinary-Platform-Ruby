@@ -45,7 +45,7 @@ class GameFeatureItemStateListener
     
 
     def self.add(gameFeature)
-        if !@@toggleList.contains(gameFeature)
+        if !(@@toggleList.contains(gameFeature))
             @@toggleList.add(gameFeature)
         end
     end
@@ -94,10 +94,10 @@ class GameFeatureItemStateListener
     end
 
     def self.const_missing(name)
-        if name == "GameFeatureItemStateListener"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameFeatureItemStateListener.java_static_fields
+            return GameFeatureItemStateListener.const_get(name, false) if GameFeatureItemStateListener.const_defined?(name, false)
+            return nil
         end
         super
     end

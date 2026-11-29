@@ -65,10 +65,10 @@ class CanvasDrawLineString
     end
 
     def self.const_missing(name)
-        if name == "CanvasDrawLineString"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_CANVAS_DRAW_LINE_STRING].include?(name)
+        if [:NULL_CANVAS_DRAW_LINE_STRING].include?(name)
+            CanvasDrawLineString.java_static_fields
+            return CanvasDrawLineString.const_get(name, false) if CanvasDrawLineString.const_defined?(name, false)
+            return nil
         end
         super
     end

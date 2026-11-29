@@ -60,13 +60,13 @@ class GameCanvasInputProcessor < ::Org::Allbinary::Game::Input::InputProcessor
             @logUtil.put("Key Event Error", self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :keyPressedByDevice, 2
+    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyReleasedByDevice(canvas, keyCode, deviceId)
         self.removeGameKeyEvent(canvas, keyCode, deviceId, false)
     end
-    java_overload :keyReleasedByDevice, 3
+    java_overload :keyReleasedByDevice, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def removeGameKeyEvent(canvas, keyCode, deviceId, repeated)
@@ -84,7 +84,7 @@ class GameCanvasInputProcessor < ::Org::Allbinary::Game::Input::InputProcessor
             @logUtil.put("Key Event Error", self, @gameInputStrings.REMOVE_KEY_EVENT, e)
         end
     end
-    java_overload :removeGameKeyEvent, 4
+    java_overload :removeGameKeyEvent, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3] == true || java_overload_args[3] == false) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

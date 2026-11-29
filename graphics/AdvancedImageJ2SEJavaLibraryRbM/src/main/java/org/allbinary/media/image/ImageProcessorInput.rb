@@ -15,7 +15,6 @@
 # package org.allbinary.media.image
 
 # require "java/awt/image/BufferedImage"
-# require "java/io/File"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -45,6 +44,8 @@ class ImageProcessorInput
         return @files
     end
 end
+
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 
 end; end; end; end
 

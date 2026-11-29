@@ -55,7 +55,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         WeaponLayer.superclass.java_super_method(:setCollidableInferface, 1).bind(self).call(collidableInferface)
         @collidableWeaponBehavior = self.getCollidableInferface()
     end
-    java_overload :setCollidableInferface, 1
+    java_overload :setCollidableInferface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Collision::CollidableBaseBehavior)) end
     
 
     # throws Exception
@@ -64,7 +64,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         @y = y
         @z = z
     end
-    java_overload :initXYZ, 3
+    java_overload :initXYZ, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -83,7 +83,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         self.setDestroyed(false)
         @movement.init(weaponProperties.getSpeed(), angle, otherAngle)
     end
-    java_overload :init, 5
+    java_overload :init, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Game::Combat::Weapon::WeaponProperties)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Game::Score::ScoreableInterface)) end
     
 
     def setGroupInterfaces()
@@ -99,7 +99,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
 
     # throws Exception
     def processTick(allBinaryLayerManager)
-        if self.isExhausted() && !self.isDestroyed()
+        if self.isExhausted() && !(self.isDestroyed())
             if self.isReadyForExplosion()
                 indexedAnimationInterface = self.getAnimationInterface()
                 currentFrame = indexedAnimationInterface.getFrame()
@@ -122,7 +122,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         @movement.process(self)
         @totalDamage += @weaponProperties.getDissipation()
     end
-    java_overload :processTick, 1
+    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def isDestroyed()
@@ -134,13 +134,13 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     def damage(damage, damageType)
         @totalDamage += damage * damage
     end
-    java_overload :damage, 2
+    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def givePoints(total)
         @scoreableInterface.addPoints(::Org::Allbinary::Game::Configuration::GameConfigurationUtil.getInstance().getCompetitionValue() * total)
     end
-    java_overload :givePoints, 1
+    java_overload :givePoints, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isExhausted()
@@ -154,14 +154,14 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     
 
     def getDamage(damageType)
-        if !self.isExhausted()
+        if !(self.isExhausted())
             total = self.getInitDamage() - @totalDamage
             self.givePoints(total)
             return total
         end
         return 0
     end
-    java_overload :getDamage, 1
+    java_overload :getDamage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setDestroyed(destroyed)
@@ -171,7 +171,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
             ::Org::Allbinary::Game::Combat::Destroy::DestroyedLayerProcessor.getInstance().add(self)
         end
     end
-    java_overload :setDestroyed, 1
+    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getInitDamage()
@@ -183,7 +183,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     def setAnimationInterface(animationInterface)
         @animationInterface = animationInterface
     end
-    java_overload :setAnimationInterface, 1
+    java_overload :setAnimationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Animation)) end
     
 
     def getAnimationInterface()
@@ -201,7 +201,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     def setInitAnimationInterfaceP(initAnimationInterface)
         @initAnimationInterface = initAnimationInterface
     end
-    java_overload :setInitAnimationInterfaceP, 1
+    java_overload :setInitAnimationInterfaceP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Animation)) end
     
 
     def getDestroyedAnimationInterface()
@@ -219,21 +219,21 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     def setOwnerLayerInterface(sourceLayerInterface)
         @sourceLayerInterface = sourceLayerInterface
     end
-    java_overload :setOwnerLayerInterface, 1
+    java_overload :setOwnerLayerInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
     
 
     def paint(graphics)
         viewPosition = self.getViewPosition()
         @animationInterface.paintXY(graphics, viewPosition.getX() - self.getHalfWidth(), viewPosition.getY() - self.getHalfHeight())
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
         viewPosition = self.getViewPosition()
         @animationInterface.paintThreedXYZ(graphics, viewPosition.getX() - self.getHalfWidth(), viewPosition.getY() - self.getHalfHeight(), viewPosition.getZ() - self.getHalfDepth())
     end
-    java_overload :paintThreed, 1
+    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getMovement()
@@ -245,7 +245,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     def setMovement(movement)
         @movement = movement
     end
-    java_overload :setMovement, 1
+    java_overload :setMovement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Physics::Movement::Movement)) end
     
 
     def getType()
@@ -268,7 +268,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     def setWeaponPropertiesP(weaponProperties)
         @weaponProperties = weaponProperties
     end
-    java_overload :setWeaponPropertiesP, 1
+    java_overload :setWeaponPropertiesP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Weapon::WeaponProperties)) end
     
 
     def getWeaponPropertiesP()
@@ -287,7 +287,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     def set(gl)
         @initAnimationInterface.set(gl)
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end

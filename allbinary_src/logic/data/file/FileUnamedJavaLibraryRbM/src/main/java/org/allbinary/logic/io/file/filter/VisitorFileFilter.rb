@@ -15,7 +15,6 @@
 # package org.allbinary.logic.io.file.filter
 
 require "java/lang/JavaOverload"
-# require "java/io/File"
 # require "java/io/FileFilter"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Filter
@@ -53,11 +52,12 @@ class VisitorFileFilter
     end
 
     def accept_j1(*java_overload_args)
-        return accept_j1_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        return accept_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Io::File))
         return accept_j1_2(*java_overload_args)
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :FileWrapperUtil, "org/allbinary/logic/io/file/FileWrapperUtil" unless const_defined?(:FileWrapperUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Util; module Visitor; autoload :VisitorInterface, "org/allbinary/logic/util/visitor/VisitorInterface" unless const_defined?(:VisitorInterface, false); end; end; end; end; end

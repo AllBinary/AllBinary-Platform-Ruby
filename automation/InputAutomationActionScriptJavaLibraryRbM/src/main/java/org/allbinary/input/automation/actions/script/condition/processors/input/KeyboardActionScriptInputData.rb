@@ -39,10 +39,10 @@ class KeyboardActionScriptInputData
     end
 
     def self.const_missing(name)
-        if name == "KeyboardActionScriptInputData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :KEY, :DELAY_BETWEEN_KEYS, :PRESS, :RELEASE].include?(name)
+        if [:NAME, :KEY, :DELAY_BETWEEN_KEYS, :PRESS, :RELEASE].include?(name)
+            KeyboardActionScriptInputData.java_static_fields
+            return KeyboardActionScriptInputData.const_get(name, false) if KeyboardActionScriptInputData.const_defined?(name, false)
+            return nil
         end
         super
     end

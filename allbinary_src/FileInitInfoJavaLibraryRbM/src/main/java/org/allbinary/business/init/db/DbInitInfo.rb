@@ -138,12 +138,12 @@ class DbInitInfo < DbConnectionInfo
     def setHasRead(value)
         @hasRead = value
     end
-    java_overload :setHasRead, 1
+    java_overload :setHasRead, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def updateIfNeeded()
         begin
-            if !@hasRead
+            if !(@hasRead)
                 @hasRead = true
                 self.load()
             end

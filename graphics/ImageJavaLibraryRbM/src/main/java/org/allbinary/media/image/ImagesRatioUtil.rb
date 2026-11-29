@@ -148,10 +148,10 @@ class ImagesRatioUtil
     end
 
     def self.const_missing(name)
-        if name == "ImagesRatioUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImagesRatioUtil.java_static_fields
+            return ImagesRatioUtil.const_get(name, false) if ImagesRatioUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

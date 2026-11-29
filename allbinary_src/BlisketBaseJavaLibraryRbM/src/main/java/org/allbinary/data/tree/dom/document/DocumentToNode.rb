@@ -70,10 +70,10 @@ class DocumentToNode
     end
 
     def self.const_missing(name)
-        if name == "DocumentToNode"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:XMLROOT, :XMLROOTSTART, :XMLROOTEND, :XMLJSPROOTSTART, :XMLEND, :XMLJSPROOTENDSTART].include?(name)
+        if [:XMLROOT, :XMLROOTSTART, :XMLROOTEND, :XMLJSPROOTSTART, :XMLEND, :XMLJSPROOTENDSTART].include?(name)
+            DocumentToNode.java_static_fields
+            return DocumentToNode.const_get(name, false) if DocumentToNode.const_defined?(name, false)
+            return nil
         end
         super
     end

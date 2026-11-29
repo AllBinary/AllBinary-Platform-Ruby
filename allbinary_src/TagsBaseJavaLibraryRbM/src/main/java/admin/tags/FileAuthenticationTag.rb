@@ -52,31 +52,31 @@ class FileAuthenticationTag < ::Tags::CustomTagSupport
     def setCommand(command)
         @command = command
     end
-    java_overload :setCommand, 1
+    java_overload :setCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setUserName(userName)
         @userName = userName
     end
-    java_overload :setUserName, 1
+    java_overload :setUserName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPassword(value)
         @password = value
     end
-    java_overload :setPassword, 1
+    java_overload :setPassword, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setNewPassword(value)
         @newPassword = value
     end
-    java_overload :setNewPassword, 1
+    java_overload :setNewPassword, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setRoles(values)
         @roles = values
     end
-    java_overload :setRoles, 1
+    java_overload :setRoles, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def makeSessionValid(storedRole, userName)
@@ -86,7 +86,7 @@ class FileAuthenticationTag < ::Tags::CustomTagSupport
         @request.removeAttribute(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionData::REMOVABLEUSERNAME)
         @request.removeAttribute(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionData::REMOVABLEPASSWORD)
     end
-    java_overload :makeSessionValid, 2
+    java_overload :makeSessionValid, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Role::BasicUserRole)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def getFormData()
@@ -362,7 +362,7 @@ class FileAuthenticationTag < ::Tags::CustomTagSupport
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
                         @logUtil.putF("Change Password", self, @tagStrings.DO_START_TAG)
                     end
-                    if !self.changePassword()
+                    if !(self.changePassword())
                         @pageContext.getOut().print("Password Change Attempt Failed.<p>")
                         return EVAL_BODY_INCLUDE
                     else

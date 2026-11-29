@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.game.rand
 
-# require "java/util/Random"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -38,12 +37,12 @@ class MyRandomFactory
 
     def initialize()
         jfields_org_allbinary_game_rand_MyRandomFactory
-        @rand = Random.new((::Time.now.to_f * 1000).to_i)
+        @rand = ::Java::Util::Random.new((::Time.now.to_f * 1000).to_i)
     end
     
 
     def setSeed(seed)
-        @rand = Random.new(seed)
+        @rand = ::Java::Util::Random.new(seed)
     end
     
 
@@ -146,7 +145,7 @@ class MyRandomFactory
                     found = true
                 end
             end
-            if !found
+            if !(found)
                 raise RuntimeError.new()
             end
         end
@@ -174,15 +173,16 @@ class MyRandomFactory
     end
 
     def self.const_missing(name)
-        if name == "MyRandomFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            MyRandomFactory.java_static_fields
+            return MyRandomFactory.const_get(name, false) if MyRandomFactory.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Util; autoload :Random, "java/util/Random" unless const_defined?(:Random, false); end; end
 module ::Org; module Allbinary; module Logic; module MathPackage; autoload :MathUtil, "org/allbinary/logic/math/MathUtil" unless const_defined?(:MathUtil, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonSeps, "org/allbinary/string/CommonSeps" unless const_defined?(:CommonSeps, false); end; end; end

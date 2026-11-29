@@ -76,7 +76,7 @@ class AbeLicenseInterfaceFactory
     def isTimeToGetKey()
         calendar = ::Java::Util::Calendar.getInstance()
         currentTime = calendar.getTimeInMillis()
-        if @abeLicenseInterface == nil || @abeLicenseInterface == AbeNoLicense.getInstance() || !@abeLicenseInterface.hasKey() || isCheck() || currentTime - @checkPeriod > @time
+        if @abeLicenseInterface == nil || @abeLicenseInterface == AbeNoLicense.getInstance() || !(@abeLicenseInterface.hasKey()) || isCheck() || currentTime - @checkPeriod > @time
             @abeLicenseInterface = nil
             @time = currentTime
             return true
@@ -107,10 +107,10 @@ class AbeLicenseInterfaceFactory
     end
 
     def self.const_missing(name)
-        if name == "AbeLicenseInterfaceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            AbeLicenseInterfaceFactory.java_static_fields
+            return AbeLicenseInterfaceFactory.const_get(name, false) if AbeLicenseInterfaceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

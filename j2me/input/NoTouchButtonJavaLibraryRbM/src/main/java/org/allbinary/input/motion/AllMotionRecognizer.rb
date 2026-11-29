@@ -82,10 +82,10 @@ class AllMotionRecognizer
     end
 
     def self.const_missing(name)
-        if name == "AllMotionRecognizer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AllMotionRecognizer.java_static_fields
+            return AllMotionRecognizer.const_get(name, false) if AllMotionRecognizer.const_defined?(name, false)
+            return nil
         end
         super
     end

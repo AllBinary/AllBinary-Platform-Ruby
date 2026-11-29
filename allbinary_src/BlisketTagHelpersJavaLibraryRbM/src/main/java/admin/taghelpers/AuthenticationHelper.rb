@@ -206,7 +206,7 @@ class AuthenticationHelper < TagHelper
                                 if basicUserRole.equals(::Org::Allbinary::Business::User::Role::UserRoleFactory.getInstance().CUSTOMER)
                                     userEntityInterface = ::Org::Allbinary::DataPackage::Tables::User::UserEntityFactory.getInstance()
                                     userInterface = userEntityInterface.getUser(@sessionUserName)
-                                    if !userInterface.isSessionValid()
+                                    if !(userInterface.isSessionValid())
                                         return false
                                     end
                                 end
@@ -229,7 +229,7 @@ class AuthenticationHelper < TagHelper
             return false
         end
     end
-    java_overload :isAuthenticationSessionValid, 1
+    java_overload :isAuthenticationSessionValid, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def nextAttempt()
@@ -270,7 +270,7 @@ class AuthenticationHelper < TagHelper
             return false
         end
     end
-    java_overload :processIfNewLogin, 2
+    java_overload :processIfNewLogin, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def processInvalidation()

@@ -43,10 +43,10 @@ class GenericTrackingLayerCircularStaticPool < ::Org::Allbinary::Layer::AllBinar
     end
 
     def self.const_missing(name)
-        if name == "GenericTrackingLayerCircularStaticPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            GenericTrackingLayerCircularStaticPool.java_static_fields
+            return GenericTrackingLayerCircularStaticPool.const_get(name, false) if GenericTrackingLayerCircularStaticPool.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -38,7 +38,7 @@ class LockableFormPaintableFactory < ItemPaintableFactory
     def getInstanceItemPaintable(paintableForm)
         return LockablePaintable.new(@lockedIndex)
     end
-    java_overload :getInstanceItemPaintable, 1
+    java_overload :getInstanceItemPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PaintableForm)) end
 end
 
 autoload :ItemPaintable, "org/allbinary/graphics/form/ItemPaintable" unless const_defined?(:ItemPaintable, false)

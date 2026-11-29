@@ -35,10 +35,10 @@ class GlobalsData
     end
 
     def self.const_missing(name)
-        if name == "GlobalsData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            GlobalsData.java_static_fields
+            return GlobalsData.const_get(name, false) if GlobalsData.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -32,10 +32,10 @@ class NullImage
     end
 
     def self.const_missing(name)
-        if name == "NullImage"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_IMAGE_ARRAY, :NULL_IMAGE].include?(name)
+        if [:NULL_IMAGE_ARRAY, :NULL_IMAGE].include?(name)
+            NullImage.java_static_fields
+            return NullImage.const_get(name, false) if NullImage.const_defined?(name, false)
+            return nil
         end
         super
     end

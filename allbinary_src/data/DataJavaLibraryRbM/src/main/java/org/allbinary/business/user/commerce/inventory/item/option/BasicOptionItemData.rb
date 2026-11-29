@@ -51,10 +51,10 @@ class BasicOptionItemData
     end
 
     def self.const_missing(name)
-        if name == "BasicOptionItemData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:OPTION_ONE_TITLE, :DEFAULT_OPTION_ITEM, :DEFAULT_OPTION_VALUE, :OPTION_ONE_ONE_ITEM, :OPTION_ONE_ONE_VALUE, :OPTION_ONE_TWO_ITEM, :OPTION_ONE_TWO_VALUE, :OPTION_ONE_THREE_ITEM, :OPTION_ONE_THREE_VALUE, :OPTION_ONE_FOUR_ITEM, :OPTION_ONE_FOUR_VALUE, :OPTION_ONE_FIVE_ITEM, :OPTION_ONE_FIVE_VALUE, :OPTION_ONE_SIX_ITEM, :OPTION_ONE_SIX_VALUE, :OPTION_ONE_SEVEN_ITEM, :OPTION_ONE_SEVEN_VALUE, :OPTION_ONE_EIGHT_ITEM, :OPTION_ONE_EIGHT_VALUE, :OPTION_ONE_NINE_ITEM, :OPTION_ONE_NINE_VALUE].include?(name)
+        if [:OPTION_ONE_TITLE, :DEFAULT_OPTION_ITEM, :DEFAULT_OPTION_VALUE, :OPTION_ONE_ONE_ITEM, :OPTION_ONE_ONE_VALUE, :OPTION_ONE_TWO_ITEM, :OPTION_ONE_TWO_VALUE, :OPTION_ONE_THREE_ITEM, :OPTION_ONE_THREE_VALUE, :OPTION_ONE_FOUR_ITEM, :OPTION_ONE_FOUR_VALUE, :OPTION_ONE_FIVE_ITEM, :OPTION_ONE_FIVE_VALUE, :OPTION_ONE_SIX_ITEM, :OPTION_ONE_SIX_VALUE, :OPTION_ONE_SEVEN_ITEM, :OPTION_ONE_SEVEN_VALUE, :OPTION_ONE_EIGHT_ITEM, :OPTION_ONE_EIGHT_VALUE, :OPTION_ONE_NINE_ITEM, :OPTION_ONE_NINE_VALUE].include?(name)
+            BasicOptionItemData.java_static_fields
+            return BasicOptionItemData.const_get(name, false) if BasicOptionItemData.const_defined?(name, false)
+            return nil
         end
         super
     end

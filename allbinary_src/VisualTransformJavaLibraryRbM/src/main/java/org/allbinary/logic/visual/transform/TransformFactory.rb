@@ -149,10 +149,10 @@ class TransformFactory
     end
 
     def self.const_missing(name)
-        if name == "TransformFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TransformFactory.java_static_fields
+            return TransformFactory.const_get(name, false) if TransformFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.log
 
-# require "java/io/File"
 
 module ::Org; module Allbinary; module Input; module Automation; module Log
 
@@ -60,7 +59,7 @@ class FrameLog
         filePathStringBuffer.append(::Org::Allbinary::Logic::Java::Number::LongUtil.fillIn(@frame.to_s))
         filePathStringBuffer.append(".txt")
         filePath = filePathStringBuffer.to_s
-        fileOutputStream = ::Java::Io::FileOutputStream.new(File.new(filePath))
+        fileOutputStream = ::Java::Io::FileOutputStream.new(::Java::Io::File.new(filePath))
         fileOutputStream.write(@@frameBytes)
         fileOutputStream.write(getFrame().to_s.bytes)
         fileOutputStream.write("\n")
@@ -111,9 +110,9 @@ class FrameLog
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@frameBytes = String.new("Frame: ").getBytes()
-            @@info = String.new("Info: \n").getBytes()
-            @@actions = String.new("Actions: \n").getBytes()
+            @@frameBytes = String.new("Frame: ").bytes
+            @@info = String.new("Info: \n").bytes
+            @@actions = String.new("Actions: \n").bytes
         rescue StandardError
             @java_static_fields_started = false
             raise
@@ -121,15 +120,16 @@ class FrameLog
     end
 
     def self.const_missing(name)
-        if name == "FrameLog"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            FrameLog.java_static_fields
+            return FrameLog.const_get(name, false) if FrameLog.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :FileOutputStream, "java/io/FileOutputStream" unless const_defined?(:FileOutputStream, false); end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end

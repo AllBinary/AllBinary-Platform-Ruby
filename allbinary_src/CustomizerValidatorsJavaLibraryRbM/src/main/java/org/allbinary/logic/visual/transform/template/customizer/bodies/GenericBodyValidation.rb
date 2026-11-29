@@ -73,7 +73,7 @@ class GenericBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate:
     def getFormData(hashMap)
         @body = hashMap.get(BodyData.getInstance().NAME)
     end
-    java_overload :getFormData, 1
+    java_overload :getFormData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def isValid()
@@ -82,7 +82,7 @@ class GenericBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate:
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF(@commonStrings.START, self, @commonStrings.IS_VALID)
             end
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidNotRequired(@body, BodyData.getInstance().MIN, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidNotRequired(@body, BodyData.getInstance().MIN, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB))
                 isValid = false
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -128,7 +128,7 @@ class GenericBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate:
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -136,7 +136,7 @@ class GenericBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate:
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, @body)
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

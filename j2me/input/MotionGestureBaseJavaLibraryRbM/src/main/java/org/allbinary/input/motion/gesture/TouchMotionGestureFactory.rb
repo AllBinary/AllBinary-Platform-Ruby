@@ -87,10 +87,10 @@ class TouchMotionGestureFactory
     end
 
     def self.const_missing(name)
-        if name == "TouchMotionGestureFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TouchMotionGestureFactory.java_static_fields
+            return TouchMotionGestureFactory.const_get(name, false) if TouchMotionGestureFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

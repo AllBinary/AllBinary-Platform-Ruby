@@ -44,7 +44,7 @@ class GamePerformanceInitUpdatePaintable < ::Org::Allbinary::Graphics::Paint::In
         @defaultStringWidth = ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultStringWidth(font, 2)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def init()
@@ -75,7 +75,7 @@ class GamePerformanceInitUpdatePaintable < ::Org::Allbinary::Graphics::Paint::In
             graphics.drawChars(charArray2, 0, size3, size2 * @defaultStringWidth, @yArray[index + 1], 0)
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

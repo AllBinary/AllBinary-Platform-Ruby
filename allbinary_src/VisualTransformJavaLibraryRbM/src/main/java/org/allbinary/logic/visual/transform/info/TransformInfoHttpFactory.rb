@@ -30,7 +30,7 @@ class TransformInfoHttpFactory
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         begin
             weblisketSession = ::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSession.new(propertiesHashMap, pageContext)
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(weblisketSession.getStoreName())
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(weblisketSession.getStoreName()))
                 storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(weblisketSession.getStoreName())
                 if storeFrontInterface != nil
                     return TransformInfoHttpStore.new(storeFrontInterface, propertiesHashMap, pageContext)

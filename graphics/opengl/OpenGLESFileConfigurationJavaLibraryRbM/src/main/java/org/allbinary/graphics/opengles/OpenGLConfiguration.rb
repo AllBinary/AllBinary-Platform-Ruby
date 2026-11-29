@@ -144,7 +144,7 @@ class OpenGLConfiguration
             openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
             if self.isOpenGL()
                 if features.isFeature(openGLFeatureFactory.OPENGL_2D) || features.isFeature(openGLFeatureFactory.OPENGL_3D) || features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D)
-                    if !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)
+                    if !(features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))
                         @logUtil.putF("Turning on OpenGL as Default", self, @commonStrings.INIT)
                         features.addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
                         @logUtil.putF("Using OpenGL Type Feature: " + (self.getType()).to_s, self, @commonStrings.INIT)
@@ -163,7 +163,7 @@ class OpenGLConfiguration
                 @logUtil.putF("OpenGL is Off", self, @commonStrings.INIT)
             end
         else
-            if self.isOpenGL() && !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)
+            if self.isOpenGL() && !(features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", self, @commonStrings.INIT)
             end
         end
@@ -178,7 +178,7 @@ class OpenGLConfiguration
         modified = false
         if gameFeature == openGLFeatureFactory.OPENGL
             if features.isFeature(gameFeature)
-                if !self.isOpenGL()
+                if !(self.isOpenGL())
                     self.setOpenGL(true)
                     modified = true
                 end
@@ -323,10 +323,10 @@ class OpenGLConfiguration
     end
 
     def self.const_missing(name)
-        if name == "OpenGLConfiguration"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            OpenGLConfiguration.java_static_fields
+            return OpenGLConfiguration.const_get(name, false) if OpenGLConfiguration.const_defined?(name, false)
+            return nil
         end
         super
     end

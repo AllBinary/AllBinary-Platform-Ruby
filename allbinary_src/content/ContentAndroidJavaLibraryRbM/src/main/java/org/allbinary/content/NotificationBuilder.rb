@@ -36,10 +36,10 @@ class NotificationBuilder
     end
 
     def self.const_missing(name)
-        if name == "NotificationBuilder"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_NOTIFICATION_BUILDER].include?(name)
+        if [:NULL_NOTIFICATION_BUILDER].include?(name)
+            NotificationBuilder.java_static_fields
+            return NotificationBuilder.const_get(name, false) if NotificationBuilder.const_defined?(name, false)
+            return nil
         end
         super
     end

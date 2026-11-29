@@ -41,7 +41,7 @@ class MusicManager
         @gameTickTimeDelayHelper = ::Org::Allbinary::TimePackage::GameTickTimeDelayHelperFactory.getInstance()
         @playerStateUtil = ::Org::Allbinary::Media::Audio::PlayerStateUtil.getInstance()
         @timeDelayHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(0)
-        @playerListener = MusicManagerPlayerListener.new(self)
+        @playerListener = MusicManagerPlayerListener.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
         @PLAY = "Play "
         @SONG = " for: "
         @NEXT_SONG = (::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).to_s + " Song: "
@@ -95,7 +95,7 @@ class MusicManager
             if @songList.size() == 0
                 return
             end
-            if (@timeDelayHelper.isTime(@gameTickTimeDelayHelper.startTime) && !@noDuration) || @reset
+            if (@timeDelayHelper.isTime(@gameTickTimeDelayHelper.startTime) && !(@noDuration)) || @reset
                 @reset = false
                 @noDuration = false
                 endingCurrentSongSound = @currentSongSound

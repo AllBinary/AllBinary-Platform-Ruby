@@ -59,10 +59,10 @@ class GeographicMapCellPositionAreaBase
     end
 
     def self.const_missing(name)
-        if name == "GeographicMapCellPositionAreaBase"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE].include?(name)
+        if [:NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE].include?(name)
+            GeographicMapCellPositionAreaBase.java_static_fields
+            return GeographicMapCellPositionAreaBase.const_get(name, false) if GeographicMapCellPositionAreaBase.const_defined?(name, false)
+            return nil
         end
         super
     end

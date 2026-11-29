@@ -56,7 +56,7 @@ class SaveGameForm < ::Org::Allbinary::Graphics::Displayable::Screen::CommandFor
         self.addCommand(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -70,10 +70,10 @@ class SaveGameForm < ::Org::Allbinary::Graphics::Displayable::Screen::CommandFor
     end
 
     def self.const_missing(name)
-        if name == "SaveGameForm"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:FORM].include?(name)
+        if [:FORM].include?(name)
+            SaveGameForm.java_static_fields
+            return SaveGameForm.const_get(name, false) if SaveGameForm.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -83,7 +83,7 @@ class TestInputAutomationCaptureWorker < ::Org::Allbinary::Input::Automation::Mo
     def setGenericProfileActions(genericProfileActions)
         @genericProfileActions = genericProfileActions
     end
-    java_overload :setGenericProfileActions, 1
+    java_overload :setGenericProfileActions, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::GenericProfileActions)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

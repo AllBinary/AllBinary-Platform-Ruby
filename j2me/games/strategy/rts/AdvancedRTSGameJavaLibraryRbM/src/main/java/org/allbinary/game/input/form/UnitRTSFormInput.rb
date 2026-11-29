@@ -47,7 +47,7 @@ class UnitRTSFormInput < RTSFormInput
         @noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         @newUnitGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -73,7 +73,7 @@ class UnitRTSFormInput < RTSFormInput
         rtsLayer.setPosition(cellPoint.getX() - rtsLayer.getHalfWidth(), cellPoint.getY() - rtsLayer.getHalfHeight(), rtsLayer.getZP())
         self.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
     end
-    java_overload :processGameSpecific, 5
+    java_overload :processGameSpecific, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[4].is_a?(::Integer) end
     
 
     # throws Exception
@@ -98,17 +98,17 @@ class UnitRTSFormInput < RTSFormInput
             advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
             advancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers()
             advancedPlayerOwnedRTSLayers.addUnit(layerInterface)
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@newUnitGameNotificationEvent)
             end
         else
             rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@noMoneyGameNotificationEvent)
             end
         end
     end
-    java_overload :attemptBuild, 5
+    java_overload :attemptBuild, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && java_overload_args[4].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -122,10 +122,10 @@ class UnitRTSFormInput < RTSFormInput
     end
 
     def self.const_missing(name)
-        if name == "UnitRTSFormInput"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DECAL_ID].include?(name)
+        if [:DECAL_ID].include?(name)
+            UnitRTSFormInput.java_static_fields
+            return UnitRTSFormInput.const_get(name, false) if UnitRTSFormInput.const_defined?(name, false)
+            return nil
         end
         super
     end

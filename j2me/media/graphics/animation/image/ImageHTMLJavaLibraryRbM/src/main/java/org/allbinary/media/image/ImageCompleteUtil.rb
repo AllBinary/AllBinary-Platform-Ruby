@@ -45,7 +45,7 @@ class ImageCompleteUtil
     # throws Exception
     def isReady(image, name, timeDelayHelper)
         playnImage = image
-        if !playnImage.getImage().isReady() && playnImage.getImage().width() + playnImage.getImage().height() == 0
+        if !(playnImage.getImage().isReady()) && playnImage.getImage().width() + playnImage.getImage().height() == 0
             if timeDelayHelper.isTime()
                 raise StandardError.new("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
             end
@@ -58,7 +58,7 @@ class ImageCompleteUtil
     # throws Exception
     def waitForATime(image, name, timeDelayHelper)
         playnImage = image
-        while !playnImage.getImage().isReady() && playnImage.getImage().width() + playnImage.getImage().height() == 0
+        while !(playnImage.getImage().isReady()) && playnImage.getImage().width() + playnImage.getImage().height() == 0
             if timeDelayHelper.isTime()
                 raise StandardError.new("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
             end
@@ -100,10 +100,10 @@ class ImageCompleteUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageCompleteUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageCompleteUtil.java_static_fields
+            return ImageCompleteUtil.const_get(name, false) if ImageCompleteUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

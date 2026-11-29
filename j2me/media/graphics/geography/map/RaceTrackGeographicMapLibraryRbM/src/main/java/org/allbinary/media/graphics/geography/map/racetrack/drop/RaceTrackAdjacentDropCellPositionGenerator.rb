@@ -58,14 +58,14 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
         while (index -= 1) >= 0
             geographicMapCellPosition = @surroundingCellPositions[index]
             raceTrackGeographicMapCellType = @raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition)
-            if !raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)
+            if !(raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType))
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition
                 break
             end
         end
         return nonRoadGeographicMapCellPosition
     end
-    java_overload :getFirstNonRoadAdjacentCellPosition, 2
+    java_overload :getFirstNonRoadAdjacentCellPosition, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -73,7 +73,7 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
         @hashtable.put(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager::ID, allBinaryGameLayerManager)
         RaceTrackAdjacentDropCellPositionGenerator.superclass.java_super_method(:update, 2).bind(self).call(allBinaryGameLayerManager, geographicMapInterface)
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     # throws Exception
@@ -84,7 +84,7 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
             return
         end
         dropCellPositionHistory = ::Org::Allbinary::Media::Graphics::Geography::Map::Drop::DropCellPositionHistory.getInstance()
-        if !dropCellPositionHistory.isCellPositionWithDrop(geographicMapCellPosition)
+        if !(dropCellPositionHistory.isCellPositionWithDrop(geographicMapCellPosition))
             direction = @geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition)
             objectCanBeNull = @hashtable.get(@groupCommonFactory.ID)
             if objectCanBeNull != nil
@@ -114,7 +114,7 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
             allBinaryLayerManager.append(layerInterface)
         end
     end
-    java_overload :drop, 2
+    java_overload :drop, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -128,10 +128,10 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
     end
 
     def self.const_missing(name)
-        if name == "RaceTrackAdjacentDropCellPositionGenerator"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            RaceTrackAdjacentDropCellPositionGenerator.java_static_fields
+            return RaceTrackAdjacentDropCellPositionGenerator.const_get(name, false) if RaceTrackAdjacentDropCellPositionGenerator.const_defined?(name, false)
+            return nil
         end
         super
     end

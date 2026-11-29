@@ -32,13 +32,13 @@ class VirtualKeyboardAPI1 < ::Org::Allbinary::Android::Input::VirtualKeyboard
     def onVirtualKeyboardEvent(virtualKeyboardEvent)
         VirtualKeyboardAPI1.superclass.java_super_method(:onVirtualKeyboardEvent, 1).bind(self).call(virtualKeyboardEvent)
     end
-    java_overload :onVirtualKeyboardEvent, 1
+    java_overload :onVirtualKeyboardEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Event::VirtualKeyboardEvent)) end
     
 
     def onEvent(eventObject)
         VirtualKeyboardAPI1.superclass.java_super_method(:onEvent, 1).bind(self).call(eventObject)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -53,10 +53,10 @@ class VirtualKeyboardAPI1 < ::Org::Allbinary::Android::Input::VirtualKeyboard
     end
 
     def self.const_missing(name)
-        if name == "VirtualKeyboardAPI1"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MIN_API, :MAX_API].include?(name)
+        if [:MIN_API, :MAX_API].include?(name)
+            VirtualKeyboardAPI1.java_static_fields
+            return VirtualKeyboardAPI1.const_get(name, false) if VirtualKeyboardAPI1.const_defined?(name, false)
+            return nil
         end
         super
     end

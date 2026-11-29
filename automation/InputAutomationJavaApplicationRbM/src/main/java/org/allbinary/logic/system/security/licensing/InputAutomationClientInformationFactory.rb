@@ -46,10 +46,10 @@ class InputAutomationClientInformationFactory
     end
 
     def self.const_missing(name)
-        if name == "InputAutomationClientInformationFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InputAutomationClientInformationFactory.java_static_fields
+            return InputAutomationClientInformationFactory.const_get(name, false) if InputAutomationClientInformationFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

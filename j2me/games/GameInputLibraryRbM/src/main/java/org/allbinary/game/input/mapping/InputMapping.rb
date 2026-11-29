@@ -91,7 +91,7 @@ class InputMapping
 
     def add(input, mappedToInput)
         list = self.getMappedInput(input)
-        if !list.contains(mappedToInput)
+        if !(list.contains(mappedToInput))
             list.add(mappedToInput)
             @mappedList.add(mappedToInput)
         end

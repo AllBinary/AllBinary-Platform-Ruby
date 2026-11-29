@@ -28,7 +28,7 @@ class CreateUserFactory
     def self.getInstance(hashMap)
         if hashMap != nil
             roleString = hashMap.get(::Org::Allbinary::Business::User::Role::UserRoleData::NAME.to_s)
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(roleString)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(roleString))
                 role = ::Org::Allbinary::Business::User::Role::UserRoleB.getRole(roleString)
                 return role.getUserFactory().getInstance(hashMap)
             else

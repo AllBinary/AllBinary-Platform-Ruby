@@ -64,10 +64,10 @@ class HudGraphicsPosition
     end
 
     def self.const_missing(name)
-        if name == "HudGraphicsPosition"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_HUD_GRAPHICS_POSITION].include?(name)
+        if [:NULL_HUD_GRAPHICS_POSITION].include?(name)
+            HudGraphicsPosition.java_static_fields
+            return HudGraphicsPosition.const_get(name, false) if HudGraphicsPosition.const_defined?(name, false)
+            return nil
         end
         super
     end

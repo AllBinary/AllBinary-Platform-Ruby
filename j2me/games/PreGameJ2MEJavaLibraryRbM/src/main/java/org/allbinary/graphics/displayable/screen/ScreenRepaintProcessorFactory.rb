@@ -30,7 +30,7 @@ class ScreenRepaintProcessorFactory
     
 
     def create(displayable)
-        if !::Org::Allbinary::J2MEUtil.isJ2ME()
+        if !(::Org::Allbinary::J2MEUtil.isJ2ME())
             return ScreenRepaintProcessor.new(displayable)
         else
             return ::Org::Allbinary::Canvas::Processor.getInstance()
@@ -59,10 +59,10 @@ class ScreenRepaintProcessorFactory
     end
 
     def self.const_missing(name)
-        if name == "ScreenRepaintProcessorFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ScreenRepaintProcessorFactory.java_static_fields
+            return ScreenRepaintProcessorFactory.const_get(name, false) if ScreenRepaintProcessorFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

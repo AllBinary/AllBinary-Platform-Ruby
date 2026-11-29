@@ -73,7 +73,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         self.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
         self.add(profileActionScriptNodeInterface)
     end
-    java_overload :addCondition, 1
+    java_overload :addCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
     
 
     def removeCondition(profileActionScriptNodeInterface)
@@ -81,7 +81,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         self.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
         self.remove(profileActionScriptNodeInterface)
     end
-    java_overload :removeCondition, 1
+    java_overload :removeCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
     
 
     def toHashMap()
@@ -101,7 +101,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
     def setProfileActionConditionInterfaceVector(profileActionConditionInterfaceVector)
         @profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
     end
-    java_overload :setProfileActionConditionInterfaceVector, 1
+    java_overload :setProfileActionConditionInterfaceVector, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -115,7 +115,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         end
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -129,10 +129,10 @@ class GenericProfileActionScript < DefaultMutableTreeNode
     end
 
     def self.const_missing(name)
-        if name == "GenericProfileActionScript"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            GenericProfileActionScript.java_static_fields
+            return GenericProfileActionScript.const_get(name, false) if GenericProfileActionScript.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -71,7 +71,7 @@ class BuildingRTSFormInput < RTSFormInput
         @buildingGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         @mapEdgeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -79,7 +79,7 @@ class BuildingRTSFormInput < RTSFormInput
         BuildingRTSFormInput.superclass.java_super_method(:process, 1).bind(self).call(layerManager)
         self.buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
     end
-    java_overload :processGameSpecific, 5
+    java_overload :processGameSpecific, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[4].is_a?(::Integer) end
     
 
     def isPositionBlocked()
@@ -97,7 +97,7 @@ class BuildingRTSFormInput < RTSFormInput
             return false
         end
     end
-    java_overload :isDemoLocked, 1
+    java_overload :isDemoLocked, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     # throws Exception
@@ -116,10 +116,10 @@ class BuildingRTSFormInput < RTSFormInput
         end
         geographicMapCellPosition = self.getSelectedGeographicCellPosition()
         if geographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
-            if !self.isPositionBlocked()
+            if !(self.isPositionBlocked())
                 geographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
                 raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
-                if !raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)
+                if !(raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType))
                     if @newUnconstructedRTSLayerInterfaceArray[itemIndex] == ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance()
                         @newUnconstructedRTSLayerInterfaceArray[itemIndex] = self.getInstance(layerManager, item, geographicMapCellPosition)
                     else
@@ -132,24 +132,24 @@ class BuildingRTSFormInput < RTSFormInput
                     self.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
                 else
                     rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-                    if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                    if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                         ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@buildOnPathGameNotificationEvent)
                     end
                 end
             else
                 rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-                if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                     ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@spotTakenGameNotificationEvent)
                 end
             end
         else
             rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@selectBuildSpotGameNotificationEvent)
             end
         end
     end
-    java_overload :buildFromMotionInput, 4
+    java_overload :buildFromMotionInput, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -157,7 +157,7 @@ class BuildingRTSFormInput < RTSFormInput
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Layer: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(layerInterface)).to_s, self, "attemptBuild")
         geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
         occupyList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
-        if !self.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)
+        if !(self.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface))
             return false
         end
         geographicMapCellType = nil
@@ -168,7 +168,7 @@ class BuildingRTSFormInput < RTSFormInput
             raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
             if raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)
                 rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-                if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                     ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@roadCollisionGameNotificationEvent)
                 end
                 return false
@@ -192,13 +192,13 @@ class BuildingRTSFormInput < RTSFormInput
             return true
         else
             rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@noMoneyGameNotificationEvent)
             end
             return false
         end
     end
-    java_overload :attemptBuild, 4
+    java_overload :attemptBuild, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -207,21 +207,21 @@ class BuildingRTSFormInput < RTSFormInput
         occupyList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
         if @dropCellPositionHistory.anyCellPositionWithDrop(occupyList)
             rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@buildingCollisionGameNotificationEvent)
             end
             return false
         end
         if @isUnitProducer && @dropCellPositionHistory.anyCellPositionWithDrop(geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList())
             rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-            if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+            if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                 ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@structureToCloseCollisionGameNotificationEvent)
             end
             return false
         else
             if self.isSurroundingCellsOffMap(layerInterface)
                 rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-                if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                     ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@mapEdgeGameNotificationEvent)
                 end
                 return false
@@ -229,7 +229,7 @@ class BuildingRTSFormInput < RTSFormInput
         end
         return true
     end
-    java_overload :isBuildAttemptValid, 2
+    java_overload :isBuildAttemptValid, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     # throws Exception
@@ -241,11 +241,11 @@ class BuildingRTSFormInput < RTSFormInput
         rtsPlayerGameInput.setSelectedRTSLayer(layerInterface, self.getSelectedGeographicCellPosition())
         layerManager.append(layerInterface)
         rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::BuildingSound.getInstance())
-        if !rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+        if !(rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
             ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@buildingGameNotificationEvent)
         end
     end
-    java_overload :add, 3
+    java_overload :add, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     def isSurroundingCellsOffMap(layerInterface)
@@ -274,7 +274,7 @@ class BuildingRTSFormInput < RTSFormInput
             return false
         end
     end
-    java_overload :isSurroundingCellsOffMap, 1
+    java_overload :isSurroundingCellsOffMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; autoload :RTSPlayerGameInput, "org/allbinary/game/input/RTSPlayerGameInput" unless const_defined?(:RTSPlayerGameInput, false); end; end; end; end

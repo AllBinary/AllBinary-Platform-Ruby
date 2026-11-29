@@ -49,7 +49,7 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -64,13 +64,13 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             return nil
         end
     end
-    java_overload :get, 2
+    java_overload :get, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getIds(userName)
         return QuoteRequestEntity.superclass.java_super_method(:getColumnWhere, 3).bind(self).call(::Org::Allbinary::Business::Quoterequest::QuoteRequestData.getInstance().ID, ::Org::Allbinary::Business::User::UserData::USERNAME, userName)
     end
-    java_overload :getIds, 1
+    java_overload :getIds, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def deleteWhere(key, value)
@@ -85,7 +85,7 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :deleteWhere, 2
+    java_overload :deleteWhere, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -133,7 +133,7 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
     def update(userName, updatedValues)
         QuoteRequestEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Business::User::UserData::USERNAME, userName, updatedValues)
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Util::HashMap)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

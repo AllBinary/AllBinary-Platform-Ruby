@@ -116,7 +116,7 @@ class User
         @fax = stringUtil.getNonNull(userHashMap.get(::Org::Allbinary::Business::User::UserData::FAX))
         @role = ::Org::Allbinary::Business::User::Role::UserRoleB.getRole(userHashMap.get(::Org::Allbinary::Business::User::Role::UserRoleData::NAME.to_s))
         @permissions = stringUtil.getNonNull(userHashMap.get(::Org::Allbinary::Business::User::UserData::PERMISSIONS))
-        if !stringValidationUtil.isEmpty(@permissions) && (@permissions <=> ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME) == 0
+        if !(stringValidationUtil.isEmpty(@permissions)) && (@permissions <=> ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME) == 0
             @permissions = stringUtil.getNonNull(userHashMap.get(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME))
         elsif @permissions == nil
             @permissions = "No Permissions"
@@ -129,20 +129,20 @@ class User
     def isValid()
         begin
             valid = true
-            if !::Org::Allbinary::Business::User::Username::UserName.getInstance().isValid(@userName)
+            if !(::Org::Allbinary::Business::User::Username::UserName.getInstance().isValid(@userName))
                 valid = false
             end
-            if !@password.isValid()
+            if !(@password.isValid())
                 valid = false
             end
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if !stringValidationUtil.isValidRequired(@firstName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN)
+            if !(stringValidationUtil.isValidRequired(@firstName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN))
                 valid = false
             end
-            if !stringValidationUtil.isValidRequired(@lastName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN)
+            if !(stringValidationUtil.isValidRequired(@lastName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN))
                 valid = false
             end
-            if !stringValidationUtil.isValidRequired(@mainEmail, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN) || (@mainEmail.index("@") || -1) == -1
+            if !(stringValidationUtil.isValidRequired(@mainEmail, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN)) || (@mainEmail.index("@") || -1) == -1
                 valid = false
             end
             return valid
@@ -163,13 +163,13 @@ class User
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append(::Org::Allbinary::Business::User::Username::UserName.getValidationInfo(@userName))
             stringBuffer.append(@password.getValidationInfo())
-            if !stringValidationUtil.isValidRequired(@firstName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN)
+            if !(stringValidationUtil.isValidRequired(@firstName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN))
                 stringBuffer.append("Please enter a valid First Name.<br />")
             end
-            if !stringValidationUtil.isValidRequired(@lastName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN)
+            if !(stringValidationUtil.isValidRequired(@lastName, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN))
                 stringBuffer.append("Please enter a valid Last Name.<br />")
             end
-            if !stringValidationUtil.isValidRequired(@mainEmail, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN) || (@mainEmail.index("@") || -1) == -1
+            if !(stringValidationUtil.isValidRequired(@mainEmail, 1, ::Org::Allbinary::Business::User::UserData::MAXLEN)) || (@mainEmail.index("@") || -1) == -1
                 stringBuffer.append("Please enter a valid email address.<br />")
             end
             return stringBuffer.to_s

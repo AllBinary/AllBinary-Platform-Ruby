@@ -54,19 +54,19 @@ class AdjustedImageArrayRotationAnimation < ImageArrayRotationAnimation
         self.setDx(dx)
         self.setDy(dy)
     end
-    java_overload :init, 2
+    java_overload :init, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def paintXY(graphics, x, y)
         AdjustedImageArrayRotationAnimation.superclass.java_super_method(:paintXY, 3).bind(self).call(graphics, x + @dx, y + @dy)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setDx(dx)
         @dx = dx
     end
-    java_overload :setDx, 1
+    java_overload :setDx, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getDx()
@@ -78,7 +78,7 @@ class AdjustedImageArrayRotationAnimation < ImageArrayRotationAnimation
     def setDy(dy)
         @dy = dy
     end
-    java_overload :setDy, 1
+    java_overload :setDy, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getDy()

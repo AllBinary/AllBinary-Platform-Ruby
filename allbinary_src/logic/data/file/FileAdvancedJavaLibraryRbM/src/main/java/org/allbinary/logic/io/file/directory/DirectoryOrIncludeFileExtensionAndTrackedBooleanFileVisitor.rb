@@ -66,8 +66,8 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor < ::Org::Allbi
     def visit_j2(file, fileNameString)
         filePath = file.getPath()
         if DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.superclass.java_super_method(:visit, 2).bind(self).call(file, fileNameString)
-            if !filePath.include?(@trackedStrings.APPLICATION) || filePath.include?(@trackedStrings.APP) || filePath.include?(@trackedStrings.HTML_TEMP)
-                if !filePath.include?(@trackedStrings.TARGET_PATH_WINDOWS) || filePath.include?(@trackedStrings.TARGET_PATH_UNIX)
+            if !(filePath.include?(@trackedStrings.APPLICATION) || filePath.include?(@trackedStrings.APP) || filePath.include?(@trackedStrings.HTML_TEMP))
+                if !(filePath.include?(@trackedStrings.TARGET_PATH_WINDOWS) || filePath.include?(@trackedStrings.TARGET_PATH_UNIX))
                     if @gitProcessHelper.isTracked(file)
                         return true
                     else
@@ -83,6 +83,8 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor < ::Org::Allbi
     def visit(*java_overload_args)
         return visit_j1(*java_overload_args) if java_overload_args.length == 1
         return visit_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method visit takes #{java_overload_args.length} arguments"
     end
     

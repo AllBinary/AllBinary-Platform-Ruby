@@ -39,8 +39,8 @@ class CommandTextItemArrayFactory
         textItem = nil
         priorityLimit = 7
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
-        isLargeEnoughDisplayForBigMenu = (displayInfo.isPortrait() && displayInfo.getLastHeight() >= ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().MEDIUM_WIDTH) || (!displayInfo.isPortrait() && displayInfo.getLastWidth() >= ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().MEDIUM_WIDTH)
-        if !isLargeEnoughDisplayForBigMenu && size > 3
+        isLargeEnoughDisplayForBigMenu = (displayInfo.isPortrait() && displayInfo.getLastHeight() >= ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().MEDIUM_WIDTH) || (!(displayInfo.isPortrait()) && displayInfo.getLastWidth() >= ::Org::Allbinary::Graphics::Form::ScreenInfo.getInstance().MEDIUM_WIDTH)
+        if !(isLargeEnoughDisplayForBigMenu) && size > 3
             priorityLimit = 3
         end
         command = nil

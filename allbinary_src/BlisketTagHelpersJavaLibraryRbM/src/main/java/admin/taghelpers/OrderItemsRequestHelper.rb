@@ -90,6 +90,8 @@ class OrderItemsRequestHelper < TagHelper
     def setOrderStatus(*java_overload_args)
         return setOrderStatus_j1(*java_overload_args) if java_overload_args.length == 1
         return setOrderStatus_j0(*java_overload_args) if java_overload_args.length == 0
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method setOrderStatus takes #{java_overload_args.length} arguments"
     end
 end

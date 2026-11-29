@@ -52,7 +52,7 @@ class WebAppUrlGlobals < UrlGlobalsInterface
         @isWebappPathSet = true
         end
     end
-    java_overload :setWebappPath, 1
+    java_overload :setWebappPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getTestHtmlPath()
@@ -64,7 +64,7 @@ class WebAppUrlGlobals < UrlGlobalsInterface
     # throws Exception
     def getMainPath()
         mainPath = ::Org::Allbinary::Business::Init::InitInfo.getInstance().getMainPath()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(mainPath)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(mainPath))
             return mainPath
         elsif @isWebappPathSet
             return self.getWebappPath()

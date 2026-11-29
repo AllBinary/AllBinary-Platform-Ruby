@@ -47,7 +47,7 @@ class AppRendererShaderUpdaterFactory < ShaderUpdater
 
     def setShaderComposite(object3d)
     end
-    java_overload :setShaderComposite, 1
+    java_overload :setShaderComposite, 1 do |java_overload_args| true end
 
     def self.instanceC()
         AppRendererShaderUpdaterFactory.java_static_fields unless @java_static_fields_started
@@ -71,10 +71,10 @@ class AppRendererShaderUpdaterFactory < ShaderUpdater
     end
 
     def self.const_missing(name)
-        if name == "AppRendererShaderUpdaterFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AppRendererShaderUpdaterFactory.java_static_fields
+            return AppRendererShaderUpdaterFactory.const_get(name, false) if AppRendererShaderUpdaterFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

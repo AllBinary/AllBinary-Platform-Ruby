@@ -27,7 +27,7 @@ module HitPointGameObjectInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :isMoreThan, 1
+    java_overload :isMoreThan, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def isCloseDeath()

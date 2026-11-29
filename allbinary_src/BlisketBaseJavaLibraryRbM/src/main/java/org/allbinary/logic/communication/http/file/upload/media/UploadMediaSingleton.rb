@@ -146,10 +146,10 @@ class UploadMediaSingleton
     end
 
     def self.const_missing(name)
-        if name == "UploadMediaSingleton"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            UploadMediaSingleton.java_static_fields
+            return UploadMediaSingleton.const_get(name, false) if UploadMediaSingleton.const_defined?(name, false)
+            return nil
         end
         super
     end

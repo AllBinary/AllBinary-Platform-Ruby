@@ -46,10 +46,10 @@ class LogHelperFactory
     end
 
     def self.const_missing(name)
-        if name == "LogHelperFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASSNAME, :FACTORYNAME].include?(name)
+        if [:CLASSNAME, :FACTORYNAME].include?(name)
+            LogHelperFactory.java_static_fields
+            return LogHelperFactory.const_get(name, false) if LogHelperFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

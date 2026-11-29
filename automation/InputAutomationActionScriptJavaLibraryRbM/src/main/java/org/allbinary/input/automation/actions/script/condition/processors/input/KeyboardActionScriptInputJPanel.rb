@@ -112,7 +112,7 @@ class KeyboardActionScriptInputJPanel < JPanel
     def updateInputType()
         comboBoxModel = @inputAutomationTypeJComboBox.getModel()
         selectedItem = comboBoxModel.getSelectedItem()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(selectedItem)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(selectedItem))
             @keyActionScriptInputInterface.setInputRobotInterface(::Org::Allbinary::Input::Automation::Robot::InputRobotFactory.getInstance().get(selectedItem))
         end
     end
@@ -122,7 +122,7 @@ class KeyboardActionScriptInputJPanel < JPanel
     def getSelectedKey()
         comboBoxModel = @keyNameJComboBox.getModel()
         selectedItem = comboBoxModel.getSelectedItem()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(selectedItem)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(selectedItem))
             return ::Org::Allbinary::Input::KeySingletonFactory.getHashtable().get(selectedItem)
         end
         return nil
@@ -156,7 +156,7 @@ class KeyboardActionScriptInputJPanel < JPanel
     def setKeyActionJDialog(keyActionJDialog)
         @keyActionJDialog = keyActionJDialog
     end
-    java_overload :setKeyActionJDialog, 1
+    java_overload :setKeyActionJDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -190,7 +190,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 keyNameJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -209,7 +209,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 pressJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -221,7 +221,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 releaseJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -234,7 +234,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 normalJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -247,7 +247,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 simultaneousJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -259,7 +259,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 sequenceJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -270,7 +270,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -280,7 +280,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 keyIntegerJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -295,7 +295,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 keyActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -315,14 +315,14 @@ class KeyboardActionScriptInputJPanel < JPanel
             @textJTextField.setText(newKey + (@textJTextField.getText()).to_s)
         end
     end
-    java_overload :prependText, 1
+    java_overload :prependText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def keyIntegerJComboBoxActionPerformed(evt)
         @keyIntegerJComboBox.getSelectedIndex()
         @keyNameJComboBox.setSelectedIndex(@keyIntegerJComboBox.getSelectedIndex())
     end
-    java_overload :keyIntegerJComboBoxActionPerformed, 1
+    java_overload :keyIntegerJComboBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def sequenceJRadioButtonActionPerformed(evt)
@@ -331,7 +331,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             @simultaneousJRadioButton.setSelected(false)
         end
     end
-    java_overload :sequenceJRadioButtonActionPerformed, 1
+    java_overload :sequenceJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def simultaneousJRadioButtonActionPerformed(evt)
@@ -340,7 +340,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             @sequenceJRadioButton.setSelected(false)
         end
     end
-    java_overload :simultaneousJRadioButtonActionPerformed, 1
+    java_overload :simultaneousJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyNameJComboBoxActionPerformed(evt)
@@ -348,7 +348,7 @@ class KeyboardActionScriptInputJPanel < JPanel
         self.prependText(integer)
         @keyIntegerJComboBox.setSelectedIndex(@keyNameJComboBox.getSelectedIndex())
     end
-    java_overload :keyNameJComboBoxActionPerformed, 1
+    java_overload :keyNameJComboBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def okJButtonActionPerformed(evt)
@@ -359,13 +359,13 @@ class KeyboardActionScriptInputJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "okButtonActionPerformed", e)
         end
     end
-    java_overload :okJButtonActionPerformed, 1
+    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyActionJButtonActionPerformed(evt)
         self.getKeyActionJDialog().setVisible(true)
     end
-    java_overload :keyActionJButtonActionPerformed, 1
+    java_overload :keyActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def normalJRadioButtonActionPerformed(evt)
@@ -375,7 +375,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             @releaseJRadioButton.setSelected(false)
         end
     end
-    java_overload :normalJRadioButtonActionPerformed, 1
+    java_overload :normalJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def releaseJRadioButtonActionPerformed(evt)
@@ -386,7 +386,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             @normalJRadioButton.setSelected(false)
         end
     end
-    java_overload :releaseJRadioButtonActionPerformed, 1
+    java_overload :releaseJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def pressJRadioButtonActionPerformed(evt)
@@ -397,7 +397,7 @@ class KeyboardActionScriptInputJPanel < JPanel
             @normalJRadioButton.setSelected(false)
         end
     end
-    java_overload :pressJRadioButtonActionPerformed, 1
+    java_overload :pressJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Input; autoload :KeySingletonFactory, "org/allbinary/input/KeySingletonFactory" unless const_defined?(:KeySingletonFactory, false); end; end; end

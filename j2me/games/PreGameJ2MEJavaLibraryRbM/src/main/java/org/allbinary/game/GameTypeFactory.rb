@@ -59,10 +59,10 @@ class GameTypeFactory
     end
 
     def self.const_missing(name)
-        if name == "GameTypeFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameTypeFactory.java_static_fields
+            return GameTypeFactory.const_get(name, false) if GameTypeFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

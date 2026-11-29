@@ -37,6 +37,8 @@ class NullReader < ::Java::Io::Reader
     def read(*java_overload_args)
         return read_j0(*java_overload_args) if java_overload_args.length == 0
         return read_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method read takes #{java_overload_args.length} arguments"
     end
     
@@ -52,7 +54,7 @@ class NullReader < ::Java::Io::Reader
     def skip(n)
         return 0
     end
-    java_overload :skip, 1
+    java_overload :skip, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def close()
@@ -71,10 +73,10 @@ class NullReader < ::Java::Io::Reader
     end
 
     def self.const_missing(name)
-        if name == "NullReader"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_READER].include?(name)
+        if [:NULL_READER].include?(name)
+            NullReader.java_static_fields
+            return NullReader.const_get(name, false) if NullReader.const_defined?(name, false)
+            return nil
         end
         super
     end

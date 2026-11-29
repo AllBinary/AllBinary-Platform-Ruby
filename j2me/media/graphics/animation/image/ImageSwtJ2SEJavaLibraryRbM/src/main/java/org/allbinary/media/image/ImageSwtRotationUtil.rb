@@ -41,7 +41,7 @@ class ImageSwtRotationUtil
     
 
     def getRotatedImage(bufferedImage, totalAngle)
-        if !@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)
+        if !(@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
             @logUtil.putF(@NO_COPY, self, @commonStrings.CONSTRUCTOR)
             return bufferedImage
         end
@@ -50,7 +50,7 @@ class ImageSwtRotationUtil
     
 
     def getRotatedImage2(bufferedImage, newBufferedImage, gc, angle)
-        if !@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)
+        if !(@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
             @logUtil.putF(@NO_COPY, self, @commonStrings.CONSTRUCTOR)
             return bufferedImage
         end
@@ -136,10 +136,10 @@ class ImageSwtRotationUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageSwtRotationUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageSwtRotationUtil.java_static_fields
+            return ImageSwtRotationUtil.const_get(name, false) if ImageSwtRotationUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

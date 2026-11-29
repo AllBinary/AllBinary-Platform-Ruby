@@ -54,10 +54,10 @@ class ModifierBaseProcessor
     end
 
     def self.const_missing(name)
-        if name == "ModifierBaseProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ModifierBaseProcessor.java_static_fields
+            return ModifierBaseProcessor.const_get(name, false) if ModifierBaseProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

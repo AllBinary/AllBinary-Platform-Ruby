@@ -27,7 +27,7 @@ class ABSystemWrapper
     
 
     def arraycopy(src, srcPos, dest, destPos, length)
-        dest[destPos, length] = src[srcPos, length]
+        ::Java::Lang::System.arraycopy(src, srcPos, dest, destPos, length)
     end
     
 
@@ -57,10 +57,10 @@ class ABSystemWrapper
     end
 
     def self.const_missing(name)
-        if name == "ABSystemWrapper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ABSystemWrapper.java_static_fields
+            return ABSystemWrapper.const_get(name, false) if ABSystemWrapper.const_defined?(name, false)
+            return nil
         end
         super
     end

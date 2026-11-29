@@ -41,10 +41,10 @@ class HealthVectorData
     end
 
     def self.const_missing(name)
-        if name == "HealthVectorData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            HealthVectorData.java_static_fields
+            return HealthVectorData.const_get(name, false) if HealthVectorData.const_defined?(name, false)
+            return nil
         end
         super
     end

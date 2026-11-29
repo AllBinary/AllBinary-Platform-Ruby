@@ -45,19 +45,19 @@ class JarUtil
             while true
                 entry = jis.getNextJarEntry()
                 if entry != nil
-                    if !entry.isDirectory()
+                    if !(entry.isDirectory())
                         offset = 0
                         i = 0
                         while ((i = jis.read(cache, offset, cache.length - offset))) != -1
                             offset += i
                             if offset >= cache.length
                                 newcache = (Array.new(cache.length + 1024, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
-                                newcache[0, cache.length] = cache[0, cache.length]
+                                ::Java::Lang::System.arraycopy(cache, 0, newcache, 0, cache.length)
                                 cache = newcache
                             end
                         end
                         tmp = (Array.new(offset, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
-                        tmp[0, offset] = cache[0, offset]
+                        ::Java::Lang::System.arraycopy(cache, 0, tmp, 0, offset)
                         puts(entry.getName())
                     end
                 else

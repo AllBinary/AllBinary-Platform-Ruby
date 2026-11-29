@@ -142,7 +142,7 @@ class ImageModifierUtil
             if image3.isReady() || image3.width() + image3.height() <= 0 || image.getName() == @resourceCallbackStrings.FROM_DATA
                 self.copy(imageArray, index, image, image3)
             else
-                callback = ImageCopyCallback.new(self, imageArray, index, image, image3)
+                callback = ImageCopyCallback.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self, imageArray, index, image, image3) }
                 image3.addCallback(callback)
             end
         else

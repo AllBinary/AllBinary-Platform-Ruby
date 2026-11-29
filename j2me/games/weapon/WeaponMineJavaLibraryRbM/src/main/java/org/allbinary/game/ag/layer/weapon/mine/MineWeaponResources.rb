@@ -72,10 +72,10 @@ class MineWeaponResources < ::Org::Allbinary::Game::Layer::Resources::BasicGameR
     end
 
     def self.const_missing(name)
-        if name == "MineWeaponResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            MineWeaponResources.java_static_fields
+            return MineWeaponResources.const_get(name, false) if MineWeaponResources.const_defined?(name, false)
+            return nil
         end
         super
     end

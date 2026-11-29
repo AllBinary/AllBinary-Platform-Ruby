@@ -68,10 +68,10 @@ class DestroyableBaseBehavior
     end
 
     def self.const_missing(name)
-        if name == "DestroyableBaseBehavior"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            DestroyableBaseBehavior.java_static_fields
+            return DestroyableBaseBehavior.const_get(name, false) if DestroyableBaseBehavior.const_defined?(name, false)
+            return nil
         end
         super
     end

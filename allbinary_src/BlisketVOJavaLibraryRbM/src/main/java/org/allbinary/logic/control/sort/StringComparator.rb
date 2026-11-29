@@ -15,12 +15,12 @@
 # package org.allbinary.logic.control.sort
 
 require "java/lang/JavaOverload"
-# require "java/util/Comparator"
+require "java/util/Comparator"
 
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Sort
 
 class StringComparator
-    include Comparator
+    include ::Java::Util::Comparator
     
 
     def initialize()

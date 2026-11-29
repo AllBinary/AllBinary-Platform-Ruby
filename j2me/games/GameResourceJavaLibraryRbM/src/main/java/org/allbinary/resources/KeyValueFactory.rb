@@ -35,7 +35,7 @@ class KeyValueFactory
     
 
     def get(key)
-        if !@MAP.containsKey(key)
+        if !(@MAP.containsKey(key))
             return key
         end
         return @MAP.get(key)
@@ -63,10 +63,10 @@ class KeyValueFactory
     end
 
     def self.const_missing(name)
-        if name == "KeyValueFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            KeyValueFactory.java_static_fields
+            return KeyValueFactory.const_get(name, false) if KeyValueFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

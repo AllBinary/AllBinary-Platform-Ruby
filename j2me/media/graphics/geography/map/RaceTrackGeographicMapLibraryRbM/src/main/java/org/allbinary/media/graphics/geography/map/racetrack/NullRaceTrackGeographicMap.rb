@@ -147,10 +147,10 @@ class NullRaceTrackGeographicMap
     end
 
     def self.const_missing(name)
-        if name == "NullRaceTrackGeographicMap"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_RACE_TRACK_GEOGRAPHIC_MAP].include?(name)
+        if [:NULL_RACE_TRACK_GEOGRAPHIC_MAP].include?(name)
+            NullRaceTrackGeographicMap.java_static_fields
+            return NullRaceTrackGeographicMap.const_get(name, false) if NullRaceTrackGeographicMap.const_defined?(name, false)
+            return nil
         end
         super
     end

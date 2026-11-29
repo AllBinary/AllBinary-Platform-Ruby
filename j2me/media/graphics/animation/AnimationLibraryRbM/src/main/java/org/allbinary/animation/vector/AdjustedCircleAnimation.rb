@@ -52,7 +52,7 @@ class AdjustedCircleAnimation < CircleAnimation
         @xAdjustment = xAdjustment
         @yAdjustment = yAdjustment
     end
-    java_overload :initXY, 2
+    java_overload :initXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def init(innerWidth)
@@ -65,14 +65,14 @@ class AdjustedCircleAnimation < CircleAnimation
             @yAdjustment = @xAdjustment
         end
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paintXY(graphics, x, y)
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         graphics.drawArc(x + @xAdjustment, y + @yAdjustment, @width, @height, 0, @TOTAL_ANGLE)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

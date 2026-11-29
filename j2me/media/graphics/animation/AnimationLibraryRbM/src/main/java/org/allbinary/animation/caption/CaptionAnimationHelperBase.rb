@@ -35,12 +35,12 @@ class CaptionAnimationHelperBase < ::Org::Allbinary::Animation::Animation
 
     def update(message, basicColor)
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def paintXY(graphics, x, y)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -54,10 +54,10 @@ class CaptionAnimationHelperBase < ::Org::Allbinary::Animation::Animation
     end
 
     def self.const_missing(name)
-        if name == "CaptionAnimationHelperBase"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INSTANCE].include?(name)
+        if [:INSTANCE].include?(name)
+            CaptionAnimationHelperBase.java_static_fields
+            return CaptionAnimationHelperBase.const_get(name, false) if CaptionAnimationHelperBase.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -63,10 +63,10 @@ class SensorFeatureFactory
     end
 
     def self.const_missing(name)
-        if name == "SensorFeatureFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SensorFeatureFactory.java_static_fields
+            return SensorFeatureFactory.const_get(name, false) if SensorFeatureFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

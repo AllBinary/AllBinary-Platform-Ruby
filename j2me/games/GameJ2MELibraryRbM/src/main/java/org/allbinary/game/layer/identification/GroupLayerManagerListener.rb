@@ -55,28 +55,28 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         groupInterfaceArray = groupInterfaceCompositeInterface.getGroupInterface()
         return self.getGroupSize(groupInterfaceArray[0])
     end
-    java_overload :getGroupSizeFromInterface, 1
+    java_overload :getGroupSizeFromInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::GroupInterfaceCompositeInterface)) end
     
 
     def getGroupSize(groupInterface)
         id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
         return self.getGroupSizeById(id)
     end
-    java_overload :getGroupSize, 1
+    java_overload :getGroupSize, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
     
 
     def getList(groupInterface)
         id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
         return self.getListById(id)
     end
-    java_overload :getList, 1
+    java_overload :getList, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
     
 
     def getListById(groupId)
         groupList = @list.objectArray[groupId]
         return groupList
     end
-    java_overload :getListById, 1
+    java_overload :getListById, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getGroupSizeById(groupId)
@@ -84,7 +84,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         size = groupList.size()
         return size
     end
-    java_overload :getGroupSizeById, 1
+    java_overload :getGroupSizeById, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def areAllOtherGroupsEmpty(groupInterface)
@@ -101,7 +101,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         end
         return true
     end
-    java_overload :areAllOtherGroupsEmpty, 1
+    java_overload :areAllOtherGroupsEmpty, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
     
 
     def isIdInList(id, excludeGroupList)
@@ -122,13 +122,13 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         end
         return false
     end
-    java_overload :isIdInList, 2
+    java_overload :isIdInList, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def areAllOtherGroupsLessThan(excludeGroupList, maxSize)
         size = @list.size()
         (size - 1).step(0, -(1)) do |index|
-            if !self.isIdInList(index, excludeGroupList)
+            if !(self.isIdInList(index, excludeGroupList))
                 groupSize = self.getGroupSizeById(index)
                 if groupSize >= maxSize
                     return false
@@ -137,7 +137,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         end
         return true
     end
-    java_overload :areAllOtherGroupsLessThan, 2
+    java_overload :areAllOtherGroupsLessThan, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def init(total)
@@ -145,13 +145,13 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
             @list.add(::Org::Allbinary::Util::BasicArrayListD.new())
         end
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -167,13 +167,13 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
             if groupList == nil
                 @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("id: ").appendint(id).to_s, self, "onCreateLayerManagerEvent")
             end
-            if !groupList.contains(layerInterface)
+            if !(groupList.contains(layerInterface))
                 groupList.add(layerInterface)
             else
             end
         end
     end
-    java_overload :onCreateLayerManagerEvent, 1
+    java_overload :onCreateLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
     
 
     # throws Exception
@@ -189,7 +189,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
             groupList.remove(layerInterface)
         end
     end
-    java_overload :onDeleteLayerManagerEvent, 1
+    java_overload :onDeleteLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
     
 
     def log()
@@ -223,10 +223,10 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
     end
 
     def self.const_missing(name)
-        if name == "GroupLayerManagerListener"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            GroupLayerManagerListener.java_static_fields
+            return GroupLayerManagerListener.const_get(name, false) if GroupLayerManagerListener.const_defined?(name, false)
+            return nil
         end
         super
     end

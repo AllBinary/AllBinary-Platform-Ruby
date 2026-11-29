@@ -78,7 +78,7 @@ class NoTemplateTransformInfoObjectConfig < ::Org::Allbinary::Logic::Visual::Tra
         end
         return newObjectConfigDocument
     end
-    java_overload :generate, 1
+    java_overload :generate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

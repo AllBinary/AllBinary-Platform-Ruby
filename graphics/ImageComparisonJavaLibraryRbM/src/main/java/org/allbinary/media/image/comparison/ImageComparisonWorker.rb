@@ -57,7 +57,7 @@ class ImageComparisonWorker < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         @running = running
         end
     end
-    java_overload :setRunning, 1
+    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def onCaptureEvent(capturedImageWorkerResultsEvent)
@@ -68,7 +68,7 @@ class ImageComparisonWorker < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         end
         end
     end
-    java_overload :onCaptureEvent, 1
+    java_overload :onCaptureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Media::Image::Capture::CapturedImageWorkerResultsEvent)) end
     
 
     def onEvent(allBinaryEventObject)
@@ -76,7 +76,7 @@ class ImageComparisonWorker < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         self.onCaptureEvent(allBinaryEventObject)
         end
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def run()

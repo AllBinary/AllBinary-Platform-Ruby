@@ -126,7 +126,7 @@ class ImageUtil
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().appendfloat(width).append(@commonSeps.FORWARD_SLASH).appendfloat(height).append(@commonSeps.COLON).appendint(newWidth).append(@commonSeps.FORWARD_SLASH).appendint(newHeight).append(@commonSeps.COLON).appendfloat(widthRatio).append(@commonSeps.FORWARD_SLASH).appendfloat(heightRatio).to_s, self, @CREATE_BUFFERED_IMAGE)
         dx = 0.0
         dy = 0.0
-        if !scale && allowTranslate
+        if !(scale) && allowTranslate
             dx = ((newWidth).to_f - width) / 2.0
             dy = ((newHeight).to_f - height) / 2.0
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).to_s, self, @CREATE_BUFFERED_IMAGE)
@@ -151,7 +151,7 @@ class ImageUtil
             include(::Org::Eclipse::Swt::Events::PaintListener) unless ::Org::Eclipse::Swt::Events::PaintListener.is_a?(Class)
             
 
-            def paintControl(event)
+            define_method(:paintControl) do |event|
                 gc = event.gc
                 affineTransform = ::Org::Eclipse::Swt::Graphics::Transform.new(gc.getDevice())
                 affineTransform.translate(dx, dy)
@@ -201,10 +201,10 @@ class ImageUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageUtil.java_static_fields
+            return ImageUtil.const_get(name, false) if ImageUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -55,7 +55,7 @@ class BasicInputMappingHelpPaintable < HelpPaintable
         end
         BasicInputMappingHelpPaintable.superclass.java_super_method(:setInputInfoP, 1).bind(self).call(keyInfo)
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     def get(keyList)
@@ -82,7 +82,7 @@ class BasicInputMappingHelpPaintable < HelpPaintable
         end
         return stringBuffer.to_s
     end
-    java_overload :get, 1
+    java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; autoload :GameKey, "org/allbinary/game/input/GameKey" unless const_defined?(:GameKey, false); end; end; end; end

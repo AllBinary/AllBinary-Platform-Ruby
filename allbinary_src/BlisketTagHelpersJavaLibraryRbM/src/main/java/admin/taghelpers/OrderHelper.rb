@@ -42,7 +42,7 @@ class OrderHelper < TagHelper
         @pageContext = pageContext
         @request = pageContext.getRequest()
         storeName = propertiesHashMap.get(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME)
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(storeName)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(storeName))
             @storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(storeName)
         end
         @weblisketSession = ::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSession.new(@propertiesHashMap, @pageContext)
@@ -54,7 +54,7 @@ class OrderHelper < TagHelper
             paymentGatewayBoolean = false
             orderInterface = @weblisketSession.getOrder()
             requestPaymentGateway = @request.getParameter(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayData::NAME.to_s)
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(requestPaymentGateway)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(requestPaymentGateway))
                 @weblisketSession.setPaymentMethod(requestPaymentGateway)
                 orderInterface.setPaymentMethod(requestPaymentGateway)
                 paymentGatewayBoolean = true

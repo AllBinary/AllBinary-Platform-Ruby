@@ -58,10 +58,10 @@ class LogConfigData
     end
 
     def self.const_missing(name)
-        if name == "LogConfigData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LogConfigData.java_static_fields
+            return LogConfigData.const_get(name, false) if LogConfigData.const_defined?(name, false)
+            return nil
         end
         super
     end

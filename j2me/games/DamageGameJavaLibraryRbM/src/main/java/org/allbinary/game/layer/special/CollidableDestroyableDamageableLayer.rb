@@ -78,27 +78,27 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
         @initY = y
         @initZ = z
     end
-    java_overload :initPositionXYZ, 3
+    java_overload :initPositionXYZ, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paint(graphics)
         CollidableDestroyableDamageableLayer.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
     def damage(damage, damageType)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :damage, 2
+    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
     def getDamage(damageType)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :getDamage, 1
+    java_overload :getDamage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -117,7 +117,7 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
     def setGroupInterface(teamInterface)
         @groupInterface = teamInterface
     end
-    java_overload :setGroupInterface, 1
+    java_overload :setGroupInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     # throws Exception
@@ -127,7 +127,7 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
             raise RuntimeError.new()
         end
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     def isReadyForExplosion()
@@ -139,7 +139,7 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
     def setReadyForExplosion(isReadyForExplosion)
         @readyForExplosion = isReadyForExplosion
     end
-    java_overload :setReadyForExplosion, 1
+    java_overload :setReadyForExplosion, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getInitWidth()
@@ -205,78 +205,78 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
     # throws Exception
     def fire(layerManager, gameKeyEvent)
     end
-    java_overload :fire, 2
+    java_overload :fire, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
     def special1(layerManager, gameKeyEvent)
     end
-    java_overload :special1, 2
+    java_overload :special1, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
     def special2(layerManager, gameKeyEvent)
     end
-    java_overload :special2, 2
+    java_overload :special2, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
     def special3(layerManager, gameKeyEvent)
     end
-    java_overload :special3, 2
+    java_overload :special3, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
     def special4(layerManager, gameKeyEvent)
     end
-    java_overload :special4, 2
+    java_overload :special4, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
     def special5(layerManager, gameKeyEvent)
     end
-    java_overload :special5, 2
+    java_overload :special5, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
     def upAnalog(yAnalogValue)
     end
-    java_overload :upAnalog, 1
+    java_overload :upAnalog, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def downAnalog(yAnalogValue)
     end
-    java_overload :downAnalog, 1
+    java_overload :downAnalog, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def rightAnalog(xAnalogValue)
     end
-    java_overload :rightAnalog, 1
+    java_overload :rightAnalog, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def leftAnalog(xAnalogValue)
     end
-    java_overload :leftAnalog, 1
+    java_overload :leftAnalog, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def rightTrigger(layerManager, gameKeyEvent, xAnalogValue)
     end
-    java_overload :rightTrigger, 3
+    java_overload :rightTrigger, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
     def leftTrigger(layerManager, gameKeyEvent, xAnalogValue)
     end
-    java_overload :leftTrigger, 3
+    java_overload :leftTrigger, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def onDestroyed(destroyedEvent)
     end
-    java_overload :onDestroyed, 1
+    java_overload :onDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
     
 
     def getPickupBehavior()
@@ -288,19 +288,19 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
     def setPickupBehavior(pickupBehavior)
         @pickupBehavior = pickupBehavior
     end
-    java_overload :setPickupBehavior, 1
+    java_overload :setPickupBehavior, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Pickup::PickupBehavior)) end
     
 
     # throws Exception
     def addPart(pickedUpLayerInterfaceFactoryInterface)
     end
-    java_overload :addPart, 1
+    java_overload :addPart, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Pickup::PickedUpLayerInterfaceFactoryInterface)) end
     
 
     def setPartInterfaceArray(partInterfaceArray)
         @partInterfaceArrayP = partInterfaceArray
     end
-    java_overload :setPartInterfaceArray, 1
+    java_overload :setPartInterfaceArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def getPartInterfaceArray()
@@ -338,7 +338,7 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
         stringBuffer.append(positionStrings.Z_LABEL)
         stringBuffer.appendint(@initZ)
     end
-    java_overload :toStringAppend, 1
+    java_overload :toStringAppend, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::StringPackage::StringMaker)) end
     
 
     def toString()
@@ -362,10 +362,10 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
     end
 
     def self.const_missing(name)
-        if name == "CollidableDestroyableDamageableLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, :READYFOREXPLOSION].include?(name)
+        if [:NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, :READYFOREXPLOSION].include?(name)
+            CollidableDestroyableDamageableLayer.java_static_fields
+            return CollidableDestroyableDamageableLayer.const_get(name, false) if CollidableDestroyableDamageableLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

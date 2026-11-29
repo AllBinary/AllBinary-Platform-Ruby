@@ -56,7 +56,7 @@ class Points20kPickedUpLayerInterfaceFactory < ::Org::Allbinary::Game::Layer::Pi
     def process(sourceLayerInterface)
         @pool.visit(sourceLayerInterface)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 
     def self.pickedUpLayerInterfaceFactoryInterface()
         Points20kPickedUpLayerInterfaceFactory.java_static_fields unless @java_static_fields_started
@@ -80,10 +80,10 @@ class Points20kPickedUpLayerInterfaceFactory < ::Org::Allbinary::Game::Layer::Pi
     end
 
     def self.const_missing(name)
-        if name == "Points20kPickedUpLayerInterfaceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            Points20kPickedUpLayerInterfaceFactory.java_static_fields
+            return Points20kPickedUpLayerInterfaceFactory.const_get(name, false) if Points20kPickedUpLayerInterfaceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

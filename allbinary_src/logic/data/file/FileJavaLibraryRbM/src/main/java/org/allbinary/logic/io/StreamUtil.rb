@@ -99,10 +99,10 @@ class StreamUtil
     end
 
     def self.const_missing(name)
-        if name == "StreamUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            StreamUtil.java_static_fields
+            return StreamUtil.const_get(name, false) if StreamUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

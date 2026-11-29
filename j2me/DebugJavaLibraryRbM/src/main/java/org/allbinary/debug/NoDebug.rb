@@ -67,10 +67,10 @@ class NoDebug
     end
 
     def self.const_missing(name)
-        if name == "NoDebug"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            NoDebug.java_static_fields
+            return NoDebug.const_get(name, false) if NoDebug.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -14,9 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
-# require "java/io/BufferedReader"
-# require "java/io/InputStreamReader"
-# require "java/io/File"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"
 
@@ -58,7 +55,7 @@ class SetLicenseInitInfo
             licenseInitInfo = self.getLicenseInitInfo()
             puts("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
             licenseInitInfo.clearServers()
-            file = File.new((PrintLicenseInitInfo::PATH).to_s + "licenseservers.txt")
+            file = ::Java::Io::File.new((PrintLicenseInitInfo::PATH).to_s + "licenseservers.txt")
             reader = FileReader.new(file)
             lineNumberReader = LineNumberReader.new(reader)
             while lineNumberReader.ready()
@@ -93,7 +90,7 @@ class SetLicenseInitInfo
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@stdinput = BufferedReader.new(InputStreamReader.new(::Java::Lang::System.in_))
+            @@stdinput = ::Java::Io::BufferedReader.new(::Java::Io::InputStreamReader.new(::Java::Lang::System.in_))
         rescue StandardError
             @java_static_fields_started = false
             raise
@@ -101,19 +98,22 @@ class SetLicenseInitInfo
     end
 
     def self.const_missing(name)
-        if name == "SetLicenseInitInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SetLicenseInitInfo.java_static_fields
+            return SetLicenseInitInfo.const_get(name, false) if SetLicenseInitInfo.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :BufferedReader, "java/io/BufferedReader" unless const_defined?(:BufferedReader, false); end; end
+module ::Java; module Io; autoload :InputStreamReader, "java/io/InputStreamReader" unless const_defined?(:InputStreamReader, false); end; end
 module ::Org; module Allbinary; module Business; module Init; autoload :LicenseInitInfo, "org/allbinary/business/init/LicenseInitInfo" unless const_defined?(:LicenseInitInfo, false); end; end; end; end
 module ::Org; module Allbinary; module Business; module Init; autoload :LicenseInitInfoUtil, "org/allbinary/business/init/LicenseInitInfoUtil" unless const_defined?(:LicenseInitInfoUtil, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :FileFactory, "org/allbinary/logic/io/file/FileFactory" unless const_defined?(:FileFactory, false); end; end; end; end; end
 module ::Org; module Allbinary; module Globals; autoload :PATH_GLOBALS, "org/allbinary/globals/PATH_GLOBALS" unless const_defined?(:PATH_GLOBALS, false); end; end; end
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 autoload :PrintLicenseInitInfo, "org/allbinary/logic/system/security/licensing/PrintLicenseInitInfo" unless const_defined?(:PrintLicenseInitInfo, false)
 require "java/lang/System"

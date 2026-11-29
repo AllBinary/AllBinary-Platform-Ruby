@@ -147,10 +147,10 @@ class AllBinaryMediaManager
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryMediaManager"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:THIS].include?(name)
+        if [:THIS].include?(name)
+            AllBinaryMediaManager.java_static_fields
+            return AllBinaryMediaManager.const_get(name, false) if AllBinaryMediaManager.const_defined?(name, false)
+            return nil
         end
         super
     end

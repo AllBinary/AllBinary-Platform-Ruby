@@ -46,10 +46,10 @@ class LifeResources
     end
 
     def self.const_missing(name)
-        if name == "LifeResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            LifeResources.java_static_fields
+            return LifeResources.const_get(name, false) if LifeResources.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -31,10 +31,10 @@ class Anchor
     end
 
     def self.const_missing(name)
-        if name == "Anchor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TOP_LEFT].include?(name)
+        if [:TOP_LEFT].include?(name)
+            Anchor.java_static_fields
+            return Anchor.const_get(name, false) if Anchor.const_defined?(name, false)
+            return nil
         end
         super
     end

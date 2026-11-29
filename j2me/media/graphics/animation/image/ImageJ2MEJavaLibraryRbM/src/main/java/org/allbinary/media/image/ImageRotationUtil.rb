@@ -62,10 +62,10 @@ class ImageRotationUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageRotationUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageRotationUtil.java_static_fields
+            return ImageRotationUtil.const_get(name, false) if ImageRotationUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -210,7 +210,7 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setContextConfigurationInterface, 1
+    java_overload :setContextConfigurationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Configuration::ContextConfigurationInterface)) end
     
 
     def getFtp()
@@ -287,21 +287,21 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setName, 1
+    java_overload :setName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setBasketName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setBasketName, 1
+    java_overload :setBasketName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setHomeHostName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setHomeHostName, 1
+    java_overload :setHomeHostName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -309,14 +309,14 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setHomeHostNamePath, 1
+    java_overload :setHomeHostNamePath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setHostName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setHostName, 1
+    java_overload :setHostName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -324,14 +324,14 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setHostNamePath, 1
+    java_overload :setHostNamePath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTestHomeHostName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestHomeHostName, 1
+    java_overload :setTestHomeHostName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -339,14 +339,14 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestHomeHostNamePath, 1
+    java_overload :setTestHomeHostNamePath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTestHostName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestHostName, 1
+    java_overload :setTestHostName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -354,7 +354,7 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestHostNamePath, 1
+    java_overload :setTestHostNamePath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -362,7 +362,7 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setImagePath, 1
+    java_overload :setImagePath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -370,7 +370,7 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setStaticPath, 1
+    java_overload :setStaticPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -378,28 +378,28 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setCategoryPath, 1
+    java_overload :setCategoryPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPackageLocation(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPackageLocation, 1
+    java_overload :setPackageLocation, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setInventoryControl(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setInventoryControl, 1
+    java_overload :setInventoryControl, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFtp(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setFtp, 1
+    java_overload :setFtp, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -407,28 +407,28 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setFtpPath, 1
+    java_overload :setFtpPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFtpUserName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setFtpUserName, 1
+    java_overload :setFtpUserName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFtpPassword(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setFtpPassword, 1
+    java_overload :setFtpPassword, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTestFtp(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestFtp, 1
+    java_overload :setTestFtp, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -436,35 +436,35 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestFtpPath, 1
+    java_overload :setTestFtpPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTestFtpUserName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestFtpUserName, 1
+    java_overload :setTestFtpUserName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTestFtpPassword(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTestFtpPassword, 1
+    java_overload :setTestFtpPassword, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTimeCreated(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTimeCreated, 1
+    java_overload :setTimeCreated, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setLastModified(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setLastModified, 1
+    java_overload :setLastModified, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -472,7 +472,7 @@ module StoreFrontInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :install, 2
+    java_overload :install, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Business; module Context; module Configuration; autoload :ContextConfigurationInterface, "org/allbinary/business/context/configuration/ContextConfigurationInterface" unless const_defined?(:ContextConfigurationInterface, false); end; end; end; end; end

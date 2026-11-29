@@ -44,9 +44,9 @@ class Directory
     def create_j1_2(directory)
         begin
             directoryFile = ::Org::Allbinary::Logic::Io::FilePackage::FileFactory.getInstance().getInstance(directory)
-            if !directoryFile.isDirectory()
+            if !(directoryFile.isDirectory())
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Creating Directories: " + directory, self, "create")
-                if !directoryFile.mkdirs()
+                if !(directoryFile.mkdirs())
                     return false
                 end
             end
@@ -254,10 +254,10 @@ class Directory
     end
 
     def self.const_missing(name)
-        if name == "Directory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            Directory.java_static_fields
+            return Directory.const_get(name, false) if Directory.const_defined?(name, false)
+            return nil
         end
         super
     end

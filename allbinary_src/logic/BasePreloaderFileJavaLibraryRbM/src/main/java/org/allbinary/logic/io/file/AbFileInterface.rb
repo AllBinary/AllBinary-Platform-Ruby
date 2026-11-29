@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
-# require "java/io/FilenameFilter"
 # require "java/io/IOException"
 # require "java/net/URI"
 
@@ -170,6 +169,8 @@ module AbFileInterface
         raise NotImplementedError
     end
 end
+
+module ::Java; module Io; autoload :FilenameFilter, "java/io/FilenameFilter" unless const_defined?(:FilenameFilter, false); end; end
 
 end; end; end; end; end
 

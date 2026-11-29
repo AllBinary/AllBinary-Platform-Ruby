@@ -15,7 +15,6 @@
 # package org.allbinary.java.runtime.process.git
 
 require "java/lang/JavaClass"
-# require "java/io/File"
 # require "java/io/IOException"
 # require "java/nio/charset/StandardCharsets"
 # require "java/util/List"
@@ -115,15 +114,16 @@ class GitProcessHelper
     end
 
     def self.const_missing(name)
-        if name == "GitProcessHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GitProcessHelper.java_static_fields
+            return GitProcessHelper.const_get(name, false) if GitProcessHelper.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Util; autoload :ArrayList, "java/util/ArrayList" unless const_defined?(:ArrayList, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end

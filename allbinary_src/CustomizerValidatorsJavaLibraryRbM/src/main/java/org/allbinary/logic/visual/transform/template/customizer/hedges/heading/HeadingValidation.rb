@@ -75,7 +75,7 @@ class HeadingValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Val
         @title = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleValidation.new(hashMap)
         @logo = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Logo::LogoValidation.new(hashMap)
     end
-    java_overload :getFormData, 1
+    java_overload :getFormData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def isValid()
@@ -86,15 +86,15 @@ class HeadingValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Val
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF(@commonStrings.START, self, @commonStrings.IS_VALID)
             end
-            if !@title.isValid()
+            if !(@title.isValid())
                 titleValid = false
             end
-            if !@logo.isValid()
+            if !(@logo.isValid())
                 logoValid = false
             else
                 @logo.processLogoFile()
             end
-            if !titleValid && !logoValid
+            if !(titleValid) && !(logoValid)
                 valid = false
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -117,16 +117,16 @@ class HeadingValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Val
             titleValid = true
             logoValid = true
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            if !@title.isValid()
+            if !(@title.isValid())
                 titleValid = false
             end
-            if !@logo.isValid()
+            if !(@logo.isValid())
                 logoValid = false
             end
-            if !titleValid && !logoValid
+            if !(titleValid) && !(logoValid)
                 valid = false
             end
-            if !valid
+            if !(valid)
                 stringBuffer.append("Include a title and/or logo for the header.")
             end
             return stringBuffer.to_s
@@ -149,7 +149,7 @@ class HeadingValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Val
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -159,7 +159,7 @@ class HeadingValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Val
         node.appendChild(@title.toXmlNode(document))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

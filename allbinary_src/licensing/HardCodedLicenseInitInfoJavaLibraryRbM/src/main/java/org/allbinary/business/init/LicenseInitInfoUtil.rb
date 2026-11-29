@@ -92,10 +92,10 @@ class LicenseInitInfoUtil
     end
 
     def self.const_missing(name)
-        if name == "LicenseInitInfoUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LicenseInitInfoUtil.java_static_fields
+            return LicenseInitInfoUtil.const_get(name, false) if LicenseInitInfoUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

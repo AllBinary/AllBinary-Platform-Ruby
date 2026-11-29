@@ -80,7 +80,7 @@ class Cpu
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().OS)
                     @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Cpu File BasicArrayList Size: ").appendint(fileVector.size()).to_s, self, @commonStrings.CONSTRUCTOR)
                 end
-                if !fileVector.isEmpty()
+                if !(fileVector.isEmpty())
                     file = fileVector.get(0)
                     lineNumberReader = LineNumberReader.new(FileReader.new(file.getPath()))
                 end

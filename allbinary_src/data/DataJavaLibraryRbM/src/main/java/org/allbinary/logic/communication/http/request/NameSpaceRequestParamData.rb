@@ -40,10 +40,10 @@ class NameSpaceRequestParamData
     end
 
     def self.const_missing(name)
-        if name == "NameSpaceRequestParamData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :VALUE, :PROPERTIES, :SEP, :PROPERTIESSEPARATOR, :DOCUMENT].include?(name)
+        if [:NAME, :VALUE, :PROPERTIES, :SEP, :PROPERTIESSEPARATOR, :DOCUMENT].include?(name)
+            NameSpaceRequestParamData.java_static_fields
+            return NameSpaceRequestParamData.const_get(name, false) if NameSpaceRequestParamData.const_defined?(name, false)
+            return nil
         end
         super
     end

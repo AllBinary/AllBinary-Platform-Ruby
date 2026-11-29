@@ -99,10 +99,10 @@ class PaymentGatewayPageData
     end
 
     def self.const_missing(name)
-        if name == "PaymentGatewayPageData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:EXTENSION, :NAME, :FORWARDMAKEPAYMENT, :PAYMENTOPTIONS, :STARTCHECKOUT].include?(name)
+        if [:EXTENSION, :NAME, :FORWARDMAKEPAYMENT, :PAYMENTOPTIONS, :STARTCHECKOUT].include?(name)
+            PaymentGatewayPageData.java_static_fields
+            return PaymentGatewayPageData.const_get(name, false) if PaymentGatewayPageData.const_defined?(name, false)
+            return nil
         end
         super
     end

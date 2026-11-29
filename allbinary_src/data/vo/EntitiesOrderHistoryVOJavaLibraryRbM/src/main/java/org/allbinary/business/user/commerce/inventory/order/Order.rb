@@ -68,7 +68,7 @@ class Order
     
 
     def isIdValid()
-        if self.getId() == nil || self.getId().compareTo(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING) == 0 || self.getId().length() > OrderHistoryData::MAXIDLEN || !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(self.getId())
+        if self.getId() == nil || self.getId().compareTo(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING) == 0 || self.getId().length() > OrderHistoryData::MAXIDLEN || !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(self.getId()))
             return false
         end
         return true
@@ -84,7 +84,7 @@ class Order
 
     def getIdValidationInfo()
         _EMPTY_STRING = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
-        if self.getId() == nil || self.getId().compareTo(_EMPTY_STRING) == 0 || self.getId().length() > OrderHistoryData::MAXIDLEN || !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(self.getId())
+        if self.getId() == nil || self.getId().compareTo(_EMPTY_STRING) == 0 || self.getId().length() > OrderHistoryData::MAXIDLEN || !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(self.getId()))
             return "Please enter a valid order Id < " + (OrderHistoryData::MAXIDLEN).to_s + " digits in length.<br>"
         end
         return _EMPTY_STRING

@@ -45,10 +45,10 @@ class GameKey < Input
     end
 
     def self.const_missing(name)
-        if name == "GameKey"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GAME_KEY].include?(name)
+        if [:NULL_GAME_KEY].include?(name)
+            GameKey.java_static_fields
+            return GameKey.const_get(name, false) if GameKey.const_defined?(name, false)
+            return nil
         end
         super
     end

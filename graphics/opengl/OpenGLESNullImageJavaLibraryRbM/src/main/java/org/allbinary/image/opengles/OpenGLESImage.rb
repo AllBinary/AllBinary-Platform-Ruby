@@ -47,23 +47,23 @@ class OpenGLESImage < ::Javax::Microedition::Lcdui::Image
     def set(gl)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
     
 
     def initTexture(gl)
         return false
     end
-    java_overload :initTexture, 1
+    java_overload :initTexture, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
     
 
     def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
     end
-    java_overload :drawRegion, 9
+    java_overload :drawRegion, 9 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && java_overload_args[8].is_a?(::Integer) end
     
 
     def draw(gl, x, y, z)
     end
-    java_overload :draw, 4
+    java_overload :draw, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getType()
@@ -95,10 +95,10 @@ class OpenGLESImage < ::Javax::Microedition::Lcdui::Image
     end
 
     def self.const_missing(name)
-        if name == "OpenGLESImage"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_OPENGL_IMAGE, :TYPE].include?(name)
+        if [:NULL_OPENGL_IMAGE, :TYPE].include?(name)
+            OpenGLESImage.java_static_fields
+            return OpenGLESImage.const_get(name, false) if OpenGLESImage.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -55,13 +55,13 @@ class AllBinaryFlickerAndroidImageRotationAnimation < ImageBaseRotationAnimation
             self.updateImage()
         end
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def changeBasicColor(basicColor)
         self.setBasicColorP(basicColor)
     end
-    java_overload :changeBasicColor, 1
+    java_overload :changeBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setAlpha(alpha)
@@ -76,7 +76,7 @@ class AllBinaryFlickerAndroidImageRotationAnimation < ImageBaseRotationAnimation
             self.updateImage()
         end
     end
-    java_overload :setAlpha, 1
+    java_overload :setAlpha, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def nextRotation()
@@ -109,7 +109,7 @@ class AllBinaryFlickerAndroidImageRotationAnimation < ImageBaseRotationAnimation
         @matrix.setRotate(((newFrame - currentFrame)).to_f * (@increment).to_f, (@halfWidth).to_f, (@halfHeight).to_f)
         self.updateImage()
     end
-    java_overload :setFrame, 1
+    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Android; module Graphics; autoload :Matrix, "android/graphics/Matrix" unless const_defined?(:Matrix, false); end; end

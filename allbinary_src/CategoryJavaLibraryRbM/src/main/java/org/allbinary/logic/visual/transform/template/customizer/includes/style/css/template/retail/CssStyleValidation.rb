@@ -73,7 +73,7 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
             size = @cssStyleElementVector.size()
             (0...size).each do |i|
                 styleValidationInterface = @cssStyleElementVector.get(i)
-                if !styleValidationInterface.isValid()
+                if !(styleValidationInterface.isValid())
                     isValid = false
                 end
             end
@@ -114,7 +114,7 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -129,7 +129,7 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
         end
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

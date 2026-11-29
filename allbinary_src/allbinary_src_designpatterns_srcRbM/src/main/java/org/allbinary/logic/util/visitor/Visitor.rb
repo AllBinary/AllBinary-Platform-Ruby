@@ -64,10 +64,10 @@ class Visitor
     end
 
     def self.const_missing(name)
-        if name == "Visitor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            Visitor.java_static_fields
+            return Visitor.const_get(name, false) if Visitor.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -39,10 +39,10 @@ class RaceTrackGameFeature < ::Org::Allbinary::Game::Configuration::Feature::Gam
     end
 
     def self.const_missing(name)
-        if name == "RaceTrackGameFeature"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MINI_MAP, :AUTO_FINISH_AI].include?(name)
+        if [:MINI_MAP, :AUTO_FINISH_AI].include?(name)
+            RaceTrackGameFeature.java_static_fields
+            return RaceTrackGameFeature.const_get(name, false) if RaceTrackGameFeature.const_defined?(name, false)
+            return nil
         end
         super
     end

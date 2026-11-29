@@ -83,7 +83,7 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
     def setIsOn(isOn)
         @isOn = isOn
     end
-    java_overload :setIsOn, 1
+    java_overload :setIsOn, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def showDialog()
@@ -107,7 +107,7 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
         node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData::NAME, self.toHashMap()))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -117,7 +117,7 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
         end
         return false
     end
-    java_overload :shouldProcess, 1
+    java_overload :shouldProcess, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def log()
@@ -137,10 +137,10 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
     end
 
     def self.const_missing(name)
-        if name == "AlwaysActionScriptCondition"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            AlwaysActionScriptCondition.java_static_fields
+            return AlwaysActionScriptCondition.const_get(name, false) if AlwaysActionScriptCondition.const_defined?(name, false)
+            return nil
         end
         super
     end

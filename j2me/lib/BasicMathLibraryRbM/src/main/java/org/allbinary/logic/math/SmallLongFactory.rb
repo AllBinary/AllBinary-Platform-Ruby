@@ -112,10 +112,10 @@ class SmallLongFactory
     end
 
     def self.const_missing(name)
-        if name == "SmallLongFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SmallLongFactory.java_static_fields
+            return SmallLongFactory.const_get(name, false) if SmallLongFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

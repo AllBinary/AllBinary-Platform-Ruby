@@ -62,7 +62,7 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
         pathFindingInfo.setPathFinder(@basicGeographicMapPathFinder)
         return pathFindingInfo
     end
-    java_overload :getInstancePathFindingInfo, 2
+    java_overload :getInstancePathFindingInfo, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) end
     
 
     # throws Exception
@@ -70,7 +70,7 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
         PathFindingInfoFactory.superclass.java_super_method(:init, 3).bind(self).call(geographicMapInterface, pathFindingInfo, mapArray)
         self.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray)
     end
-    java_overload :init, 3
+    java_overload :init, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo)) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].empty? || (java_overload_args[2][0].nil? || java_overload_args[2][0].is_a?(::Array))))) end
     
 
     # throws Exception
@@ -98,7 +98,7 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
             end
         end
     end
-    java_overload :buildPathFindingNodesForCellPosition, 4
+    java_overload :buildPathFindingNodesForCellPosition, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo)) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].empty? || (java_overload_args[2][0].nil? || java_overload_args[2][0].is_a?(::Array))))) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -113,7 +113,7 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
             end
         end
     end
-    java_overload :buildPathFindingNodes, 3
+    java_overload :buildPathFindingNodes, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo)) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].empty? || (java_overload_args[2][0].nil? || java_overload_args[2][0].is_a?(::Array))))) end
 
     def self.instance()
         PathFindingInfoFactory.java_static_fields unless @java_static_fields_started
@@ -137,10 +137,10 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
     end
 
     def self.const_missing(name)
-        if name == "PathFindingInfoFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PathFindingInfoFactory.java_static_fields
+            return PathFindingInfoFactory.const_get(name, false) if PathFindingInfoFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

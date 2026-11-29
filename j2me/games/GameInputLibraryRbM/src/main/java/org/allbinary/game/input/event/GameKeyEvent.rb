@@ -50,13 +50,13 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def init(anyType)
         self.setSource(anyType)
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true end
     
 
     def setRepeatEvents(repeated)
         @repeated = repeated
     end
-    java_overload :setRepeatEvents, 1
+    java_overload :setRepeatEvents, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def hasRepeatEvents()
@@ -90,7 +90,7 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setOriginalKey(originalKey)
         @originalKey = originalKey
     end
-    java_overload :setOriginalKey, 1
+    java_overload :setOriginalKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getGameActionKey()
@@ -102,7 +102,7 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setGameActionKey(gameActionKey)
         @gameActionKey = gameActionKey
     end
-    java_overload :setGameActionKey, 1
+    java_overload :setGameActionKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getSourceId()
@@ -122,10 +122,10 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     end
 
     def self.const_missing(name)
-        if name == "GameKeyEvent"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NONE].include?(name)
+        if [:NONE].include?(name)
+            GameKeyEvent.java_static_fields
+            return GameKeyEvent.const_get(name, false) if GameKeyEvent.const_defined?(name, false)
+            return nil
         end
         super
     end

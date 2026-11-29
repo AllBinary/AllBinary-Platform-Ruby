@@ -50,10 +50,10 @@ class AuthorizeNetSimData
     end
 
     def self.const_missing(name)
-        if name == "AuthorizeNetSimData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:X_FP_HASH, :X_FP_SEQUENCE, :X_FP_TIMESTAMP, :X_SHOW_FORM, :X_HEADER_HTML_PAYMENT_FORM, :X_FOOTER_HTML_PAYMENT_FORM, :X_HEADER_HTML_RECEIPT, :X_FOOTER_HTML_RECEIPT, :X_RECEIPT_LINK_TEXT, :X_RECEIPT_LINK_URL, :X_LOGO_URL, :X_BACKGROUND_URL, :X_COLOR_BACKGROUND, :X_COLOR_LINK, :X_COLOR_TEXT, :X_RELAY_URL].include?(name)
+        if [:X_FP_HASH, :X_FP_SEQUENCE, :X_FP_TIMESTAMP, :X_SHOW_FORM, :X_HEADER_HTML_PAYMENT_FORM, :X_FOOTER_HTML_PAYMENT_FORM, :X_HEADER_HTML_RECEIPT, :X_FOOTER_HTML_RECEIPT, :X_RECEIPT_LINK_TEXT, :X_RECEIPT_LINK_URL, :X_LOGO_URL, :X_BACKGROUND_URL, :X_COLOR_BACKGROUND, :X_COLOR_LINK, :X_COLOR_TEXT, :X_RELAY_URL].include?(name)
+            AuthorizeNetSimData.java_static_fields
+            return AuthorizeNetSimData.const_get(name, false) if AuthorizeNetSimData.const_defined?(name, false)
+            return nil
         end
         super
     end

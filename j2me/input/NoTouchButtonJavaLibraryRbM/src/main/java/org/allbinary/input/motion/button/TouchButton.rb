@@ -54,7 +54,7 @@ class TouchButton < ::Org::Allbinary::Graphics::Paint::Paintable
     def paint(graphics)
         @animationInterface.paintXY(graphics, @animationX, @animationY)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def updateRectangle()

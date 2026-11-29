@@ -51,7 +51,7 @@ class FormInputProcessor < ::Org::Allbinary::Game::Input::InputProcessor
             @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :keyPressedByDevice, 2
+    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyReleasedByDevice(canvas, keyCode, deviceId)
@@ -69,7 +69,7 @@ class FormInputProcessor < ::Org::Allbinary::Game::Input::InputProcessor
             @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :keyReleasedByDevice, 3
+    java_overload :keyReleasedByDevice, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

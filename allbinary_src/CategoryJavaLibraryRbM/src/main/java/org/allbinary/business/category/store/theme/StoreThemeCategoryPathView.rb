@@ -42,7 +42,7 @@ class StoreThemeCategoryPathView < ::Org::Allbinary::Business::Category::Categor
         end
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Visual; module Theme; autoload :ThemeInterface, "org/allbinary/logic/visual/theme/ThemeInterface" unless const_defined?(:ThemeInterface, false); end; end; end; end; end

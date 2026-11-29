@@ -43,7 +43,7 @@ class GameFrameRunnable < GameRunnable
             allBinaryGameCanvas.getLoopTimeHelperP().setStartTime(@gameTickTimeDelayHelper.setStartTime())
             @gameTickDisplayInfoSingleton.update()
             allBinaryGameCanvas.processGame()
-            if !allBinaryGameCanvas.isRunning() || allBinaryGameCanvas.isPaused()
+            if !(allBinaryGameCanvas.isRunning()) || allBinaryGameCanvas.isPaused()
                 allBinaryGameCanvas.notifyDonePainting()
             end
         rescue StandardError => e

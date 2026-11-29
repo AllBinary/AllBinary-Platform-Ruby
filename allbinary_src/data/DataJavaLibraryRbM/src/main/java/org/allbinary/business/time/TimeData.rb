@@ -19,6 +19,8 @@ module ::Org; module Allbinary; module Business; module TimePackage
 
 class TimeData
     attr_accessor :NAME, :START, :END
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_business_time_TimeData
         @NAME = "TIME_NAME"
@@ -58,10 +60,10 @@ class TimeData
     end
 
     def self.const_missing(name)
-        if name == "TimeData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TimeData.java_static_fields
+            return TimeData.const_get(name, false) if TimeData.const_defined?(name, false)
+            return nil
         end
         super
     end

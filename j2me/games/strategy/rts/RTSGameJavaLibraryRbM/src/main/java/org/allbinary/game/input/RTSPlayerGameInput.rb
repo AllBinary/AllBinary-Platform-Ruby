@@ -64,7 +64,7 @@ class RTSPlayerGameInput < PlayerGameInput
             @selectedRtsFormInput.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
         end
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     def onDisplayChangeEvent(displayChangeEvent)
@@ -75,7 +75,7 @@ class RTSPlayerGameInput < PlayerGameInput
             @logUtil.put(@commonStrings.EXCEPTION, self, "onDisplayChangeEvent", e)
         end
     end
-    java_overload :onDisplayChangeEvent, 1
+    java_overload :onDisplayChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     # throws Exception
@@ -133,13 +133,13 @@ class RTSPlayerGameInput < PlayerGameInput
             @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.PROCESS_INPUT, e)
         end
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
     def processMotionInput(layerManager)
     end
-    java_overload :processMotionInput, 1
+    java_overload :processMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
@@ -166,14 +166,14 @@ class RTSPlayerGameInput < PlayerGameInput
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Off Of Map -").append(commonLabels.WIDTH_LABEL).appendint(((allBinaryTiledLayer.getWidth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(commonLabels.HEIGHT_LABEL).appendint(((allBinaryTiledLayer.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, "select")
         end
     end
-    java_overload :select, 1
+    java_overload :select, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
     
 
     # throws Exception
     def setSelectedRTSLayer(rtsLayer, geographicMapCellPosition)
         self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtsLayer)
     end
-    java_overload :setSelectedRTSLayer, 2
+    java_overload :setSelectedRTSLayer, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def paint(graphics)
@@ -199,7 +199,7 @@ class RTSPlayerGameInput < PlayerGameInput
             graphics.drawRect(point.getX() - allBinaryTiledLayer.getXP(), point.getY() - allBinaryTiledLayer.getYP(), width, height)
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def updatePaintable()
@@ -223,7 +223,7 @@ class RTSPlayerGameInput < PlayerGameInput
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("RTSFormInput: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(selectedRtsFormInput)).to_s, self, "setSelectedRtsFormInput")
         @selectedRtsFormInput = selectedRtsFormInput
     end
-    java_overload :setSelectedRtsFormInput, 1
+    java_overload :setSelectedRtsFormInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Form::RTSFormInput)) end
     
 
     def getRtsPlayerLayerInterface()

@@ -61,10 +61,10 @@ class GameMode
     end
 
     def self.const_missing(name)
-        if name == "GameMode"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NONE, :SERVER, :CLIENT].include?(name)
+        if [:NONE, :SERVER, :CLIENT].include?(name)
+            GameMode.java_static_fields
+            return GameMode.const_get(name, false) if GameMode.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -51,7 +51,7 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
         @cellWidth = tiledLayer.getCellWidth() / @cellsPerRowOrColumn
         @cellHeight = tiledLayer.getCellHeight() / @cellsPerRowOrColumn
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     # throws Exception
@@ -69,7 +69,7 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
         pickupLayer.setTiledLayer(tiledLayer)
         allBinaryLayerManager.append(pickupLayer)
     end
-    java_overload :drop, 2
+    java_overload :drop, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -83,10 +83,10 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
     end
 
     def self.const_missing(name)
-        if name == "RaceTrackRandomDropCellPositionGenerator"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            RaceTrackRandomDropCellPositionGenerator.java_static_fields
+            return RaceTrackRandomDropCellPositionGenerator.const_get(name, false) if RaceTrackRandomDropCellPositionGenerator.const_defined?(name, false)
+            return nil
         end
         super
     end

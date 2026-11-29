@@ -75,7 +75,7 @@ class UserName
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VALIDATION)
                 @logUtil.putF("UserName: " + aUserName, self, commonStrings.IS_VALID)
             end
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(aUserName, 5, ::Org::Allbinary::Business::User::UserData::MAXLEN)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(aUserName, 5, ::Org::Allbinary::Business::User::UserData::MAXLEN))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VALIDATION)
                     @logUtil.putF("UserName is invalid", self, commonStrings.IS_VALID)
                 end
@@ -98,7 +98,7 @@ class UserName
     
 
     def self.getValidationInfo(aUserName)
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(aUserName, 5, ::Org::Allbinary::Business::User::UserData::MAXLEN)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(aUserName, 5, ::Org::Allbinary::Business::User::UserData::MAXLEN))
             return "Please enter a User Name with more than 5 characters.<br/>"
         end
         return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
@@ -126,10 +126,10 @@ class UserName
     end
 
     def self.const_missing(name)
-        if name == "UserName"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            UserName.java_static_fields
+            return UserName.const_get(name, false) if UserName.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -56,10 +56,10 @@ class BasicWeaponPartCircularPool
     end
 
     def self.const_missing(name)
-        if name == "BasicWeaponPartCircularPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_BASIC_WEAPON_PART_CIRCULAR_POOL].include?(name)
+        if [:NULL_BASIC_WEAPON_PART_CIRCULAR_POOL].include?(name)
+            BasicWeaponPartCircularPool.java_static_fields
+            return BasicWeaponPartCircularPool.const_get(name, false) if BasicWeaponPartCircularPool.const_defined?(name, false)
+            return nil
         end
         super
     end

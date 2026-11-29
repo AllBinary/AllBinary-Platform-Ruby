@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.sql
 
+require "java/lang/JavaClass"
 # require "java/sql/Connection"
 # require "java/sql/ResultSet"
 # require "java/sql/SQLException"

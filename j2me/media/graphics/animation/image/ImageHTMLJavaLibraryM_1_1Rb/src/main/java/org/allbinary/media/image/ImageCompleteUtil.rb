@@ -45,13 +45,13 @@ class ImageCompleteUtil
     def isReady(image, name, timeDelayHelper)
         playnImage = image
         playnCoreImage = playnImage.getImage()
-        if !playnCoreImage.isReady() || playnCoreImage.width() + playnCoreImage.height() <= 0
+        if !(playnCoreImage.isReady()) || playnCoreImage.width() + playnCoreImage.height() <= 0
             self.handleTimeout(name)
             return false
         end
-        if !image.isReady()
+        if !(image.isReady())
             image.init(image.getImage())
-            if !image.isReady()
+            if !(image.isReady())
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Waiting for Not Ready Image: " + image.getName(), self, @ISREADY)
             end
         end
@@ -92,10 +92,10 @@ class ImageCompleteUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageCompleteUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageCompleteUtil.java_static_fields
+            return ImageCompleteUtil.const_get(name, false) if ImageCompleteUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

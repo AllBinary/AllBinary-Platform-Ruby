@@ -41,13 +41,13 @@ class BasketTag < ::Tags::CustomTagSupport
     def setCommand(command)
         @command = command
     end
-    java_overload :setCommand, 1
+    java_overload :setCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setStoreName(value)
         @storeName = value
     end
-    java_overload :setStoreName, 1
+    java_overload :setStoreName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws LicensingException
@@ -136,7 +136,7 @@ class BasketTag < ::Tags::CustomTagSupport
                 @propertiesHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
                 @propertiesHashMap.put(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, @storeName)
                 if (@command <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketData::INSERT) == 0
-                    if !self.addItemToBasket()
+                    if !(self.addItemToBasket())
                         @pageContext.getOut().println("Item is not currently being sold.<p/>")
                     end
                 elsif (@command <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketData::DELETE) == 0

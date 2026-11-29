@@ -17,7 +17,6 @@
 require "java/lang/JavaOverload"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/Raster"
-# require "java/io/File"
 require "org/allbinary/media/image/ImageProcessorInputCompositeInterface"
 # require "java/awt/Dimension"
 # require "java/awt/event/ActionEvent"
@@ -76,17 +75,17 @@ class ResizeImageJPanel < JPanel
     
 
     def process()
-        Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
+        ->(java_outer_self) { Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
             include(::Java::Lang::JavaThread) unless ::Java::Lang::JavaThread.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
                     imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
                     percent = (@jComboBox1.getSelectedItem()).to_s
                     percentAsFloat = Float(@floatPercentJTextField.getText())
-                    imageProcessorInput = self.getImageProcessorInput()
+                    imageProcessorInput = java_outer_self.getImageProcessorInput()
                     files = imageProcessorInput.getFiles()
                     generatedBufferedImageArray = nil
                     if percentAsFloat.to_i != -1
@@ -108,26 +107,26 @@ class ResizeImageJPanel < JPanel
                     (0...generatedBufferedImageArray.length).each do |index|
                         imagePersistanceUtil.saveWithBatik(::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFile(files[index]), generatedBufferedImageArray[index])
                     end
-                    self.getParent().repaint()
+                    java_outer_self.getParent().repaint()
                 rescue StandardError => e
-                    logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
+                    logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
                 end
             end
             java_overload :run, 0
-        end.new().start()
+        end.new() }.call(self).start()
     end
     java_overload :process, 0
     
 
     def update()
-        Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
+        ->(java_outer_self) { Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
             include(::Java::Lang::JavaThread) unless ::Java::Lang::JavaThread.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
-                    imageProcessorInput = self.getImageProcessorInput()
+                    imageProcessorInput = java_outer_self.getImageProcessorInput()
                     size = imageProcessorInput.getBufferedImageArray().length
                     bufferedImageArray = imageProcessorInput.getBufferedImageArray()
                     bufferedImage = nil
@@ -136,26 +135,26 @@ class ResizeImageJPanel < JPanel
                         @jTextField1.setText((bufferedImage.getWidth()).to_s)
                         @jTextField2.setText((bufferedImage.getHeight()).to_s)
                     end
-                    self.getParent().repaint()
+                    java_outer_self.getParent().repaint()
                 rescue StandardError => e
-                    logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
+                    logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
                 end
             end
             java_overload :run, 0
-        end.new().start()
+        end.new() }.call(self).start()
     end
     java_overload :update, 0
     
 
     def updateFor16Above()
-        Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
+        ->(java_outer_self) { Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
             include(::Java::Lang::JavaThread) unless ::Java::Lang::JavaThread.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
-                    imageProcessorInput = self.getImageProcessorInput()
+                    imageProcessorInput = java_outer_self.getImageProcessorInput()
                     size = imageProcessorInput.getBufferedImageArray().length
                     bufferedImageArray = imageProcessorInput.getBufferedImageArray()
                     bufferedImage = nil
@@ -164,26 +163,26 @@ class ResizeImageJPanel < JPanel
                         @jTextField1.setText((bufferedImage.getWidth() / 16 * 16).to_s)
                         @jTextField2.setText((bufferedImage.getHeight() / 16 * 16).to_s)
                     end
-                    self.getParent().repaint()
+                    java_outer_self.getParent().repaint()
                 rescue StandardError => e
-                    logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
+                    logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
                 end
             end
             java_overload :run, 0
-        end.new().start()
+        end.new() }.call(self).start()
     end
     java_overload :updateFor16Above, 0
     
 
     def updateFor16Below()
-        Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
+        ->(java_outer_self) { Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
             include(::Java::Lang::JavaThread) unless ::Java::Lang::JavaThread.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
-                    imageProcessorInput = self.getImageProcessorInput()
+                    imageProcessorInput = java_outer_self.getImageProcessorInput()
                     size = imageProcessorInput.getBufferedImageArray().length
                     bufferedImageArray = imageProcessorInput.getBufferedImageArray()
                     bufferedImage = nil
@@ -192,13 +191,13 @@ class ResizeImageJPanel < JPanel
                         @jTextField1.setText((((bufferedImage.getWidth() / 16) + 1) * 16).to_s)
                         @jTextField2.setText((((bufferedImage.getHeight() / 16) + 1) * 16).to_s)
                     end
-                    self.getParent().repaint()
+                    java_outer_self.getParent().repaint()
                 rescue StandardError => e
-                    logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
+                    logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
                 end
             end
             java_overload :run, 0
-        end.new().start()
+        end.new() }.call(self).start()
     end
     java_overload :updateFor16Below, 0
     
@@ -212,7 +211,7 @@ class ResizeImageJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1
+    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
     
 
     def initComponents()
@@ -234,7 +233,7 @@ class ResizeImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 aboveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -246,7 +245,7 @@ class ResizeImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 updateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -258,7 +257,7 @@ class ResizeImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 adjustFor16AboveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -268,7 +267,7 @@ class ResizeImageJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 adjustFor16BelowJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -284,27 +283,28 @@ class ResizeImageJPanel < JPanel
     def aboveJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :aboveJButtonActionPerformed, 1
+    java_overload :aboveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def updateJButtonActionPerformed(evt)
         self.update()
     end
-    java_overload :updateJButtonActionPerformed, 1
+    java_overload :updateJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def adjustFor16AboveJButtonActionPerformed(evt)
         self.updateFor16Above()
     end
-    java_overload :adjustFor16AboveJButtonActionPerformed, 1
+    java_overload :adjustFor16AboveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def adjustFor16BelowJButtonActionPerformed(evt)
         self.updateFor16Below()
     end
-    java_overload :adjustFor16BelowJButtonActionPerformed, 1
+    java_overload :adjustFor16BelowJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :FileWrapperUtil, "org/allbinary/logic/io/file/FileWrapperUtil" unless const_defined?(:FileWrapperUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Media; module Image; autoload :ImagePersistanceUtil, "org/allbinary/media/image/ImagePersistanceUtil" unless const_defined?(:ImagePersistanceUtil, false); end; end; end; end

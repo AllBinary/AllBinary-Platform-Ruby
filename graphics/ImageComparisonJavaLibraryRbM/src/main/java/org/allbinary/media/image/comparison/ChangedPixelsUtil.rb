@@ -67,10 +67,10 @@ class ChangedPixelsUtil
     end
 
     def self.const_missing(name)
-        if name == "ChangedPixelsUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:START_X, :START_Y, :OFFSET, :SCAN_SIZE, :CLEAR_INT_ARRAY].include?(name)
+        if [:START_X, :START_Y, :OFFSET, :SCAN_SIZE, :CLEAR_INT_ARRAY].include?(name)
+            ChangedPixelsUtil.java_static_fields
+            return ChangedPixelsUtil.const_get(name, false) if ChangedPixelsUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

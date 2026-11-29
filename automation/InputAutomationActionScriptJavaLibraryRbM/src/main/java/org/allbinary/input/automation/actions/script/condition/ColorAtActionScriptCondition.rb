@@ -108,7 +108,7 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
     def setPoint(point)
         @point = point
     end
-    java_overload :setPoint, 1
+    java_overload :setPoint, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def showDialog()
@@ -139,7 +139,7 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
         node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, ColorAtActionScriptConditionData::NAME, self.toHashMap()))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -155,7 +155,7 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
         end
         return false
     end
-    java_overload :shouldProcess, 1
+    java_overload :shouldProcess, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def log()
@@ -174,7 +174,7 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
     def setColorRangeInterface(colorRangeInterface)
         @colorRangeInterface = colorRangeInterface
     end
-    java_overload :setColorRangeInterface, 1
+    java_overload :setColorRangeInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Analysis::ColorRangeInterface)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -188,10 +188,10 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
     end
 
     def self.const_missing(name)
-        if name == "ColorAtActionScriptCondition"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            ColorAtActionScriptCondition.java_static_fields
+            return ColorAtActionScriptCondition.const_get(name, false) if ColorAtActionScriptCondition.const_defined?(name, false)
+            return nil
         end
         super
     end

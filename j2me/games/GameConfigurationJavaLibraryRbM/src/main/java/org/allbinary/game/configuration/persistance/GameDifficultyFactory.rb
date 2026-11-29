@@ -65,10 +65,10 @@ class GameDifficultyFactory
     end
 
     def self.const_missing(name)
-        if name == "GameDifficultyFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameDifficultyFactory.java_static_fields
+            return GameDifficultyFactory.const_get(name, false) if GameDifficultyFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

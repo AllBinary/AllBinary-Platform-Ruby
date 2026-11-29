@@ -30,7 +30,7 @@ class SimulatedBuildingPropertiesFactory < BuildingPropertiesFactory
     def getEfficiencyPerLevel(buildingLayer)
         return 0
     end
-    java_overload :getEfficiencyPerLevel, 1
+    java_overload :getEfficiencyPerLevel, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BuildingLayer)) end
     
 
     def getDamageFloaters(buildingLayer)
@@ -38,14 +38,14 @@ class SimulatedBuildingPropertiesFactory < BuildingPropertiesFactory
         @damageFloatersPaintableInterface = damageFloaters
         return damageFloaters
     end
-    java_overload :getDamageFloaters, 1
+    java_overload :getDamageFloaters, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BuildingLayer)) end
     
 
     # throws Exception
     def getHealthBar(buildingLayer)
         return ::Org::Allbinary::Graphics::Paint::NullPaintable.getInstance()
     end
-    java_overload :getHealthBar, 1
+    java_overload :getHealthBar, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BuildingLayer)) end
     
 
     def getHashtable()
@@ -57,7 +57,7 @@ class SimulatedBuildingPropertiesFactory < BuildingPropertiesFactory
     def getTrackingEvent(buildingLayer)
         return ::Org::Allbinary::Game::Tracking::TrackingEvent.new(::Org::Allbinary::Game::Tracking::TrackingEventHandler.getInstance())
     end
-    java_overload :getTrackingEvent, 1
+    java_overload :getTrackingEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BuildingLayer)) end
 
     def self.instanceC()
         SimulatedBuildingPropertiesFactory.java_static_fields unless @java_static_fields_started
@@ -81,10 +81,10 @@ class SimulatedBuildingPropertiesFactory < BuildingPropertiesFactory
     end
 
     def self.const_missing(name)
-        if name == "SimulatedBuildingPropertiesFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SimulatedBuildingPropertiesFactory.java_static_fields
+            return SimulatedBuildingPropertiesFactory.const_get(name, false) if SimulatedBuildingPropertiesFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

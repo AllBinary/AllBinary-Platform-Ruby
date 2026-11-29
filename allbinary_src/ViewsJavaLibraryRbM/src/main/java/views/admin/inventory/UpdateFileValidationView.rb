@@ -58,7 +58,7 @@ class UpdateFileValidationView < InventoryItemView
             stringBuffer.append(@itemInterface.getCategory())
             fullCategory = stringBuffer.to_s
             categoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(fullCategory)
-            if !categoryFile.isDirectory()
+            if !(categoryFile.isDirectory())
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                     @logUtil.putF("Category Does Not Exist: " + fullCategory, self, @commonStrings.IS_VALID)
                 end
@@ -97,7 +97,7 @@ class UpdateFileValidationView < InventoryItemView
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -139,7 +139,7 @@ class UpdateFileValidationView < InventoryItemView
         fileData = ::Org::Allbinary::Logic::Io::FilePackage::FileData.getInstance()
         if size > fileData.MINIMAGEFILESIZE
             if size < fileData.MAXIMAGEFILESIZE
-                if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)
+                if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN))
                     return false
                 end
             else
@@ -161,6 +161,8 @@ class UpdateFileValidationView < InventoryItemView
     def isValid(*java_overload_args)
         return isValid_j0(*java_overload_args) if java_overload_args.length == 0
         return isValid_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method isValid takes #{java_overload_args.length} arguments"
     end
     
@@ -170,7 +172,7 @@ class UpdateFileValidationView < InventoryItemView
         if size > fileData.MINIMAGEFILESIZE
             if (fileItemFieldName <=> @basicItemData.IMAGE) == 0
                 if size < fileData.MAXIMAGEFILESIZE
-                    if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)
+                    if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN))
                         stringBuffer.append("FileName must be >")
                         stringBuffer.appendint(((fileData.MINLEN).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
                         stringBuffer.append("and <")
@@ -191,6 +193,8 @@ class UpdateFileValidationView < InventoryItemView
     def validationInfo(*java_overload_args)
         return validationInfo_j0(*java_overload_args) if java_overload_args.length == 0
         return validationInfo_j4(*java_overload_args) if java_overload_args.length == 4
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method validationInfo takes #{java_overload_args.length} arguments"
     end
     
@@ -213,10 +217,10 @@ class UpdateFileValidationView < InventoryItemView
     end
 
     def self.const_missing(name)
-        if name == "UpdateFileValidationView"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:UPDATEPRODUCT].include?(name)
+        if [:UPDATEPRODUCT].include?(name)
+            UpdateFileValidationView.java_static_fields
+            return UpdateFileValidationView.const_get(name, false) if UpdateFileValidationView.const_defined?(name, false)
+            return nil
         end
         super
     end

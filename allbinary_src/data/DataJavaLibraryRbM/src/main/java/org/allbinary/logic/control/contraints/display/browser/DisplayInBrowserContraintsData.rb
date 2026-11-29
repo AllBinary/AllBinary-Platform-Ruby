@@ -39,10 +39,10 @@ class DisplayInBrowserContraintsData
     end
 
     def self.const_missing(name)
-        if name == "DisplayInBrowserContraintsData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :FRAMEABLE, :MOUNTABLE, :QUICKFRAMEABLE, :MOUNTABLELINK].include?(name)
+        if [:NAME, :FRAMEABLE, :MOUNTABLE, :QUICKFRAMEABLE, :MOUNTABLELINK].include?(name)
+            DisplayInBrowserContraintsData.java_static_fields
+            return DisplayInBrowserContraintsData.const_get(name, false) if DisplayInBrowserContraintsData.const_defined?(name, false)
+            return nil
         end
         super
     end

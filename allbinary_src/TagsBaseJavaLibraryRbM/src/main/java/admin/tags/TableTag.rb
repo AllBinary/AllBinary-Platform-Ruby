@@ -49,12 +49,12 @@ class TableTag < ::Tags::PropertiesTag
     def setIsSelected(enabled)
         @enabled = enabled
     end
-    java_overload :setIsSelected, 1
+    java_overload :setIsSelected, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
     def isEnabled()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@enabled)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@enabled))
             if ::Org::Allbinary::Logic::Java::Bool::BooleanUtil.getInstance().getFromString(@enabled) || (@enabled <=> "on") == 0
                 return true
             end
@@ -67,7 +67,7 @@ class TableTag < ::Tags::PropertiesTag
     def setTagHelperFactory(tagHelperFactoryInterface)
         @tagHelperFactoryInterface = tagHelperFactoryInterface
     end
-    java_overload :setTagHelperFactory, 1
+    java_overload :setTagHelperFactory, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Admin::Taghelpers::TagHelperFactoryInterface)) end
     
 
     def getTagHelperFactoryInterface()
@@ -79,7 +79,7 @@ class TableTag < ::Tags::PropertiesTag
     def setTagRequestHelperFactory(tagHelperFactoryInterface)
         @tagRequestHelperFactoryInterface = tagHelperFactoryInterface
     end
-    java_overload :setTagRequestHelperFactory, 1
+    java_overload :setTagRequestHelperFactory, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Admin::Taghelpers::TagHelperFactoryInterface)) end
     
 
     def getTagRequestHelperFactoryInterface()
@@ -91,7 +91,7 @@ class TableTag < ::Tags::PropertiesTag
     def setCurrent(current)
         @current = current
     end
-    java_overload :setCurrent, 1
+    java_overload :setCurrent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def getCurrent()
@@ -103,7 +103,7 @@ class TableTag < ::Tags::PropertiesTag
     def setTotal(total)
         @total = total
     end
-    java_overload :setTotal, 1
+    java_overload :setTotal, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def getTotal()

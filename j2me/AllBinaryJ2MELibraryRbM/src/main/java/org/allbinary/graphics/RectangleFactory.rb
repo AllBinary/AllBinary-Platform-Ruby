@@ -32,10 +32,10 @@ class RectangleFactory
     end
 
     def self.const_missing(name)
-        if name == "RectangleFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON, :ARRAY_OF_ARRAYS].include?(name)
+        if [:SINGLETON, :ARRAY_OF_ARRAYS].include?(name)
+            RectangleFactory.java_static_fields
+            return RectangleFactory.const_get(name, false) if RectangleFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

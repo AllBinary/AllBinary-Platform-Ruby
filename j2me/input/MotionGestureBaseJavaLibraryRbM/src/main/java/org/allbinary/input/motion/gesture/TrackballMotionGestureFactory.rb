@@ -67,10 +67,10 @@ class TrackballMotionGestureFactory
     end
 
     def self.const_missing(name)
-        if name == "TrackballMotionGestureFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TrackballMotionGestureFactory.java_static_fields
+            return TrackballMotionGestureFactory.const_get(name, false) if TrackballMotionGestureFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

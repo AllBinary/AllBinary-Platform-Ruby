@@ -48,7 +48,7 @@ class GeographicMapCellPositionArea < GeographicMapCellPositionAreaBase
         @surroundingGeographicMapCellPositionList = @cellPositionsUtil.getAllSurrounding(geographicMapInterface, @occupyingGeographicMapCellPositionList, @reusableSurroundingGeographicMapCellPositionList)
         @surroundingCircularIndexUtil.setSize(@surroundingGeographicMapCellPositionList.size())
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     def getOccupyingGeographicMapCellPositionList()

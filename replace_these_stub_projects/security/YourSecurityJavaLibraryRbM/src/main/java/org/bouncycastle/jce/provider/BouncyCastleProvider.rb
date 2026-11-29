@@ -17,7 +17,7 @@ class BouncyCastleProvider < ::Java::Security::Provider
 
     def setParameter(parameterName, parameter)
     end
-    java_overload :setParameter, 2
+    java_overload :setParameter, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 
     def self.info()
         BouncyCastleProvider.java_static_fields unless @java_static_fields_started
@@ -42,10 +42,10 @@ class BouncyCastleProvider < ::Java::Security::Provider
     end
 
     def self.const_missing(name)
-        if name == "BouncyCastleProvider"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PROVIDER_NAME].include?(name)
+        if [:PROVIDER_NAME].include?(name)
+            BouncyCastleProvider.java_static_fields
+            return BouncyCastleProvider.const_get(name, false) if BouncyCastleProvider.const_defined?(name, false)
+            return nil
         end
         super
     end

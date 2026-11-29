@@ -32,7 +32,7 @@ class BasicHighScoresFactory < HighScoresBase
         @logUtil.putF("Getting Local HighScores", self, @FETCH)
         self.fetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
     end
-    java_overload :fetchHighScores, 2
+    java_overload :fetchHighScores, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) end
     
 
     def fetchHighScoresPreload(gameInfo, highScoresResultsListener, preload)
@@ -43,7 +43,7 @@ class BasicHighScoresFactory < HighScoresBase
             @logUtil.put(@commonStrings.EXCEPTION, self, @FETCH, e)
         end
     end
-    java_overload :fetchHighScoresPreload, 3
+    java_overload :fetchHighScoresPreload, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) && (java_overload_args[2] == true || java_overload_args[2] == false) end
     
 
     def createHighScoresHelper()

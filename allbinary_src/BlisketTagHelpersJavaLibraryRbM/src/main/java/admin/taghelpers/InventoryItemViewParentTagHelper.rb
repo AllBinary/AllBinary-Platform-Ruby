@@ -88,7 +88,7 @@ class InventoryItemViewParentTagHelper
 
     # throws Exception
     def checkForValidationViewHelper(helperObject)
-        if !helperObject.is_a?(::Taghelpers::ValidationViewHelper)
+        if !(helperObject.is_a?(::Taghelpers::ValidationViewHelper))
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append("Must have ")
             stringBuffer.append("ValidationViewHelper")
@@ -120,10 +120,10 @@ class InventoryItemViewParentTagHelper
     end
 
     def self.const_missing(name)
-        if name == "InventoryItemViewParentTagHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            InventoryItemViewParentTagHelper.java_static_fields
+            return InventoryItemViewParentTagHelper.const_get(name, false) if InventoryItemViewParentTagHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

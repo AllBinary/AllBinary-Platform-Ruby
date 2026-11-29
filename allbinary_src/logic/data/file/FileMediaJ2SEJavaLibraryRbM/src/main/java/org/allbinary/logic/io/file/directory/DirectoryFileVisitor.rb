@@ -15,7 +15,6 @@
 # package org.allbinary.logic.io.file.directory
 
 require "java/lang/JavaOverload"
-# require "java/io/File"
 # require "java/io/FileFilter"
 require "org/allbinary/logic/util/visitor/VisitorInterface"
 
@@ -50,6 +49,8 @@ class DirectoryFileVisitor
     end
     java_overload :visit, 1
 end
+
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 
 end; end; end; end; end; end
 

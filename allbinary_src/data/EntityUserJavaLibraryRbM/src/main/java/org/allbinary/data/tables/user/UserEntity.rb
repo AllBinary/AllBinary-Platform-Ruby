@@ -57,7 +57,7 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -83,7 +83,7 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         end
         return usersVector
     end
-    java_overload :getStoreManagers, 1
+    java_overload :getStoreManagers, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
     
 
     # throws Exception
@@ -108,7 +108,7 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         end
         return usersVector
     end
-    java_overload :getUsersWithRole, 1
+    java_overload :getUsersWithRole, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Role::UserRole)) end
     
 
     # throws Exception
@@ -126,7 +126,7 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         end
         return usersVector
     end
-    java_overload :getUsers, 1
+    java_overload :getUsers, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
     
 
     # throws Exception
@@ -140,7 +140,7 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return nil
         end
     end
-    java_overload :getUser, 1
+    java_overload :getUser, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def deleteWhere(key, value)
@@ -155,7 +155,7 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :deleteWhere, 2
+    java_overload :deleteWhere, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def login(userName, password)
@@ -204,13 +204,13 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return "Error"
         end
     end
-    java_overload :login, 2
+    java_overload :login, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def update(userName, updatedValues)
         UserEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Business::User::UserData::USERNAME, userName, updatedValues)
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Util::HashMap)) end
     
 
     def dropTables()

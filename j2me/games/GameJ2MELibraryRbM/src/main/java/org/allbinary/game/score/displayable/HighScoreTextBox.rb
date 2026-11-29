@@ -49,7 +49,7 @@ class HighScoreTextBox < ::Org::Allbinary::Graphics::Form::Item::CustomTextBox
         self.addCommand(HighScoreUtil::SUBMIT_TEXTBOX_COMMAND)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def open()
@@ -91,7 +91,7 @@ class HighScoreTextBox < ::Org::Allbinary::Graphics::Form::Item::CustomTextBox
         HighScoreTextBox.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
         @paintable.paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def saveHighScore()

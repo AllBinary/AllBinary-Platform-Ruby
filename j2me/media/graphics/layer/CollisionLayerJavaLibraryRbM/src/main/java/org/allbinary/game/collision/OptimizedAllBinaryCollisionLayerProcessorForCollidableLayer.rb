@@ -46,7 +46,7 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer < ::Org::Allbi
             end
         end
     end
-    java_overload :processAt, 3
+    java_overload :processAt, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def isProcessorLayer(layerInterface)
@@ -56,7 +56,7 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer < ::Org::Allbi
             return false
         end
     end
-    java_overload :isProcessorLayer, 1
+    java_overload :isProcessorLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :CollidableCompositeLayer, "org/allbinary/game/layer/CollidableCompositeLayer" unless const_defined?(:CollidableCompositeLayer, false); end; end; end; end

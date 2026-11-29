@@ -80,10 +80,10 @@ class AndroidServicesUtil
     end
 
     def self.const_missing(name)
-        if name == "AndroidServicesUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AndroidServicesUtil.java_static_fields
+            return AndroidServicesUtil.const_get(name, false) if AndroidServicesUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

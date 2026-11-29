@@ -251,10 +251,10 @@ class NullPathFindingLayer
     end
 
     def self.const_missing(name)
-        if name == "NullPathFindingLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_PATH_FINDING_LAYER].include?(name)
+        if [:NULL_PATH_FINDING_LAYER].include?(name)
+            NullPathFindingLayer.java_static_fields
+            return NullPathFindingLayer.const_get(name, false) if NullPathFindingLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

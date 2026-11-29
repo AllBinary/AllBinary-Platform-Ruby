@@ -46,7 +46,7 @@ class ScaleProcessor < ScaleBaseProcessor
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.UPDATE, e)
         end
     end
-    java_overload :update, 8
+    java_overload :update, 8 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || !(java_overload_args[1][0].is_a?(::Numeric) || java_overload_args[1][0].is_a?(::String) || java_overload_args[1][0] == true || java_overload_args[1][0] == false)))) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].empty? || !(java_overload_args[2][0].is_a?(::Numeric) || java_overload_args[2][0].is_a?(::String) || java_overload_args[2][0] == true || java_overload_args[2][0] == false)))) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Numeric) && java_overload_args[7].is_a?(::Numeric) end
 
     def self.instanceC()
         ScaleProcessor.java_static_fields unless @java_static_fields_started
@@ -70,10 +70,10 @@ class ScaleProcessor < ScaleBaseProcessor
     end
 
     def self.const_missing(name)
-        if name == "ScaleProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ScaleProcessor.java_static_fields
+            return ScaleProcessor.const_get(name, false) if ScaleProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

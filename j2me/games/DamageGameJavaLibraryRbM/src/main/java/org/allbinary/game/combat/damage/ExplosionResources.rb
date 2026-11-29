@@ -59,10 +59,10 @@ class ExplosionResources
     end
 
     def self.const_missing(name)
-        if name == "ExplosionResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ExplosionResources.java_static_fields
+            return ExplosionResources.const_get(name, false) if ExplosionResources.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -95,10 +95,10 @@ class AllBinaryPreloaderActivator
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryPreloaderActivator"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CRYPT_REGISTRY_NAME].include?(name)
+        if [:CRYPT_REGISTRY_NAME].include?(name)
+            AllBinaryPreloaderActivator.java_static_fields
+            return AllBinaryPreloaderActivator.const_get(name, false) if AllBinaryPreloaderActivator.const_defined?(name, false)
+            return nil
         end
         super
     end

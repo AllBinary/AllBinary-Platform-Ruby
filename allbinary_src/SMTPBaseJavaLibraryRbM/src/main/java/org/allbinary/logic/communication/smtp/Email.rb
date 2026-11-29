@@ -15,7 +15,6 @@
 # package org.allbinary.logic.communication.smtp
 
 require "java/lang/JavaOverload"
-# require "java/util/Properties"
 # require "javax/mail/Address"
 # require "javax/mail/Authenticator"
 # require "javax/mail/Message"
@@ -70,13 +69,13 @@ class Email
     def init_j7(from, to, subject, server, textBody, htmlAttachment, contentBase)
         begin
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            mimeBodyParts = Array.new((!stringValidationUtil.isEmpty(htmlAttachment) ? 2 : 1), nil)
+            mimeBodyParts = Array.new((!(stringValidationUtil.isEmpty(htmlAttachment)) ? 2 : 1), nil)
             mimeBodyParts[0] = MimeBodyPart.new()
             mimeBodyParts[0].setText(textBody)
-            if !stringValidationUtil.isEmpty(htmlAttachment)
+            if !(stringValidationUtil.isEmpty(htmlAttachment))
                 internetHeaders = InternetHeaders.new()
                 internetHeaders.addHeader("Content-Type", "text/html")
-                if !stringValidationUtil.isEmpty(contentBase)
+                if !(stringValidationUtil.isEmpty(contentBase))
                     internetHeaders.addHeader("Content-Base", contentBase)
                 end
                 mimeBodyParts[1] = MimeBodyPart.new(internetHeaders, htmlAttachment.bytes)
@@ -94,7 +93,7 @@ class Email
 
     # throws MessagingException
     def init_j8(server, authenticator, addresses_from, addresses_to, addresses_cc, addresses_bcc, subject, mimeBodyParts)
-        @properties = Properties.new()
+        @properties = ::Java::Util::Properties.new()
         @properties.put(SMTP_HOST, server)
         begin
             hostName = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
@@ -242,10 +241,10 @@ class Email
     end
 
     def self.const_missing(name)
-        if name == "Email"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DEBUG, :SMTP_HOST, :SMTP_PORT, :SMTP_USER, :SMTP_RETURN_ADDRESS, :SMTP_LOCAL_HOST].include?(name)
+        if [:DEBUG, :SMTP_HOST, :SMTP_PORT, :SMTP_USER, :SMTP_RETURN_ADDRESS, :SMTP_LOCAL_HOST].include?(name)
+            Email.java_static_fields
+            return Email.const_get(name, false) if Email.const_defined?(name, false)
+            return nil
         end
         super
     end
@@ -254,6 +253,7 @@ end
 module ::Java; module Io; autoload :ByteArrayOutputStream, "java/io/ByteArrayOutputStream" unless const_defined?(:ByteArrayOutputStream, false); end; end
 module ::Java; module Io; autoload :PrintStream, "java/io/PrintStream" unless const_defined?(:PrintStream, false); end; end
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end
+module ::Java; module Util; autoload :Properties, "java/util/Properties" unless const_defined?(:Properties, false); end; end
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; autoload :ModDomHelper, "org/allbinary/data/tree/dom/ModDomHelper" unless const_defined?(:ModDomHelper, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; autoload :StdUtil, "org/allbinary/logic/StdUtil" unless const_defined?(:StdUtil, false); end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

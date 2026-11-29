@@ -71,10 +71,10 @@ class NullIndexedAnimationFactory
     end
 
     def self.const_missing(name)
-        if name == "NullIndexedAnimationFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_INDEXED_ANIMATION_ARRAY, :NULL_INDEXED_ANIMATION_FACTORY].include?(name)
+        if [:NULL_INDEXED_ANIMATION_ARRAY, :NULL_INDEXED_ANIMATION_FACTORY].include?(name)
+            NullIndexedAnimationFactory.java_static_fields
+            return NullIndexedAnimationFactory.const_get(name, false) if NullIndexedAnimationFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

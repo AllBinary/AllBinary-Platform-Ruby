@@ -53,10 +53,10 @@ class GraphicsAnalysisUtil
     end
 
     def self.const_missing(name)
-        if name == "GraphicsAnalysisUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAX].include?(name)
+        if [:MAX].include?(name)
+            GraphicsAnalysisUtil.java_static_fields
+            return GraphicsAnalysisUtil.const_get(name, false) if GraphicsAnalysisUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

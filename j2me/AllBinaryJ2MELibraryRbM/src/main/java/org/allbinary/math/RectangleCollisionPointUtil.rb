@@ -30,7 +30,7 @@ class RectangleCollisionPointUtil
         index = list.size()
         while (index -= 1) >= 0
             point = list.objectArray[index]
-            if !rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())
+            if !(rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY()))
                 return false
             end
         end
@@ -44,7 +44,7 @@ class RectangleCollisionPointUtil
         index = list.size()
         while (index -= 1) >= 0
             point = list.objectArray[index]
-            if !rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)
+            if !(rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize))
                 return false
             end
         end

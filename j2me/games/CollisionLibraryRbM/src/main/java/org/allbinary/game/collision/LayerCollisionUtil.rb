@@ -34,7 +34,7 @@ class LayerCollisionUtil
         jfields_org_allbinary_game_collision_LayerCollisionUtil
         features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
         gameFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance()
-        if ::Org::Allbinary::Graphics::Opengles::OpenGLFeatureUtil.getInstance().isAnyThreed() && !features.isFeature(gameFeatureFactory.COLLISIONS_FORCED_TWO_DIMENSIONAL)
+        if ::Org::Allbinary::Graphics::Opengles::OpenGLFeatureUtil.getInstance().isAnyThreed() && !(features.isFeature(gameFeatureFactory.COLLISIONS_FORCED_TWO_DIMENSIONAL))
             @collisionProcessor = CollisionThreedProcessor.new()
         else
             @collisionProcessor = Collision2DProcessor.new()
@@ -68,10 +68,10 @@ class LayerCollisionUtil
     end
 
     def self.const_missing(name)
-        if name == "LayerCollisionUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LayerCollisionUtil.java_static_fields
+            return LayerCollisionUtil.const_get(name, false) if LayerCollisionUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

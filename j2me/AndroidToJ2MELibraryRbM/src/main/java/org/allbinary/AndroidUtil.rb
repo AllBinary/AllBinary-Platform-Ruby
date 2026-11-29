@@ -55,10 +55,10 @@ class AndroidUtil
     end
 
     def self.const_missing(name)
-        if name == "AndroidUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ACTIVITY].include?(name)
+        if [:NULL_ACTIVITY].include?(name)
+            AndroidUtil.java_static_fields
+            return AndroidUtil.const_get(name, false) if AndroidUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

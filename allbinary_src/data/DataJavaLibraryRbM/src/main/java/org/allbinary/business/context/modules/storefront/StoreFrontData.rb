@@ -88,10 +88,10 @@ class StoreFrontData
     end
 
     def self.const_missing(name)
-        if name == "StoreFrontData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            StoreFrontData.java_static_fields
+            return StoreFrontData.const_get(name, false) if StoreFrontData.const_defined?(name, false)
+            return nil
         end
         super
     end

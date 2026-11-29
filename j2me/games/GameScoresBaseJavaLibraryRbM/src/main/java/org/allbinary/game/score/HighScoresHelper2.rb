@@ -36,7 +36,7 @@ class HighScoresHelper2 < HighScoresHelperBase
     def setSelectedHighScores(selectedHighScores)
         @selectedHighScores = selectedHighScores
     end
-    java_overload :setSelectedHighScores, 1
+    java_overload :setSelectedHighScores, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScores)) end
     
 
     def getSelectedHighScores()
@@ -50,7 +50,7 @@ class HighScoresHelper2 < HighScoresHelperBase
         @circularIndexUtil.setSize(@highScoresArrayP.length)
         self.selectHighScores()
     end
-    java_overload :setHighScoresArray, 1
+    java_overload :setHighScoresArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def selectHighScores()

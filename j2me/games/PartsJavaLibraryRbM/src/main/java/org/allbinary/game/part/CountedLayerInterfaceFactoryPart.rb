@@ -149,10 +149,10 @@ class CountedLayerInterfaceFactoryPart
     end
 
     def self.const_missing(name)
-        if name == "CountedLayerInterfaceFactoryPart"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_COUNTED_LAYER_INTERFACE_FACTORY].include?(name)
+        if [:NULL_COUNTED_LAYER_INTERFACE_FACTORY].include?(name)
+            CountedLayerInterfaceFactoryPart.java_static_fields
+            return CountedLayerInterfaceFactoryPart.const_get(name, false) if CountedLayerInterfaceFactoryPart.const_defined?(name, false)
+            return nil
         end
         super
     end

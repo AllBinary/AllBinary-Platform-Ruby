@@ -65,10 +65,10 @@ class CombatBaseBehavior
     end
 
     def self.const_missing(name)
-        if name == "CombatBaseBehavior"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_COMBAT_BEHAVIOR].include?(name)
+        if [:NULL_COMBAT_BEHAVIOR].include?(name)
+            CombatBaseBehavior.java_static_fields
+            return CombatBaseBehavior.const_get(name, false) if CombatBaseBehavior.const_defined?(name, false)
+            return nil
         end
         super
     end

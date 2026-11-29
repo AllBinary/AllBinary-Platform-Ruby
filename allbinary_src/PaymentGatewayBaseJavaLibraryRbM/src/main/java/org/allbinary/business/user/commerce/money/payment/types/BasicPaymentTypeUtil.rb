@@ -68,7 +68,7 @@ class BasicPaymentTypeUtil
         size = @paymentTypeVector.size()
         (0...size).each do |i|
             paymentType = @paymentTypeVector.get(i)
-            if !a_PaymentTypeVector.contains(paymentType)
+            if !(a_PaymentTypeVector.contains(paymentType))
                 diff.add(paymentType)
             end
         end
@@ -98,10 +98,10 @@ class BasicPaymentTypeUtil
     end
 
     def self.const_missing(name)
-        if name == "BasicPaymentTypeUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BasicPaymentTypeUtil.java_static_fields
+            return BasicPaymentTypeUtil.const_get(name, false) if BasicPaymentTypeUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

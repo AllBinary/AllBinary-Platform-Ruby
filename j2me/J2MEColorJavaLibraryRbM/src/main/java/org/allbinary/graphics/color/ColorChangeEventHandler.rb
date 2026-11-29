@@ -56,10 +56,10 @@ class ColorChangeEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::B
     end
 
     def self.const_missing(name)
-        if name == "ColorChangeEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ColorChangeEventHandler.java_static_fields
+            return ColorChangeEventHandler.const_get(name, false) if ColorChangeEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

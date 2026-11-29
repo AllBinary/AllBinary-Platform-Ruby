@@ -105,7 +105,7 @@ class CurrentDisplayableFactory
             features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
             stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringMaker.append(@stringUtil.toString(@openGlReadydisplayable))
-            if ::Org::Allbinary::Game::Layer::SWTUtil.isSWT && !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)
+            if ::Org::Allbinary::Game::Layer::SWTUtil.isSWT && !(features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(::Org::Allbinary::Game::Layer::SWTUtil::SWT).append(commonSeps.SPACE).append(@RUNNABLE).append(@stringUtil.toString(::Org::Allbinary::ThreadPackage::NullRunnable.getInstance())).to_s, self, @commonStrings.UPDATE)
                 self.setUsedRunnable(::Org::Allbinary::Game::Displayable::Canvas::NullWaitGameRunnable.getInstance())
             elsif ::Org::Allbinary::J2MEUtil.isHTML()
@@ -159,10 +159,10 @@ class CurrentDisplayableFactory
     end
 
     def self.const_missing(name)
-        if name == "CurrentDisplayableFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CurrentDisplayableFactory.java_static_fields
+            return CurrentDisplayableFactory.const_get(name, false) if CurrentDisplayableFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

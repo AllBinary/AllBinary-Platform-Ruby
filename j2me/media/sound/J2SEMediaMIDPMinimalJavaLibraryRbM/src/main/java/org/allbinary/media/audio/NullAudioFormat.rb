@@ -31,10 +31,10 @@ class NullAudioFormat
     end
 
     def self.const_missing(name)
-        if name == "NullAudioFormat"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_AUDIO_FORMAT].include?(name)
+        if [:NULL_AUDIO_FORMAT].include?(name)
+            NullAudioFormat.java_static_fields
+            return NullAudioFormat.const_get(name, false) if NullAudioFormat.const_defined?(name, false)
+            return nil
         end
         super
     end

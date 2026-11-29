@@ -61,7 +61,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         @noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         @downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     def isSelected(rtsLayer)
@@ -71,7 +71,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
             return false
         end
     end
-    java_overload :isSelected, 1
+    java_overload :isSelected, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     # throws Exception
@@ -87,12 +87,12 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
                     @rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::UpgradeSound.getInstance())
                     rtsLayer.upgrade()
                     capital.removeMoney(upgradeCost)
-                    if !@rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                    if !(@rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                         ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@upgradeGameNotificationEvent)
                     end
                 else
                     @rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
-                    if !@rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                    if !(@rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                         ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@noMoneyGameNotificationEvent)
                     end
                 end
@@ -119,7 +119,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
                 rtsLayer.downgrade()
                 capital = @rtsPlayerLayerInterface.getCapital()
                 capital.addMoney(downgradeCost)
-                if !@rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()
+                if !(@rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface())
                     ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@downgradeGameNotificationEvent)
                 end
             end
@@ -146,7 +146,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
             @inputProcessorArray[key].processEvent(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager.getNullInstance(), ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
         end
     end
-    java_overload :processInputKey, 1
+    java_overload :processInputKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -168,7 +168,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
             @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.PROCESS_INPUT, e)
         end
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def getSelectedBasicArrayList()
@@ -183,13 +183,13 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
             self.deselectAll()
             @selectedRTSLayersList.clear()
         else
-            if !@selectedRTSLayersList.contains(selectedLayer)
+            if !(@selectedRTSLayersList.contains(selectedLayer))
                 @selectedRTSLayersList.add(selectedLayer)
             end
         end
         @paintSelectedRTSLayersList = @selectedRTSLayersList
     end
-    java_overload :addSelectedRTSLayer, 1
+    java_overload :addSelectedRTSLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     def setSelectedRTSLayer(selectedLayer)
@@ -214,7 +214,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         end
         @paintSelectedRTSLayersList = @selectedRTSLayersList
     end
-    java_overload :setSelectedRTSLayer, 1
+    java_overload :setSelectedRTSLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) end
     
 
     def getLastSelectedRtsLayer()

@@ -50,13 +50,13 @@ class RTSLayerHudPaintable < SelectionHudPaintable
         font = graphics.getFont()
         @fontHeight = font.getHeight()
         @costY1 = (@y + ((@weaponProperties.length + 1) * @fontHeight))
-        if !::Org::Allbinary::AndroidUtil.isAndroid()
+        if !(::Org::Allbinary::AndroidUtil.isAndroid())
             @costY = @costY1
         else
             @costY = (@y + ((@weaponProperties.length + 2) * @fontHeight))
         end
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def updateSelectionInfo()
@@ -75,13 +75,13 @@ class RTSLayerHudPaintable < SelectionHudPaintable
             graphics.drawString(@weaponProperties[index], @textX, @y + ((index + 1) * @fontHeight), 0)
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setRtsLayer(rtsLayer)
         @rtsLayer = rtsLayer
     end
-    java_overload :setRtsLayer, 1
+    java_overload :setRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def getRtsLayer()
@@ -111,10 +111,10 @@ class RTSLayerHudPaintable < SelectionHudPaintable
     end
 
     def self.const_missing(name)
-        if name == "RTSLayerHudPaintable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            RTSLayerHudPaintable.java_static_fields
+            return RTSLayerHudPaintable.const_get(name, false) if RTSLayerHudPaintable.const_defined?(name, false)
+            return nil
         end
         super
     end

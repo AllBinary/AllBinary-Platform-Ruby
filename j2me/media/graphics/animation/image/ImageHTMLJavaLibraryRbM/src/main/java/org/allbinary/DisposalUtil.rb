@@ -26,7 +26,7 @@ class DisposalUtil
     
 
     def dispose(resource)
-        if !resource.isDisposed()
+        if !(resource.isDisposed())
             resource.dispose()
         end
     end
@@ -53,10 +53,10 @@ class DisposalUtil
     end
 
     def self.const_missing(name)
-        if name == "DisposalUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            DisposalUtil.java_static_fields
+            return DisposalUtil.const_get(name, false) if DisposalUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

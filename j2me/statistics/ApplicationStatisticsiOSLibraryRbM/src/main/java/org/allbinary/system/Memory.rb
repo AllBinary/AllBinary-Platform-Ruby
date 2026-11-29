@@ -24,14 +24,15 @@ class Memory
     def self.getInfo()
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("Memory: Free: ")
-        stringBuffer.append(Runtime.getRuntime().freeMemory())
+        stringBuffer.append(::Java::Lang::Runtime.getRuntime().freeMemory())
         stringBuffer.append(" Total: ")
-        stringBuffer.append(Runtime.getRuntime().totalMemory())
+        stringBuffer.append(::Java::Lang::Runtime.getRuntime().totalMemory())
         return stringBuffer.to_s
     end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
+require "java/lang/Runtime"
 
 end; end; end
 

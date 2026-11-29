@@ -72,7 +72,7 @@ class HorizontalScreenPatrolAI < ::Org::Allbinary::Game::Ai::BasicAI
             end
         end
     end
-    java_overload :processAI, 1
+    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def nextDirection()
@@ -91,10 +91,10 @@ class HorizontalScreenPatrolAI < ::Org::Allbinary::Game::Ai::BasicAI
     end
 
     def self.const_missing(name)
-        if name == "HorizontalScreenPatrolAI"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SOUND].include?(name)
+        if [:SOUND].include?(name)
+            HorizontalScreenPatrolAI.java_static_fields
+            return HorizontalScreenPatrolAI.const_get(name, false) if HorizontalScreenPatrolAI.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -49,7 +49,7 @@ class MotionGestureEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventO
     def setMotionGesture(motionGesture)
         @motionGesture = motionGesture
     end
-    java_overload :setMotionGesture, 1
+    java_overload :setMotionGesture, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput)) end
     
 
     def getPreviousPoint()
@@ -61,7 +61,7 @@ class MotionGestureEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventO
     def setPreviousPoint(previousPoint)
         @previousPoint = previousPoint
     end
-    java_overload :setPreviousPoint, 1
+    java_overload :setPreviousPoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
     
 
     def getCurrentPoint()
@@ -73,7 +73,7 @@ class MotionGestureEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventO
     def setCurrentPoint(currentPoint)
         @currentPoint = currentPoint
     end
-    java_overload :setCurrentPoint, 1
+    java_overload :setCurrentPoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
     
 
     def toString()
@@ -110,10 +110,10 @@ class MotionGestureEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventO
     end
 
     def self.const_missing(name)
-        if name == "MotionGestureEvent"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PREVIOUS, :HASHCODE].include?(name)
+        if [:PREVIOUS, :HASHCODE].include?(name)
+            MotionGestureEvent.java_static_fields
+            return MotionGestureEvent.const_get(name, false) if MotionGestureEvent.const_defined?(name, false)
+            return nil
         end
         super
     end

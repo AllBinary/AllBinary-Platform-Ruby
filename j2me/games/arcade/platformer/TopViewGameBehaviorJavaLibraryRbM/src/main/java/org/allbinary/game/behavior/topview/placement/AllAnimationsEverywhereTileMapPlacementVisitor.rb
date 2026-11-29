@@ -37,7 +37,7 @@ class AllAnimationsEverywhereTileMapPlacementVisitor < TileMapPlacementVisitor
             end
         end
     end
-    java_overload :visit, 2
+    java_overload :visit, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Mapeditor::Core::TiledMap)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) end
 end
 
 module ::Org; module Mapeditor; module Core; autoload :TiledMap, "org/mapeditor/core/TiledMap" unless const_defined?(:TiledMap, false); end; end; end

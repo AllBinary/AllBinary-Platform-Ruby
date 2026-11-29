@@ -34,7 +34,7 @@ module RaceTrackGeographicMapInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setRaceTrackInfo, 1
+    java_overload :setRaceTrackInfo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackInfo)) end
     
 
     def getRaceTrackData()
@@ -48,7 +48,7 @@ module RaceTrackGeographicMapInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setRaceTrackData, 1
+    java_overload :setRaceTrackData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackData)) end
 end
 
 autoload :RaceTrackData, "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData" unless const_defined?(:RaceTrackData, false)

@@ -47,7 +47,7 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
         GameOptionsForm.superclass.java_super_method(:close, 0).bind(self).call()
         self.save(abeClientInformation)
     end
-    java_overload :closeClientInformation, 1
+    java_overload :closeClientInformation, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     def addTextFieldsIfSimulated()
@@ -110,7 +110,7 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
         self.addCommand(gameCommandsFactory.DEFAULT_OPTIONS)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     # throws Exception
@@ -141,7 +141,7 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
             keyValuePersistance.delete(abeClientInformation, integer.to_i)
         end
     end
-    java_overload :save, 1
+    java_overload :save, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Choice, "javax/microedition/lcdui/Choice" unless const_defined?(:Choice, false); end; end; end

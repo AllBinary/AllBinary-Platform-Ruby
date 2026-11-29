@@ -46,7 +46,7 @@ class ConcurrentImageLoadingProcessor < BaseImageLoadingProcessor
                 @imageCache.loadRemainingAnimations()
                 self.setRunning(false)
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
-                if !progressCanvas.inProgress
+                if !(progressCanvas.inProgress)
                     progressCanvas.endFromInitialLazyLoadingComplete()
                 end
             rescue StandardError => e
@@ -67,12 +67,12 @@ class ConcurrentImageLoadingProcessor < BaseImageLoadingProcessor
     def initialize(imageCache)
         super()
         jfields_org_allbinary_thread_ConcurrentImageLoadingProcessor
-        @runnable = ImageCacheRunnable.new(imageCache)
+        @runnable = ImageCacheRunnable.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, imageCache) }
     end
     
 
     def runTask()
-        if !@runnable.isRunning()
+        if !(@runnable.isRunning())
             ImageThreadPool.getInstance().runTask(@runnable)
         end
     end

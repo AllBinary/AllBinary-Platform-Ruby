@@ -115,7 +115,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
         byteArray = fileItem.get()
         ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().write(::Java::Io::ByteArrayInputStream.new(byteArray), file)
     end
-    java_overload :processFile, 1
+    java_overload :processFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem)) end
     
 
     # throws Exception
@@ -130,7 +130,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
         @logUtil.putF(file.getPath(), self, "unzip()")
         ::Org::Allbinary::Logic::Io::FilePackage::Zip::ZipFileUtil.getInstance().unzip(fullPath, file, fileName)
     end
-    java_overload :unzip, 1
+    java_overload :unzip, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem)) end
     
 
     def getItemFilePath()
@@ -153,7 +153,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
     def setRequestHashMap(requestHashMap)
         @requestHashMap = requestHashMap
     end
-    java_overload :setRequestHashMap, 1
+    java_overload :setRequestHashMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getRequestHashMap()
@@ -179,10 +179,10 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
     end
 
     def self.const_missing(name)
-        if name == "DownloadableInventoryItemView"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TYPE_ID].include?(name)
+        if [:TYPE_ID].include?(name)
+            DownloadableInventoryItemView.java_static_fields
+            return DownloadableInventoryItemView.const_get(name, false) if DownloadableInventoryItemView.const_defined?(name, false)
+            return nil
         end
         super
     end

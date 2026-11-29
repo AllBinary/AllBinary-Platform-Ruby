@@ -131,10 +131,10 @@ class SimpleFileUtil
     end
 
     def self.const_missing(name)
-        if name == "SimpleFileUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SimpleFileUtil.java_static_fields
+            return SimpleFileUtil.const_get(name, false) if SimpleFileUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

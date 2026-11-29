@@ -83,7 +83,7 @@ class StoreFileGenerator < TransformInfoObjectConfigGenerator
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
             @logUtil.putF("Processing", self, @commonStrings.PROCESS)
         end
-        if !@file.exists()
+        if !(@file.exists())
             @file.createNewFile()
         end
         if @file.exists()
@@ -97,7 +97,7 @@ class StoreFileGenerator < TransformInfoObjectConfigGenerator
         end
         return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::Java; module Io; autoload :ByteArrayInputStream, "java/io/ByteArrayInputStream" unless const_defined?(:ByteArrayInputStream, false); end; end

@@ -62,6 +62,8 @@ class AuthenticationHelperFactory < TagHelperFactory
 
     def getInstance(*java_overload_args)
         return getInstance_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getInstance takes #{java_overload_args.length} arguments"
     end
 

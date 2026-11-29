@@ -56,7 +56,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
             
 
             # throws Exception
-            def processEvent(allbinaryLayerManager, gameKeyEvent)
+            define_method(:processEvent) do |allbinaryLayerManager, gameKeyEvent|
                 testInputInterface.up()
             end
             java_overload :processEvent, 2
@@ -66,7 +66,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
             
 
             # throws Exception
-            def processEvent(allbinaryLayerManager, gameKeyEvent)
+            define_method(:processEvent) do |allbinaryLayerManager, gameKeyEvent|
                 testInputInterface.down()
             end
             java_overload :processEvent, 2
@@ -76,7 +76,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
             
 
             # throws Exception
-            def processEvent(allbinaryLayerManager, gameKeyEvent)
+            define_method(:processEvent) do |allbinaryLayerManager, gameKeyEvent|
                 testInputInterface.left()
             end
             java_overload :processEvent, 2
@@ -86,7 +86,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
             
 
             # throws Exception
-            def processEvent(allbinaryLayerManager, gameKeyEvent)
+            define_method(:processEvent) do |allbinaryLayerManager, gameKeyEvent|
                 testInputInterface.right()
             end
             java_overload :processEvent, 2
@@ -96,7 +96,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
             
 
             # throws Exception
-            def processEvent(allbinaryLayerManager, gameKeyEvent)
+            define_method(:processEvent) do |allbinaryLayerManager, gameKeyEvent|
                 testInputInterface.strafeLeft()
             end
             java_overload :processEvent, 2
@@ -106,14 +106,14 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
             
 
             # throws Exception
-            def processEvent(allbinaryLayerManager, gameKeyEvent)
+            define_method(:processEvent) do |allbinaryLayerManager, gameKeyEvent|
                 testInputInterface.strafeRight()
             end
             java_overload :processEvent, 2
         end.new()
         GameInputProcessorUtil.init(@inputProcessorArray)
     end
-    java_overload :initInputProcessorsForTestInput, 1
+    java_overload :initInputProcessorsForTestInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TestInputInterface)) end
     
 
     # throws Exception
@@ -129,7 +129,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
         end
         end
     end
-    java_overload :processInputList, 2
+    java_overload :processInputList, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -139,13 +139,13 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
         self.getGameKeyEventList().clear()
         end
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def paint(graphics)
         @testInputPaintable.paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def implmentsGameInputInterface()
@@ -175,10 +175,10 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
     end
 
     def self.const_missing(name)
-        if name == "TestingInputSingleton"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TestingInputSingleton.java_static_fields
+            return TestingInputSingleton.const_get(name, false) if TestingInputSingleton.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -17,7 +17,6 @@
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 # require "java/awt"
-# require "java/io/File"
 # require "javax/swing"
 require "org/allbinary/gui/dialog/FileJDialogListenerInterface"
 require "org/allbinary/gui/dialog/HashMapJDialogListenerInterface"
@@ -176,7 +175,7 @@ class MyFrame < JFrame
             include(WindowAdapter) unless WindowAdapter.is_a?(Class)
             
 
-            def windowClosing(evt)
+            define_method(:windowClosing) do |evt|
                 exitForm(evt)
             end
             java_overload :windowClosing, 1
@@ -186,7 +185,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 jButton2ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -197,7 +196,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 saveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -208,7 +207,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 jButton1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -219,7 +218,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 openJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -240,7 +239,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 playJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -251,7 +250,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 stopJjButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -265,7 +264,7 @@ class MyFrame < JFrame
             include(ChangeListener) unless ChangeListener.is_a?(Class)
             
 
-            def stateChanged(evt)
+            define_method(:stateChanged) do |evt|
                 jTabbedPaneStateChanged(evt)
             end
             java_overload :stateChanged, 1
@@ -282,7 +281,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 fileJMenuActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -292,7 +291,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 newJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -303,7 +302,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 openJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -314,7 +313,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 saveJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -327,7 +326,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 exportJMenuItem1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -338,7 +337,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 exitJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -351,7 +350,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 zoomInJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -362,7 +361,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 zoomOutJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -375,7 +374,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 explodeAllJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -387,7 +386,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 frameJMenuActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -411,7 +410,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 centerJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -424,7 +423,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 autoExplodeJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -437,7 +436,7 @@ class MyFrame < JFrame
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 jMenuItem1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -448,7 +447,7 @@ class MyFrame < JFrame
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mousePressed(evt)
+            define_method(:mousePressed) do |evt|
                 autoRotateGenerationJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
@@ -474,7 +473,7 @@ class MyFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "explodeAllJMenuItemMousePressed", e)
         end
     end
-    java_overload :explodeAllJMenuItemMousePressed, 1
+    java_overload :explodeAllJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def autoExplodeJMenuItemMousePressed(evt)
@@ -484,101 +483,101 @@ class MyFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "autoExplodeJMenuItemMousePressed", e)
         end
     end
-    java_overload :autoExplodeJMenuItemMousePressed, 1
+    java_overload :autoExplodeJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def stopJjButtonMousePressed(evt)
         self.getSelectedWorkArea().stop()
     end
-    java_overload :stopJjButtonMousePressed, 1
+    java_overload :stopJjButtonMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def playJButtonMousePressed(evt)
         self.getSelectedWorkArea().play()
     end
-    java_overload :playJButtonMousePressed, 1
+    java_overload :playJButtonMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def autoRotateGenerationJMenuItemMousePressed(evt)
         @rotateJDialog.setVisible(true)
     end
-    java_overload :autoRotateGenerationJMenuItemMousePressed, 1
+    java_overload :autoRotateGenerationJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def zoomOutJMenuItemMousePressed(evt)
         self.getSelectedWorkArea().changeZoom(-1)
     end
-    java_overload :zoomOutJMenuItemMousePressed, 1
+    java_overload :zoomOutJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def zoomInJMenuItemMousePressed(evt)
         self.getSelectedWorkArea().changeZoom(1)
     end
-    java_overload :zoomInJMenuItemMousePressed, 1
+    java_overload :zoomInJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def openJMenuItemActionPerformed(evt)
         self.openGraphics()
     end
-    java_overload :openJMenuItemActionPerformed, 1
+    java_overload :openJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def exportJMenuItem1ActionPerformed(evt)
         self.export()
     end
-    java_overload :exportJMenuItem1ActionPerformed, 1
+    java_overload :exportJMenuItem1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def saveJMenuItemMousePressed(evt)
         self.save()
     end
-    java_overload :saveJMenuItemMousePressed, 1
+    java_overload :saveJMenuItemMousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def jTabbedPaneStateChanged(evt)
         self.updateSelectedWorkArea()
     end
-    java_overload :jTabbedPaneStateChanged, 1
+    java_overload :jTabbedPaneStateChanged, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def frameJMenuActionPerformed(evt)
     end
-    java_overload :frameJMenuActionPerformed, 1
+    java_overload :frameJMenuActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def exitJMenuItemActionPerformed(evt)
         exit(0)
     end
-    java_overload :exitJMenuItemActionPerformed, 1
+    java_overload :exitJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def newJMenuItemActionPerformed(evt)
         self.newGraphics()
     end
-    java_overload :newJMenuItemActionPerformed, 1
+    java_overload :newJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def fileJMenuActionPerformed(evt)
     end
-    java_overload :fileJMenuActionPerformed, 1
+    java_overload :fileJMenuActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def exitForm(evt)
         exit(0)
     end
-    java_overload :exitForm, 1
+    java_overload :exitForm, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def openJButtonActionPerformed(evt)
         self.openGraphics()
     end
-    java_overload :openJButtonActionPerformed, 1
+    java_overload :openJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def jButton2ActionPerformed(evt)
         self.newGraphics()
     end
-    java_overload :jButton2ActionPerformed, 1
+    java_overload :jButton2ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def centerJMenuItemActionPerformed(evt)
@@ -588,19 +587,19 @@ class MyFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "centerJMenuItemActionPerformed", e)
         end
     end
-    java_overload :centerJMenuItemActionPerformed, 1
+    java_overload :centerJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def saveJButtonActionPerformed(evt)
         self.save()
     end
-    java_overload :saveJButtonActionPerformed, 1
+    java_overload :saveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def jButton1ActionPerformed(evt)
         self.export()
     end
-    java_overload :jButton1ActionPerformed, 1
+    java_overload :jButton1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def jMenuItem1ActionPerformed(evt)
@@ -610,7 +609,7 @@ class MyFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "centerJMenuItemActionPerformed", e)
         end
     end
-    java_overload :jMenuItem1ActionPerformed, 1
+    java_overload :jMenuItem1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def onFiles(files)
@@ -627,7 +626,7 @@ class MyFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "onFiles", e)
         end
     end
-    java_overload :onFiles, 1
+    java_overload :onFiles, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def newGraphics()
@@ -660,7 +659,7 @@ class MyFrame < JFrame
     def export()
         begin
             workAreaJPanel = @jTabbedPane.getSelectedComponent()
-            file = File.new(SAVE_PATH + "/" + workAreaJPanel.getName() + @JAVAEXTENSION)
+            file = ::Java::Io::File.new(SAVE_PATH + "/" + workAreaJPanel.getName() + @JAVAEXTENSION)
             document = workAreaJPanel.toDocument()
             @logUtil.putF("Export: " + ::Org::Allbinary::Dom::DomHelper.getInstance().toString(document), self, "exportJMenuItem1ActionPerformed")
             @xslHelper.export(file, (TEMPLATE_EXPORT_PATH).to_s + "/" + @JAVA_TEMPLATE, document)
@@ -676,7 +675,7 @@ class MyFrame < JFrame
     def save()
         begin
             workAreaJPanel = @jTabbedPane.getSelectedComponent()
-            ::Org::Allbinary::Dom::DomHelper.getInstance().save(File.new(SAVE_PATH + "/" + workAreaJPanel.getName() + @SAVEEXTENSION), workAreaJPanel.toDocument())
+            ::Org::Allbinary::Dom::DomHelper.getInstance().save(::Java::Io::File.new(SAVE_PATH + "/" + workAreaJPanel.getName() + @SAVEEXTENSION), workAreaJPanel.toDocument())
         rescue StandardError => e
             if ::Org::Allbinary::Log::LOGGING.contains(::Org::Allbinary::Log::LOGGING::MENUEVENT)
                 @guiLog.put(@commonStrings.EXCEPTION, self, @commonStrings.SAVE, e)
@@ -692,7 +691,7 @@ class MyFrame < JFrame
         totalRotationInteger = hashMap.get((1).to_s)
         self.getSelectedWorkArea().autoRotate(angleIncrementInteger.to_i, totalRotationInteger.to_i)
     end
-    java_overload :onHashMap, 1
+    java_overload :onHashMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getSelectedWorkArea()
@@ -733,23 +732,23 @@ class MyFrame < JFrame
             end
         end
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::WorkAreaJPanelInterface)) end
     
 
     def keyPressed(keyEvent)
         self.getSelectedWorkArea().keyPressed(keyEvent)
     end
-    java_overload :keyPressed, 1
+    java_overload :keyPressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyReleased(keyEvent)
     end
-    java_overload :keyReleased, 1
+    java_overload :keyReleased, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyTyped(keyEvent)
     end
-    java_overload :keyTyped, 1
+    java_overload :keyTyped, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def self.main(args)
@@ -800,15 +799,16 @@ class MyFrame < JFrame
     end
 
     def self.const_missing(name)
-        if name == "MyFrame"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAXWORKAREAS, :PATH, :SAVE_PATH, :TEMPLATE_EXPORT_PATH].include?(name)
+        if [:MAXWORKAREAS, :PATH, :SAVE_PATH, :TEMPLATE_EXPORT_PATH].include?(name)
+            MyFrame.java_static_fields
+            return MyFrame.const_get(name, false) if MyFrame.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; autoload :XslHelper, "org/allbinary/data/tree/dom/XslHelper" unless const_defined?(:XslHelper, false); end; end; end; end; end
 module ::Org; module Allbinary; module Dom; autoload :DomHelper, "org/allbinary/dom/DomHelper" unless const_defined?(:DomHelper, false); end; end; end

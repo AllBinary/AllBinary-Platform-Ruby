@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.loader
 
+require "java/lang/JavaClass"
 # require "java/lang/reflect/Constructor"
 # require "java/lang/reflect/Method"
 

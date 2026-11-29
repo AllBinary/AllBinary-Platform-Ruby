@@ -45,7 +45,7 @@ class AbeClassLoader < ::Java::Lang::ClassLoader
     def findLoadedClass1(name)
         return @@classes.get(name)
     end
-    java_overload :findLoadedClass1, 1
+    java_overload :findLoadedClass1, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws ClassNotFoundException
@@ -104,6 +104,8 @@ class AbeClassLoader < ::Java::Lang::ClassLoader
     def loadClass(*java_overload_args)
         return loadClass_j1(*java_overload_args) if java_overload_args.length == 1
         return loadClass_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method loadClass takes #{java_overload_args.length} arguments"
     end
     
@@ -134,7 +136,7 @@ class AbeClassLoader < ::Java::Lang::ClassLoader
         end
         return nil
     end
-    java_overload :loadClassBytesFromFile, 1
+    java_overload :loadClassBytesFromFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws ClassNotFoundException
@@ -188,7 +190,7 @@ class AbeClassLoader < ::Java::Lang::ClassLoader
         end
         end
     end
-    java_overload :oldLoadClass, 2
+    java_overload :oldLoadClass, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1] == true || java_overload_args[1] == false) end
 
     def self.classes()
         AbeClassLoader.java_static_fields unless @java_static_fields_started
@@ -213,10 +215,10 @@ class AbeClassLoader < ::Java::Lang::ClassLoader
     end
 
     def self.const_missing(name)
-        if name == "AbeClassLoader"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PATH].include?(name)
+        if [:PATH].include?(name)
+            AbeClassLoader.java_static_fields
+            return AbeClassLoader.const_get(name, false) if AbeClassLoader.const_defined?(name, false)
+            return nil
         end
         super
     end

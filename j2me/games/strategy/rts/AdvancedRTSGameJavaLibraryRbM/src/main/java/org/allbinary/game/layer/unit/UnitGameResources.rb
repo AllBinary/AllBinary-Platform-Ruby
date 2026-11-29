@@ -65,7 +65,7 @@ class UnitGameResources < ::Org::Allbinary::Game::Layer::Resources::BasicGameRes
         ::Org::Allbinary::Game::Layer::Resources::BasicGameResources.stringBuffer.append(@ICON_SIZE)
         @RESOURCE_ICON_BUILD = ::Org::Allbinary::Game::Layer::Resources::BasicGameResources.stringBuffer.to_s
     end
-    java_overload :append, 2
+    java_overload :append, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -93,10 +93,10 @@ class UnitGameResources < ::Org::Allbinary::Game::Layer::Resources::BasicGameRes
     end
 
     def self.const_missing(name)
-        if name == "UnitGameResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ICON, :BUILD, :DESTROY, :ICON_BUILD].include?(name)
+        if [:ICON, :BUILD, :DESTROY, :ICON_BUILD].include?(name)
+            UnitGameResources.java_static_fields
+            return UnitGameResources.const_get(name, false) if UnitGameResources.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -35,10 +35,10 @@ class MultipartRequestParamsData
     end
 
     def self.const_missing(name)
-        if name == "MultipartRequestParamsData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:HASHMAP].include?(name)
+        if [:HASHMAP].include?(name)
+            MultipartRequestParamsData.java_static_fields
+            return MultipartRequestParamsData.const_get(name, false) if MultipartRequestParamsData.const_defined?(name, false)
+            return nil
         end
         super
     end

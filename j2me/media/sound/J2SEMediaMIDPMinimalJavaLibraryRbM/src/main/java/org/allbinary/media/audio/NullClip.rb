@@ -210,10 +210,10 @@ class NullClip
     end
 
     def self.const_missing(name)
-        if name == "NullClip"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_CONTROL].include?(name)
+        if [:NULL_CONTROL].include?(name)
+            NullClip.java_static_fields
+            return NullClip.const_get(name, false) if NullClip.const_defined?(name, false)
+            return nil
         end
         super
     end

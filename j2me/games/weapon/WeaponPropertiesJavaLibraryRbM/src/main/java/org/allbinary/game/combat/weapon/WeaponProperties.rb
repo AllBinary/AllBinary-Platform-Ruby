@@ -34,7 +34,7 @@ class WeaponProperties < SimpleWeaponProperties
     def initialize(reloadTime, targetingTime, speed, damage, dissipation)
         super()
         jfields_org_allbinary_game_combat_weapon_WeaponProperties
-        if speed < @MAX && speed != 0 && !@@messageSent
+        if speed < @MAX && speed != 0 && !(@@messageSent)
             _MESSAGE = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(_MESSAGE).appendlong(speed).to_s, self, commonStrings.CONSTRUCTOR)
@@ -57,7 +57,7 @@ class WeaponProperties < SimpleWeaponProperties
     def setReloadTime(reloadTime)
         @reloadTime = reloadTime
     end
-    java_overload :setReloadTime, 1
+    java_overload :setReloadTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getReloadTime()
@@ -69,7 +69,7 @@ class WeaponProperties < SimpleWeaponProperties
     def setTargetingTime(targetingTime)
         @targetingTime = targetingTime
     end
-    java_overload :setTargetingTime, 1
+    java_overload :setTargetingTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getTargetingTime()
@@ -87,13 +87,13 @@ class WeaponProperties < SimpleWeaponProperties
     def setSpeed(speed)
         @speed = speed
     end
-    java_overload :setSpeed, 1
+    java_overload :setSpeed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
     
 
     def getDamageI(range)
         return self.getDamage() - ((self.getDissipation() * range) / @speed.getScaled())
     end
-    java_overload :getDamageI, 1
+    java_overload :getDamageI, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def toStringArray()
@@ -148,10 +148,10 @@ class WeaponProperties < SimpleWeaponProperties
     end
 
     def self.const_missing(name)
-        if name == "WeaponProperties"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_WEAPON_PROPERTIES, :DAMAGE, :RANGE, :RELOAD].include?(name)
+        if [:NULL_WEAPON_PROPERTIES, :DAMAGE, :RANGE, :RELOAD].include?(name)
+            WeaponProperties.java_static_fields
+            return WeaponProperties.const_get(name, false) if WeaponProperties.const_defined?(name, false)
+            return nil
         end
         super
     end

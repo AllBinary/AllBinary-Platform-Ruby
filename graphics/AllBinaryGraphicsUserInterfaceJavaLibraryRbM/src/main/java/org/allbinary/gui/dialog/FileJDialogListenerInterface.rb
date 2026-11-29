@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.gui.dialog
 
-# require "java/io/File"
 
 module ::Org; module Allbinary; module Gui; module Dialog
 
@@ -26,6 +25,8 @@ module FileJDialogListenerInterface
         raise NotImplementedError
     end
 end
+
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 
 end; end; end; end
 

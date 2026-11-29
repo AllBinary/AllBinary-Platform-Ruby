@@ -15,7 +15,6 @@
 # package org.allbinary.logic.communication.http.file.upload
 
 require "java/lang/JavaOverload"
-# require "java/io/File"
 # require "java/io/IOException"
 # require "java/io/UnsupportedEncodingException"
 require "org/apache/commons/fileupload/FileItem"
@@ -121,7 +120,7 @@ class AbFileItem
     end
 
     def write_j1(*java_overload_args)
-        return write_j1_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        return write_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Io::File))
         return write_j1_2(*java_overload_args)
     end
     
@@ -178,6 +177,7 @@ class AbFileItem
     java_overload :setHeaders, 1
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :InputStream, "java/io/InputStream" unless const_defined?(:InputStream, false); end; end
 module ::Java; module Io; autoload :OutputStream, "java/io/OutputStream" unless const_defined?(:OutputStream, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :ForcedLogUtil, "org/allbinary/logic/communication/log/ForcedLogUtil" unless const_defined?(:ForcedLogUtil, false); end; end; end; end; end

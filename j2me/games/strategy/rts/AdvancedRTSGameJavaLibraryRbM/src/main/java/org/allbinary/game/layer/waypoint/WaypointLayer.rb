@@ -34,7 +34,7 @@ class WaypointLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         @percentCompleteP = 100
         self.initVisibility(rtsPlayerLayerInterface)
     end
-    java_overload :construct, 1
+    java_overload :construct, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) end
     
 
     def paint(graphics)
@@ -42,7 +42,7 @@ class WaypointLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             WaypointLayer.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def processTick(allBinaryLayerManager)
@@ -52,19 +52,19 @@ class WaypointLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             @logUtil.put(@commonStrings.EXCEPTION, self, "processTick", e)
         end
     end
-    java_overload :processTick, 1
+    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def damage(damage, damageType)
     end
-    java_overload :damage, 2
+    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
     def getDamage(damageType)
         return 0
     end
-    java_overload :getDamage, 1
+    java_overload :getDamage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -74,7 +74,7 @@ class WaypointLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             WaypointCellPositionHistory.getInstance().removeLayer(self)
         end
     end
-    java_overload :setDestroyed, 1
+    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getType()

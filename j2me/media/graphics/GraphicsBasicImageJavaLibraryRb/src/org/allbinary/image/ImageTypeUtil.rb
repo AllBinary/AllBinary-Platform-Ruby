@@ -64,10 +64,10 @@ class ImageTypeUtil
     end
 
     def self.const_missing(name)
-        if name == "ImageTypeUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            ImageTypeUtil.java_static_fields
+            return ImageTypeUtil.const_get(name, false) if ImageTypeUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

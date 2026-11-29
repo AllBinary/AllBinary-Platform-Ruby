@@ -46,10 +46,10 @@ class GameMidletStateFactory
     end
 
     def self.const_missing(name)
-        if name == "GameMidletStateFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INSTANCE].include?(name)
+        if [:INSTANCE].include?(name)
+            GameMidletStateFactory.java_static_fields
+            return GameMidletStateFactory.const_get(name, false) if GameMidletStateFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

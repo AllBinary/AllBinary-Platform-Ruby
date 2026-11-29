@@ -43,25 +43,25 @@ class BasicItemValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
                 return false
             end
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if @itemInterface.getId() != nil && !stringValidationUtil.isNumber(@itemInterface.getId())
+            if @itemInterface.getId() != nil && !(stringValidationUtil.isNumber(@itemInterface.getId()))
                 return false
             end
             if @itemInterface.getNumber() == nil || @itemInterface.getNumber().length() < 1 || @itemInterface.getNumber().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                 return false
             end
-            if @itemInterface.getNumber() != nil && !stringValidationUtil.isNumber(@itemInterface.getNumber())
+            if @itemInterface.getNumber() != nil && !(stringValidationUtil.isNumber(@itemInterface.getNumber()))
                 return false
             end
             if @itemInterface.getInBaskets() == nil || @itemInterface.getInBaskets().length() < 1 || @itemInterface.getInBaskets().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                 return false
             end
-            if @itemInterface.getInBaskets() != nil && !stringValidationUtil.isNumber(@itemInterface.getInBaskets())
+            if @itemInterface.getInBaskets() != nil && !(stringValidationUtil.isNumber(@itemInterface.getInBaskets()))
                 return false
             end
             if @itemInterface.getWeight() == nil || @itemInterface.getWeight().length() < 1 || @itemInterface.getWeight().length() > @MAXWEIGHT
                 return false
             end
-            if @itemInterface.getWeight() != nil && !stringValidationUtil.isNumber(@itemInterface.getWeight())
+            if @itemInterface.getWeight() != nil && !(stringValidationUtil.isNumber(@itemInterface.getWeight()))
                 return false
             end
             if @itemInterface.getEnabled() == nil || @itemInterface.getEnabled().length() < 1 || @itemInterface.getEnabled().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
@@ -85,7 +85,7 @@ class BasicItemValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
             if @itemInterface.getType() == nil || @itemInterface.getType().length() < 1 || @itemInterface.getType().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
                 return false
             end
-            if @itemInterface.getPrice() == nil || !@itemInterface.getPrice().isValid()
+            if @itemInterface.getPrice() == nil || !(@itemInterface.getPrice().isValid())
                 return false
             end
             if @itemInterface.getCustoms() == nil || @itemInterface.getCustoms().length() < 1 || @itemInterface.getCustoms().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
@@ -124,25 +124,25 @@ class BasicItemValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
                 stringBuffer.append("Id is invalid. Must be number < " + (::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).to_s + " and > 0 digits.<br />")
             end
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if @itemInterface.getId() != nil && !stringValidationUtil.isNumber(@itemInterface.getId())
+            if @itemInterface.getId() != nil && !(stringValidationUtil.isNumber(@itemInterface.getId()))
                 stringBuffer.append("Id is invalid. Must be > 0.<br />")
             end
             if @itemInterface.getNumber() == nil || @itemInterface.getNumber().length() < 1 || @itemInterface.getNumber().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                 stringBuffer.append("Number of items is invalid. Must be number < " + (::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).to_s + " and > 0 digits.<br />")
             end
-            if @itemInterface.getNumber() != nil && !stringValidationUtil.isNumber(@itemInterface.getNumber())
+            if @itemInterface.getNumber() != nil && !(stringValidationUtil.isNumber(@itemInterface.getNumber()))
                 stringBuffer.append("Number of items value is not a valid number.<br />")
             end
             if @itemInterface.getInBaskets() == nil || @itemInterface.getInBaskets().length() < 1 || @itemInterface.getInBaskets().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                 stringBuffer.append("Number in baskets is invalid. Must be < " + (::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).to_s + " and > 0 digits.<br />")
             end
-            if @itemInterface.getInBaskets() != nil && !stringValidationUtil.isNumber(@itemInterface.getInBaskets())
+            if @itemInterface.getInBaskets() != nil && !(stringValidationUtil.isNumber(@itemInterface.getInBaskets()))
                 stringBuffer.append("In Baskets value is not a valid number.<br />")
             end
             if @itemInterface.getWeight() == nil || @itemInterface.getWeight().length() < 1 || @itemInterface.getWeight().length() > @MAXWEIGHT
                 stringBuffer.append("Weight value is invalid. Must be < " + (@MAXWEIGHT).to_s + " and > 0 digits.<br />")
             end
-            if @itemInterface.getWeight() != nil && !stringValidationUtil.isNumber(@itemInterface.getWeight())
+            if @itemInterface.getWeight() != nil && !(stringValidationUtil.isNumber(@itemInterface.getWeight()))
                 stringBuffer.append("Weight value is not a valid number.<br />")
             end
             if @itemInterface.getEnabled() == nil || @itemInterface.getEnabled().length() < 1 || @itemInterface.getEnabled().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
@@ -166,7 +166,7 @@ class BasicItemValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
             if @itemInterface.getType() == nil || @itemInterface.getType().length() < 1 || @itemInterface.getType().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
                 stringBuffer.append("Type value is invalid. Must be < " + (::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING).to_s + " and > 0 characters long.<br />")
             end
-            if @itemInterface.getPrice() == nil || !@itemInterface.getPrice().isValid()
+            if @itemInterface.getPrice() == nil || !(@itemInterface.getPrice().isValid())
                 stringBuffer.append("Price value is invalid. Must be < " + (@MAXPRICE).to_s + " and > 0 in length.<br />")
             end
             if @itemInterface.getCustoms() == nil || @itemInterface.getCustoms().length() < 1 || @itemInterface.getCustoms().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
@@ -207,7 +207,7 @@ class BasicItemValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

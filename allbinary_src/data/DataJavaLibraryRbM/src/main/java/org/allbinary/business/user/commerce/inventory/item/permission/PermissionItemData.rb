@@ -36,10 +36,10 @@ class PermissionItemData
     end
 
     def self.const_missing(name)
-        if name == "PermissionItemData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:WHO, :WHAT, :TYPE, :START_TIME, :END_TIME, :REMOTE_ADDR].include?(name)
+        if [:WHO, :WHAT, :TYPE, :START_TIME, :END_TIME, :REMOTE_ADDR].include?(name)
+            PermissionItemData.java_static_fields
+            return PermissionItemData.const_get(name, false) if PermissionItemData.const_defined?(name, false)
+            return nil
         end
         super
     end

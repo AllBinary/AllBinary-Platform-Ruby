@@ -17,7 +17,6 @@
 require "java/lang/JavaOverload"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/Raster"
-# require "java/io/File"
 require "org/allbinary/media/image/ImageProcessorInputCompositeInterface"
 # require "java/awt/event/ActionEvent"
 # require "java/awt/event/ActionListener"
@@ -59,16 +58,16 @@ class CreateIconImagesJPanel < JPanel
     
 
     def process()
-        Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
+        ->(java_outer_self) { Class.new(::Java::Lang::JavaThread.is_a?(Class) ? ::Java::Lang::JavaThread : Object) do
             include(::Java::Lang::JavaThread) unless ::Java::Lang::JavaThread.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
                     imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
                     stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                    imageProcessorInput = self.getImageProcessorInput()
+                    imageProcessorInput = java_outer_self.getImageProcessorInput()
                     files = imageProcessorInput.getFiles()
                     iconWidthList = ::Org::Allbinary::Util::BasicArrayListD.new()
                     iconHeightList = ::Org::Allbinary::Util::BasicArrayListD.new()
@@ -98,13 +97,13 @@ class CreateIconImagesJPanel < JPanel
                             imagePersistanceUtil.saveWithBatik(::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index])
                         end
                     end
-                    self.getParent().repaint()
+                    java_outer_self.getParent().repaint()
                 rescue StandardError => e
-                    logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
+                    logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
                 end
             end
             java_overload :run, 0
-        end.new().start()
+        end.new() }.call(self).start()
     end
     java_overload :process, 0
     
@@ -118,7 +117,7 @@ class CreateIconImagesJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1
+    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
     
 
     def initComponents()
@@ -128,7 +127,7 @@ class CreateIconImagesJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 aboveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -144,9 +143,10 @@ class CreateIconImagesJPanel < JPanel
     def aboveJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :aboveJButtonActionPerformed, 1
+    java_overload :aboveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Graphics; module Displayable; autoload :CanvasStrings, "org/allbinary/graphics/displayable/CanvasStrings" unless const_defined?(:CanvasStrings, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false); end; end; end; end; end

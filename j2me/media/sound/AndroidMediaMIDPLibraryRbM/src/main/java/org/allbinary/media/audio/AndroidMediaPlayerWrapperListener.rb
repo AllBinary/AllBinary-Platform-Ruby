@@ -63,7 +63,7 @@ class AndroidMediaPlayerWrapperListener
             logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Update buffer: ").appendint(i).append("%").to_s, self, @ON_BUFFERING_UPDATE)
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::DEVICE_UNAVAILABLE)
         end
-        java_overload :onBufferingUpdate, 2
+        java_overload :onBufferingUpdate, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) && java_overload_args[1].is_a?(::Integer) end
     end
     class AndroidMediaPlayerOnPreparedListener < MediaPlayerOnPreparedListener
         attr_accessor :ON_PREPARE, :androidMediaPlayerWrapperListener
@@ -87,7 +87,7 @@ class AndroidMediaPlayerWrapperListener
             logUtil.putF(commonStrings.START, self, @ON_PREPARE)
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::DEVICE_AVAILABLE)
         end
-        java_overload :onPrepared, 1
+        java_overload :onPrepared, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
     end
     class AndroidMediaPlayerOnErrorListener < MediaPlayerOnErrorListener
         attr_accessor :ON_ERROR, :androidMediaPlayerWrapperListener
@@ -111,7 +111,7 @@ class AndroidMediaPlayerWrapperListener
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::ERROR)
             return true
         end
-        java_overload :onError, 3
+        java_overload :onError, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     end
     class AndroidMediaPlayerOnCompletionListener < MediaPlayerOnCompletionListener
         attr_accessor :ON_COMPLETE, :androidMediaPlayerWrapperListener
@@ -135,17 +135,17 @@ class AndroidMediaPlayerWrapperListener
             logUtil.putF(commonStrings.START, self, @ON_COMPLETE)
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::END_OF_MEDIA)
         end
-        java_overload :onCompletion, 1
+        java_overload :onCompletion, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
     end
 
     def jfields_org_allbinary_media_audio_AndroidMediaPlayerWrapperListener
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @androidMediaPlayerWrapper = AndroidMediaPlayerWrapper::NULL_ANDROID_MEDIA_PLAYER_WRAPPER
-        @mOnBufferingUpdateListener = AndroidMediaPlayerOnBufferingUpdateListener.new(self)
-        @mOnPreparedListener = AndroidMediaPlayerOnPreparedListener.new(self)
-        @mOnErrorListener = AndroidMediaPlayerOnErrorListener.new(self)
-        @mOnCompletionListener = AndroidMediaPlayerOnCompletionListener.new(self)
+        @mOnBufferingUpdateListener = AndroidMediaPlayerOnBufferingUpdateListener.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
+        @mOnPreparedListener = AndroidMediaPlayerOnPreparedListener.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
+        @mOnErrorListener = AndroidMediaPlayerOnErrorListener.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
+        @mOnCompletionListener = AndroidMediaPlayerOnCompletionListener.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
     end
     
 

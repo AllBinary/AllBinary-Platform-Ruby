@@ -77,10 +77,10 @@ class OperatingSystems
     end
 
     def self.const_missing(name)
-        if name == "OperatingSystems"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            OperatingSystems.java_static_fields
+            return OperatingSystems.const_get(name, false) if OperatingSystems.const_defined?(name, false)
+            return nil
         end
         super
     end

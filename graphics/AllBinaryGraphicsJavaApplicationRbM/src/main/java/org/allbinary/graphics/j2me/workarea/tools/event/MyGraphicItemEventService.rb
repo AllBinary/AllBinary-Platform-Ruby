@@ -89,10 +89,10 @@ class MyGraphicItemEventService
     end
 
     def self.const_missing(name)
-        if name == "MyGraphicItemEventService"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DELETE, :DESELECT, :SELECT, :DUPLICATE, :ROTATE].include?(name)
+        if [:DELETE, :DESELECT, :SELECT, :DUPLICATE, :ROTATE].include?(name)
+            MyGraphicItemEventService.java_static_fields
+            return MyGraphicItemEventService.const_get(name, false) if MyGraphicItemEventService.const_defined?(name, false)
+            return nil
         end
         super
     end

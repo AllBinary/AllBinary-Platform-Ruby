@@ -35,10 +35,10 @@ class LongData
     end
 
     def self.const_missing(name)
-        if name == "LongData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAX_LONG_LENGTH].include?(name)
+        if [:MAX_LONG_LENGTH].include?(name)
+            LongData.java_static_fields
+            return LongData.const_get(name, false) if LongData.const_defined?(name, false)
+            return nil
         end
         super
     end

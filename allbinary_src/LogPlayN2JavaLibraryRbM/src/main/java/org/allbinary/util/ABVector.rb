@@ -27,7 +27,7 @@ class ABVector < ::Java::Util::Vector
     def ensureCapacity(minCapacity)
         ABVector.superclass.java_super_method(:ensureCapacity, 1).bind(self).call(minCapacity)
     end
-    java_overload :ensureCapacity, 1
+    java_overload :ensureCapacity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def capacity()
@@ -51,25 +51,25 @@ class ABVector < ::Java::Util::Vector
     def contains(obj)
         return ABVector.superclass.java_super_method(:contains, 1).bind(self).call(obj)
     end
-    java_overload :contains, 1
+    java_overload :contains, 1 do |java_overload_args| true end
     
 
     def indexOf(obj)
         return ABVector.superclass.java_super_method(:indexOf, 1).bind(self).call(obj)
     end
-    java_overload :indexOf, 1
+    java_overload :indexOf, 1 do |java_overload_args| true end
     
 
     def lastIndexOf(obj)
         return ABVector.superclass.java_super_method(:lastIndexOf, 1).bind(self).call(obj)
     end
-    java_overload :lastIndexOf, 1
+    java_overload :lastIndexOf, 1 do |java_overload_args| true end
     
 
     def elementAt(index)
         return ABVector.superclass.java_super_method(:elementAt, 1).bind(self).call(index)
     end
-    java_overload :elementAt, 1
+    java_overload :elementAt, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def firstElement()
@@ -87,31 +87,31 @@ class ABVector < ::Java::Util::Vector
     def setElementAt(obj, index)
         ABVector.superclass.java_super_method(:setElementAt, 2).bind(self).call(obj, index)
     end
-    java_overload :setElementAt, 2
+    java_overload :setElementAt, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def removeElementAt(index)
         ABVector.superclass.java_super_method(:removeElementAt, 1).bind(self).call(index)
     end
-    java_overload :removeElementAt, 1
+    java_overload :removeElementAt, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def addElement(obj)
         ABVector.superclass.java_super_method(:addElement, 1).bind(self).call(obj)
     end
-    java_overload :addElement, 1
+    java_overload :addElement, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def insertElementAt(obj, index)
         ABVector.superclass.java_super_method(:insertElementAt, 2).bind(self).call(obj, index)
     end
-    java_overload :insertElementAt, 2
+    java_overload :insertElementAt, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def removeElement(obj)
         return ABVector.superclass.java_super_method(:removeElement, 1).bind(self).call(obj)
     end
-    java_overload :removeElement, 1
+    java_overload :removeElement, 1 do |java_overload_args| true end
     
 
     def removeAllElements()
@@ -135,7 +135,7 @@ class ABVector < ::Java::Util::Vector
     def set(index, element)
         return ABVector.superclass.java_super_method(:set, 2).bind(self).call(index, element)
     end
-    java_overload :set, 2
+    java_overload :set, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     def add_j1(element)
@@ -155,6 +155,8 @@ class ABVector < ::Java::Util::Vector
     def add(*java_overload_args)
         return add_j1(*java_overload_args) if java_overload_args.length == 1
         return add_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method add takes #{java_overload_args.length} arguments"
     end
     
@@ -165,6 +167,8 @@ class ABVector < ::Java::Util::Vector
 
     def remove(*java_overload_args)
         return remove_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method remove takes #{java_overload_args.length} arguments"
     end
 
@@ -183,7 +187,7 @@ class ABVector < ::Java::Util::Vector
     def equals(obj)
         return ABVector.superclass.java_super_method(:equals, 1).bind(self).call(obj)
     end
-    java_overload :equals, 1
+    java_overload :equals, 1 do |java_overload_args| true end
     alias_method :==, :equals
     
 
@@ -204,7 +208,7 @@ class ABVector < ::Java::Util::Vector
     def removeRange(fromIndex, toIndex)
         ABVector.superclass.java_super_method(:removeRange, 2).bind(self).call(fromIndex, toIndex)
     end
-    java_overload :removeRange, 2
+    java_overload :removeRange, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
 end
 
 end; end; end

@@ -53,7 +53,7 @@ class AllBinaryGameLayer < ::Org::Allbinary::Layer::AllBinaryLayer
     def set(gl)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
     
 
     def move()
@@ -71,20 +71,20 @@ class AllBinaryGameLayer < ::Org::Allbinary::Layer::AllBinaryLayer
     def processInput(allBinaryLayerManager)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
     def processTick(allBinaryLayerManager)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :processTick, 1
+    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -102,13 +102,13 @@ class AllBinaryGameLayer < ::Org::Allbinary::Layer::AllBinaryLayer
             self.setVisible(false)
         end
     end
-    java_overload :onChangeEvent, 1
+    java_overload :onChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::View::Event::ViewPositionEvent)) end
     
 
     def paintFirst(graphics)
         @paintable.paint(graphics)
     end
-    java_overload :paintFirst, 1
+    java_overload :paintFirst, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintDebug(graphics)
@@ -118,21 +118,21 @@ class AllBinaryGameLayer < ::Org::Allbinary::Layer::AllBinaryLayer
         @basicSetColorUtil.setBasicColorP(graphics, @RED)
         graphics.drawRect(viewX, viewY, self.getWidth(), self.getHeight())
     end
-    java_overload :paintDebug, 1
+    java_overload :paintDebug, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setWidth(width)
         AllBinaryGameLayer.superclass.java_super_method(:setLayerWidth, 1).bind(self).call(width)
         self.setHalfWidth(width >> 1)
     end
-    java_overload :setWidth, 1
+    java_overload :setWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setHeight(height)
         AllBinaryGameLayer.superclass.java_super_method(:setLayerHeight, 1).bind(self).call(height)
         self.setHalfHeight(height >> 1)
     end
-    java_overload :setHeight, 1
+    java_overload :setHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end

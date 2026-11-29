@@ -53,7 +53,7 @@ class TerrainPatrolAI < PacePatrolAI
             angle = basicTerrainInfo.getAngle()
             if angle == @DOWN
                 self.nextDirection()
-                if !@isFollowLimitedByTerrain
+                if !(@isFollowLimitedByTerrain)
                     @logUtil.putF("Following Limited", self, "onTerrainEvent")
                     @isFollowLimitedByTerrain = true
                 end

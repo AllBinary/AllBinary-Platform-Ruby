@@ -127,10 +127,10 @@ class AngleFactory
     end
 
     def self.const_missing(name)
-        if name == "AngleFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AngleFactory.java_static_fields
+            return AngleFactory.const_get(name, false) if AngleFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

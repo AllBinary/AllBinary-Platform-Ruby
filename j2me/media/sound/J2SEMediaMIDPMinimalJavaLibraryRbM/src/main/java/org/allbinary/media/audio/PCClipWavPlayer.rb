@@ -57,7 +57,7 @@ class PCClipWavPlayer < BasicPlayer
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 begin
                     close2()
                 rescue StandardError => e
@@ -92,7 +92,7 @@ class PCClipWavPlayer < BasicPlayer
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 begin
                     start2()
                 rescue StandardError => e
@@ -123,7 +123,7 @@ class PCClipWavPlayer < BasicPlayer
         clip.open(audioInputStream)
         return clip
     end
-    java_overload :create, 1
+    java_overload :create, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Sound::Sampled::AudioInputStream)) end
     
 
     # throws MediaException
@@ -133,7 +133,7 @@ class PCClipWavPlayer < BasicPlayer
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 begin
                     stop2()
                 rescue StandardError => e
@@ -158,7 +158,7 @@ class PCClipWavPlayer < BasicPlayer
     def getControl(controlType)
         return NullControl.new()
     end
-    java_overload :getControl, 1
+    java_overload :getControl, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getControls()
@@ -170,7 +170,7 @@ class PCClipWavPlayer < BasicPlayer
     def setVolume(leftVolume, rightVolume)
         self.setVolumeF(((leftVolume).to_f) / 100.0)
     end
-    java_overload :setVolume, 2
+    java_overload :setVolume, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getVolume()
@@ -187,7 +187,7 @@ class PCClipWavPlayer < BasicPlayer
         masterGainFloatControl = @clip.getControl(::Javax::Sound::Sampled::FloatControl::Type.MASTER_GAIN)
         masterGainFloatControl.setValue(20.0 * (Math.log10(volume)).to_f)
     end
-    java_overload :setVolumeF, 1
+    java_overload :setVolumeF, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def getDuration()
@@ -205,7 +205,7 @@ class PCClipWavPlayer < BasicPlayer
             end
         end
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Sound::Sampled::LineEvent)) end
 end
 
 module ::Org; module Allbinary; module ThreadPackage; autoload :ARunnable, "org/allbinary/thread/ARunnable" unless const_defined?(:ARunnable, false); end; end; end

@@ -36,7 +36,7 @@ class ImageComparator
     # throws Exception
     def process(imageComparisonInfo, point)
         isCollsionWithAvoidRectangles = @imageComparatorConstraintsInterface.isCollisionWithAvoidRectangles(point)
-        if !isCollsionWithAvoidRectangles
+        if !(isCollsionWithAvoidRectangles)
             rgb1 = imageComparisonInfo.getBufferedImages()[0].getRGB(point.getX(), point.getY())
             rgb2 = imageComparisonInfo.getBufferedImages()[1].getRGB(point.getX(), point.getY())
             automaticCacheInterface = ::Org::Allbinary::Graphics::Color::ColorCacheFactory.getInstance()

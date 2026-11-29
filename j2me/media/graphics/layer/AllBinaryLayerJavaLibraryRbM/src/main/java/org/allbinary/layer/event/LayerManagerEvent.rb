@@ -44,7 +44,7 @@ class LayerManagerEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventOb
     def setLayerInterface(layerInterface)
         @layerInterface = layerInterface
     end
-    java_overload :setLayerInterface, 1
+    java_overload :setLayerInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
     
 
     def toString()

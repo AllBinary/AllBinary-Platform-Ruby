@@ -38,6 +38,8 @@ module PathFindingNodeCostInfoFactoryInterface
     def getInstance(*java_overload_args)
         return getInstance_j4(*java_overload_args) if java_overload_args.length == 4
         return getInstance_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getInstance takes #{java_overload_args.length} arguments"
     end
     
@@ -46,7 +48,7 @@ module PathFindingNodeCostInfoFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getTotalCost, 2
+    java_overload :getTotalCost, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
 end
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; autoload :GeographicMapCellPosition, "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" unless const_defined?(:GeographicMapCellPosition, false); end; end; end; end; end; end

@@ -50,7 +50,7 @@ class DownloadItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             end
         end
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def delete(value)
@@ -65,13 +65,13 @@ class DownloadItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             end
         end
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def update(updatedValues)
         DownloadItemsEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Download::DownloadItemData::ID, updatedValues.get(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Download::DownloadItemData::ID), updatedValues)
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getForItem_j1(id)
@@ -111,6 +111,8 @@ class DownloadItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
     def getForItem(*java_overload_args)
         return getForItem_j1(*java_overload_args) if java_overload_args.length == 1
         return getForItem_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getForItem takes #{java_overload_args.length} arguments"
     end
     

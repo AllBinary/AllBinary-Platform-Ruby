@@ -107,7 +107,7 @@ class InputMappingHelpPaintable < HelpPaintable
         @updateMyFontProperties = updateMyFontProperties
         InputMappingHelpPaintable.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def update(selectedGameKey, selectedInput)
@@ -153,7 +153,7 @@ class InputMappingHelpPaintable < HelpPaintable
         InputMappingHelpPaintable.superclass.java_super_method(:setInputInfoP, 1).bind(self).call(keyInfo)
         @myFontProcessor = @updateMyFontProcessor
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     def get(keyList)
@@ -177,7 +177,7 @@ class InputMappingHelpPaintable < HelpPaintable
         end
         return stringBuffer.to_s
     end
-    java_overload :get, 1
+    java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def paint(graphics)
@@ -217,7 +217,7 @@ class InputMappingHelpPaintable < HelpPaintable
             end
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -233,10 +233,10 @@ class InputMappingHelpPaintable < HelpPaintable
     end
 
     def self.const_missing(name)
-        if name == "InputMappingHelpPaintable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:AND, :SEP, :MORE_THAN_TWO_IN_LIST_AND].include?(name)
+        if [:AND, :SEP, :MORE_THAN_TWO_IN_LIST_AND].include?(name)
+            InputMappingHelpPaintable.java_static_fields
+            return InputMappingHelpPaintable.const_get(name, false) if InputMappingHelpPaintable.const_defined?(name, false)
+            return nil
         end
         super
     end

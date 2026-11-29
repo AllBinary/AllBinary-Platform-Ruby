@@ -31,10 +31,10 @@ class AdminConfigurationData
     end
 
     def self.const_missing(name)
-        if name == "AdminConfigurationData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CONTEXTNAME].include?(name)
+        if [:CONTEXTNAME].include?(name)
+            AdminConfigurationData.java_static_fields
+            return AdminConfigurationData.const_get(name, false) if AdminConfigurationData.const_defined?(name, false)
+            return nil
         end
         super
     end

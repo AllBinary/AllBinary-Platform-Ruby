@@ -56,10 +56,10 @@ class UpTouchInputToGameKeyEventAction < ::Org::Allbinary::Game::Input::Motion::
     end
 
     def self.const_missing(name)
-        if name == "UpTouchInputToGameKeyEventAction"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            UpTouchInputToGameKeyEventAction.java_static_fields
+            return UpTouchInputToGameKeyEventAction.const_get(name, false) if UpTouchInputToGameKeyEventAction.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -31,63 +31,63 @@ class ArrayUtil
 
     def copyOfType(original, newLength, newType)
         copy = Array.new(newLength, nil)
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOfbyte(original, newLength)
         copy = (Array.new(newLength, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOfshort(original, newLength)
         copy = (Array.new(newLength, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :S) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOfint(original, newLength)
         copy = (Array.new(newLength, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOflong(original, newLength)
         copy = (Array.new(newLength, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :J) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOfchar(original, newLength)
         copy = (Array.new(newLength, "\0")).tap { |java_array| java_array.instance_variable_set(:@java_component, :C) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOffloat(original, newLength)
         copy = (Array.new(newLength, 0.0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :F) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOfdouble(original, newLength)
         copy = (Array.new(newLength, 0.0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :D) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
 
     def copyOfboolean(original, newLength)
         copy = (Array.new(newLength, false)).tap { |java_array| java_array.instance_variable_set(:@java_component, :Z) }
-        copy[0, @mathUtil.min(original.length, newLength)] = original[0, @mathUtil.min(original.length, newLength)]
+        ::Java::Lang::System.arraycopy(original, 0, copy, 0, @mathUtil.min(original.length, newLength))
         return copy
     end
     
@@ -182,10 +182,10 @@ class ArrayUtil
     end
 
     def self.const_missing(name)
-        if name == "ArrayUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ArrayUtil.java_static_fields
+            return ArrayUtil.const_get(name, false) if ArrayUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

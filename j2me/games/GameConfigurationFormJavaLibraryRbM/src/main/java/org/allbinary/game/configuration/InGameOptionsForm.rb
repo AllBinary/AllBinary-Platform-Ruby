@@ -38,7 +38,7 @@ class InGameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Comma
         self.addCommand(InGameOptionsForm::DEFAULT)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -54,10 +54,10 @@ class InGameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Comma
     end
 
     def self.const_missing(name)
-        if name == "InGameOptionsForm"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DISPLAY, :SAVE, :DEFAULT].include?(name)
+        if [:DISPLAY, :SAVE, :DEFAULT].include?(name)
+            InGameOptionsForm.java_static_fields
+            return InGameOptionsForm.const_get(name, false) if InGameOptionsForm.const_defined?(name, false)
+            return nil
         end
         super
     end

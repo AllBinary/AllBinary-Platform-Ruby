@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system
 
+require "java/lang/JavaClass"
 
 module ::Org; module Allbinary; module Logic; module System
 
@@ -54,10 +55,10 @@ class PlatformAssetManager
     end
 
     def self.const_missing(name)
-        if name == "PlatformAssetManager"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PlatformAssetManager.java_static_fields
+            return PlatformAssetManager.const_get(name, false) if PlatformAssetManager.const_defined?(name, false)
+            return nil
         end
         super
     end

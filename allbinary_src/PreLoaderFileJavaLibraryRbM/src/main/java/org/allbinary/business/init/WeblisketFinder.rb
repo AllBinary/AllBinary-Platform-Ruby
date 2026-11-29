@@ -98,10 +98,10 @@ class WeblisketFinder
     end
 
     def self.const_missing(name)
-        if name == "WeblisketFinder"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:KEY].include?(name)
+        if [:KEY].include?(name)
+            WeblisketFinder.java_static_fields
+            return WeblisketFinder.const_get(name, false) if WeblisketFinder.const_defined?(name, false)
+            return nil
         end
         super
     end

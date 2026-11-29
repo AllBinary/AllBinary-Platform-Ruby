@@ -60,7 +60,7 @@ class QuoteHelper < BasicTable
         userEmailEventHandler = ::Org::Allbinary::Logic::Communication::Smtp::Event::Handler::Factory::UserEmailEventHandlerSingletons.getInstance().getInstance(@abeClientInformation, ::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventNameData::QUOTEREQUEST, user)
         userEmailEventHandler.receiveEmailInfo(::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventNameData::QUOTEREQUEST, emailInfo)
     end
-    java_overload :emailUser, 1
+    java_overload :emailUser, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Quoterequest::QuoteRequest)) end
     
 
     # throws Exception
@@ -87,7 +87,7 @@ class QuoteHelper < BasicTable
         storeAdminUserEmailEventHandler.receiveEmailInfo(::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventNameData::QUOTEREQUEST, emailInfo)
         adminUserEmailEventHandler.receiveEmailInfo(::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventNameData::QUOTEREQUEST, emailInfo)
     end
-    java_overload :emailAdmins, 1
+    java_overload :emailAdmins, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Quoterequest::QuoteRequest)) end
     
 
     # throws Exception

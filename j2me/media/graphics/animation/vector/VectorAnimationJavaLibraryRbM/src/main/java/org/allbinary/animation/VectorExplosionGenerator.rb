@@ -75,7 +75,7 @@ class VectorExplosionGenerator
                 pointsBasicArrayList.add(pointBasicArrayList)
                 frameIndex += 1
             end
-            if !startFrame
+            if !(startFrame)
                 pointsBasicArrayList.removeAt(0)
             end
             return pointsBasicArrayList
@@ -153,10 +153,10 @@ class VectorExplosionGenerator
     end
 
     def self.const_missing(name)
-        if name == "VectorExplosionGenerator"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            VectorExplosionGenerator.java_static_fields
+            return VectorExplosionGenerator.const_get(name, false) if VectorExplosionGenerator.const_defined?(name, false)
+            return nil
         end
         super
     end

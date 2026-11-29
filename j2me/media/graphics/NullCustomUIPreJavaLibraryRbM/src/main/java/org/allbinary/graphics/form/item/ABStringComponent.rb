@@ -37,10 +37,10 @@ class ABStringComponent
     end
 
     def self.const_missing(name)
-        if name == "ABStringComponent"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_STRING_COMPONENT].include?(name)
+        if [:NULL_STRING_COMPONENT].include?(name)
+            ABStringComponent.java_static_fields
+            return ABStringComponent.const_get(name, false) if ABStringComponent.const_defined?(name, false)
+            return nil
         end
         super
     end

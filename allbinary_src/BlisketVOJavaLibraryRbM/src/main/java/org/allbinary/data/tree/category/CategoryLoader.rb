@@ -45,9 +45,9 @@ class CategoryLoader < CategoryModifierTree
             if categoryInterface.getProperties().getPath(categoryInterface.getHierarchy()) != nil
                 if categoryInterface.getHierarchy().getLevel() == 1
                     rootAbFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(categoryInterface.getRootFilePath())
-                    if !rootAbFile.isDirectory()
+                    if !(rootAbFile.isDirectory())
                         rootAbFile.mkdirs()
-                        if !rootAbFile.isDirectory()
+                        if !(rootAbFile.isDirectory())
                             raise StandardError.new("Could Not Create Directory")
                         end
                         self.save(categoryInterface)
@@ -73,7 +73,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
-    java_overload :getDoc, 1
+    java_overload :getDoc, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
     
 
     def get_j1_1(categoryInterface)
@@ -109,6 +109,8 @@ class CategoryLoader < CategoryModifierTree
 
     def get(*java_overload_args)
         return get_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method get takes #{java_overload_args.length} arguments"
     end
 
@@ -174,6 +176,8 @@ class CategoryLoader < CategoryModifierTree
     def getAll(*java_overload_args)
         return getAll_j1(*java_overload_args) if java_overload_args.length == 1
         return getAll_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getAll takes #{java_overload_args.length} arguments"
     end
 
@@ -204,7 +208,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
-    java_overload :addProperties, 2
+    java_overload :addProperties, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::NodeList)) end
 end
 
 module ::Org; module Allbinary; module Business; module Category; autoload :CategoryData, "org/allbinary/business/category/CategoryData" unless const_defined?(:CategoryData, false); end; end; end; end

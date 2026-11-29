@@ -30,7 +30,7 @@ class AlphaProcessor < ModifierBaseProcessor
     def updateAlpha(imageModifierUtil, originalImage, imageToShow, index, alpha)
         imageModifierUtil.setAlpha(originalImage, imageToShow, index, alpha)
     end
-    java_overload :updateAlpha, 5
+    java_overload :updateAlpha, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageModifierUtil)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Javax::Microedition::Lcdui::Image)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
 
     def self.instanceC()
         AlphaProcessor.java_static_fields unless @java_static_fields_started
@@ -54,10 +54,10 @@ class AlphaProcessor < ModifierBaseProcessor
     end
 
     def self.const_missing(name)
-        if name == "AlphaProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AlphaProcessor.java_static_fields
+            return AlphaProcessor.const_get(name, false) if AlphaProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -61,7 +61,7 @@ class SimpleStateTaxModule
             streetAddressNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::User::Address::StreetAddressData::NAME, taxNodeChildren)
             taxableStreetAddress = ::Org::Allbinary::Business::User::Address::StreetAddress.new(streetAddressNode)
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if !stringValidationUtil.isEmpty(country) && !stringValidationUtil.isEmpty(taxableStreetAddress.getCountry()) && (country <=> taxableStreetAddress.getCountry()) == 0
+            if !(stringValidationUtil.isEmpty(country)) && !(stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) && (country <=> taxableStreetAddress.getCountry()) == 0
                 if state != nil && taxableStreetAddress.getState() != nil && (state <=> taxableStreetAddress.getState()) == 0
                     rateNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::User::Commerce::Money::Tax::Components::TaxData::RATE, taxNodeChildren)
                     taxRate = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(rateNode)
@@ -104,10 +104,10 @@ class SimpleStateTaxModule
                 end
                 taxableStreetAddress = ::Org::Allbinary::Business::User::Address::StreetAddress.new(streetAddressNode)
                 stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-                if !stringValidationUtil.isEmpty(country) && !stringValidationUtil.isEmpty(taxableStreetAddress.getCountry()) && taxableStreetAddress.getCountry().compareTo(@ALL) == 0
+                if !(stringValidationUtil.isEmpty(country)) && !(stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) && taxableStreetAddress.getCountry().compareTo(@ALL) == 0
                     return true
                 end
-                if !stringValidationUtil.isEmpty(country) && !stringValidationUtil.isEmpty(taxableStreetAddress.getCountry()) && (country <=> taxableStreetAddress.getCountry()) == 0
+                if !(stringValidationUtil.isEmpty(country)) && !(stringValidationUtil.isEmpty(taxableStreetAddress.getCountry())) && (country <=> taxableStreetAddress.getCountry()) == 0
                     state = @streetAddress.getState()
                     if state != nil
                         return true

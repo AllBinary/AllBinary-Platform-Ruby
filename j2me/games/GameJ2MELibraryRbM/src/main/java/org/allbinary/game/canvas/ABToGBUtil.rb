@@ -56,10 +56,10 @@ class ABToGBUtil
     end
 
     def self.const_missing(name)
-        if name == "ABToGBUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ABToGBUtil.java_static_fields
+            return ABToGBUtil.const_get(name, false) if ABToGBUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

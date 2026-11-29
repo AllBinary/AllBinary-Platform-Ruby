@@ -42,7 +42,7 @@ class CountedPickedUpLayerInterfaceFactory < PickedUpLayerInterfaceFactory
     def getNextInstance(hashtable, x, y, z)
         raise StandardError.new(::Org::Allbinary::StringPackage::CommonStrings.getInstance().NOT_IMPLEMENTED)
     end
-    java_overload :getNextInstance, 4
+    java_overload :getNextInstance, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getTotal()
@@ -68,10 +68,10 @@ class CountedPickedUpLayerInterfaceFactory < PickedUpLayerInterfaceFactory
     end
 
     def self.const_missing(name)
-        if name == "CountedPickedUpLayerInterfaceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_COUNTED_PICKUP_LAYER_FACTORY].include?(name)
+        if [:NULL_COUNTED_PICKUP_LAYER_FACTORY].include?(name)
+            CountedPickedUpLayerInterfaceFactory.java_static_fields
+            return CountedPickedUpLayerInterfaceFactory.const_get(name, false) if CountedPickedUpLayerInterfaceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

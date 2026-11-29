@@ -101,7 +101,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onDisplayChangeEvent(displayChangeEvent)
@@ -118,7 +118,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         end
     end
-    java_overload :onDisplayChangeEvent, 1
+    java_overload :onDisplayChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     def getCustomCommands()
@@ -132,7 +132,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             inApplicationPurchaseFactory = ::Org::Allbinary::Logic::System::Security::Licensing::InApplicationPurchaseFactory.getInstance()
             if inApplicationPurchaseFactory.isEnabled()
                 list = ::Org::Allbinary::Logic::System::Security::Licensing::LockableFeatureFactory.getInstance().getList()
-                if list.size() > 0 && !inApplicationPurchaseFactory.isPurchased(list.get(0))
+                if list.size() > 0 && !(inApplicationPurchaseFactory.isPurchased(list.get(0)))
                     commandList.add(gameCommandsFactory.BUY_COMMAND)
                 end
             end
@@ -141,7 +141,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
                 isOverScan = ::Org::Allbinary::Logic::System::Os::OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan()
                 if ::Org::Allbinary::Game::Layer::SWTUtil.isSWT
                     commandList.add(GameInputMappingCanvas::DISPLAY)
-                elsif !isOverScan
+                elsif !(isOverScan)
                     commandList.add(gameCommandsFactory.DISPLAY_OPTIONS)
                     commandList.add(gameCommandsFactory.DISPLAY_LOAD_FORM)
                     commandList.add(GameInputMappingCanvas::DISPLAY)
@@ -166,7 +166,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         ::Org::Allbinary::Canvas::CustomGameMenuUtil.add(self)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     # throws Exception
@@ -185,7 +185,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def itemStateChanged(item)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(@commonStrings.NOT_IMPLEMENTED, self)
     end
-    java_overload :itemStateChanged, 1
+    java_overload :itemStateChanged, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Item)) end
     
 
     # throws Exception
@@ -232,31 +232,31 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def keyPressed(keyCode)
         self.keyPressedByDevice(keyCode, 0)
     end
-    java_overload :keyPressed, 1
+    java_overload :keyPressed, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyReleased(keyCode)
         self.keyReleasedByDevice(keyCode, 0)
     end
-    java_overload :keyReleased, 1
+    java_overload :keyReleased, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyRepeated(keyCode)
         self.keyRepeatedByDevice(keyCode, 0)
     end
-    java_overload :keyRepeated, 1
+    java_overload :keyRepeated, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyPressedByDevice(keyCode, deviceId)
         self.addGameKeyEvent(keyCode, false)
     end
-    java_overload :keyPressedByDevice, 2
+    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyReleasedByDevice(keyCode, deviceId)
         self.removeGameKeyEvent(keyCode, false)
     end
-    java_overload :keyReleasedByDevice, 2
+    java_overload :keyReleasedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyRepeatedByDevice(keyCode, deviceId)
@@ -264,7 +264,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             self.addGameKeyEvent(keyCode, true)
         end
     end
-    java_overload :keyRepeatedByDevice, 2
+    java_overload :keyRepeatedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def addGameKeyEvent(keyCode, repeated)
@@ -283,7 +283,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :addGameKeyEvent, 2
+    java_overload :addGameKeyEvent, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     def removeGameKeyEvent(keyCode, repeated)
@@ -299,7 +299,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.REMOVE_KEY_EVENT, e)
         end
     end
-    java_overload :removeGameKeyEvent, 2
+    java_overload :removeGameKeyEvent, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     def pause()
@@ -345,7 +345,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setLoadStateHashtable(hashtable)
         @logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", self, "setLoadStateHashtable")
     end
-    java_overload :setLoadStateHashtable, 1
+    java_overload :setLoadStateHashtable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) end
     
 
     # throws Exception
@@ -366,7 +366,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def setHighScoreSubmitted(isNotUsed)
     end
-    java_overload :setHighScoreSubmitted, 1
+    java_overload :setHighScoreSubmitted, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def paint(graphics)
@@ -378,14 +378,14 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         @fullscreenPaintable.paint(graphics)
         @progressPaintable.paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
         @paintableInterface.paintThreed(graphics)
         @paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0)
     end
-    java_overload :paintThreed, 1
+    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def processGameOver()
@@ -401,7 +401,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         if newState > 2
             newState = 0
         elsif newState == 2
-            if !@highScoresHelper.isAnyHighScores()
+            if !(@highScoresHelper.isAnyHighScores())
                 newState = 0
             else
                 highScores = @highScoresHelper.getNextHighScores()
@@ -424,7 +424,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         if @state == 0
             @highScoresPaintable = ::Org::Allbinary::Graphics::Paint::NullPaintable.getInstance()
             @paintedSpecialAnimationInterface = self.getSpecialAnimationInterface()
-            if !@demoGameRunnable.isRunning() && @gameCanvas.isInitialized()
+            if !(@demoGameRunnable.isRunning()) && @gameCanvas.isInitialized()
                 self.getSpecialAnimationInterface().reset()
             end
         elsif @state == 1
@@ -449,14 +449,14 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def createGameLayerManager(randomValue)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :createGameLayerManager, 1
+    java_overload :createGameLayerManager, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def createRunnable(randomLevel)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :createRunnable, 1
+    java_overload :createRunnable, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -489,9 +489,9 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def preDemoProcess()
-        if !@gameCanvas.isInitialized() || @gameCanvas.getTitle() == NullGameCanvas::NO_GAME
+        if !(@gameCanvas.isInitialized()) || @gameCanvas.getTitle() == NullGameCanvas::NO_GAME
             if ::Org::Allbinary::Media::Audio::AllBinaryMediaManager.update()
-                if !::Org::Allbinary::Media::Audio::PrimaryPlayerQueueFactory.getInstance().process()
+                if !(::Org::Allbinary::Media::Audio::PrimaryPlayerQueueFactory.getInstance().process())
                     ::Org::Allbinary::Media::Audio::SecondaryPlayerQueueFactory.getInstance().process()
                 end
             end
@@ -520,7 +520,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
                 @gameCanvas.setGameOver(false)
                 self.start()
             elsif @gameCanvas == NullGameCanvas.getInstance() && demoGameMidlet.isReady()
-                if !@demoGameRunnable.isRunning()
+                if !(@demoGameRunnable.isRunning())
                     self.startDemoGame()
                     @demoGameRunnable.setRunning(true)
                     thread = @threadFactoryUtil.getInstanceForRunnable(@demoGameRunnable)
@@ -555,7 +555,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         _METHOD_NAME = "showGamePaintable"
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@commonStrings.START, self, _METHOD_NAME)
         isDefault = ::Org::Allbinary::J2MEUtil.isHTML()
-        if @gameCanvas != NullGameCanvas.getInstance() && (@gameCanvas.isRunning() || isDefault || ::Org::Allbinary::Game::Layer::SWTUtil.isSWT) && !@gameCanvas.getType() == NullGameCanvas::TYPE
+        if @gameCanvas != NullGameCanvas.getInstance() && (@gameCanvas.isRunning() || isDefault || ::Org::Allbinary::Game::Layer::SWTUtil.isSWT) && !(@gameCanvas.getType() == NullGameCanvas::TYPE)
             @gameRunnable = @gameCanvas.gameRunnable
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Showing Game", self, _METHOD_NAME)
             self.setPaintableInterface(@gameCanvas)
@@ -569,7 +569,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def isReadyForStateChange()
-        return !@demoGameRunnable.isRunning() && @gameCanvas.isInitialized()
+        return !(@demoGameRunnable.isRunning()) && @gameCanvas.isInitialized()
     end
     java_overload :isReadyForStateChange, 0
     
@@ -577,7 +577,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     # throws Exception
     def processGame()
         @gameRunnable.run()
-        if !@specialAnimationInterface.isComplete() && self.isReadyForStateChange()
+        if !(@specialAnimationInterface.isComplete()) && self.isReadyForStateChange()
             @specialAnimationInterface.nextFrame()
         end
         if @timeDelayHelper.isTimeTNT() && self.isReadyForStateChange()
@@ -608,7 +608,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             self.initPostPaint()
             self.updateDemoState()
             if features.isDefault(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
-                while @gameCanvas == NullGameCanvas.getInstance() || !@gameCanvas.isInitialized()
+                while @gameCanvas == NullGameCanvas.getInstance() || !(@gameCanvas.isInitialized())
                     @loopTimeHelper.setStartTimeTNT()
                     self.processGame()
                     self.processLoopSleep()
@@ -664,7 +664,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @SET_RUNNING, e)
         end
     end
-    java_overload :setRunning, 1
+    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws Exception
@@ -686,7 +686,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def setGameState(gameState)
     end
-    java_overload :setGameState, 1
+    java_overload :setGameState, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::State::GameState)) end
     
 
     def getGameState()
@@ -722,7 +722,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setState(state)
         @state = state
     end
-    java_overload :setState, 1
+    java_overload :setState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isHighScoreSubmitted()
@@ -742,7 +742,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         specialAnimationInterface.setFrame(0)
         @specialAnimationInterface = specialAnimationInterface
     end
-    java_overload :setSpecialAnimationInterface, 1
+    java_overload :setSpecialAnimationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Special::SpecialAnimation)) end
     
 
     def getSpecialAnimationInterface()
@@ -754,7 +754,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setPaintableInterface(paintableInterface)
         @paintableInterface = paintableInterface
     end
-    java_overload :setPaintableInterface, 1
+    java_overload :setPaintableInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::PaintableInterface)) end
     
 
     def getPaintableInterface()
@@ -766,7 +766,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setDefaultPaintableInterface(defaultPaintableInterface)
         @defaultPaintableInterface = defaultPaintableInterface
     end
-    java_overload :setDefaultPaintableInterface, 1
+    java_overload :setDefaultPaintableInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::Paintable)) end
     
 
     def getDefaultPaintableInterface()
@@ -784,7 +784,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setMenuInputProcessor(menuInputProcessor)
         @menuInputProcessor = menuInputProcessor
     end
-    java_overload :setMenuInputProcessor, 1
+    java_overload :setMenuInputProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicMenuInputProcessor)) end
     
 
     def getMenuInputProcessor()
@@ -802,7 +802,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setMenuForm(menuForm)
         @menuForm = menuForm
     end
-    java_overload :setMenuForm, 1
+    java_overload :setMenuForm, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::ScrollSelectionForm)) end
     
 
     def isInitialized()
@@ -820,7 +820,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setBasicGameDemoPaintable(basicGameDemoPaintable)
         @basicGameDemoPaintable = basicGameDemoPaintable
     end
-    java_overload :setBasicGameDemoPaintable, 1
+    java_overload :setBasicGameDemoPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::StatePaintable)) end
     
 
     def getBasicGameDemoPaintable()
@@ -832,7 +832,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setTempWait(tempWait)
         @tempWait = tempWait
     end
-    java_overload :setTempWait, 1
+    java_overload :setTempWait, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getTempWait()
@@ -906,10 +906,10 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     end
 
     def self.const_missing(name)
-        if name == "DemoCanvas"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:BOT_GAME_STATS, :TYPE].include?(name)
+        if [:BOT_GAME_STATS, :TYPE].include?(name)
+            DemoCanvas.java_static_fields
+            return DemoCanvas.const_get(name, false) if DemoCanvas.const_defined?(name, false)
+            return nil
         end
         super
     end

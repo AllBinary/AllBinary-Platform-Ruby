@@ -39,7 +39,7 @@ class TrackingEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def init(anyType)
         self.setSource(anyType)
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true end
     
 
     def getLayerInterface()
@@ -51,13 +51,13 @@ class TrackingEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setLayerInterface(layerInterface)
         @layerInterface = layerInterface
     end
-    java_overload :setLayerInterface, 1
+    java_overload :setLayerInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
     
 
     def setLayerInterfaceForCircularStaticPool(layerInterface)
         @layerInterface = layerInterface
     end
-    java_overload :setLayerInterfaceForCircularStaticPool, 1
+    java_overload :setLayerInterfaceForCircularStaticPool, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
     
 
     def toString()

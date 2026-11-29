@@ -58,7 +58,7 @@ class GameInputMotionEventProcessorAPI1 < ::Org::Allbinary::Android::Input::Moti
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
         end
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::MotionEvent)) end
 
     def self.instance()
         GameInputMotionEventProcessorAPI1.java_static_fields unless @java_static_fields_started
@@ -82,10 +82,10 @@ class GameInputMotionEventProcessorAPI1 < ::Org::Allbinary::Android::Input::Moti
     end
 
     def self.const_missing(name)
-        if name == "GameInputMotionEventProcessorAPI1"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GameInputMotionEventProcessorAPI1.java_static_fields
+            return GameInputMotionEventProcessorAPI1.const_get(name, false) if GameInputMotionEventProcessorAPI1.const_defined?(name, false)
+            return nil
         end
         super
     end

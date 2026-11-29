@@ -48,10 +48,10 @@ class MultiplayerBehavior
     end
 
     def self.const_missing(name)
-        if name == "MultiplayerBehavior"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_MULTIPLAYER_BEHAVIOR].include?(name)
+        if [:NULL_MULTIPLAYER_BEHAVIOR].include?(name)
+            MultiplayerBehavior.java_static_fields
+            return MultiplayerBehavior.const_get(name, false) if MultiplayerBehavior.const_defined?(name, false)
+            return nil
         end
         super
     end

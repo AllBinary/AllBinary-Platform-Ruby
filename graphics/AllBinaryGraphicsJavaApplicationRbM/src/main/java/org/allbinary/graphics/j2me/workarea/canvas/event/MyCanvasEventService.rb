@@ -95,10 +95,10 @@ class MyCanvasEventService
     end
 
     def self.const_missing(name)
-        if name == "MyCanvasEventService"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DELETE, :DUPLICATE, :SELECT, :ROTATE, :EXPLODE, :AUTOEXPLODE, :CENTER].include?(name)
+        if [:DELETE, :DUPLICATE, :SELECT, :ROTATE, :EXPLODE, :AUTOEXPLODE, :CENTER].include?(name)
+            MyCanvasEventService.java_static_fields
+            return MyCanvasEventService.const_get(name, false) if MyCanvasEventService.const_defined?(name, false)
+            return nil
         end
         super
     end

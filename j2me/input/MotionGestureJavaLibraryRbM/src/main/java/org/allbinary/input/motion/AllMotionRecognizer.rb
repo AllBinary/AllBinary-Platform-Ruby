@@ -47,21 +47,21 @@ class AllMotionRecognizer < MotionRecognizer
         if @touchButtonRecognizer.pressTouchButtonInput(x, y, deviceId)
             @touchButtonProcessing = true
         end
-        if !@touchButtonProcessing
+        if !(@touchButtonProcessing)
             point = @@pointCircularPool.getNextInstance()
             point.setX(x)
             point.setY(y)
             @motionGestureRecognizer.processPressedMotionEvent(point, deviceId, modifiers)
         end
     end
-    java_overload :processStartMotionEvent, 4
+    java_overload :processStartMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
     def processEndMotionEvent(x, y, deviceId, modifiers)
         if @touchButtonRecognizer.releaseTouchButtonInput(x, y, deviceId)
         end
-        if !@touchButtonProcessing
+        if !(@touchButtonProcessing)
             point = @@pointCircularPool.getNextInstance()
             point.setX(x)
             point.setY(y)
@@ -71,7 +71,7 @@ class AllMotionRecognizer < MotionRecognizer
             @touchButtonProcessing = false
         end
     end
-    java_overload :processEndMotionEvent, 4
+    java_overload :processEndMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -79,14 +79,14 @@ class AllMotionRecognizer < MotionRecognizer
         if @touchButtonProcessing
             @touchButtonRecognizer.pressTouchButtonInput(x, y, deviceId)
         end
-        if !@touchButtonProcessing
+        if !(@touchButtonProcessing)
             point = @@pointCircularPool.getNextInstance()
             point.setX(x)
             point.setY(y)
             @motionGestureRecognizer.processDraggedMotionEvent(point, deviceId, modifiers)
         end
     end
-    java_overload :processDraggedMotionEvent, 4
+    java_overload :processDraggedMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -100,7 +100,7 @@ class AllMotionRecognizer < MotionRecognizer
             @motionGestureRecognizer.processMovedMotionEvent(point, deviceId, modifiers)
         end
     end
-    java_overload :processMovedMotionEvent, 4
+    java_overload :processMovedMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -110,7 +110,7 @@ class AllMotionRecognizer < MotionRecognizer
         point.setY(y)
         @motionGestureRecognizer.processScrolledMotionEvent(point, deviceId, modifiers)
     end
-    java_overload :processScrolledMotionEvent, 4
+    java_overload :processScrolledMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getMotionGestureRecognizer()
@@ -151,10 +151,10 @@ class AllMotionRecognizer < MotionRecognizer
     end
 
     def self.const_missing(name)
-        if name == "AllMotionRecognizer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AllMotionRecognizer.java_static_fields
+            return AllMotionRecognizer.const_get(name, false) if AllMotionRecognizer.const_defined?(name, false)
+            return nil
         end
         super
     end

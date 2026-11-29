@@ -150,10 +150,10 @@ class StoreFrontsHelper < BasicTable
     end
 
     def self.const_missing(name)
-        if name == "StoreFrontsHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASS, :TEXT].include?(name)
+        if [:CLASS, :TEXT].include?(name)
+            StoreFrontsHelper.java_static_fields
+            return StoreFrontsHelper.const_get(name, false) if StoreFrontsHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -109,7 +109,7 @@ class LinuxHardware
             lineNumberReader = LineNumberReader.new(pciFile)
             if lineNumberReader == nil
                 fileVector = ::Org::Allbinary::Logic::Io::FilePackage::Directory::SubDirectory.getInstance().search(filePath, ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(::Org::Allbinary::Logic::Io::FilePackage::FilePathData.getInstance().PATH_START))
-                if !fileVector.isEmpty()
+                if !(fileVector.isEmpty())
                     file = fileVector.get(0)
                     lineNumberReader = LineNumberReader.new(FileReader.new(file.getPath()))
                 end
@@ -294,10 +294,10 @@ class LinuxHardware
     end
 
     def self.const_missing(name)
-        if name == "LinuxHardware"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PCIFILE].include?(name)
+        if [:PCIFILE].include?(name)
+            LinuxHardware.java_static_fields
+            return LinuxHardware.const_get(name, false) if LinuxHardware.const_defined?(name, false)
+            return nil
         end
         super
     end

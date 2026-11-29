@@ -18,21 +18,21 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBindBuffer, 2
+    java_overload :glBindBuffer, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def glBufferData(target, size, data, usage)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBufferData, 4
+    java_overload :glBufferData, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glBufferSubData(target, offset, size, data)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBufferSubData, 4
+    java_overload :glBufferSubData, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
     
 
     def glClipPlanef_j3(plane, equation, offset)
@@ -49,6 +49,8 @@ module GL11
     def glClipPlanef(*java_overload_args)
         return glClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
         return glClipPlanef_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glClipPlanef takes #{java_overload_args.length} arguments"
     end
     
@@ -57,14 +59,14 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glColor4ub, 4
+    java_overload :glColor4ub, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glColorPointer(size, type, stride, offset)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glColorPointer, 4
+    java_overload :glColorPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glDeleteBuffers_j3(n, buffers, offset)
@@ -81,6 +83,8 @@ module GL11
     def glDeleteBuffers(*java_overload_args)
         return glDeleteBuffers_j3(*java_overload_args) if java_overload_args.length == 3
         return glDeleteBuffers_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glDeleteBuffers takes #{java_overload_args.length} arguments"
     end
     
@@ -89,7 +93,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawElements, 4
+    java_overload :glDrawElements, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glGenBuffers_j3(n, buffers, offset)
@@ -106,6 +110,8 @@ module GL11
     def glGenBuffers(*java_overload_args)
         return glGenBuffers_j3(*java_overload_args) if java_overload_args.length == 3
         return glGenBuffers_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGenBuffers takes #{java_overload_args.length} arguments"
     end
     
@@ -124,6 +130,8 @@ module GL11
     def glGetBufferParameteriv(*java_overload_args)
         return glGetBufferParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
         return glGetBufferParameteriv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetBufferParameteriv takes #{java_overload_args.length} arguments"
     end
     
@@ -142,6 +150,8 @@ module GL11
     def glGetClipPlanef(*java_overload_args)
         return glGetClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
         return glGetClipPlanef_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetClipPlanef takes #{java_overload_args.length} arguments"
     end
     
@@ -160,6 +170,8 @@ module GL11
     def glGetFloatv(*java_overload_args)
         return glGetFloatv_j3(*java_overload_args) if java_overload_args.length == 3
         return glGetFloatv_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetFloatv takes #{java_overload_args.length} arguments"
     end
     
@@ -178,6 +190,8 @@ module GL11
     def glGetLightfv(*java_overload_args)
         return glGetLightfv_j4(*java_overload_args) if java_overload_args.length == 4
         return glGetLightfv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetLightfv takes #{java_overload_args.length} arguments"
     end
     
@@ -196,6 +210,8 @@ module GL11
     def glGetMaterialfv(*java_overload_args)
         return glGetMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
         return glGetMaterialfv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetMaterialfv takes #{java_overload_args.length} arguments"
     end
     
@@ -214,6 +230,8 @@ module GL11
     def glGetTexEnviv(*java_overload_args)
         return glGetTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
         return glGetTexEnviv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetTexEnviv takes #{java_overload_args.length} arguments"
     end
     
@@ -232,6 +250,8 @@ module GL11
     def glGetTexParameterfv(*java_overload_args)
         return glGetTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
         return glGetTexParameterfv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetTexParameterfv takes #{java_overload_args.length} arguments"
     end
     
@@ -250,6 +270,8 @@ module GL11
     def glGetTexParameteriv(*java_overload_args)
         return glGetTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
         return glGetTexParameteriv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glGetTexParameteriv takes #{java_overload_args.length} arguments"
     end
     
@@ -258,35 +280,35 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glIsBuffer, 1
+    java_overload :glIsBuffer, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glIsEnabled(cap)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glIsEnabled, 1
+    java_overload :glIsEnabled, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glIsTexture(texture)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glIsTexture, 1
+    java_overload :glIsTexture, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glNormalPointer(type, stride, offset)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glNormalPointer, 3
+    java_overload :glNormalPointer, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glPointParameterf(pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glPointParameterf, 2
+    java_overload :glPointParameterf, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def glPointParameterfv_j3(pname, params, offset)
@@ -303,6 +325,8 @@ module GL11
     def glPointParameterfv(*java_overload_args)
         return glPointParameterfv_j3(*java_overload_args) if java_overload_args.length == 3
         return glPointParameterfv_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glPointParameterfv takes #{java_overload_args.length} arguments"
     end
     
@@ -311,14 +335,14 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexCoordPointer, 4
+    java_overload :glTexCoordPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glTexEnvi(target, pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexEnvi, 3
+    java_overload :glTexEnvi, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glTexEnviv_j4(target, pname, params, offset)
@@ -335,6 +359,8 @@ module GL11
     def glTexEnviv(*java_overload_args)
         return glTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
         return glTexEnviv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glTexEnviv takes #{java_overload_args.length} arguments"
     end
     
@@ -353,6 +379,8 @@ module GL11
     def glTexParameterfv(*java_overload_args)
         return glTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
         return glTexParameterfv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glTexParameterfv takes #{java_overload_args.length} arguments"
     end
     
@@ -361,7 +389,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexParameteri, 3
+    java_overload :glTexParameteri, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glTexParameteriv_j4(target, pname, params, offset)
@@ -378,6 +406,8 @@ module GL11
     def glTexParameteriv(*java_overload_args)
         return glTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
         return glTexParameteriv_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method glTexParameteriv takes #{java_overload_args.length} arguments"
     end
     
@@ -386,7 +416,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glVertexPointer, 4
+    java_overload :glVertexPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -521,10 +551,10 @@ module GL11
     end
 
     def self.const_missing(name)
-        if name == "GL11"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:GL_ACTIVE_TEXTURE, :GL_ADD_SIGNED, :GL_ALPHA_SCALE, :GL_ALPHA_TEST_FUNC, :GL_ALPHA_TEST_REF, :GL_ARRAY_BUFFER, :GL_ARRAY_BUFFER_BINDING, :GL_BLEND_DST, :GL_BLEND_SRC, :GL_BUFFER_ACCESS, :GL_BUFFER_SIZE, :GL_BUFFER_USAGE, :GL_CLIENT_ACTIVE_TEXTURE, :GL_CLIP_PLANE0, :GL_CLIP_PLANE1, :GL_CLIP_PLANE2, :GL_CLIP_PLANE3, :GL_CLIP_PLANE4, :GL_CLIP_PLANE5, :GL_COLOR_ARRAY_BUFFER_BINDING, :GL_COLOR_ARRAY_POINTER, :GL_COLOR_ARRAY_SIZE, :GL_COLOR_ARRAY_STRIDE, :GL_COLOR_ARRAY_TYPE, :GL_COLOR_CLEAR_VALUE, :GL_COLOR_WRITEMASK, :GL_COMBINE, :GL_COMBINE_ALPHA, :GL_COMBINE_RGB, :GL_CONSTANT, :GL_COORD_REPLACE_OES, :GL_CULL_FACE_MODE, :GL_CURRENT_COLOR, :GL_CURRENT_NORMAL, :GL_CURRENT_TEXTURE_COORDS, :GL_DEPTH_CLEAR_VALUE, :GL_DEPTH_FUNC, :GL_DEPTH_RANGE, :GL_DEPTH_WRITEMASK, :GL_DOT3_RGB, :GL_DOT3_RGBA, :GL_DYNAMIC_DRAW, :GL_ELEMENT_ARRAY_BUFFER, :GL_ELEMENT_ARRAY_BUFFER_BINDING, :GL_FRONT_FACE, :GL_GENERATE_MIPMAP, :GL_GENERATE_MIPMAP_HINT, :GL_INTERPOLATE, :GL_LINE_WIDTH, :GL_LOGIC_OP_MODE, :GL_MATRIX_MODE, :GL_MAX_CLIP_PLANES, :GL_MODELVIEW_MATRIX, :GL_MODELVIEW_MATRIX_FLOAT_AS_INT_BITS_OES, :GL_MODELVIEW_STACK_DEPTH, :GL_NORMAL_ARRAY_BUFFER_BINDING, :GL_NORMAL_ARRAY_POINTER, :GL_NORMAL_ARRAY_STRIDE, :GL_NORMAL_ARRAY_TYPE, :GL_OPERAND0_ALPHA, :GL_OPERAND0_RGB, :GL_OPERAND1_ALPHA, :GL_OPERAND1_RGB, :GL_OPERAND2_ALPHA, :GL_OPERAND2_RGB, :GL_POINT_DISTANCE_ATTENUATION, :GL_POINT_FADE_THRESHOLD_SIZE, :GL_POINT_SIZE, :GL_POINT_SIZE_ARRAY_BUFFER_BINDING_OES, :GL_POINT_SIZE_ARRAY_OES, :GL_POINT_SIZE_ARRAY_POINTER_OES, :GL_POINT_SIZE_ARRAY_STRIDE_OES, :GL_POINT_SIZE_ARRAY_TYPE_OES, :GL_POINT_SIZE_MAX, :GL_POINT_SIZE_MIN, :GL_POINT_SPRITE_OES, :GL_POLYGON_OFFSET_FACTOR, :GL_POLYGON_OFFSET_UNITS, :GL_PREVIOUS, :GL_PRIMARY_COLOR, :GL_PROJECTION_MATRIX, :GL_PROJECTION_MATRIX_FLOAT_AS_INT_BITS_OES, :GL_PROJECTION_STACK_DEPTH, :GL_RGB_SCALE, :GL_SAMPLE_BUFFERS, :GL_SAMPLE_COVERAGE_INVERT, :GL_SAMPLE_COVERAGE_VALUE, :GL_SAMPLES, :GL_SCISSOR_BOX, :GL_SHADE_MODEL, :GL_SRC0_ALPHA, :GL_SRC0_RGB, :GL_SRC1_ALPHA, :GL_SRC1_RGB, :GL_SRC2_ALPHA, :GL_SRC2_RGB, :GL_STATIC_DRAW, :GL_STENCIL_CLEAR_VALUE, :GL_STENCIL_FAIL, :GL_STENCIL_FUNC, :GL_STENCIL_PASS_DEPTH_FAIL, :GL_STENCIL_PASS_DEPTH_PASS, :GL_STENCIL_REF, :GL_STENCIL_VALUE_MASK, :GL_STENCIL_WRITEMASK, :GL_SUBTRACT, :GL_TEXTURE_BINDING_2D, :GL_TEXTURE_COORD_ARRAY_BUFFER_BINDING, :GL_TEXTURE_COORD_ARRAY_POINTER, :GL_TEXTURE_COORD_ARRAY_SIZE, :GL_TEXTURE_COORD_ARRAY_STRIDE, :GL_TEXTURE_COORD_ARRAY_TYPE, :GL_TEXTURE_MATRIX, :GL_TEXTURE_MATRIX_FLOAT_AS_INT_BITS_OES, :GL_TEXTURE_STACK_DEPTH, :GL_VERTEX_ARRAY_BUFFER_BINDING, :GL_VERTEX_ARRAY_POINTER, :GL_VERTEX_ARRAY_SIZE, :GL_VERTEX_ARRAY_STRIDE, :GL_VERTEX_ARRAY_TYPE, :GL_VIEWPORT, :GL_WRITE_ONLY].include?(name)
+        if [:GL_ACTIVE_TEXTURE, :GL_ADD_SIGNED, :GL_ALPHA_SCALE, :GL_ALPHA_TEST_FUNC, :GL_ALPHA_TEST_REF, :GL_ARRAY_BUFFER, :GL_ARRAY_BUFFER_BINDING, :GL_BLEND_DST, :GL_BLEND_SRC, :GL_BUFFER_ACCESS, :GL_BUFFER_SIZE, :GL_BUFFER_USAGE, :GL_CLIENT_ACTIVE_TEXTURE, :GL_CLIP_PLANE0, :GL_CLIP_PLANE1, :GL_CLIP_PLANE2, :GL_CLIP_PLANE3, :GL_CLIP_PLANE4, :GL_CLIP_PLANE5, :GL_COLOR_ARRAY_BUFFER_BINDING, :GL_COLOR_ARRAY_POINTER, :GL_COLOR_ARRAY_SIZE, :GL_COLOR_ARRAY_STRIDE, :GL_COLOR_ARRAY_TYPE, :GL_COLOR_CLEAR_VALUE, :GL_COLOR_WRITEMASK, :GL_COMBINE, :GL_COMBINE_ALPHA, :GL_COMBINE_RGB, :GL_CONSTANT, :GL_COORD_REPLACE_OES, :GL_CULL_FACE_MODE, :GL_CURRENT_COLOR, :GL_CURRENT_NORMAL, :GL_CURRENT_TEXTURE_COORDS, :GL_DEPTH_CLEAR_VALUE, :GL_DEPTH_FUNC, :GL_DEPTH_RANGE, :GL_DEPTH_WRITEMASK, :GL_DOT3_RGB, :GL_DOT3_RGBA, :GL_DYNAMIC_DRAW, :GL_ELEMENT_ARRAY_BUFFER, :GL_ELEMENT_ARRAY_BUFFER_BINDING, :GL_FRONT_FACE, :GL_GENERATE_MIPMAP, :GL_GENERATE_MIPMAP_HINT, :GL_INTERPOLATE, :GL_LINE_WIDTH, :GL_LOGIC_OP_MODE, :GL_MATRIX_MODE, :GL_MAX_CLIP_PLANES, :GL_MODELVIEW_MATRIX, :GL_MODELVIEW_MATRIX_FLOAT_AS_INT_BITS_OES, :GL_MODELVIEW_STACK_DEPTH, :GL_NORMAL_ARRAY_BUFFER_BINDING, :GL_NORMAL_ARRAY_POINTER, :GL_NORMAL_ARRAY_STRIDE, :GL_NORMAL_ARRAY_TYPE, :GL_OPERAND0_ALPHA, :GL_OPERAND0_RGB, :GL_OPERAND1_ALPHA, :GL_OPERAND1_RGB, :GL_OPERAND2_ALPHA, :GL_OPERAND2_RGB, :GL_POINT_DISTANCE_ATTENUATION, :GL_POINT_FADE_THRESHOLD_SIZE, :GL_POINT_SIZE, :GL_POINT_SIZE_ARRAY_BUFFER_BINDING_OES, :GL_POINT_SIZE_ARRAY_OES, :GL_POINT_SIZE_ARRAY_POINTER_OES, :GL_POINT_SIZE_ARRAY_STRIDE_OES, :GL_POINT_SIZE_ARRAY_TYPE_OES, :GL_POINT_SIZE_MAX, :GL_POINT_SIZE_MIN, :GL_POINT_SPRITE_OES, :GL_POLYGON_OFFSET_FACTOR, :GL_POLYGON_OFFSET_UNITS, :GL_PREVIOUS, :GL_PRIMARY_COLOR, :GL_PROJECTION_MATRIX, :GL_PROJECTION_MATRIX_FLOAT_AS_INT_BITS_OES, :GL_PROJECTION_STACK_DEPTH, :GL_RGB_SCALE, :GL_SAMPLE_BUFFERS, :GL_SAMPLE_COVERAGE_INVERT, :GL_SAMPLE_COVERAGE_VALUE, :GL_SAMPLES, :GL_SCISSOR_BOX, :GL_SHADE_MODEL, :GL_SRC0_ALPHA, :GL_SRC0_RGB, :GL_SRC1_ALPHA, :GL_SRC1_RGB, :GL_SRC2_ALPHA, :GL_SRC2_RGB, :GL_STATIC_DRAW, :GL_STENCIL_CLEAR_VALUE, :GL_STENCIL_FAIL, :GL_STENCIL_FUNC, :GL_STENCIL_PASS_DEPTH_FAIL, :GL_STENCIL_PASS_DEPTH_PASS, :GL_STENCIL_REF, :GL_STENCIL_VALUE_MASK, :GL_STENCIL_WRITEMASK, :GL_SUBTRACT, :GL_TEXTURE_BINDING_2D, :GL_TEXTURE_COORD_ARRAY_BUFFER_BINDING, :GL_TEXTURE_COORD_ARRAY_POINTER, :GL_TEXTURE_COORD_ARRAY_SIZE, :GL_TEXTURE_COORD_ARRAY_STRIDE, :GL_TEXTURE_COORD_ARRAY_TYPE, :GL_TEXTURE_MATRIX, :GL_TEXTURE_MATRIX_FLOAT_AS_INT_BITS_OES, :GL_TEXTURE_STACK_DEPTH, :GL_VERTEX_ARRAY_BUFFER_BINDING, :GL_VERTEX_ARRAY_POINTER, :GL_VERTEX_ARRAY_SIZE, :GL_VERTEX_ARRAY_STRIDE, :GL_VERTEX_ARRAY_TYPE, :GL_VIEWPORT, :GL_WRITE_ONLY].include?(name)
+            GL11.java_static_fields
+            return GL11.const_get(name, false) if GL11.const_defined?(name, false)
+            return nil
         end
         super
     end

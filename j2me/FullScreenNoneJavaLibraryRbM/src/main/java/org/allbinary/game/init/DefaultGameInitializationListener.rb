@@ -49,7 +49,7 @@ class DefaultGameInitializationListener
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         begin
             @logUtil.putF(commonStrings.START, self, _ON_GAME_INITIALIZED)
-            while !@swtJOGLProcessor.isHolderCreated()
+            while !(@swtJOGLProcessor.isHolderCreated())
                 @logUtil.putF(commonStrings.UPDATE, self, _ON_GAME_INITIALIZED)
                 sleep((20) / 1000.0)
             end

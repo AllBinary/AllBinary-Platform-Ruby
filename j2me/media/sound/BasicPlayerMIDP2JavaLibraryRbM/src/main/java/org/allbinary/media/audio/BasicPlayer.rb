@@ -69,7 +69,7 @@ class BasicPlayer
 
     def addPlayerListener(playerListener)
         java_monitor.synchronize do
-        if !@listenersList.contains(playerListener)
+        if !(@listenersList.contains(playerListener))
             @listenersList.add(playerListener)
         end
         end
@@ -197,10 +197,10 @@ class BasicPlayer
     end
 
     def self.const_missing(name)
-        if name == "BasicPlayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CONTROL_TYPE].include?(name)
+        if [:CONTROL_TYPE].include?(name)
+            BasicPlayer.java_static_fields
+            return BasicPlayer.const_get(name, false) if BasicPlayer.const_defined?(name, false)
+            return nil
         end
         super
     end

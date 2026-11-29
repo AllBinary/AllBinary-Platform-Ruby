@@ -50,20 +50,20 @@ class RTSLayerCompositePaintable < ::Org::Allbinary::Graphics::Paint::Paintable
             self.setDownGradeCost(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         end
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def paint(graphics)
         graphics.drawString(self.getDownGradeCost(), @upgradableRTSLayerHudPaintable.textX, @upgradableRTSLayerHudPaintable.costY1, 0)
         graphics.drawString(self.getUpgradeCost(), @upgradableRTSLayerHudPaintable.textX, @upgradableRTSLayerHudPaintable.costY, 0)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setUpgradeCost(upgradeCost)
         @upgradeCost = upgradeCost
     end
-    java_overload :setUpgradeCost, 1
+    java_overload :setUpgradeCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getUpgradeCost()
@@ -75,7 +75,7 @@ class RTSLayerCompositePaintable < ::Org::Allbinary::Graphics::Paint::Paintable
     def setDownGradeCost(downGradeCost)
         @downGradeCost = downGradeCost
     end
-    java_overload :setDownGradeCost, 1
+    java_overload :setDownGradeCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getDownGradeCost()

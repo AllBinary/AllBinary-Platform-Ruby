@@ -49,10 +49,10 @@ class DownloadItemData
     end
 
     def self.const_missing(name)
-        if name == "DownloadItemData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :ID, :SYSTEM, :PLATFORM, :SPECIAL_NAME, :VERSION, :CHANGES, :LICENSE_FILE, :FILE, :EXTRA_FILES, :SIZE, :VALID_TIME, :VALID_TIME_YEARS, :VALID_TIME_MONTHS, :VALID_TIME_DAYS, :VALID_TIME_HOURS, :VALID_TIME_MINUTES, :VALID_TIME_SECONDS, :RETRIES].include?(name)
+        if [:NAME, :ID, :SYSTEM, :PLATFORM, :SPECIAL_NAME, :VERSION, :CHANGES, :LICENSE_FILE, :FILE, :EXTRA_FILES, :SIZE, :VALID_TIME, :VALID_TIME_YEARS, :VALID_TIME_MONTHS, :VALID_TIME_DAYS, :VALID_TIME_HOURS, :VALID_TIME_MINUTES, :VALID_TIME_SECONDS, :RETRIES].include?(name)
+            DownloadItemData.java_static_fields
+            return DownloadItemData.const_get(name, false) if DownloadItemData.const_defined?(name, false)
+            return nil
         end
         super
     end

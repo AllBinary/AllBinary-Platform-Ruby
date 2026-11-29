@@ -91,14 +91,14 @@ class MultipassWaypointPathRunnable < WaypointPathRunnableBase
         @done = false
         @list = @basicArrayListUtil.getImmutableInstance()
         @pathFindingInfo = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
-        @FIRST_RUNNABLE = FirstRunnable.new(self)
-        @SECOND_RUNNABLE = SecondRunnable.new(self)
-        @END_RUNNABLE = EndRunnable.new(self)
+        @FIRST_RUNNABLE = FirstRunnable.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
+        @SECOND_RUNNABLE = SecondRunnable.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
+        @END_RUNNABLE = EndRunnable.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
         @ALREADY_ENDED_RUNNABLE = Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
         include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
         
 
-        def run()
+        define_method(:run) do ||
             raise RuntimeError.new()
         end
         java_overload :run, 0
@@ -120,7 +120,7 @@ class MultipassWaypointPathRunnable < WaypointPathRunnableBase
             @done = false
         end
     end
-    java_overload :setRunning, 1
+    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def run()

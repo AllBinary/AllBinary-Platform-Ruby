@@ -122,10 +122,10 @@ class BasicArrayListUtil
     end
 
     def self.const_missing(name)
-        if name == "BasicArrayListUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BasicArrayListUtil.java_static_fields
+            return BasicArrayListUtil.const_get(name, false) if BasicArrayListUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

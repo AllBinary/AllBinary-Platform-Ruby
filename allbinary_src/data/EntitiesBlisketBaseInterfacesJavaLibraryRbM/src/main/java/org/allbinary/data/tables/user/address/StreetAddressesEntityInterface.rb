@@ -27,21 +27,21 @@ module StreetAddressesEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :remove, 1
+    java_overload :remove, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def add(address)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
     
 
     def update(address)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
     
 
     def getLastId()
@@ -62,7 +62,7 @@ module StreetAddressesEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setDefault, 1
+    java_overload :setDefault, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::Org; module Allbinary; module Business; module User; module Address; autoload :StreetAddress, "org/allbinary/business/user/address/StreetAddress" unless const_defined?(:StreetAddress, false); end; end; end; end; end

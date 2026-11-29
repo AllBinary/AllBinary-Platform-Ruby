@@ -77,10 +77,10 @@ class DirectionUtil
     end
 
     def self.const_missing(name)
-        if name == "DirectionUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            DirectionUtil.java_static_fields
+            return DirectionUtil.const_get(name, false) if DirectionUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

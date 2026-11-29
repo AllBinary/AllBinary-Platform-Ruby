@@ -93,7 +93,7 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
         @body = hashMap.get(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().NAME)
         @titleValidation = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleNotRequiredValidation.new(hashMap)
     end
-    java_overload :getFormData, 1
+    java_overload :getFormData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def isValid()
@@ -102,10 +102,10 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("TitleBodyValidation", self, @commonStrings.IS_VALID)
             end
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidNotRequired(@body, ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().MIN, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidNotRequired(@body, ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().MIN, ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB))
                 isValid = false
             end
-            if !@titleValidation.isValid()
+            if !(@titleValidation.isValid())
                 isValid = false
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -151,7 +151,7 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -163,7 +163,7 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
         node.appendChild(@titleValidation.toXmlNode(document))
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

@@ -43,10 +43,10 @@ class ColorAtActionScriptConditionData
     end
 
     def self.const_missing(name)
-        if name == "ColorAtActionScriptConditionData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :LOCATION_X, :LOCATION_Y, :MIN_RED, :MAX_RED, :MIN_GREEN, :MAX_GREEN, :MIN_BLUE, :MAX_BLUE].include?(name)
+        if [:NAME, :LOCATION_X, :LOCATION_Y, :MIN_RED, :MAX_RED, :MIN_GREEN, :MAX_GREEN, :MIN_BLUE, :MAX_BLUE].include?(name)
+            ColorAtActionScriptConditionData.java_static_fields
+            return ColorAtActionScriptConditionData.const_get(name, false) if ColorAtActionScriptConditionData.const_defined?(name, false)
+            return nil
         end
         super
     end

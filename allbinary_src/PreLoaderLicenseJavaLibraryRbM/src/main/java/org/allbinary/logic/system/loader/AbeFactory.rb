@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.loader
 
 require "java/lang/Object"
+require "java/lang/JavaClass"
 # require "java/lang/reflect/Constructor"
 
 module ::Org; module Allbinary; module Logic; module System; module Loader
@@ -154,10 +155,10 @@ class AbeFactory
     end
 
     def self.const_missing(name)
-        if name == "AbeFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AbeFactory.java_static_fields
+            return AbeFactory.const_get(name, false) if AbeFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

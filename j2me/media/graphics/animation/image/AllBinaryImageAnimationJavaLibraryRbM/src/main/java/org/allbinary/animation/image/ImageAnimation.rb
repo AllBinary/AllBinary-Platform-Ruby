@@ -54,7 +54,7 @@ class ImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
 
     def setFrame(index)
     end
-    java_overload :setFrame, 1
+    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFrame()
@@ -71,7 +71,7 @@ class ImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1
+    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -83,7 +83,7 @@ class ImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     def paintXY(graphics, x, y)
         graphics.drawImage(@image, x, y, @anchor)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getImage()

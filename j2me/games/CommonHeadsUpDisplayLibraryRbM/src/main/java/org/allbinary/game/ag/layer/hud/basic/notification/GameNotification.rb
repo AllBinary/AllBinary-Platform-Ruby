@@ -32,7 +32,7 @@ class GameNotification
     
 
     def add(string, seconds, basicColor)
-        if !@stringList.contains(string)
+        if !(@stringList.contains(string))
             @stringList.add(string)
             @timeList.add(seconds)
             @colorList.add(basicColor)
@@ -63,10 +63,10 @@ class GameNotification
     end
 
     def self.const_missing(name)
-        if name == "GameNotification"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GAME_NOTIFICATION_EVENT].include?(name)
+        if [:NULL_GAME_NOTIFICATION_EVENT].include?(name)
+            GameNotification.java_static_fields
+            return GameNotification.const_get(name, false) if GameNotification.const_defined?(name, false)
+            return nil
         end
         super
     end

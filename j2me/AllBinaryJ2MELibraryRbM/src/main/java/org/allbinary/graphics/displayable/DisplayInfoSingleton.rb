@@ -231,7 +231,7 @@ class DisplayInfoSingleton
         if aLastWidth > 0 && aLastHeight > 0
             features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
             openGLFeatureFactory = ::Org::Allbinary::Graphics::Opengles::OpenGLFeatureFactory.getInstance()
-            if !features.isDefault(openGLFeatureFactory.OPENGL) || @last[@WIDTH] != aLastWidth || @last[@HEIGHT] != aLastHeight
+            if !(features.isDefault(openGLFeatureFactory.OPENGL)) || @last[@WIDTH] != aLastWidth || @last[@HEIGHT] != aLastHeight
                 stringMaker.delete(0, stringMaker.length())
                 @logUtil.putF(stringMaker.append(@UPDATE_FROM_ORIENTATION_CHANGE).to_s, self, @commonStrings.UPDATE)
                 operatingSystemInterface = ::Org::Allbinary::Logic::System::Os::OperatingSystemFactory.getInstance().getOperatingSystemInstance()
@@ -429,10 +429,10 @@ class DisplayInfoSingleton
     end
 
     def self.const_missing(name)
-        if name == "DisplayInfoSingleton"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            DisplayInfoSingleton.java_static_fields
+            return DisplayInfoSingleton.const_get(name, false) if DisplayInfoSingleton.const_defined?(name, false)
+            return nil
         end
         super
     end

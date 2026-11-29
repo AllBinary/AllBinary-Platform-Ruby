@@ -100,10 +100,10 @@ class VectorRotationGenerator
     end
 
     def self.const_missing(name)
-        if name == "VectorRotationGenerator"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            VectorRotationGenerator.java_static_fields
+            return VectorRotationGenerator.const_get(name, false) if VectorRotationGenerator.const_defined?(name, false)
+            return nil
         end
         super
     end

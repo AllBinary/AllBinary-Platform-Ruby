@@ -46,13 +46,13 @@ class AbPath
     def initialize(aPath, name)
         jfields_org_allbinary_logic_io_path_AbPath
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-        if !stringValidationUtil.isEmpty(aPath)
+        if !(stringValidationUtil.isEmpty(aPath))
             @schema = self.getSchema(aPath)
             @nameP = name
             @path = @abPathUtil.adjustEnd(@abPathUtil.adjust(self.getPathFromPath(aPath)))
         else
             self.init()
-            if !stringValidationUtil.isEmpty(name)
+            if !(stringValidationUtil.isEmpty(name))
                 @nameP = name
             end
         end
@@ -86,7 +86,7 @@ class AbPath
     def getPathFromPath(aPath)
         filePathData = ::Org::Allbinary::Logic::Io::FilePackage::FilePathData.getInstance()
         tempPath = aPath
-        if !self.hasSchema()
+        if !(self.hasSchema())
             tempPath = @abPathUtil.adjustStart(tempPath)
         else
             beginIndex = (tempPath.index(@commonSeps.COLON) || -1)
@@ -166,10 +166,10 @@ class AbPath
     end
 
     def self.const_missing(name)
-        if name == "AbPath"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NETWORK_SEP].include?(name)
+        if [:NETWORK_SEP].include?(name)
+            AbPath.java_static_fields
+            return AbPath.const_get(name, false) if AbPath.const_defined?(name, false)
+            return nil
         end
         super
     end

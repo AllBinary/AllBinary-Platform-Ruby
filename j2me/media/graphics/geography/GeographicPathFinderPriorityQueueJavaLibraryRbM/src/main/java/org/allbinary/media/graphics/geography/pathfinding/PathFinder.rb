@@ -57,7 +57,7 @@ class PathFinder < GeographicPathFinderBase
             end
         end
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     def searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
@@ -69,7 +69,7 @@ class PathFinder < GeographicPathFinderBase
             return @basicArrayListUtil.getImmutableInstance()
         end
     end
-    java_overload :searchTotalPath, 3
+    java_overload :searchTotalPath, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -83,7 +83,7 @@ class PathFinder < GeographicPathFinderBase
         end
         return @basicArrayListUtil.getImmutableInstance()
     end
-    java_overload :searchTotalPathN, 4
+    java_overload :searchTotalPathN, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(MultipassState)) end
     
 
     # throws Exception
@@ -93,14 +93,14 @@ class PathFinder < GeographicPathFinderBase
         pathList.add(list)
         return pathList
     end
-    java_overload :search, 2
+    java_overload :search, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNode)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(PathFindingNode)) end
     
 
     # throws Exception
     def searchStart(startPathFindingNode, endPathFindingNode, multipassState)
         self.findPathStart(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
     end
-    java_overload :searchStart, 3
+    java_overload :searchStart, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNode)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(PathFindingNode)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(MultipassState)) end
     
 
     # throws Exception
@@ -115,7 +115,7 @@ class PathFinder < GeographicPathFinderBase
         multipassState.step = 0
         return pathList
     end
-    java_overload :searchN, 3
+    java_overload :searchN, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNode)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(PathFindingNode)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(MultipassState)) end
     
 
     # throws Exception
@@ -161,10 +161,10 @@ class PathFinder < GeographicPathFinderBase
                         end
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                         calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
-                        if calculatedCost < neighborInfo.totalCostP || !@openPriorityQueue.contains(neighbor)
+                        if calculatedCost < neighborInfo.totalCostP || !(@openPriorityQueue.contains(neighbor))
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
-                            if !@openPriorityQueue.contains(neighbor)
+                            if !(@openPriorityQueue.contains(neighbor))
                                 if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition)
                                     @openPriorityQueue.add(neighbor)
                                 end
@@ -173,11 +173,11 @@ class PathFinder < GeographicPathFinderBase
                     end
                 end
             end
-            break unless !@openPriorityQueue.isEmpty()
+            break unless !(@openPriorityQueue.isEmpty())
         end
         raise RuntimeError.new()
     end
-    java_overload :findPath, 2
+    java_overload :findPath, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -202,7 +202,7 @@ class PathFinder < GeographicPathFinderBase
         @openPriorityQueue.add(startNode)
         multipassState.step += 1
     end
-    java_overload :findPathStart, 3
+    java_overload :findPathStart, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(MultipassState)) end
     
 
     # throws Exception
@@ -231,10 +231,10 @@ class PathFinder < GeographicPathFinderBase
                         end
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                         calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
-                        if calculatedCost < neighborInfo.totalCostP || !@openPriorityQueue.contains(neighbor)
+                        if calculatedCost < neighborInfo.totalCostP || !(@openPriorityQueue.contains(neighbor))
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
-                            if !@openPriorityQueue.contains(neighbor)
+                            if !(@openPriorityQueue.contains(neighbor))
                                 if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition)
                                     @openPriorityQueue.add(neighbor)
                                 end
@@ -247,11 +247,11 @@ class PathFinder < GeographicPathFinderBase
             if total > 10
                 return @basicArrayListUtil.getImmutableInstance()
             end
-            break unless !@openPriorityQueue.isEmpty()
+            break unless !(@openPriorityQueue.isEmpty())
         end
         raise RuntimeError.new()
     end
-    java_overload :findPathEnd, 3
+    java_overload :findPathEnd, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(MultipassState)) end
     
 
     def extractPath(start, current)
@@ -264,7 +264,7 @@ class PathFinder < GeographicPathFinderBase
         @basicArrayListUtil.reverse(path)
         return path
     end
-    java_overload :extractPath, 2
+    java_overload :extractPath, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(PathFindingNodeCost)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :AllBinaryTiledLayer, "org/allbinary/game/layer/AllBinaryTiledLayer" unless const_defined?(:AllBinaryTiledLayer, false); end; end; end; end

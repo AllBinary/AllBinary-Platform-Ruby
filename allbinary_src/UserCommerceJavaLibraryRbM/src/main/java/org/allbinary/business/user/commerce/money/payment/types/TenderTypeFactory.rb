@@ -57,10 +57,10 @@ class TenderTypeFactory
     end
 
     def self.const_missing(name)
-        if name == "TenderTypeFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TenderTypeFactory.java_static_fields
+            return TenderTypeFactory.const_get(name, false) if TenderTypeFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

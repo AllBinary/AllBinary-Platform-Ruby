@@ -16,11 +16,8 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
-# require "java/io/BufferedReader"
 # require "java/io/BufferedWriter"
-# require "java/io/File"
 # require "java/io/FileReader"
-# require "java/io/FileWriter"
 # require "java/io/RandomAccessFile"
 
 module ::Org; module Allbinary; module Log
@@ -35,14 +32,14 @@ class FileLog
     def self.createLogFile()
         java_monitor.synchronize do
         begin
-            @@logFile = File.new(@@logPath, @@fileName)
-            if !@@firstTime
-                @@fileOut = BufferedWriter.new(FileWriter.new(@@logFile))
+            @@logFile = ::Java::Io::File.new(@@logPath, @@fileName)
+            if !(@@firstTime)
+                @@fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFile))
             else
                 @@firstTime = false
                 raFile = RandomAccessFile.new(@@logFile, "rw")
                 raFile.seek(raFile.length())
-                @@fileOut = BufferedWriter.new(FileWriter.new(raFile.getFD()))
+                @@fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(raFile.getFD()))
             end
             canWrite = @@logFile.canWrite()
             return canWrite
@@ -58,15 +55,15 @@ class FileLog
         java_monitor.synchronize do
         begin
             stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            @@logFileBak = File.new(@@logPath, stringMaker.append(@@backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
+            @@logFileBak = ::Java::Io::File.new(@@logPath, stringMaker.append(@@backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
             while @@logFileBak.isFile()
                 @@backupIndex += 1
                 stringMaker.delete(0, stringMaker.length())
-                @@logFileBak = File.new(@@logPath, stringMaker.append(@@backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
+                @@logFileBak = ::Java::Io::File.new(@@logPath, stringMaker.append(@@backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
             end
             line = ""
-            tmpOut = BufferedWriter.new(FileWriter.new(@@logFileBak))
-            tmpIn = BufferedReader.new(FileReader.new(@@logFile))
+            tmpOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFileBak))
+            tmpIn = ::Java::Io::BufferedReader.new(FileReader.new(@@logFile))
             while tmpIn.ready()
                 line = tmpIn.readLine()
                 tmpOut.write(line, 0, line.length)
@@ -103,7 +100,7 @@ class FileLog
             end
             length = @@logFile.length()
             if length > @@logLength
-                if !FileLog.createLogFileBackup() || FileLog.createLogFile() == false
+                if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
                     return String.new("Couldn't Create a Backup file")
                 end
             end
@@ -147,7 +144,7 @@ class FileLog
             end
             length = @@logFile.length()
             if length > @@logLength
-                if !FileLog.createLogFileBackup() || FileLog.createLogFile() == false
+                if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
                     return String.new("Couldn't Create a Backup file")
                 end
             end
@@ -180,7 +177,7 @@ class FileLog
     end
 
     def self.put_j4(*java_overload_args)
-        return put_j4_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array))
+        return put_j4_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Exception))
         return put_j4_1(*java_overload_args)
     end
     
@@ -311,7 +308,7 @@ class FileLog
             @@extension = String.new("dat")
             @@fileName = String.new("log." + (@@extension).to_s)
             @@backupFileName = @@fileName.concat(".bak")
-            @@logFile = File.new(@@logPath, @@fileName)
+            @@logFile = ::Java::Io::File.new(@@logPath, @@fileName)
             @@logFileBak = nil
             @@fileOut = nil
             @@backupIndex = 0
@@ -322,15 +319,18 @@ class FileLog
     end
 
     def self.const_missing(name)
-        if name == "FileLog"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:ORG_ALLBINARY].include?(name)
+        if [:ORG_ALLBINARY].include?(name)
+            FileLog.java_static_fields
+            return FileLog.const_get(name, false) if FileLog.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :BufferedReader, "java/io/BufferedReader" unless const_defined?(:BufferedReader, false); end; end
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
+module ::Java; module Io; autoload :FileWriter, "java/io/FileWriter" unless const_defined?(:FileWriter, false); end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonSeps, "org/allbinary/string/CommonSeps" unless const_defined?(:CommonSeps, false); end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogFormatUtil, "org/allbinary/logic/communication/log/LogFormatUtil" unless const_defined?(:LogFormatUtil, false); end; end; end; end; end

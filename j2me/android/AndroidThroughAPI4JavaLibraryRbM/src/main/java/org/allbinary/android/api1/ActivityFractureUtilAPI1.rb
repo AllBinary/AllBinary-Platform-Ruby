@@ -30,13 +30,13 @@ class ActivityFractureUtilAPI1 < ::Org::Allbinary::Android::ActivityFractureUtil
     # throws Exception
     def process(activity)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def setFullScreen(activity)
         activity.getWindow().setFlags(::Android::View::WindowManager::LayoutParams.FLAG_FULLSCREEN, ::Android::View::WindowManager::LayoutParams.FLAG_FULLSCREEN)
     end
-    java_overload :setFullScreen, 1
+    java_overload :setFullScreen, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
 
     def self.instance()
         ActivityFractureUtilAPI1.java_static_fields unless @java_static_fields_started
@@ -60,10 +60,10 @@ class ActivityFractureUtilAPI1 < ::Org::Allbinary::Android::ActivityFractureUtil
     end
 
     def self.const_missing(name)
-        if name == "ActivityFractureUtilAPI1"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ActivityFractureUtilAPI1.java_static_fields
+            return ActivityFractureUtilAPI1.const_get(name, false) if ActivityFractureUtilAPI1.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -55,7 +55,7 @@ class PropertiesJPanel < JPanel
         @workAreaPropertiesJPanel.add(panel)
         self.repaint()
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()

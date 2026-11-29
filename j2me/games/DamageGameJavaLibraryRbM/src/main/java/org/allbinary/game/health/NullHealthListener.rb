@@ -39,10 +39,10 @@ class NullHealthListener
     end
 
     def self.const_missing(name)
-        if name == "NullHealthListener"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_HEALTH_LISTENER].include?(name)
+        if [:NULL_HEALTH_LISTENER].include?(name)
+            NullHealthListener.java_static_fields
+            return NullHealthListener.const_get(name, false) if NullHealthListener.const_defined?(name, false)
+            return nil
         end
         super
     end

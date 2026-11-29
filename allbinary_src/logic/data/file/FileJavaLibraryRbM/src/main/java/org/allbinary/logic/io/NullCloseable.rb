@@ -41,10 +41,10 @@ class NullCloseable
     end
 
     def self.const_missing(name)
-        if name == "NullCloseable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_CLOSEABLE].include?(name)
+        if [:NULL_CLOSEABLE].include?(name)
+            NullCloseable.java_static_fields
+            return NullCloseable.const_get(name, false) if NullCloseable.const_defined?(name, false)
+            return nil
         end
         super
     end

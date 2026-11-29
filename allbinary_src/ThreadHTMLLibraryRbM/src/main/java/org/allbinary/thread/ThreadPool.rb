@@ -42,7 +42,7 @@ class ThreadPool
 
     # throws Exception
     def runAPriorityTask()
-        if !@currentPriorityRunnable.isDone()
+        if !(@currentPriorityRunnable.isDone())
             @currentPriorityRunnable.run()
         else
             runnable = self.getTask()
@@ -50,7 +50,7 @@ class ThreadPool
                 return
             end
             @currentPriorityRunnable = runnable
-            if !@currentPriorityRunnable == @threadObjectUtil.NULL_PRIORITY_RUNNABLE
+            if !(@currentPriorityRunnable == @threadObjectUtil.NULL_PRIORITY_RUNNABLE)
                 @currentPriorityRunnable.reset()
                 @currentPriorityRunnable.run()
             end
@@ -68,7 +68,7 @@ class ThreadPool
     
 
     def init()
-        if !@isAlive
+        if !(@isAlive)
             @isAlive = true
             @taskQueue = ::Org::Allbinary::Util::BasicArrayListD.new()
         end
@@ -77,7 +77,7 @@ class ThreadPool
 
     def runTaskWithPriority(task)
         java_monitor.synchronize do
-        if !@isAlive
+        if !(@isAlive)
             self.init()
         end
         if task != nil
@@ -104,7 +104,7 @@ class ThreadPool
 
     def runTask(task)
         java_monitor.synchronize do
-        if !@isAlive
+        if !(@isAlive)
             self.init()
         end
         if task != nil
@@ -151,7 +151,7 @@ class ThreadPool
     
 
     def isBusy()
-        if !@isAlive
+        if !(@isAlive)
             return false
         end
         if @taskQueue.size() > 0
@@ -196,10 +196,10 @@ class ThreadPool
     end
 
     def self.const_missing(name)
-        if name == "ThreadPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NORMAL_PRIORITY].include?(name)
+        if [:NORMAL_PRIORITY].include?(name)
+            ThreadPool.java_static_fields
+            return ThreadPool.const_get(name, false) if ThreadPool.const_defined?(name, false)
+            return nil
         end
         super
     end

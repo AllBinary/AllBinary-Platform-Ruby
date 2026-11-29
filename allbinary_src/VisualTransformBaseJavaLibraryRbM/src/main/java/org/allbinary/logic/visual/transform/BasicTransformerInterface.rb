@@ -29,14 +29,14 @@ module BasicTransformerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setInputStream, 1
+    java_overload :setInputStream, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Io::InputStream)) end
     
 
     def setURIResolver(uriResolver)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setURIResolver, 1
+    java_overload :setURIResolver, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getStreamSource()
@@ -65,7 +65,7 @@ module BasicTransformerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :translate, 1
+    java_overload :translate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::Java; module Io; autoload :InputStream, "java/io/InputStream" unless const_defined?(:InputStream, false); end; end

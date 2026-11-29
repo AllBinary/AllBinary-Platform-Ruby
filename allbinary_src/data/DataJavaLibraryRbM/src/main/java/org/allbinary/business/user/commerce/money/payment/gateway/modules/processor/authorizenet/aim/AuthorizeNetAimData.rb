@@ -42,10 +42,10 @@ class AuthorizeNetAimData
     end
 
     def self.const_missing(name)
-        if name == "AuthorizeNetAimData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:X_DELIM_DATA, :X_DELIM_CHAR, :X_ENCAP_CHAR, :X_AUTHENTICATION_INDICATOR, :X_CARDHOLDER_AUTHENTICATION_VALUE, :X_DRIVERS_LICENSE_NUM, :X_DRIVERS_LICENSE_STATE, :X_DRIVERS_LICENSE_DOB].include?(name)
+        if [:X_DELIM_DATA, :X_DELIM_CHAR, :X_ENCAP_CHAR, :X_AUTHENTICATION_INDICATOR, :X_CARDHOLDER_AUTHENTICATION_VALUE, :X_DRIVERS_LICENSE_NUM, :X_DRIVERS_LICENSE_STATE, :X_DRIVERS_LICENSE_DOB].include?(name)
+            AuthorizeNetAimData.java_static_fields
+            return AuthorizeNetAimData.const_get(name, false) if AuthorizeNetAimData.const_defined?(name, false)
+            return nil
         end
         super
     end

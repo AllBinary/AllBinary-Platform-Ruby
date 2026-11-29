@@ -122,7 +122,7 @@ class ProductListing
             stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP)
             stringBuffer.append(::Org::Allbinary::Logic::Io::InputOutputTypeData.getInstance().DEFAULT)
             file = stringBuffer.to_s
-            if !@directory.create(staticPath)
+            if !(@directory.create(staticPath))
                 raise StandardError.new("Could Not Create Directory: " + (staticPath).to_s)
             end
             self.savePage(file, productListingPages[index])

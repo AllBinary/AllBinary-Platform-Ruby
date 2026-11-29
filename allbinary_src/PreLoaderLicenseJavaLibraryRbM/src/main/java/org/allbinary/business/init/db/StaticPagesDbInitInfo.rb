@@ -51,10 +51,10 @@ class StaticPagesDbInitInfo < DbInitInfo
     end
 
     def self.const_missing(name)
-        if name == "StaticPagesDbInitInfo"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INITFILE].include?(name)
+        if [:INITFILE].include?(name)
+            StaticPagesDbInitInfo.java_static_fields
+            return StaticPagesDbInitInfo.const_get(name, false) if StaticPagesDbInitInfo.const_defined?(name, false)
+            return nil
         end
         super
     end

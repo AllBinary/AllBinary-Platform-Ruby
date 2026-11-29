@@ -85,10 +85,10 @@ class ChoiceGroupImageFactory
     end
 
     def self.const_missing(name)
-        if name == "ChoiceGroupImageFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ChoiceGroupImageFactory.java_static_fields
+            return ChoiceGroupImageFactory.const_get(name, false) if ChoiceGroupImageFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

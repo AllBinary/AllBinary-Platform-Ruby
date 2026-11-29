@@ -51,7 +51,7 @@ class RemoveActionScriptItemJPanel < Panel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 removeJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -70,7 +70,7 @@ class RemoveActionScriptItemJPanel < Panel
         genericProfileAction.getGenericProfileActionScript().removeCondition(@profileActionScriptConditionInterface)
         @genericProfileActionJPanel.updateProfileActionUI()
     end
-    java_overload :removeJButtonActionPerformed, 1
+    java_overload :removeJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module Actions; module Script; module Condition; autoload :ProfileActionScriptConditionInterface, "org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionInterface" unless const_defined?(:ProfileActionScriptConditionInterface, false); end; end; end; end; end; end; end

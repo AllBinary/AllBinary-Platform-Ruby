@@ -55,7 +55,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         return true
         end
     end
-    java_overload :offer, 1
+    java_overload :offer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
     
 
     def remove_j1(emailInterface)
@@ -74,6 +74,8 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
     def remove(*java_overload_args)
         return remove_j1(*java_overload_args) if java_overload_args.length == 1
         return remove_j0(*java_overload_args) if java_overload_args.length == 0
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method remove takes #{java_overload_args.length} arguments"
     end
     
@@ -87,7 +89,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         end
         end
     end
-    java_overload :post, 1
+    java_overload :post, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
     
 
     # throws Exception
@@ -125,7 +127,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         end
         end
     end
-    java_overload :send, 1
+    java_overload :send, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
 
     def self.instance()
         BasicEmailQueue.java_static_fields unless @java_static_fields_started
@@ -160,10 +162,10 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
     end
 
     def self.const_missing(name)
-        if name == "BasicEmailQueue"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            BasicEmailQueue.java_static_fields
+            return BasicEmailQueue.const_get(name, false) if BasicEmailQueue.const_defined?(name, false)
+            return nil
         end
         super
     end

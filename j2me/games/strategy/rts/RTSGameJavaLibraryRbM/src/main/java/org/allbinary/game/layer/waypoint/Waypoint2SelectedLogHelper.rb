@@ -58,7 +58,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.appendint(sensorRange)
         @logUtil.putF(stringBuffer.to_s, self, "selected: initRange")
     end
-    java_overload :initRange, 3
+    java_overload :initRange, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def processPossibleTarget(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
@@ -76,7 +76,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
             @logUtil.putF(stringBuffer.to_s, self, @PROCESS_POSSIBLE_TARGET)
         end
     end
-    java_overload :processPossibleTarget, 6
+    java_overload :processPossibleTarget, 6 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5] == true || java_overload_args[5] == false) end
     
 
     def processSetTarget(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
@@ -90,7 +90,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.appendint(anotherTargetDistance)
         @logUtil.putF(stringBuffer.to_s, self, "selected: processPossibleTarget2")
     end
-    java_overload :processSetTarget, 4
+    java_overload :processSetTarget, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def processPossibleTargetCloser(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
@@ -104,7 +104,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.appendint(anotherTargetDistance)
         @logUtil.putF(stringBuffer.to_s, self, "selected: processPossibleTarget3")
     end
-    java_overload :processPossibleTargetCloser, 4
+    java_overload :processPossibleTargetCloser, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def setTarget(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
@@ -120,13 +120,13 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString())
         @logUtil.putF(stringBuffer.to_s, self, "selected: setTarget")
     end
-    java_overload :setTarget, 4
+    java_overload :setTarget, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def setTargetPath(associatedAdvancedRTSGameLayer)
         @logUtil.putF("Target Destroyed", self, "selected: setTargetPath")
     end
-    java_overload :setTargetPath, 1
+    java_overload :setTargetPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def setTargetPathIgnoreNewPath(associatedAdvancedRTSGameLayer, waypointBehaviorBase)
@@ -138,7 +138,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.append(@stringUtil.toString(waypointBehaviorBase.getCurrentTargetLayerInterface()))
         @logUtil.putF(stringBuffer.to_s, self, "selected: setTargetPath")
     end
-    java_overload :setTargetPathIgnoreNewPath, 2
+    java_overload :setTargetPathIgnoreNewPath, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) end
     
 
     def processWaypoint(associatedAdvancedRTSGameLayer, waypointBehaviorBase, targetLayer, size)
@@ -156,7 +156,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.appendboolean(waypointBehaviorBase.isWaypointOverridesAttacking())
         @logUtil.putF(stringBuffer.to_s, self, "selected: processWaypoint")
     end
-    java_overload :processWaypoint, 4
+    java_overload :processWaypoint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def processWaypointTracked(associatedAdvancedRTSGameLayer, waypointBehaviorBase)
@@ -170,7 +170,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.append(@stringUtil.toString(waypointBehaviorBase.getCurrentGeographicMapCellHistory().getTracked()))
         @logUtil.putF(stringBuffer.to_s, self, "selected: processWaypoint")
     end
-    java_overload :processWaypointTracked, 2
+    java_overload :processWaypointTracked, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) end
     
 
     def processWaypointTrackedVisit(associatedAdvancedRTSGameLayer, geographicMapCellPosition)
@@ -180,25 +180,25 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.append(@stringUtil.toString(geographicMapCellPosition))
         @logUtil.putF(stringBuffer.to_s, self, "selected: processWaypoint")
     end
-    java_overload :processWaypointTrackedVisit, 2
+    java_overload :processWaypointTrackedVisit, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def processWaypointTrackedWithoutProgress(associatedAdvancedRTSGameLayer, reason)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(reason).to_s, self, "turnTo")
     end
-    java_overload :processWaypointTrackedWithoutProgress, 2
+    java_overload :processWaypointTrackedWithoutProgress, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def wander(associatedAdvancedRTSGameLayer)
         @logUtil.putF(associatedAdvancedRTSGameLayer.getName(), self, "wander")
     end
-    java_overload :wander, 1
+    java_overload :wander, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def targetDestroyed(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" Target Destroyed").to_s, self, "selected: processTargeting")
     end
-    java_overload :targetDestroyed, 1
+    java_overload :targetDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def processTargeting(associatedAdvancedRTSGameLayer, dx, dy)
@@ -212,7 +212,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.appendint(dy)
         @logUtil.putF(stringBuffer.to_s, self, "selected: processTargeting")
     end
-    java_overload :processTargeting, 3
+    java_overload :processTargeting, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def processTargetingNonWayPoint(associatedAdvancedRTSGameLayer, dx, dy)
@@ -226,7 +226,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.appendint(dy)
         @logUtil.putF(stringBuffer.to_s, self, "selected: processTargeting")
     end
-    java_overload :processTargetingNonWayPoint, 3
+    java_overload :processTargetingNonWayPoint, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def removeWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason)
@@ -240,7 +240,7 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.append(reason)
         @logUtil.putF(stringBuffer.to_s, self, "selected: removeWaypoint")
     end
-    java_overload :removeWaypoint, 4
+    java_overload :removeWaypoint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String)) end
     
 
     def removeWaypointList(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list)
@@ -252,19 +252,19 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         stringBuffer.append(@stringUtil.toString(list))
         @logUtil.putF(stringBuffer.to_s, self, "selected: removeWaypoint")
     end
-    java_overload :removeWaypointList, 3
+    java_overload :removeWaypointList, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def removeWaypointClear(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" Clearing removed waypoint").to_s, self, "selected: removeWaypoint")
     end
-    java_overload :removeWaypointClear, 1
+    java_overload :removeWaypointClear, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def clearTarget(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" Cleared Target").to_s, self, "selected: clearTarget")
     end
-    java_overload :clearTarget, 1
+    java_overload :clearTarget, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def addWaypointFromUser(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
@@ -278,13 +278,13 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
         end
         @logUtil.putF(stringBuffer.to_s, self, "selected: onWaypointEvent")
     end
-    java_overload :addWaypointFromUser, 2
+    java_overload :addWaypointFromUser, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def targetMovedSoRetarget(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" - target moved so retargeting").to_s, self, "turnTo")
     end
-    java_overload :targetMovedSoRetarget, 1
+    java_overload :targetMovedSoRetarget, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
 
     def self.instanceC()
         Waypoint2SelectedLogHelper.java_static_fields unless @java_static_fields_started
@@ -308,10 +308,10 @@ class Waypoint2SelectedLogHelper < Waypoint2LogHelper
     end
 
     def self.const_missing(name)
-        if name == "Waypoint2SelectedLogHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            Waypoint2SelectedLogHelper.java_static_fields
+            return Waypoint2SelectedLogHelper.const_get(name, false) if Waypoint2SelectedLogHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

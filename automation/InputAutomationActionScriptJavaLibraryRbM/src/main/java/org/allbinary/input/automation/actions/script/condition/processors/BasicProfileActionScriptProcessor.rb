@@ -53,7 +53,7 @@ class BasicProfileActionScriptProcessor < ::Org::Allbinary::Input::Automation::A
             end
         end
     end
-    java_overload :actionPerformed, 1
+    java_overload :actionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
@@ -61,7 +61,7 @@ class BasicProfileActionScriptProcessor < ::Org::Allbinary::Input::Automation::A
         node = document.createElement(GenericProfileActionScriptProcessorData::NAME)
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module Actions; module Script; autoload :JTreeInterfaceFactory, "org/allbinary/input/automation/actions/script/JTreeInterfaceFactory" unless const_defined?(:JTreeInterfaceFactory, false); end; end; end; end; end; end

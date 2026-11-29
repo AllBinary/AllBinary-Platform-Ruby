@@ -48,10 +48,10 @@ class PathFindingNodeCostInfoFactoryBase
     end
 
     def self.const_missing(name)
-        if name == "PathFindingNodeCostInfoFactoryBase"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE].include?(name)
+        if [:NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE].include?(name)
+            PathFindingNodeCostInfoFactoryBase.java_static_fields
+            return PathFindingNodeCostInfoFactoryBase.const_get(name, false) if PathFindingNodeCostInfoFactoryBase.const_defined?(name, false)
+            return nil
         end
         super
     end

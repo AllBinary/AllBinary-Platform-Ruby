@@ -39,10 +39,10 @@ class UrlGlobalsData
     end
 
     def self.const_missing(name)
-        if name == "UrlGlobalsData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :WEBAPPPATH, :TESTINGMODE, :TESTINGHTMLPATH, :MAINPATH].include?(name)
+        if [:NAME, :WEBAPPPATH, :TESTINGMODE, :TESTINGHTMLPATH, :MAINPATH].include?(name)
+            UrlGlobalsData.java_static_fields
+            return UrlGlobalsData.const_get(name, false) if UrlGlobalsData.const_defined?(name, false)
+            return nil
         end
         super
     end

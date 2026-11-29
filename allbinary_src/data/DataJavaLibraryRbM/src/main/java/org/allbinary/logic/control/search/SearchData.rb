@@ -57,10 +57,10 @@ class SearchData
     end
 
     def self.const_missing(name)
-        if name == "SearchData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TOTAL_NUMBER_PAGES, :TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, :TOTAL_NUMBER_ITEMS, :DEFAULT_PAGE_LENGTH, :GENERATESTATICPAGES, :SEARCHBYSUMMARY, :SEARCHBYDESCRIPTION, :SEARCHBYCATEGORY, :SEARCHCATEGORIES, :FILENAME, :COLUMNNAME, :COLUMNVALUE, :PARAMS, :LENGTH, :ORDER, :PAGE, :FIELDS, :FIELD, :SORTBY, :TYPE, :PAGE_INFO, :SEARCH, :MAKEPUBLIC].include?(name)
+        if [:TOTAL_NUMBER_PAGES, :TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, :TOTAL_NUMBER_ITEMS, :DEFAULT_PAGE_LENGTH, :GENERATESTATICPAGES, :SEARCHBYSUMMARY, :SEARCHBYDESCRIPTION, :SEARCHBYCATEGORY, :SEARCHCATEGORIES, :FILENAME, :COLUMNNAME, :COLUMNVALUE, :PARAMS, :LENGTH, :ORDER, :PAGE, :FIELDS, :FIELD, :SORTBY, :TYPE, :PAGE_INFO, :SEARCH, :MAKEPUBLIC].include?(name)
+            SearchData.java_static_fields
+            return SearchData.const_get(name, false) if SearchData.const_defined?(name, false)
+            return nil
         end
         super
     end

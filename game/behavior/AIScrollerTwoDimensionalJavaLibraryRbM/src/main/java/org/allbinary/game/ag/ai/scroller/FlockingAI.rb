@@ -72,7 +72,7 @@ class FlockingAI < ::Org::Allbinary::Game::Ai::BasicAI
             end
         end
     end
-    java_overload :processAI, 1
+    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def getXYDistance(allBinaryLayer)
@@ -83,7 +83,7 @@ class FlockingAI < ::Org::Allbinary::Game::Ai::BasicAI
         totalDistance = mathUtil.abs(xTotalDistance) + mathUtil.abs(yTotalDistance)
         return totalDistance
     end
-    java_overload :getXYDistance, 1
+    java_overload :getXYDistance, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

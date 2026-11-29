@@ -35,10 +35,10 @@ class MESSAGES
     end
 
     def self.const_missing(name)
-        if name == "MESSAGES"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CONTACTADMIN].include?(name)
+        if [:CONTACTADMIN].include?(name)
+            MESSAGES.java_static_fields
+            return MESSAGES.const_get(name, false) if MESSAGES.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -103,7 +103,7 @@ class PathUtil
     
 
     def adjustStart(path)
-        if !self.isValidStart(path)
+        if !(self.isValidStart(path))
             path = (@abPathData.SEPARATOR).to_s + path
         end
         return path
@@ -111,7 +111,7 @@ class PathUtil
     
 
     def adjustEnd(path)
-        if !self.isValidEnd(path)
+        if !(self.isValidEnd(path))
             path = path + (@abPathData.SEPARATOR).to_s
         end
         return path
@@ -169,10 +169,10 @@ class PathUtil
     end
 
     def self.const_missing(name)
-        if name == "PathUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PathUtil.java_static_fields
+            return PathUtil.const_get(name, false) if PathUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

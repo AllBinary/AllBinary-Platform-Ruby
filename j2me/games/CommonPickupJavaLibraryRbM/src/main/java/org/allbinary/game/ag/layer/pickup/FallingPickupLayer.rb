@@ -32,7 +32,7 @@ class FallingPickupLayer < ::Org::Allbinary::Game::Layer::Pickup::PickupLayer
     def processTick(allBinaryLayerManager)
         self.setPosition(@x, @y + 1, @z)
     end
-    java_overload :processTick, 1
+    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def implmentsTickableInterface()
@@ -52,10 +52,10 @@ class FallingPickupLayer < ::Org::Allbinary::Game::Layer::Pickup::PickupLayer
     end
 
     def self.const_missing(name)
-        if name == "FallingPickupLayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            FallingPickupLayer.java_static_fields
+            return FallingPickupLayer.const_get(name, false) if FallingPickupLayer.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -42,7 +42,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         self.updateAll(graphics, self.getAllitems())
         CommandCurrentSelectionForm.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def initAnimations()
@@ -65,7 +65,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
             self.addAt(index, items[index])
         end
     end
-    java_overload :addAll, 1
+    java_overload :addAll, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def addAt(index, item)
@@ -90,7 +90,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
             @unSelectedAnimationArray[index] = ::Org::Allbinary::Animation::Vector::RectangleFilledAdjustedAnimation.new(rectWidth, rectHeight, offset, offset, buttonColor)
         end
     end
-    java_overload :addAt, 2
+    java_overload :addAt, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def updateAll(graphics, items)
@@ -100,7 +100,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
             self.updateAt(index, items[index])
         end
     end
-    java_overload :updateAll, 2
+    java_overload :updateAll, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || !(java_overload_args[1][0].is_a?(::Numeric) || java_overload_args[1][0].is_a?(::String) || java_overload_args[1][0] == true || java_overload_args[1][0] == false)))) end
     
 
     def updateAt(index, item)
@@ -145,7 +145,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
             rectangleAdjustedAnimation.setBasicColorP(buttonColor)
         end
     end
-    java_overload :updateAt, 2
+    java_overload :updateAt, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def getSelectedCommand()
@@ -161,13 +161,13 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         self.addAt(result, item)
         return result
     end
-    java_overload :append, 1
+    java_overload :append, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def delete(itemNum)
         CommandCurrentSelectionForm.superclass.java_super_method(:delete, 1).bind(self).call(itemNum)
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def deleteAll()
@@ -180,20 +180,20 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
     def insert(itemNum, item)
         CommandCurrentSelectionForm.superclass.java_super_method(:insert, 2).bind(self).call(itemNum, item)
     end
-    java_overload :insert, 2
+    java_overload :insert, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def set(itemNum, item)
         CommandCurrentSelectionForm.superclass.java_super_method(:set, 2).bind(self).call(itemNum, item)
     end
-    java_overload :set, 2
+    java_overload :set, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def paint(graphics)
         @myFontProcessor.process(graphics)
         CommandCurrentSelectionForm.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -201,7 +201,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         @selectedAnimationArray[index].paintXY(graphics, x, y)
         return CommandCurrentSelectionForm.superclass.java_super_method(:paintItem, 5).bind(self).call(graphics, index, item, x, y)
     end
-    java_overload :paintItem, 5
+    java_overload :paintItem, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     # throws Exception
@@ -209,7 +209,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         @unSelectedAnimationArray[index].paintXY(graphics, x, y)
         return CommandCurrentSelectionForm.superclass.java_super_method(:paintUnselectedItem, 5).bind(self).call(graphics, index, item, x, y)
     end
-    java_overload :paintUnselectedItem, 5
+    java_overload :paintUnselectedItem, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Command, "javax/microedition/lcdui/Command" unless const_defined?(:Command, false); end; end; end

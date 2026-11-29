@@ -97,10 +97,10 @@ class TransformTemplateCustomizerUtil
     end
 
     def self.const_missing(name)
-        if name == "TransformTemplateCustomizerUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TransformTemplateCustomizerUtil.java_static_fields
+            return TransformTemplateCustomizerUtil.const_get(name, false) if TransformTemplateCustomizerUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -34,12 +34,12 @@ class GameScrollMenuPaintable < BasicGameDemoPaintable
     def setState(state)
         self.setCurrentStatePaintable(self.getMainDemoStatePaintable())
     end
-    java_overload :setState, 1
+    java_overload :setState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def onEvent(eventObject)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def setColor(basicColor)
@@ -58,7 +58,7 @@ class GameScrollMenuPaintable < BasicGameDemoPaintable
             end
         end
     end
-    java_overload :setColor, 1
+    java_overload :setColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 end
 
 module ::Org; module Allbinary; module Graphics; module Color; autoload :BasicColor, "org/allbinary/graphics/color/BasicColor" unless const_defined?(:BasicColor, false); end; end; end; end

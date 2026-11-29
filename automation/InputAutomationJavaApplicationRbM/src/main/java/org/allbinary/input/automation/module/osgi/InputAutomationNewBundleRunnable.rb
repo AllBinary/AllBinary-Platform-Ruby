@@ -16,7 +16,6 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
-# require "java/io/File"
 # require "java/io/FileFilter"
 # require "java/net/URL"
 # require "java/util/Set"
@@ -93,7 +92,7 @@ class InputAutomationNewBundleRunnable
         file = nil
         (0...size).each do |index|
             file = jarFileBasicArrayList.get(index)
-            if !file.isDirectory()
+            if !(file.isDirectory())
                 fileInputStream = ::Java::Io::FileInputStream.new(file)
                 jarInputStream = JarInputStream.new(fileInputStream)
                 manifest = jarInputStream.getManifest()
@@ -120,7 +119,7 @@ class InputAutomationNewBundleRunnable
         jarFileFilter = ::Org::Allbinary::Logic::Io::FilePackage::Filter::BasicFileFilterUtil.getInstance(".jar")
         path = baseJarPath + (INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH).to_s
         @logUtil.putF("Path: " + path, self, "getJarModuleFileBasicArrayList")
-        file = File.new(path)
+        file = ::Java::Io::File.new(path)
         @logUtil.putF("File: " + (file.getAbsolutePath()).to_s + " isDirectory: " + (file.isDirectory()).to_s, self, "getJarModuleFileBasicArrayList")
         return ::Org::Allbinary::Logic::Io::FilePackage::Directory::SubDirectory.getInstance().search(jarFileFilter, ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFile(file))
     end
@@ -173,7 +172,7 @@ class InputAutomationNewBundleRunnable
         size = symbolicNameArray.length
         (0...size).each do |index|
             symbolicName = symbolicNameArray[index]
-            if !self.isInstalled(symbolicName)
+            if !(self.isInstalled(symbolicName))
                 vector.add(hashMap.get(symbolicName))
             end
         end
@@ -224,15 +223,16 @@ class InputAutomationNewBundleRunnable
     end
 
     def self.const_missing(name)
-        if name == "InputAutomationNewBundleRunnable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:FILE, :JAR_DIR_PROP, :INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH, :MODULES_START_LEVEL].include?(name)
+        if [:FILE, :JAR_DIR_PROP, :INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH, :MODULES_START_LEVEL].include?(name)
+            InputAutomationNewBundleRunnable.java_static_fields
+            return InputAutomationNewBundleRunnable.const_get(name, false) if InputAutomationNewBundleRunnable.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :FileInputStream, "java/io/FileInputStream" unless const_defined?(:FileInputStream, false); end; end
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end
 module ::Java; module Util; module Jar; autoload :Manifest, "java/util/jar/Manifest" unless const_defined?(:Manifest, false); end; end; end

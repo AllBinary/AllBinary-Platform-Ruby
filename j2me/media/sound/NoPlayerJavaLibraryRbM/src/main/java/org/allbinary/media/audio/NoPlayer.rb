@@ -41,7 +41,7 @@ class NoPlayer < BasicPlayer
     def getControl(controlType)
         return NullControl.new()
     end
-    java_overload :getControl, 1
+    java_overload :getControl, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getControls()
@@ -61,10 +61,10 @@ class NoPlayer < BasicPlayer
     end
 
     def self.const_missing(name)
-        if name == "NoPlayer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NO_PLAYER].include?(name)
+        if [:NO_PLAYER].include?(name)
+            NoPlayer.java_static_fields
+            return NoPlayer.const_get(name, false) if NoPlayer.const_defined?(name, false)
+            return nil
         end
         super
     end

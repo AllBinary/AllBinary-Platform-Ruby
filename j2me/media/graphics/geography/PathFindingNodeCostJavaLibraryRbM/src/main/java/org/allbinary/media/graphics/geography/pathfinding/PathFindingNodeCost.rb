@@ -52,13 +52,13 @@ class PathFindingNodeCost < PathFindingNode
     def setPathFindingNodeCostInfo(pathFindingNodeCostInfo)
         @pathFindingNodeCostInfoP = pathFindingNodeCostInfo
     end
-    java_overload :setPathFindingNodeCostInfo, 1
+    java_overload :setPathFindingNodeCostInfo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNodeCostInfo)) end
     
 
     def compareTo(pathFindingNodeCost)
         return @pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
     end
-    java_overload :compareTo, 1
+    java_overload :compareTo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNodeCost)) end
     
 
     def toString()
@@ -91,10 +91,10 @@ class PathFindingNodeCost < PathFindingNode
     end
 
     def self.const_missing(name)
-        if name == "PathFindingNodeCost"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY].include?(name)
+        if [:NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY].include?(name)
+            PathFindingNodeCost.java_static_fields
+            return PathFindingNodeCost.const_get(name, false) if PathFindingNodeCost.const_defined?(name, false)
+            return nil
         end
         super
     end

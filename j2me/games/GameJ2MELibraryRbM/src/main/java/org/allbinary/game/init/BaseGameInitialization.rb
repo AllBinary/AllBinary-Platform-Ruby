@@ -63,7 +63,7 @@ class BaseGameInitialization
     # throws Exception
     def init(abeClientInformation, commandListener, level)
         resourceLoadingLevelFactory = ::Org::Allbinary::Game::Resource::ResourceLoadingLevelFactory.getInstance()
-        if !self.isInitialized() && (level == resourceLoadingLevelFactory.LOAD_ALL.getLevel() || level == resourceLoadingLevelFactory.LOAD_EARLY.getLevel())
+        if !(self.isInitialized()) && (level == resourceLoadingLevelFactory.LOAD_ALL.getLevel() || level == resourceLoadingLevelFactory.LOAD_EARLY.getLevel())
             localPortion = 40
             if level == resourceLoadingLevelFactory.LOAD_EARLY.getLevel()
                 localPortion = 8
@@ -173,10 +173,10 @@ class BaseGameInitialization
     end
 
     def self.const_missing(name)
-        if name == "BaseGameInitialization"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_BASE_GAME_INITIALIZATION].include?(name)
+        if [:NULL_BASE_GAME_INITIALIZATION].include?(name)
+            BaseGameInitialization.java_static_fields
+            return BaseGameInitialization.const_get(name, false) if BaseGameInitialization.const_defined?(name, false)
+            return nil
         end
         super
     end

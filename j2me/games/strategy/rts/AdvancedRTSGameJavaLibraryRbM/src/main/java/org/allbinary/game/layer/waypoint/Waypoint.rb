@@ -53,7 +53,7 @@ class Waypoint < WaypointBase
         @paths = Array.new(tiledLayer.getColumns()) { Array.new(tiledLayer.getRows(), nil) }
         self.clearPaths()
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     def releaseCachedPaths()
@@ -75,7 +75,7 @@ class Waypoint < WaypointBase
     def getPathsListFromCacheOnly(geographicMapCellPosition)
         return @paths[geographicMapCellPosition.getColumn()][geographicMapCellPosition.getRow()]
     end
-    java_overload :getPathsListFromCacheOnly, 1
+    java_overload :getPathsListFromCacheOnly, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -87,7 +87,7 @@ class Waypoint < WaypointBase
         end
         return pathsList
     end
-    java_overload :getPathsListRunnable, 1
+    java_overload :getPathsListRunnable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def getEndGeographicMapCellPosition(startGeographicMapCellPosition)
@@ -102,7 +102,7 @@ class Waypoint < WaypointBase
         end
         return endGeographicMapCellPosition
     end
-    java_overload :getEndGeographicMapCellPosition, 1
+    java_overload :getEndGeographicMapCellPosition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -137,20 +137,20 @@ class Waypoint < WaypointBase
         end
         return list
     end
-    java_overload :createPaths, 1
+    java_overload :createPaths, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
     def onBuildingEvent(event)
         self.clearPaths()
     end
-    java_overload :onBuildingEvent, 1
+    java_overload :onBuildingEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayerEvent)) end
     
 
     def clearPaths()
@@ -192,7 +192,7 @@ class Waypoint < WaypointBase
             end
         end
     end
-    java_overload :visit, 1
+    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :AllBinaryGameLayerManager, "org/allbinary/game/layer/AllBinaryGameLayerManager" unless const_defined?(:AllBinaryGameLayerManager, false); end; end; end; end

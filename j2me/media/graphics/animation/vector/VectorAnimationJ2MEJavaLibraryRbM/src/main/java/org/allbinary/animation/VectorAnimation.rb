@@ -59,7 +59,7 @@ class VectorAnimation < IndexedAnimation
             self.updateModifiers()
         end
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def changeBasicColor(basicColor)
@@ -72,7 +72,7 @@ class VectorAnimation < IndexedAnimation
             self.updateModifiers()
         end
     end
-    java_overload :changeBasicColor, 1
+    java_overload :changeBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setAlpha(alpha)
@@ -85,17 +85,17 @@ class VectorAnimation < IndexedAnimation
             self.updateModifiers()
         end
     end
-    java_overload :setAlpha, 1
+    java_overload :setAlpha, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setScale(scaleX, scaleY)
     end
-    java_overload :setScale, 2
+    java_overload :setScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def setMaxScale(maxScaleX, maxScaleY)
     end
-    java_overload :setMaxScale, 2
+    java_overload :setMaxScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def updateModifiers()
@@ -118,7 +118,7 @@ class VectorAnimation < IndexedAnimation
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1
+    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -163,14 +163,14 @@ class VectorAnimation < IndexedAnimation
             @logUtil.put(@commonStrings.EXCEPTION, self, "paintVectors", e)
         end
     end
-    java_overload :paintVectors, 3
+    java_overload :paintVectors, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintXY(graphics, x, y)
         @basicSetColorUtil.setBasicColorP(graphics, @basicColor)
         self.paintVectors(graphics, x, y)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getFrame()
@@ -182,20 +182,20 @@ class VectorAnimation < IndexedAnimation
     def setFrame(index)
         @circularIndexUtil.setIndex(index)
     end
-    java_overload :setFrame, 1
+    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getPoints(frame)
         return @currentPoints[frame]
     end
-    java_overload :getPoints, 1
+    java_overload :getPoints, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setPoints(currentPoints)
         @currentPoints = currentPoints
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstance(currentPoints.length)
     end
-    java_overload :setPoints, 1
+    java_overload :setPoints, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || (java_overload_args[0][0].nil? || java_overload_args[0][0].is_a?(::Array))))) end
     
 
     def getBasicColorP()

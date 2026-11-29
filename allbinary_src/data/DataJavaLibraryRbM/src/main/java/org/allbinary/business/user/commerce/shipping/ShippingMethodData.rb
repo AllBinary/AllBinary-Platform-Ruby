@@ -39,10 +39,10 @@ class ShippingMethodData
     end
 
     def self.const_missing(name)
-        if name == "ShippingMethodData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DESCRIPTION, :DEFAULT, :NAME, :GROUP, :COST].include?(name)
+        if [:DESCRIPTION, :DEFAULT, :NAME, :GROUP, :COST].include?(name)
+            ShippingMethodData.java_static_fields
+            return ShippingMethodData.const_get(name, false) if ShippingMethodData.const_defined?(name, false)
+            return nil
         end
         super
     end

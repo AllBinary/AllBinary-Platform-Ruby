@@ -58,7 +58,7 @@ class TrackballGameInputMotionEventProcessor < MotionEventProcessor
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
         end
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::MotionEvent)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -72,10 +72,10 @@ class TrackballGameInputMotionEventProcessor < MotionEventProcessor
     end
 
     def self.const_missing(name)
-        if name == "TrackballGameInputMotionEventProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PROCESSOR].include?(name)
+        if [:PROCESSOR].include?(name)
+            TrackballGameInputMotionEventProcessor.java_static_fields
+            return TrackballGameInputMotionEventProcessor.const_get(name, false) if TrackballGameInputMotionEventProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -38,10 +38,10 @@ class EmailServerConfigurationData
     end
 
     def self.const_missing(name)
-        if name == "EmailServerConfigurationData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :SERVER, :ACCOUNT, :PASSWORD].include?(name)
+        if [:NAME, :SERVER, :ACCOUNT, :PASSWORD].include?(name)
+            EmailServerConfigurationData.java_static_fields
+            return EmailServerConfigurationData.const_get(name, false) if EmailServerConfigurationData.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -32,10 +32,10 @@ class NullAndroidCanvas
     end
 
     def self.const_missing(name)
-        if name == "NullAndroidCanvas"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_CANVAS, :NULL_MEDIA_PLAYER].include?(name)
+        if [:NULL_CANVAS, :NULL_MEDIA_PLAYER].include?(name)
+            NullAndroidCanvas.java_static_fields
+            return NullAndroidCanvas.const_get(name, false) if NullAndroidCanvas.const_defined?(name, false)
+            return nil
         end
         super
     end

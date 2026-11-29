@@ -57,7 +57,7 @@ class BasicGeographicMap < SimpleGeographicMap
                 raise StandardError.new("Only Four Directions")
         end
     end
-    java_overload :getCellPosition, 2
+    java_overload :getCellPosition, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -125,7 +125,7 @@ class BasicGeographicMap < SimpleGeographicMap
                 return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
         end
     end
-    java_overload :getCellPositionNoThrow, 2
+    java_overload :getCellPositionNoThrow, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -137,7 +137,7 @@ class BasicGeographicMap < SimpleGeographicMap
         end
         return false
     end
-    java_overload :isOfFourDirections, 2
+    java_overload :isOfFourDirections, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -147,7 +147,7 @@ class BasicGeographicMap < SimpleGeographicMap
         i_row = @mathUtil.abs(y / allBinaryTiledLayer.getCellWidth())
         return @geographicMapCellPositionFactory.getAt(i_column, i_row)
     end
-    java_overload :getCellPositionAtXY, 2
+    java_overload :getCellPositionAtXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getCellPositionAtXYNoThrow(x, y)
@@ -164,7 +164,7 @@ class BasicGeographicMap < SimpleGeographicMap
             return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
         end
     end
-    java_overload :getCellPositionAtXYNoThrow, 2
+    java_overload :getCellPositionAtXYNoThrow, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -178,7 +178,7 @@ class BasicGeographicMap < SimpleGeographicMap
             return false
         end
     end
-    java_overload :isOnMap, 1
+    java_overload :isOnMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -198,7 +198,7 @@ class BasicGeographicMap < SimpleGeographicMap
         end
         return geographicMapCellPositionList
     end
-    java_overload :getCellPositionAtNoThrow, 5
+    java_overload :getCellPositionAtNoThrow, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -220,7 +220,7 @@ class BasicGeographicMap < SimpleGeographicMap
         end
         return hasChanged
     end
-    java_overload :getCellPositionsAt, 3
+    java_overload :getCellPositionsAt, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Layer)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].empty? || (java_overload_args[2][0].nil? || java_overload_args[2][0].is_a?(::Array))))) end
     
 
     # throws Exception
@@ -228,7 +228,7 @@ class BasicGeographicMap < SimpleGeographicMap
         cellPosition = self.getCellPositionAtXY(x, y)
         return self.getCellTypeAt(cellPosition)
     end
-    java_overload :getCellTypeAtXY, 2
+    java_overload :getCellTypeAtXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getGeographicMapCellPositionFactory()
@@ -276,14 +276,14 @@ class BasicGeographicMap < SimpleGeographicMap
     def getCellTypeFromMapCellTypeInt(cellTypeId)
         return BasicGeographicMap.superclass.java_super_method(:getCellTypeFromMapCellTypeInt, 1).bind(self).call(cellTypeId)
     end
-    java_overload :getCellTypeFromMapCellTypeInt, 1
+    java_overload :getCellTypeFromMapCellTypeInt, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def getCellTypeAt(cellPosition)
         return BasicGeographicMap.superclass.java_super_method(:getCellTypeAt, 1).bind(self).call(cellPosition)
     end
-    java_overload :getCellTypeAt, 1
+    java_overload :getCellTypeAt, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GeographicMapCellPosition)) end
     
 
     def getForegroundBasicColor()
@@ -309,10 +309,10 @@ class BasicGeographicMap < SimpleGeographicMap
     end
 
     def self.const_missing(name)
-        if name == "BasicGeographicMap"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_BASIC_GEOGRAPHIC_MAP_ARRAY].include?(name)
+        if [:NULL_BASIC_GEOGRAPHIC_MAP_ARRAY].include?(name)
+            BasicGeographicMap.java_static_fields
+            return BasicGeographicMap.const_get(name, false) if BasicGeographicMap.const_defined?(name, false)
+            return nil
         end
         super
     end

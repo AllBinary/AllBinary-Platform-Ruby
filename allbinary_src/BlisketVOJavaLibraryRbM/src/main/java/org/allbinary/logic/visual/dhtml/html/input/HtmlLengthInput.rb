@@ -40,14 +40,14 @@ class HtmlLengthInput < HtmlValueInput
         self.length = String.new(length)
         addAttribute(@MAXLENGTH, self.length)
     end
-    java_overload :setMaxLength, 1
+    java_overload :setMaxLength, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def setSize(size)
         @size = String.new(size)
         addAttribute(@MAXLENGTH, @size)
     end
-    java_overload :setSize, 1
+    java_overload :setSize, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
 end
 
 end; end; end; end; end; end; end

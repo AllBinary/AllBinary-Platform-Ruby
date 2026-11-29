@@ -50,7 +50,7 @@ class TouchButtonsPaintableComposite < ::Org::Allbinary::Graphics::Paint::Proces
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent)
@@ -65,11 +65,11 @@ class TouchButtonsPaintableComposite < ::Org::Allbinary::Graphics::Paint::Proces
                 @released = true
                 return
             end
-            if motionGestureInput == ::Org::Allbinary::Input::Motion::Gesture::TouchMotionGestureFactory.getInstance().NO_MOTION && !@timeHelper.isTimeTNT()
+            if motionGestureInput == ::Org::Allbinary::Input::Motion::Gesture::TouchMotionGestureFactory.getInstance().NO_MOTION && !(@timeHelper.isTimeTNT())
                 @logUtil.putF(@FAST_REPEAT, self, @METHOD_NAME)
                 return
             end
-            if !@released
+            if !(@released)
                 @logUtil.putF(@IGNORE, self, @METHOD_NAME)
                 return
             end
@@ -80,7 +80,7 @@ class TouchButtonsPaintableComposite < ::Org::Allbinary::Graphics::Paint::Proces
             @logUtil.put(@commonStrings.EXCEPTION, self, @METHOD_NAME, e)
         end
     end
-    java_overload :onCompleteMotionGestureInputEvent, 1
+    java_overload :onCompleteMotionGestureInputEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::CompleteMotionGestureInputEvent)) end
     
 
     def process()

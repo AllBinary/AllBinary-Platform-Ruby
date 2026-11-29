@@ -48,7 +48,7 @@ class CustomGPoint < GPoint
     def setX(x)
         @cx = x
     end
-    java_overload :setX, 1
+    java_overload :setX, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getX()
@@ -60,7 +60,7 @@ class CustomGPoint < GPoint
     def setY(y)
         @cy = y
     end
-    java_overload :setY, 1
+    java_overload :setY, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getY()
@@ -72,7 +72,7 @@ class CustomGPoint < GPoint
     def setZ(z)
         @cz = z
     end
-    java_overload :setZ, 1
+    java_overload :setZ, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getZ()
@@ -92,10 +92,10 @@ class CustomGPoint < GPoint
     end
 
     def self.const_missing(name)
-        if name == "CustomGPoint"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_CUSTOM_POINT].include?(name)
+        if [:NULL_CUSTOM_POINT].include?(name)
+            CustomGPoint.java_static_fields
+            return CustomGPoint.const_get(name, false) if CustomGPoint.const_defined?(name, false)
+            return nil
         end
         super
     end

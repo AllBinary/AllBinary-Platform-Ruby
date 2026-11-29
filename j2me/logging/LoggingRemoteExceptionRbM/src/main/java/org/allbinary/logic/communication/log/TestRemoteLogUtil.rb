@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log
 
+require "java/lang/JavaClass"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
@@ -45,10 +46,10 @@ class TestRemoteLogUtil
     end
 
     def self.const_missing(name)
-        if name == "TestRemoteLogUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PATH].include?(name)
+        if [:PATH].include?(name)
+            TestRemoteLogUtil.java_static_fields
+            return TestRemoteLogUtil.const_get(name, false) if TestRemoteLogUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

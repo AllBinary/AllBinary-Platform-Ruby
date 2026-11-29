@@ -55,10 +55,10 @@ class PathData
     end
 
     def self.const_missing(name)
-        if name == "PathData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PathData.java_static_fields
+            return PathData.const_get(name, false) if PathData.const_defined?(name, false)
+            return nil
         end
         super
     end

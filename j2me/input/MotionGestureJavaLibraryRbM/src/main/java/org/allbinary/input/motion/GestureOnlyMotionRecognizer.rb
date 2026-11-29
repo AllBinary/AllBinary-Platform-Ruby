@@ -43,7 +43,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
         point.setY(y)
         @motionGestureRecognizer.processPressedMotionEvent(point, deviceId, modifiers)
     end
-    java_overload :processStartMotionEvent, 4
+    java_overload :processStartMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -53,7 +53,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
         point.setY(y)
         @motionGestureRecognizer.processReleasedMotionEvent(point, deviceId, modifiers)
     end
-    java_overload :processEndMotionEvent, 4
+    java_overload :processEndMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -63,7 +63,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
         point.setY(y)
         @motionGestureRecognizer.processDraggedMotionEvent(point, deviceId, modifiers)
     end
-    java_overload :processDraggedMotionEvent, 4
+    java_overload :processDraggedMotionEvent, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 
     def self.index()
         GestureOnlyMotionRecognizer.java_static_fields unless @java_static_fields_started
@@ -98,10 +98,10 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
     end
 
     def self.const_missing(name)
-        if name == "GestureOnlyMotionRecognizer"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GestureOnlyMotionRecognizer.java_static_fields
+            return GestureOnlyMotionRecognizer.const_get(name, false) if GestureOnlyMotionRecognizer.const_defined?(name, false)
+            return nil
         end
         super
     end

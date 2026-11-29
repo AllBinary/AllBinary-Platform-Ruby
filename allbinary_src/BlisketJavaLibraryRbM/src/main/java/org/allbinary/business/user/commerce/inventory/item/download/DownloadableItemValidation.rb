@@ -40,7 +40,7 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
             if @downloadableItem.getId() == nil || @downloadableItem.getId().length() < 1 || @downloadableItem.getId().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                 return false
             end
-            if @downloadableItem.getId() != nil && !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@downloadableItem.getId())
+            if @downloadableItem.getId() != nil && !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@downloadableItem.getId()))
                 return false
             end
             if @downloadableItem.getSystem() == nil || @downloadableItem.getSystem().length() < 1 || @downloadableItem.getSystem().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
@@ -101,7 +101,7 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
                 stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
                 stringBuffer.append(" and > 0 digits.<br/>")
             end
-            if @downloadableItem.getId() != nil && !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@downloadableItem.getId())
+            if @downloadableItem.getId() != nil && !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@downloadableItem.getId()))
                 stringBuffer.append("Id is invalid. Must be > 0.<br/>")
             end
             if @downloadableItem.getSystem() == nil || @downloadableItem.getSystem().length() < 1 || @downloadableItem.getSystem().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
@@ -179,7 +179,7 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

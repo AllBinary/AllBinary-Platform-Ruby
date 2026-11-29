@@ -40,7 +40,7 @@ class PCGameInputMapping < ::Org::Allbinary::Game::Input::Mapping::PersistentInp
             self.save(abeClientInformation)
         end
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     def isDelete(input)
@@ -50,13 +50,13 @@ class PCGameInputMapping < ::Org::Allbinary::Game::Input::Mapping::PersistentInp
             return false
         end
     end
-    java_overload :isDelete, 1
+    java_overload :isDelete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isSystemInput(input)
         return false
     end
-    java_overload :isSystemInput, 1
+    java_overload :isSystemInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
 end
 
 module ::Org; module Allbinary; module Game; module Configuration; module Persistance; autoload :GamePersistanceStrings, "org/allbinary/game/configuration/persistance/GamePersistanceStrings" unless const_defined?(:GamePersistanceStrings, false); end; end; end; end; end

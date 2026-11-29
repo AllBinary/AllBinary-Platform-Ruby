@@ -35,10 +35,10 @@ class AbTagData
     end
 
     def self.const_missing(name)
-        if name == "AbTagData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:PARENT].include?(name)
+        if [:PARENT].include?(name)
+            AbTagData.java_static_fields
+            return AbTagData.const_get(name, false) if AbTagData.const_defined?(name, false)
+            return nil
         end
         super
     end

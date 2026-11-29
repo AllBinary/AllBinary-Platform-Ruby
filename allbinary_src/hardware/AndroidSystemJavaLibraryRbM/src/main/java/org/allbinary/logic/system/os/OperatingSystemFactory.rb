@@ -45,7 +45,7 @@ class OperatingSystemFactory
         begin
             systemProperties = SystemProperties.getInstance()
             osName = systemProperties.getName()
-            if !@hasDetected
+            if !(@hasDetected)
                 @hasDetected = true
                 if (osName.index(OperatingSystems.getInstance().ANDROID) || -1) >= 0
                     @logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
@@ -89,10 +89,10 @@ class OperatingSystemFactory
     end
 
     def self.const_missing(name)
-        if name == "OperatingSystemFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            OperatingSystemFactory.java_static_fields
+            return OperatingSystemFactory.const_get(name, false) if OperatingSystemFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

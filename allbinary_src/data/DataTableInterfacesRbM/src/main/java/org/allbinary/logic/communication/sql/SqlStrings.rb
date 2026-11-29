@@ -7,6 +7,8 @@ module ::Org; module Allbinary; module Logic; module Communication; module Sql
 
 class SqlStrings
     attr_accessor :CREATE_DATABASE, :DROP_TABLE, :CREATE_TABLE, :START, :SELECT, :FROM, :SELECT_ALL, :WHERE, :AND, :UPDATE, :SET, :SELECT_ALL_FROM, :DELETE, :LIKE_QUOTE, :INSERT_INTO, :VALUES, :ORDER_BY, :COUNT, :ASC, :DESC, :PRIMARY_KEY, :END, :EQUAL_QUOTE, :CLOSE_QUOTE, :EQUAL_QUOTE_NO_SPACE, :ESCAPE, :DOUBLE_ESCAPE, :MORE_THAN_QUOTE, :LESS_THAN_QUOTE, :SINGLE_QUOTE_COMMA_SEP, :ID, :SQL_STATEMENT_LABEL, :COLUMN_VALUE, :CREATE_RETURN, :FIELD_VALUE
+    alias_method :END_, :END
+    alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_communication_sql_SqlStrings
         @CREATE_DATABASE = "CREATE DATABASE "
@@ -77,10 +79,10 @@ class SqlStrings
     end
 
     def self.const_missing(name)
-        if name == "SqlStrings"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SqlStrings.java_static_fields
+            return SqlStrings.const_get(name, false) if SqlStrings.const_defined?(name, false)
+            return nil
         end
         super
     end

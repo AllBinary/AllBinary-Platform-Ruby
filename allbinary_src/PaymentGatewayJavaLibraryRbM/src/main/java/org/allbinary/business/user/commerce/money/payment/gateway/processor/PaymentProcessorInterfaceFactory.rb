@@ -42,7 +42,7 @@ class PaymentProcessorInterfaceFactory
         begin
             paymentTransactionInterface = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::Transaction::PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
             gatewayName = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
-            if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(gatewayName)
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(gatewayName))
                 paymentType = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::PaymentTypeUtil.getInstance().get(gatewayName)
                 paymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
                 return paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface)
@@ -80,10 +80,10 @@ class PaymentProcessorInterfaceFactory
     end
 
     def self.const_missing(name)
-        if name == "PaymentProcessorInterfaceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PaymentProcessorInterfaceFactory.java_static_fields
+            return PaymentProcessorInterfaceFactory.const_get(name, false) if PaymentProcessorInterfaceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -70,7 +70,7 @@ class BasicEventHandler
     
 
     def addListenerSingleThreaded(eventListenerInterface)
-        if !@eventListenerInterfaceList.contains(eventListenerInterface)
+        if !(@eventListenerInterfaceList.contains(eventListenerInterface))
             @eventListenerInterfaceList.add(eventListenerInterface)
         end
     end
@@ -78,7 +78,7 @@ class BasicEventHandler
     
 
     def addListenerInterface(eventListenerInterface)
-        if !@eventListenerInterfaceList.contains(eventListenerInterface)
+        if !(@eventListenerInterfaceList.contains(eventListenerInterface))
             @eventListenerInterfaceList.add(eventListenerInterface)
         end
     end

@@ -53,7 +53,7 @@ class PtsDamageFloaters < DamageFloaters
         @lastDamageStringSizeArray[index] = @primitiveLongUtil.getCurrentTotalDigits()
         @circularIndexUtil.next_()
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint(graphics)
@@ -70,7 +70,7 @@ class PtsDamageFloaters < DamageFloaters
             @lastDamage[index] = 0
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.basicColorArrayIndexer()
         PtsDamageFloaters.java_static_fields unless @java_static_fields_started
@@ -94,10 +94,10 @@ class PtsDamageFloaters < DamageFloaters
     end
 
     def self.const_missing(name)
-        if name == "PtsDamageFloaters"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PtsDamageFloaters.java_static_fields
+            return PtsDamageFloaters.const_get(name, false) if PtsDamageFloaters.const_defined?(name, false)
+            return nil
         end
         super
     end

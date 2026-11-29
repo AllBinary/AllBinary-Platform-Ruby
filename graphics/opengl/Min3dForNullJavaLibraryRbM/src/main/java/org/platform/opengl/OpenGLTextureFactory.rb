@@ -29,7 +29,7 @@ class OpenGLTextureFactory < ::Org::Allbinary::Platform::Opengles::PlatformTextu
     def load(gl, target, level, image, border, flip)
         raise RuntimeError.new()
     end
-    java_overload :load, 6
+    java_overload :load, 6 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Javax::Microedition::Lcdui::Image)) && java_overload_args[4].is_a?(::Integer) && (java_overload_args[5] == true || java_overload_args[5] == false) end
 
     def self.instance()
         OpenGLTextureFactory.java_static_fields unless @java_static_fields_started
@@ -53,10 +53,10 @@ class OpenGLTextureFactory < ::Org::Allbinary::Platform::Opengles::PlatformTextu
     end
 
     def self.const_missing(name)
-        if name == "OpenGLTextureFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            OpenGLTextureFactory.java_static_fields
+            return OpenGLTextureFactory.const_get(name, false) if OpenGLTextureFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

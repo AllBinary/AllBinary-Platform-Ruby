@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
-# require "java/io/FileNotFoundException"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -42,7 +41,7 @@ class FileFactory
         begin
             @context.openFileInput(path)
             return true
-        rescue FileNotFoundException => e
+        rescue ::Java::Io::FileNotFoundException => e
             return false
         end
     end
@@ -76,15 +75,16 @@ class FileFactory
     end
 
     def self.const_missing(name)
-        if name == "FileFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            FileFactory.java_static_fields
+            return FileFactory.const_get(name, false) if FileFactory.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :FileNotFoundException, "java/io/FileNotFoundException" unless const_defined?(:FileNotFoundException, false); end; end
 module ::Android; module Content; autoload :Context, "android/content/Context" unless const_defined?(:Context, false); end; end
 module ::Org; module Allbinary; module DataPackage; module Resource; autoload :ResourceUtil, "org/allbinary/data/resource/ResourceUtil" unless const_defined?(:ResourceUtil, false); end; end; end; end
 autoload :AbFile, "org/allbinary/logic/io/file/AbFile" unless const_defined?(:AbFile, false)

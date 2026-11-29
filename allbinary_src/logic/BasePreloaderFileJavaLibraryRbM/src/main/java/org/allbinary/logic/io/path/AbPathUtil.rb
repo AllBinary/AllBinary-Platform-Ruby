@@ -55,10 +55,10 @@ class AbPathUtil
     end
 
     def self.const_missing(name)
-        if name == "AbPathUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AbPathUtil.java_static_fields
+            return AbPathUtil.const_get(name, false) if AbPathUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -47,7 +47,7 @@ class BasicAI < ::Org::Allbinary::Ai::ArtificialIntelligence
     def processAI(allBinaryLayerManager)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :processAI, 1
+    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
@@ -56,13 +56,13 @@ class BasicAI < ::Org::Allbinary::Ai::ArtificialIntelligence
             @gameInput.add(@gameKeyEventFactory.getInstanceForKey(self, key))
         end
     end
-    java_overload :processKeyAI, 1
+    java_overload :processKeyAI, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setLastKey(lastKey)
         @lastKey = lastKey
     end
-    java_overload :setLastKey, 1
+    java_overload :setLastKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getLastKey()
@@ -119,10 +119,10 @@ class BasicAI < ::Org::Allbinary::Ai::ArtificialIntelligence
     end
 
     def self.const_missing(name)
-        if name == "BasicAI"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:AI_VISITOR, :ID].include?(name)
+        if [:AI_VISITOR, :ID].include?(name)
+            BasicAI.java_static_fields
+            return BasicAI.const_get(name, false) if BasicAI.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -62,10 +62,10 @@ class DesktopBundle
     end
 
     def self.const_missing(name)
-        if name == "DesktopBundle"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DESKTOP_SYMBOLIC_NAME].include?(name)
+        if [:DESKTOP_SYMBOLIC_NAME].include?(name)
+            DesktopBundle.java_static_fields
+            return DesktopBundle.const_get(name, false) if DesktopBundle.const_defined?(name, false)
+            return nil
         end
         super
     end

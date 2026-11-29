@@ -52,7 +52,7 @@ class BufferedGameCanvasPaintHelper < ::Org::Allbinary::Graphics::Paint::Process
         @previousImage = @offScreenImage[@drawCircularIndexUtil.getIndex()]
         graphics.drawImage(@previousImage, 0, 0, @anchor)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -66,10 +66,10 @@ class BufferedGameCanvasPaintHelper < ::Org::Allbinary::Graphics::Paint::Process
     end
 
     def self.const_missing(name)
-        if name == "BufferedGameCanvasPaintHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAX_IMAGES].include?(name)
+        if [:MAX_IMAGES].include?(name)
+            BufferedGameCanvasPaintHelper.java_static_fields
+            return BufferedGameCanvasPaintHelper.const_get(name, false) if BufferedGameCanvasPaintHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -42,10 +42,10 @@ class WeblisketSessionData
     end
 
     def self.const_missing(name)
-        if name == "WeblisketSessionData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:INVALIDATESESSION, :ATTEMPTS, :TIMEOUT, :REMOVABLEUSERNAME, :REMOVABLEPASSWORD, :REMOVABLENEWPASSWORD, :REMOVABLEREENTERNEWPASSWORD, :AUTHENTICATED].include?(name)
+        if [:INVALIDATESESSION, :ATTEMPTS, :TIMEOUT, :REMOVABLEUSERNAME, :REMOVABLEPASSWORD, :REMOVABLENEWPASSWORD, :REMOVABLEREENTERNEWPASSWORD, :AUTHENTICATED].include?(name)
+            WeblisketSessionData.java_static_fields
+            return WeblisketSessionData.const_get(name, false) if WeblisketSessionData.const_defined?(name, false)
+            return nil
         end
         super
     end

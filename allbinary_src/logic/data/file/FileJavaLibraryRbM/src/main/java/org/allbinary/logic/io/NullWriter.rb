@@ -45,6 +45,8 @@ class NullWriter < ::Java::Io::Writer
     def write(*java_overload_args)
         return write_j1(*java_overload_args) if java_overload_args.length == 1
         return write_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method write takes #{java_overload_args.length} arguments"
     end
 
@@ -82,10 +84,10 @@ class NullWriter < ::Java::Io::Writer
     end
 
     def self.const_missing(name)
-        if name == "NullWriter"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_WRITER].include?(name)
+        if [:NULL_WRITER].include?(name)
+            NullWriter.java_static_fields
+            return NullWriter.const_get(name, false) if NullWriter.const_defined?(name, false)
+            return nil
         end
         super
     end

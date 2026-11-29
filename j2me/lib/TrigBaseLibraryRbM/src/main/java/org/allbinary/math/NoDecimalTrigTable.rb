@@ -1259,10 +1259,10 @@ class NoDecimalTrigTable
     end
 
     def self.const_missing(name)
-        if name == "NoDecimalTrigTable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            NoDecimalTrigTable.java_static_fields
+            return NoDecimalTrigTable.const_get(name, false) if NoDecimalTrigTable.const_defined?(name, false)
+            return nil
         end
         super
     end

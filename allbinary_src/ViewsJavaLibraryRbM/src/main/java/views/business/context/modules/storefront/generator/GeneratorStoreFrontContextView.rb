@@ -63,6 +63,8 @@ class GeneratorStoreFrontContextView < ::Views::Business::Context::Modules::Stor
     def view(*java_overload_args)
         return view_j1(*java_overload_args) if java_overload_args.length == 1
         return view_j0(*java_overload_args) if java_overload_args.length == 0
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method view takes #{java_overload_args.length} arguments"
     end
 end

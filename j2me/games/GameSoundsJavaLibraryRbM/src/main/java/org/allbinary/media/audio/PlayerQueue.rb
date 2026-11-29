@@ -35,7 +35,7 @@ class PlayerQueue
 
     def add(sound)
         begin
-            if !@list.contains(sound)
+            if !(@list.contains(sound))
                 @list.add(sound)
             end
         rescue StandardError => e
@@ -92,10 +92,10 @@ class PlayerQueue
     end
 
     def self.const_missing(name)
-        if name == "PlayerQueue"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:TOTAL].include?(name)
+        if [:TOTAL].include?(name)
+            PlayerQueue.java_static_fields
+            return PlayerQueue.const_get(name, false) if PlayerQueue.const_defined?(name, false)
+            return nil
         end
         super
     end

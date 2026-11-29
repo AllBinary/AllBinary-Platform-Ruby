@@ -47,20 +47,20 @@ class HackRotationSpriteIndexedAnimation < ::Org::Allbinary::Animation::Rotation
         self.setFrame(frame)
         self.paintXY(g, x, y)
     end
-    java_overload :paintFrame, 4
+    java_overload :paintFrame, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def paintXY(g, x, y)
         @sprite.setPosition(x, y)
         self.paint(g)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paint(g)
         @sprite.paint(g)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def nextRotation()
@@ -84,7 +84,7 @@ class HackRotationSpriteIndexedAnimation < ::Org::Allbinary::Animation::Rotation
     def setFrame(frame)
         @sprite.setFrame(frame)
     end
-    java_overload :setFrame, 1
+    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFrame()
@@ -95,7 +95,7 @@ class HackRotationSpriteIndexedAnimation < ::Org::Allbinary::Animation::Rotation
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1
+    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()

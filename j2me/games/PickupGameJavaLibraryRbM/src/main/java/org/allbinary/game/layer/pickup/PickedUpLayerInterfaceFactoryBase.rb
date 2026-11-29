@@ -52,10 +52,10 @@ class PickedUpLayerInterfaceFactoryBase
     end
 
     def self.const_missing(name)
-        if name == "PickedUpLayerInterfaceFactoryBase"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_PICKED_UP_LAYER_FACTORY_BASE].include?(name)
+        if [:NULL_PICKED_UP_LAYER_FACTORY_BASE].include?(name)
+            PickedUpLayerInterfaceFactoryBase.java_static_fields
+            return PickedUpLayerInterfaceFactoryBase.const_get(name, false) if PickedUpLayerInterfaceFactoryBase.const_defined?(name, false)
+            return nil
         end
         super
     end

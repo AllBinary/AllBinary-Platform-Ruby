@@ -283,7 +283,7 @@ class BasicItem
 
     def setDownloads(value)
         @downloads = value
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@downloads)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@downloads))
             downloadInteger = (@downloads).to_s
             if downloadInteger.to_i != 0
                 self.setDownloadable(true)

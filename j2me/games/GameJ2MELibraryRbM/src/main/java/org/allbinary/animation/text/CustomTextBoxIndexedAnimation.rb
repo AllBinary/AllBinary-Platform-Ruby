@@ -46,20 +46,20 @@ class CustomTextBoxIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimat
     def setBasicColorP(basicColor)
         @customTextBox.getTextFieldItem().setForegroundBasicColorP(basicColor)
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setBackgroundBasicColorP(basicColor)
         @customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor)
     end
-    java_overload :setBackgroundBasicColorP, 1
+    java_overload :setBackgroundBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setTextWithOnMeasure(text, textChangeListener)
         self.setText(text)
         @textChangeListener = textChangeListener
     end
-    java_overload :setTextWithOnMeasure, 2
+    java_overload :setTextWithOnMeasure, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(TextChangeListener)) end
     
 
     def updateMeasurement(graphics)
@@ -67,7 +67,7 @@ class CustomTextBoxIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimat
         @textChangeListener.onMeasure()
         @textChangeListener = TextChangeListener.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setText(text)
@@ -77,7 +77,7 @@ class CustomTextBoxIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimat
             @customTextBox.getTextFieldItem().setString(text)
         end
     end
-    java_overload :setText, 1
+    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getText()
@@ -89,7 +89,7 @@ class CustomTextBoxIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimat
     def onEventRaw(keyCode, deviceId, repeated)
         @customTextBox.onEventRaw(keyCode, deviceId, repeated)
     end
-    java_overload :onEventRaw, 3
+    java_overload :onEventRaw, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2] == true || java_overload_args[2] == false) end
     
 
     def getFontHeight()
@@ -101,12 +101,12 @@ class CustomTextBoxIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimat
     def paintXY(graphics, x, y)
         @customTextBox.paintXY(graphics, x, y)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintThreedXYZ(graphics, x, y, z)
     end
-    java_overload :paintThreedXYZ, 4
+    java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getWidth()

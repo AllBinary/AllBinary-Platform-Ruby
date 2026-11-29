@@ -42,7 +42,7 @@ class ConstantVelocityNotifyViewChangeMovement < Movement
         angleFactory = ::Org::Allbinary::MathPackage::AngleFactory.getInstance()
         @basicVelocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
     end
-    java_overload :init, 3
+    java_overload :init, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def moveOutsideRadius(layer, radius, angle, otherAngle)
@@ -52,7 +52,7 @@ class ConstantVelocityNotifyViewChangeMovement < Movement
         zVector = (((@axisMathVectorUtil.calculateZ(radius, otherAngle) / scaleFactorValue)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
         layer.moveDXYZ(xVector, yVector, zVector)
     end
-    java_overload :moveOutsideRadius, 4
+    java_overload :moveOutsideRadius, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -65,7 +65,7 @@ class ConstantVelocityNotifyViewChangeMovement < Movement
             layer.onViewPositionChangeEvent()
         end
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
     
 
     def stop()

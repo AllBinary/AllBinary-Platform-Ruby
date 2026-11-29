@@ -16,7 +16,6 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
-# require "java/io/BufferedInputStream"
 # require "java/io/IOException"
 
 module ::Org; module Allbinary; module Media; module Audio
@@ -68,7 +67,7 @@ class AllBinaryMediaManager
         elsif ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance().isFeature(::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance().SOUND)
             begin
                 inputStream = ::Org::Allbinary::DataPackage::Resource::ResourceUtil.getInstance().getResourceAsStream(resource)
-                bufferedInputStream = BufferedInputStream.new(inputStream)
+                bufferedInputStream = ::Java::Io::BufferedInputStream.new(inputStream)
                 return PCClipWavPlayer.new(bufferedInputStream)
             rescue StandardError => e
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
@@ -113,15 +112,16 @@ class AllBinaryMediaManager
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryMediaManager"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:THIS, :CREATE_PLAYER].include?(name)
+        if [:THIS, :CREATE_PLAYER].include?(name)
+            AllBinaryMediaManager.java_static_fields
+            return AllBinaryMediaManager.const_get(name, false) if AllBinaryMediaManager.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :BufferedInputStream, "java/io/BufferedInputStream" unless const_defined?(:BufferedInputStream, false); end; end
 module ::Java; module Io; autoload :ByteArrayInputStream, "java/io/ByteArrayInputStream" unless const_defined?(:ByteArrayInputStream, false); end; end
 module ::Java; module Io; autoload :InputStream, "java/io/InputStream" unless const_defined?(:InputStream, false); end; end
 module ::Javax; module Microedition; module Media; autoload :Manager, "javax/microedition/media/Manager" unless const_defined?(:Manager, false); end; end; end

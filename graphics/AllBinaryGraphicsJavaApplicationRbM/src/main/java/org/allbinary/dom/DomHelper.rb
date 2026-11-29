@@ -14,7 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.dom
 
-# require "java/io/File"
+require "java/lang/JavaClass"
 # require "javax/xml/parsers/DocumentBuilder"
 # require "javax/xml/parsers/DocumentBuilderFactory"
 # require "javax/xml/transform/Transformer"
@@ -205,16 +205,17 @@ class DomHelper
     end
 
     def self.const_missing(name)
-        if name == "DomHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            DomHelper.java_static_fields
+            return DomHelper.const_get(name, false) if DomHelper.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
 module ::Java; module Io; autoload :ByteArrayOutputStream, "java/io/ByteArrayOutputStream" unless const_defined?(:ByteArrayOutputStream, false); end; end
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end

@@ -103,14 +103,14 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
         node.appendChild(newNode)
         return node
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
     def process(frame)
         ImageActionScriptOutputProcessor.process(self, frame)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def showDialog()
@@ -128,7 +128,7 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
     def setSaved(saved)
         @saved = saved
     end
-    java_overload :setSaved, 1
+    java_overload :setSaved, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isDisplay()
@@ -140,7 +140,7 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
     def setDisplay(display)
         @display = display
     end
-    java_overload :setDisplay, 1
+    java_overload :setDisplay, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def future_toString()
@@ -171,7 +171,7 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
     def setImageTypes(imageTypes)
         @imageTypes = imageTypes
     end
-    java_overload :setImageTypes, 1
+    java_overload :setImageTypes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageTypes)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -185,10 +185,10 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
     end
 
     def self.const_missing(name)
-        if name == "ImageActionScriptOutput"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            ImageActionScriptOutput.java_static_fields
+            return ImageActionScriptOutput.const_get(name, false) if ImageActionScriptOutput.const_defined?(name, false)
+            return nil
         end
         super
     end

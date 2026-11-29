@@ -94,11 +94,11 @@ class ColorAtActionScriptConditionJPanel < JPanel
         colorRangeInterface.setMinBlue((self.getMinBlueJTextField().getText()).to_s.to_i)
         colorRangeInterface.setMaxBlue((self.getMaxBlueJTextField().getText()).to_s.to_i)
         xString = self.getColorAtXJTextField().getText()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(xString) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(xString)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(xString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(xString)
             @colorAtActionScriptConditionInterface.getPoint().x = Integer(xString)
         end
         yString = self.getColorAtYJTextField().getText()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(yString) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(yString)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(yString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(yString)
             @colorAtActionScriptConditionInterface.getPoint().y = Integer(xString)
         end
         @colorAtActionScriptConditionInterface.log()
@@ -115,7 +115,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setColorAtXJTextField(colorAtXJTextField)
         @colorAtXJTextField = colorAtXJTextField
     end
-    java_overload :setColorAtXJTextField, 1
+    java_overload :setColorAtXJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getColorAtYJTextField()
@@ -127,7 +127,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setColorAtYJTextField(colorAtYJTextField)
         @colorAtYJTextField = colorAtYJTextField
     end
-    java_overload :setColorAtYJTextField, 1
+    java_overload :setColorAtYJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMaxBlueJTextField()
@@ -139,7 +139,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setMaxBlueJTextField(maxBlueJTextField)
         @maxBlueJTextField = maxBlueJTextField
     end
-    java_overload :setMaxBlueJTextField, 1
+    java_overload :setMaxBlueJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMaxGreenJTextField()
@@ -151,7 +151,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setMaxGreenJTextField(maxGreenJTextField)
         @maxGreenJTextField = maxGreenJTextField
     end
-    java_overload :setMaxGreenJTextField, 1
+    java_overload :setMaxGreenJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMaxRedJTextField()
@@ -163,7 +163,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setMaxRedJTextField(maxRedJTextField)
         @maxRedJTextField = maxRedJTextField
     end
-    java_overload :setMaxRedJTextField, 1
+    java_overload :setMaxRedJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMinBlueJTextField()
@@ -175,7 +175,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setMinBlueJTextField(minBlueJTextField)
         @minBlueJTextField = minBlueJTextField
     end
-    java_overload :setMinBlueJTextField, 1
+    java_overload :setMinBlueJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMinGreenJTextField()
@@ -187,7 +187,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setMinGreenJTextField(minGreenJTextField)
         @minGreenJTextField = minGreenJTextField
     end
-    java_overload :setMinGreenJTextField, 1
+    java_overload :setMinGreenJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMinRedJTextField()
@@ -199,7 +199,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setMinRedJTextField(minRedJTextField)
         @minRedJTextField = minRedJTextField
     end
-    java_overload :setMinRedJTextField, 1
+    java_overload :setMinRedJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getYJLabel()
@@ -211,7 +211,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setYJLabel(yJLabel)
         @yJLabel = yJLabel
     end
-    java_overload :setYJLabel, 1
+    java_overload :setYJLabel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getColorAtActionJDialog()
@@ -223,7 +223,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
     def setColorAtActionJDialog(colorAtActionJDialog)
         @colorAtActionJDialog = colorAtActionJDialog
     end
-    java_overload :setColorAtActionJDialog, 1
+    java_overload :setColorAtActionJDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -265,7 +265,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -280,7 +280,7 @@ class ColorAtActionScriptConditionJPanel < JPanel
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 colorAtActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -298,13 +298,13 @@ class ColorAtActionScriptConditionJPanel < JPanel
         self.update()
         self.getColorAtActionJDialog().setVisible(false)
     end
-    java_overload :okJButtonActionPerformed, 1
+    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def colorAtActionJButtonActionPerformed(evt)
         self.getColorAtActionJDialog().setVisible(true)
     end
-    java_overload :colorAtActionJButtonActionPerformed, 1
+    java_overload :colorAtActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

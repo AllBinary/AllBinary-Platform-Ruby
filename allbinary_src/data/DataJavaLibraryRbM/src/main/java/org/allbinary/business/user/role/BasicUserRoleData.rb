@@ -35,10 +35,10 @@ class BasicUserRoleData
     end
 
     def self.const_missing(name)
-        if name == "BasicUserRoleData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            BasicUserRoleData.java_static_fields
+            return BasicUserRoleData.const_get(name, false) if BasicUserRoleData.const_defined?(name, false)
+            return nil
         end
         super
     end

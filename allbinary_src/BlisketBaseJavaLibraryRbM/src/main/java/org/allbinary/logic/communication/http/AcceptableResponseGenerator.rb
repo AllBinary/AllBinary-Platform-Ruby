@@ -88,10 +88,10 @@ class AcceptableResponseGenerator
     end
 
     def self.const_missing(name)
-        if name == "AcceptableResponseGenerator"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AcceptableResponseGenerator.java_static_fields
+            return AcceptableResponseGenerator.const_get(name, false) if AcceptableResponseGenerator.const_defined?(name, false)
+            return nil
         end
         super
     end

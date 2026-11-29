@@ -50,25 +50,25 @@ class CustomTextBox < ::Org::Allbinary::Game::Displayable::Canvas::GameCommandCa
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).appendint(keyCode).to_s, self, "onEvent")
         self.keyPressedByDevice(keyCode, deviceId)
     end
-    java_overload :onEventRaw, 3
+    java_overload :onEventRaw, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2] == true || java_overload_args[2] == false) end
     
 
     def keyPressed(keyCode)
         self.keyPressedByDevice(keyCode, 0)
     end
-    java_overload :keyPressed, 1
+    java_overload :keyPressed, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyReleased(keyCode)
         self.keyReleasedByDevice(keyCode, 0)
     end
-    java_overload :keyReleased, 1
+    java_overload :keyReleased, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyRepeated(keyCode)
         self.keyRepeatedByDevice(keyCode, 0)
     end
-    java_overload :keyRepeated, 1
+    java_overload :keyRepeated, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyPressedByDevice(keyCode, deviceId)
@@ -85,31 +85,31 @@ class CustomTextBox < ::Org::Allbinary::Game::Displayable::Canvas::GameCommandCa
             @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.KEY_PRESSED, e)
         end
     end
-    java_overload :keyPressedByDevice, 2
+    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyReleasedByDevice(keyCode, deviceId)
     end
-    java_overload :keyReleasedByDevice, 2
+    java_overload :keyReleasedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def paint(graphics)
         graphics.setColor(@backgroundColor)
         graphics.fillRect(0, 0, @displayInfo.getLastWidth(), @displayInfo.getLastHeight())
         graphics.setColor(@foregroundColor)
-        if !::Org::Allbinary::J2MEUtil.isJ2ME()
+        if !(::Org::Allbinary::J2MEUtil.isJ2ME())
             graphics.drawString(self.getTitle(), 8, 1, 0)
         end
         self.paintXY(graphics, 8, graphics.getFont().getHeight() + 2)
         CustomTextBox.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintXY(graphics, x, y)
         @textFieldItem.paintXY(graphics, x, y)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getTextFieldItem()

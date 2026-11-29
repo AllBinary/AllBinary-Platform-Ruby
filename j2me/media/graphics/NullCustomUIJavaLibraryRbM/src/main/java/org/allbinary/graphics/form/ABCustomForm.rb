@@ -36,7 +36,7 @@ class ABCustomForm < CustomScreen
 
     def setSelectedIndex(index)
     end
-    java_overload :setSelectedIndex, 1
+    java_overload :setSelectedIndex, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getSelectedIndex()
@@ -52,29 +52,29 @@ class ABCustomForm < CustomScreen
 
     def delete(itemNum)
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def append(item)
         return -1
     end
-    java_overload :append, 1
+    java_overload :append, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def insert(itemNum, item)
     end
-    java_overload :insert, 2
+    java_overload :insert, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def set(itemNum, item)
     end
-    java_overload :set, 2
+    java_overload :set, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def get(itemNum)
         return ::Org::Allbinary::Graphics::Form::Item::ABCustomItem.getNullInstance()
     end
-    java_overload :get, 1
+    java_overload :get, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getWidth()
@@ -85,7 +85,7 @@ class ABCustomForm < CustomScreen
 
     def paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getTitle()

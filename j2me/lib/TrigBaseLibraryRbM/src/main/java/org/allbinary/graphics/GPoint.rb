@@ -106,10 +106,10 @@ class GPoint
     end
 
     def self.const_missing(name)
-        if name == "GPoint"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:POINT_LABEL].include?(name)
+        if [:POINT_LABEL].include?(name)
+            GPoint.java_static_fields
+            return GPoint.const_get(name, false) if GPoint.const_defined?(name, false)
+            return nil
         end
         super
     end

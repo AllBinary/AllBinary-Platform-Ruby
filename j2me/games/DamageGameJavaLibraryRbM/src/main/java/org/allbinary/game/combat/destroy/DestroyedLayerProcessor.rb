@@ -58,7 +58,7 @@ class DestroyedLayerProcessor < ::Org::Allbinary::Layer::BasicLayerProcessor
         end
         list.clear()
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -72,10 +72,10 @@ class DestroyedLayerProcessor < ::Org::Allbinary::Layer::BasicLayerProcessor
     end
 
     def self.const_missing(name)
-        if name == "DestroyedLayerProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:DESTROYED_LAYER_PROCESSOR].include?(name)
+        if [:DESTROYED_LAYER_PROCESSOR].include?(name)
+            DestroyedLayerProcessor.java_static_fields
+            return DestroyedLayerProcessor.const_get(name, false) if DestroyedLayerProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

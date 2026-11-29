@@ -60,10 +60,10 @@ class NullRTSGameLayerPositionFinder
     end
 
     def self.const_missing(name)
-        if name == "NullRTSGameLayerPositionFinder"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            NullRTSGameLayerPositionFinder.java_static_fields
+            return NullRTSGameLayerPositionFinder.const_get(name, false) if NullRTSGameLayerPositionFinder.const_defined?(name, false)
+            return nil
         end
         super
     end

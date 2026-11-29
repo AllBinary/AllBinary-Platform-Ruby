@@ -15,7 +15,6 @@
 # package org.allbinary.gui.dialog
 
 require "java/lang/JavaOverload"
-# require "java/io/File"
 # require "java/awt/EventQueue"
 # require "java/awt/Frame"
 # require "java/awt/event/ActionEvent"
@@ -64,7 +63,7 @@ class FileJDialog < JDialog
     def addFinishedListener(finishedListenerInterface)
         @finishedListenerInterface = finishedListenerInterface
     end
-    java_overload :addFinishedListener, 1
+    java_overload :addFinishedListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(FileJDialogListenerInterface)) end
     
 
     def initComponents()
@@ -74,7 +73,7 @@ class FileJDialog < JDialog
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
-            def actionPerformed(evt)
+            define_method(:actionPerformed) do |evt|
                 jFileChooser1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
@@ -100,7 +99,7 @@ class FileJDialog < JDialog
             end
         end
     end
-    java_overload :jFileChooser1ActionPerformed, 1
+    java_overload :jFileChooser1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def self.main(args)
@@ -108,7 +107,7 @@ class FileJDialog < JDialog
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 FileJDialog.new(JFrame.new(), true).setVisible(true)
             end
             java_overload :run, 0
@@ -125,10 +124,11 @@ class FileJDialog < JDialog
     def setJFileChooser1(jFileChooser1)
         @jFileChooser1 = jFileChooser1
     end
-    java_overload :setJFileChooser1, 1
+    java_overload :setJFileChooser1, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module ThreadPackage; autoload :ARunnable, "org/allbinary/thread/ARunnable" unless const_defined?(:ARunnable, false); end; end; end
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 autoload :FileJDialogListenerInterface, "org/allbinary/gui/dialog/FileJDialogListenerInterface" unless const_defined?(:FileJDialogListenerInterface, false)
 module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end

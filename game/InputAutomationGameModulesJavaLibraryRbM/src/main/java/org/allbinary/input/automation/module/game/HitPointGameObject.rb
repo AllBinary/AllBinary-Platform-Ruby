@@ -57,7 +57,7 @@ class HitPointGameObject < MeteredGameObject
             return false
         end
     end
-    java_overload :isMoreThan, 1
+    java_overload :isMoreThan, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def isCloseDeath()
@@ -69,7 +69,7 @@ class HitPointGameObject < MeteredGameObject
     def setCloseDeath(closeDeath)
         @closeDeath = closeDeath
     end
-    java_overload :setCloseDeath, 1
+    java_overload :setCloseDeath, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isDamaged()
@@ -81,7 +81,7 @@ class HitPointGameObject < MeteredGameObject
     def setDamaged(damaged)
         @damaged = damaged
     end
-    java_overload :setDamaged, 1
+    java_overload :setDamaged, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def toString()

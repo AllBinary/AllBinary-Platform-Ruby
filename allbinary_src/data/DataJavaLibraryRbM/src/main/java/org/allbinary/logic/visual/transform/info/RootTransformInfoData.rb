@@ -35,10 +35,10 @@ class RootTransformInfoData
     end
 
     def self.const_missing(name)
-        if name == "RootTransformInfoData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            RootTransformInfoData.java_static_fields
+            return RootTransformInfoData.const_get(name, false) if RootTransformInfoData.const_defined?(name, false)
+            return nil
         end
         super
     end

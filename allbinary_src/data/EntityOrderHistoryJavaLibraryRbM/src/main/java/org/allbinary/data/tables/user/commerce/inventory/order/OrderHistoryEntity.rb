@@ -16,7 +16,6 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
-# require "java/util/Random"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityInterface"
 
@@ -77,7 +76,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
                 vector.add(paymentInterface.getName())
                 vector.add(paymentInterface.getType())
                 vector.add(paymentInterface.getExpiration())
-                random = Random.new().nextInt(::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt::KEYMAX)
+                random = ::Java::Util::Random.new().nextInt(::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt::KEYMAX)
                 vector.add(::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt.new(random).encrypt(paymentInterface.getNumber()))
                 vector.add(random.to_s)
             else
@@ -155,6 +154,8 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
     def insert(*java_overload_args)
         return insert_j2(*java_overload_args) if java_overload_args.length == 2
         return insert_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method insert takes #{java_overload_args.length} arguments"
     end
     
@@ -177,7 +178,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :setStatus, 2
+    java_overload :setStatus, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def setPaymentMethod(orderId, paymentMethod)
@@ -194,7 +195,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :setPaymentMethod, 2
+    java_overload :setPaymentMethod, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -211,7 +212,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
         end
         return orderReviewVector
     end
-    java_overload :getStoreOrders, 1
+    java_overload :getStoreOrders, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
     
 
     # throws Exception
@@ -263,6 +264,8 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
         return getOrders_j1(*java_overload_args) if java_overload_args.length == 1
         return getOrders_j3(*java_overload_args) if java_overload_args.length == 3
         return getOrders_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getOrders takes #{java_overload_args.length} arguments"
     end
     
@@ -279,7 +282,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             return nil
         end
     end
-    java_overload :getOrder, 1
+    java_overload :getOrder, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -390,11 +393,12 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             raise e
         end
     end
-    java_overload :update, 2
+    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Util::HashMap)) end
 end
 
 module ::Java; module Util; autoload :Calendar, "java/util/Calendar" unless const_defined?(:Calendar, false); end; end
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end
+module ::Java; module Util; autoload :Random, "java/util/Random" unless const_defined?(:Random, false); end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefront; autoload :StoreFrontData, "org/allbinary/business/context/modules/storefront/StoreFrontData" unless const_defined?(:StoreFrontData, false); end; end; end; end; end; end

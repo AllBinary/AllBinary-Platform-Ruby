@@ -17,7 +17,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 # require "java/awt/image/BufferedImage"
-# require "java/io/File"
 # require "javax/imageio/ImageIO"
 require "org/allbinary/input/media/image/capture/CaptureWorkerInterface"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
@@ -49,7 +48,7 @@ class SavedCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::
     # throws Exception
     def setThread(thread)
     end
-    java_overload :setThread, 1
+    java_overload :setThread, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def isRunning()
@@ -65,7 +64,7 @@ class SavedCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::
         @running = running
         end
     end
-    java_overload :setRunning, 1
+    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def run()
@@ -82,7 +81,7 @@ class SavedCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::
                 filePathStringBuffer.append(::Org::Allbinary::Logic::Visual::Media::MediaDataFactory.getInstance().JPG.getExtension())
                 filePath = filePathStringBuffer.to_s
                 @logUtil.putF("Loading Image File Path: " + filePath, self, @commonStrings.RUN)
-                file = File.new(filePath)
+                file = ::Java::Io::File.new(filePath)
                 if file.isFile()
                     bufferedImage = ImageIO.read(file)
                     @@index += 1
@@ -124,15 +123,16 @@ class SavedCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::
     end
 
     def self.const_missing(name)
-        if name == "SavedCaptureImagesWorker"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SavedCaptureImagesWorker.java_static_fields
+            return SavedCaptureImagesWorker.const_get(name, false) if SavedCaptureImagesWorker.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic; module Configuration; module Profile; autoload :SavedCaptureGenericProfileDataWorkerType, "org/allbinary/input/automation/module/generic/configuration/profile/SavedCaptureGenericProfileDataWorkerType" unless const_defined?(:SavedCaptureGenericProfileDataWorkerType, false); end; end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Input; module Media; module Image; module Capture; autoload :CapturedBufferedImagesCacheSingleton, "org/allbinary/input/media/image/capture/CapturedBufferedImagesCacheSingleton" unless const_defined?(:CapturedBufferedImagesCacheSingleton, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Input; module Media; module Image; module Capture; autoload :CapturedImageWorkerResultsEvent, "org/allbinary/input/media/image/capture/CapturedImageWorkerResultsEvent" unless const_defined?(:CapturedImageWorkerResultsEvent, false); end; end; end; end; end; end

@@ -33,10 +33,10 @@ class SuperCrypt
     end
 
     def self.const_missing(name)
-        if name == "SuperCrypt"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:KEYMAX].include?(name)
+        if [:KEYMAX].include?(name)
+            SuperCrypt.java_static_fields
+            return SuperCrypt.const_get(name, false) if SuperCrypt.const_defined?(name, false)
+            return nil
         end
         super
     end

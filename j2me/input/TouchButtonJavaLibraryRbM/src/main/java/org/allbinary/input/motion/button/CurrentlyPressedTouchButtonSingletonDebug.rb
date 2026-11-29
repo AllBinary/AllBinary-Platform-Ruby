@@ -53,21 +53,21 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
         @appendText = stringBuffer.to_s
         @string = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@listString).append(@appendText).to_s
     end
-    java_overload :appendTouchButtonInput, 2
+    java_overload :appendTouchButtonInput, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(TouchButtonInput)) end
     
 
     def append(append)
         @appendText = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@appendText).append(append).to_s
         @string = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@listString).append(@appendText).to_s
     end
-    java_overload :append, 1
+    java_overload :append, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def clearLog(x, y)
         @appendText = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::Graphics::GPoint.toStringStatic(x, y, 0)).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).to_s
         @string = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@listString).append(@appendText).to_s
     end
-    java_overload :clearLog, 2
+    java_overload :clearLog, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def releaseAndNotFired()
@@ -79,31 +79,31 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
     def releaseAndFired(touchButtonInput)
         self.appendTouchButtonInput(@RELEASED_AND_FIRED, touchButtonInput)
     end
-    java_overload :releaseAndFired, 1
+    java_overload :releaseAndFired, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) end
     
 
     def releaseAndFired2(touchButtonInput)
         self.appendTouchButtonInput(@RELEASED_AND_FIRED_2, touchButtonInput)
     end
-    java_overload :releaseAndFired2, 1
+    java_overload :releaseAndFired2, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) end
     
 
     def releaseAndFiredAssociated(touchButtonInput)
         self.appendTouchButtonInput(@ASSOCIATED_RELEASED_AND_FIRED, touchButtonInput)
     end
-    java_overload :releaseAndFiredAssociated, 1
+    java_overload :releaseAndFiredAssociated, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) end
     
 
     def pressedAndFired(touchButtonInput)
         self.appendTouchButtonInput(@PRESSED_AND_FIRED, touchButtonInput)
     end
-    java_overload :pressedAndFired, 1
+    java_overload :pressedAndFired, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) end
     
 
     def pressedAndNotFired(touchButtonInput)
         self.appendTouchButtonInput(@PRESSED_AND_NOT_FIRED, touchButtonInput)
     end
-    java_overload :pressedAndNotFired, 1
+    java_overload :pressedAndNotFired, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) end
     
 
     def removeAt(index)
@@ -112,7 +112,7 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
         @string = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@listString).append(@appendText).to_s
         return touchButtonInput
     end
-    java_overload :removeAt, 1
+    java_overload :removeAt, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def remove(touchButtonInput)
@@ -121,7 +121,7 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
         @string = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@listString).append(@appendText).to_s
         return isRemoved
     end
-    java_overload :remove, 1
+    java_overload :remove, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) end
     
 
     def add(touchButtonInput)
@@ -129,7 +129,7 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
         @listString = @list.to_s
         @string = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@listString).append(@appendText).to_s
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) end
     
 
     def toString()
@@ -160,10 +160,10 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
     end
 
     def self.const_missing(name)
-        if name == "CurrentlyPressedTouchButtonSingletonDebug"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CurrentlyPressedTouchButtonSingletonDebug.java_static_fields
+            return CurrentlyPressedTouchButtonSingletonDebug.const_get(name, false) if CurrentlyPressedTouchButtonSingletonDebug.const_defined?(name, false)
+            return nil
         end
         super
     end

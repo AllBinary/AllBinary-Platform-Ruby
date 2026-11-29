@@ -46,7 +46,7 @@ class InterfaceCastProxy
     def invoke(proxyObject, proxyMethod, proxyArgs)
         methodName = proxyMethod.getName()
         realMethod = @anyType.class.getMethod(methodName, proxyMethod.getParameterTypes())
-        if !realMethod.isAccessible()
+        if !(realMethod.isAccessible())
             realMethod.setAccessible(true)
         end
         return proxyMethod.invoke(@anyType, proxyArgs)

@@ -29,7 +29,7 @@ class SWTRunnableProcessor < SWTProcessor
 
     def process(display)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Eclipse::Swt::Widgets::Display)) end
 
     def self.instanceR()
         SWTRunnableProcessor.java_static_fields unless @java_static_fields_started
@@ -53,10 +53,10 @@ class SWTRunnableProcessor < SWTProcessor
     end
 
     def self.const_missing(name)
-        if name == "SWTRunnableProcessor"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            SWTRunnableProcessor.java_static_fields
+            return SWTRunnableProcessor.const_get(name, false) if SWTRunnableProcessor.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -17,7 +17,6 @@
 # require "java/awt/Point"
 # require "java/awt/Dimension"
 # require "java/awt/event/ActionEvent"
-# require "java/io/File"
 # require "java/net/URI"
 # require "java/net/URL"
 # require "javax/help/CSH"
@@ -51,7 +50,7 @@ class JavaHelpUtil
 
     def getHelpSet_j1_1(filePath)
         begin
-            helpSetURI = File.new(filePath).toURI()
+            helpSetURI = ::Java::Io::File.new(filePath).toURI()
             helpSetURL = helpSetURI.toURL()
             return self.getHelpSet(helpSetURL)
         rescue StandardError => e
@@ -124,15 +123,16 @@ class JavaHelpUtil
     end
 
     def self.const_missing(name)
-        if name == "JavaHelpUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            JavaHelpUtil.java_static_fields
+            return JavaHelpUtil.const_get(name, false) if JavaHelpUtil.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
 

@@ -51,7 +51,7 @@ class ActionScriptItemJPanel < JPanel
     def setNewActionScriptInputJPanel(newActionScriptInputJPanel)
         @newActionScriptInputJPanel = newActionScriptInputJPanel
     end
-    java_overload :setNewActionScriptInputJPanel, 1
+    java_overload :setNewActionScriptInputJPanel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getRemoveJPanel()
@@ -63,7 +63,7 @@ class ActionScriptItemJPanel < JPanel
     def setRemoveJPanel(removeJPanel)
         @removeJPanel = removeJPanel
     end
-    java_overload :setRemoveJPanel, 1
+    java_overload :setRemoveJPanel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getScriptItemJPanel()
@@ -75,7 +75,7 @@ class ActionScriptItemJPanel < JPanel
     def setScriptItemJPanel(scriptItemJPanel)
         @scriptItemJPanel = scriptItemJPanel
     end
-    java_overload :setScriptItemJPanel, 1
+    java_overload :setScriptItemJPanel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getNewActionScriptConditionJPanel()
@@ -87,7 +87,7 @@ class ActionScriptItemJPanel < JPanel
     def setNewActionScriptConditionJPanel(newActionScriptConditionJPanel)
         @newActionScriptConditionJPanel = newActionScriptConditionJPanel
     end
-    java_overload :setNewActionScriptConditionJPanel, 1
+    java_overload :setNewActionScriptConditionJPanel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getChildActionScriptConditionJPanel()
@@ -99,7 +99,7 @@ class ActionScriptItemJPanel < JPanel
     def setChildActionScriptConditionJPanel(childActionScriptConditionJPanel)
         @childActionScriptConditionJPanel = childActionScriptConditionJPanel
     end
-    java_overload :setChildActionScriptConditionJPanel, 1
+    java_overload :setChildActionScriptConditionJPanel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()

@@ -36,10 +36,10 @@ class UserEmailEventConfigurationData
     end
 
     def self.const_missing(name)
-        if name == "UserEmailEventConfigurationData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME, :LISTENER_CLASSPATH].include?(name)
+        if [:NAME, :LISTENER_CLASSPATH].include?(name)
+            UserEmailEventConfigurationData.java_static_fields
+            return UserEmailEventConfigurationData.const_get(name, false) if UserEmailEventConfigurationData.const_defined?(name, false)
+            return nil
         end
         super
     end

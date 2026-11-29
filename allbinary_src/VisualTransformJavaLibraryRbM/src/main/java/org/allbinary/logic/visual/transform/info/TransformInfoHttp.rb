@@ -116,7 +116,7 @@ class TransformInfoHttp < TransformInfo
         else
             self.setObjectConfig(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfig.new(self).to_s)
         end
-        if !stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME))
+        if !(stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)))
             self.setObjectConfigFile(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME))
         end
         self.setTemplateFile(hashMap.get(transformInfoData.TEMPLATEFILENAME))
@@ -127,7 +127,7 @@ class TransformInfoHttp < TransformInfo
             @logUtil.putF(self.log(), self, "set()")
         end
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getWeblisketSession()

@@ -37,10 +37,10 @@ class TempInputRobotNames
     end
 
     def self.const_missing(name)
-        if name == "TempInputRobotNames"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:LOW_NAME, :SYS_NAME, :DX_NAME].include?(name)
+        if [:LOW_NAME, :SYS_NAME, :DX_NAME].include?(name)
+            TempInputRobotNames.java_static_fields
+            return TempInputRobotNames.const_get(name, false) if TempInputRobotNames.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -57,7 +57,7 @@ class TransformInfoObjectConfigAndManipulatorFactory < TransformInfoObjectConfig
     def getInstance_j2(abeClientInformation, transformInfoInterface)
         begin
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if transformInfoInterface != nil && !stringValidationUtil.isEmpty(transformInfoInterface.getStoreName())
+            if transformInfoInterface != nil && !(stringValidationUtil.isEmpty(transformInfoInterface.getStoreName()))
                 return GenericStoreTransformInfoObjectConfig.new(abeClientInformation, transformInfoInterface)
             else
                 return TransformInfoObjectConfig.new(transformInfoInterface)
@@ -79,7 +79,7 @@ class TransformInfoObjectConfigAndManipulatorFactory < TransformInfoObjectConfig
     def getInstance_j3_2(abeClientInformation, transformInfoInterface, document)
         begin
             stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if transformInfoInterface != nil && !stringValidationUtil.isEmpty(transformInfoInterface.getStoreName())
+            if transformInfoInterface != nil && !(stringValidationUtil.isEmpty(transformInfoInterface.getStoreName()))
                 return GenericStoreTransformInfoObjectConfig.new(abeClientInformation, transformInfoInterface, document)
             else
                 return TransformInfoObjectConfig.new(transformInfoInterface, document)
@@ -99,6 +99,8 @@ class TransformInfoObjectConfigAndManipulatorFactory < TransformInfoObjectConfig
     def getInstance(*java_overload_args)
         return getInstance_j3(*java_overload_args) if java_overload_args.length == 3
         return getInstance_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getInstance takes #{java_overload_args.length} arguments"
     end
 
@@ -129,10 +131,10 @@ class TransformInfoObjectConfigAndManipulatorFactory < TransformInfoObjectConfig
     end
 
     def self.const_missing(name)
-        if name == "TransformInfoObjectConfigAndManipulatorFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TransformInfoObjectConfigAndManipulatorFactory.java_static_fields
+            return TransformInfoObjectConfigAndManipulatorFactory.const_get(name, false) if TransformInfoObjectConfigAndManipulatorFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

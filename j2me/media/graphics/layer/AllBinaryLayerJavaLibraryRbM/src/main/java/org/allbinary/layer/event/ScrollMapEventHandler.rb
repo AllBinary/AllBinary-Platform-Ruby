@@ -37,7 +37,7 @@ class ScrollMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         scrollMapEventListenerInterface = (eventListenerInterface)
         scrollMapEventListenerInterface.onMoveEvent(eventObject)
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -51,10 +51,10 @@ class ScrollMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     end
 
     def self.const_missing(name)
-        if name == "ScrollMapEventHandler"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            ScrollMapEventHandler.java_static_fields
+            return ScrollMapEventHandler.const_get(name, false) if ScrollMapEventHandler.const_defined?(name, false)
+            return nil
         end
         super
     end

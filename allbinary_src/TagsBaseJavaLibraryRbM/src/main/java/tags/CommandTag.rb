@@ -37,7 +37,7 @@ class CommandTag < CustomTagSupport
     def setCommand(command)
         @command = command
     end
-    java_overload :setCommand, 1
+    java_overload :setCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getCommand()

@@ -70,10 +70,10 @@ class LockedFeatureNotificationUtil
     end
 
     def self.const_missing(name)
-        if name == "LockedFeatureNotificationUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LockedFeatureNotificationUtil.java_static_fields
+            return LockedFeatureNotificationUtil.const_get(name, false) if LockedFeatureNotificationUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

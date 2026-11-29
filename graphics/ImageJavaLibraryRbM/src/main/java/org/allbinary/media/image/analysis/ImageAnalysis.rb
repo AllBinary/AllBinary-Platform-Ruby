@@ -128,10 +128,10 @@ class ImageAnalysis
     end
 
     def self.const_missing(name)
-        if name == "ImageAnalysis"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ImageAnalysis.java_static_fields
+            return ImageAnalysis.const_get(name, false) if ImageAnalysis.const_defined?(name, false)
+            return nil
         end
         super
     end

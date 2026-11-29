@@ -71,7 +71,7 @@ class AllBinaryGameLayerManager < ::Org::Allbinary::Layer::AllBinaryLayerManager
         @backgroundBasicColor = backgroundBasicColor
         ::Org::Allbinary::Graphics::ItemColorFactory.getInstance().INVERT_PAINT = @backgroundBasicColor.to_i
     end
-    java_overload :setBackgroundBasicColor, 1
+    java_overload :setBackgroundBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getForegroundBasicColor()
@@ -84,7 +84,7 @@ class AllBinaryGameLayerManager < ::Org::Allbinary::Layer::AllBinaryLayerManager
         @foregroundBasicColor = foregroundBasicColor
         ::Org::Allbinary::Graphics::ItemColorFactory.getInstance().PAINT = @foregroundBasicColor.to_i
     end
-    java_overload :setForegroundBasicColor, 1
+    java_overload :setForegroundBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getGameInfo()
@@ -96,7 +96,7 @@ class AllBinaryGameLayerManager < ::Org::Allbinary::Layer::AllBinaryLayerManager
     def setGameInfo(gameInfo)
         @gameInfo = gameInfo
     end
-    java_overload :setGameInfo, 1
+    java_overload :setGameInfo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) end
     
 
     def setLayerProcessorList(list)
@@ -107,13 +107,13 @@ class AllBinaryGameLayerManager < ::Org::Allbinary::Layer::AllBinaryLayerManager
         end
         self.setLayerProcessorArray(layerProcessorInterfaceArray)
     end
-    java_overload :setLayerProcessorList, 1
+    java_overload :setLayerProcessorList, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def setPlayerGameInputCompositeInterface(playerGameInputCompositeInterface)
         @playerGameInputCompositeInterface = playerGameInputCompositeInterface
     end
-    java_overload :setPlayerGameInputCompositeInterface, 1
+    java_overload :setPlayerGameInputCompositeInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::PlayerGameInputCompositeInterface)) end
     
 
     def getPlayerGameInputCompositeInterface()
@@ -134,10 +134,10 @@ class AllBinaryGameLayerManager < ::Org::Allbinary::Layer::AllBinaryLayerManager
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryGameLayerManager"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_ALLBINARY_LAYER_MANAGER, :ID].include?(name)
+        if [:NULL_ALLBINARY_LAYER_MANAGER, :ID].include?(name)
+            AllBinaryGameLayerManager.java_static_fields
+            return AllBinaryGameLayerManager.const_get(name, false) if AllBinaryGameLayerManager.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -39,13 +39,13 @@ class CustomLoaderTag < ::Tags::CustomTagSupport
     def setCommand(command)
         @command = command
     end
-    java_overload :setCommand, 1
+    java_overload :setCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setWebappPath(value)
         @webappPath = value
     end
-    java_overload :setWebappPath, 1
+    java_overload :setWebappPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws LicensingException

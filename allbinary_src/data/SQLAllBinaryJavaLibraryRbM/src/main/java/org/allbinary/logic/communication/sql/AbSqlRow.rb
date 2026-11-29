@@ -60,7 +60,7 @@ class AbSqlRow < AbSqlColumn
         end
         end
     end
-    java_overload :getValue, 1
+    java_overload :getValue, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def updateWhere_j3(key, value, updatedKeyValuePairs)
@@ -172,6 +172,8 @@ class AbSqlRow < AbSqlColumn
     def updateWhere(*java_overload_args)
         return updateWhere_j3(*java_overload_args) if java_overload_args.length == 3
         return updateWhere_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method updateWhere takes #{java_overload_args.length} arguments"
     end
     
@@ -240,6 +242,8 @@ class AbSqlRow < AbSqlColumn
     def deleteWhere(*java_overload_args)
         return deleteWhere_j2(*java_overload_args) if java_overload_args.length == 2
         return deleteWhere_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method deleteWhere takes #{java_overload_args.length} arguments"
     end
     
@@ -271,7 +275,7 @@ class AbSqlRow < AbSqlColumn
             end
         end
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def getRow(keysAndValues)
@@ -325,7 +329,7 @@ class AbSqlRow < AbSqlColumn
             return nil
         end
     end
-    java_overload :getRow, 1
+    java_overload :getRow, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getRows_j1(keysAndValues)
@@ -387,6 +391,8 @@ class AbSqlRow < AbSqlColumn
     def getRows(*java_overload_args)
         return getRows_j1(*java_overload_args) if java_overload_args.length == 1
         return getRows_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getRows takes #{java_overload_args.length} arguments"
     end
     
@@ -545,6 +551,8 @@ class AbSqlRow < AbSqlColumn
     def getRowsWhereBetween(*java_overload_args)
         return getRowsWhereBetween_j4(*java_overload_args) if java_overload_args.length == 4
         return getRowsWhereBetween_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getRowsWhereBetween takes #{java_overload_args.length} arguments"
     end
 end

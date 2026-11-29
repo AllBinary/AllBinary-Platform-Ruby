@@ -47,7 +47,7 @@ class VirtualKeyboardAPI3 < ::Org::Allbinary::Android::Input::VirtualKeyboard
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1
+    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onVirtualKeyboardEvent(virtualKeyboardEvent)
@@ -58,7 +58,7 @@ class VirtualKeyboardAPI3 < ::Org::Allbinary::Android::Input::VirtualKeyboard
             self.hideVirtualKeyboard()
         end
     end
-    java_overload :onVirtualKeyboardEvent, 1
+    java_overload :onVirtualKeyboardEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Event::VirtualKeyboardEvent)) end
     
 
     def forceHide()
@@ -101,10 +101,10 @@ class VirtualKeyboardAPI3 < ::Org::Allbinary::Android::Input::VirtualKeyboard
     end
 
     def self.const_missing(name)
-        if name == "VirtualKeyboardAPI3"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAX_API, :MIN_API].include?(name)
+        if [:MAX_API, :MIN_API].include?(name)
+            VirtualKeyboardAPI3.java_static_fields
+            return VirtualKeyboardAPI3.const_get(name, false) if VirtualKeyboardAPI3.const_defined?(name, false)
+            return nil
         end
         super
     end

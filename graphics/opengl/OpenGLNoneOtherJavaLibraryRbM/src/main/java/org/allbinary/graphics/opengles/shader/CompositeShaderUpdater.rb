@@ -40,12 +40,12 @@ class CompositeShaderUpdater < ShaderUpdater
 
     def onSurfaceCreated(gl, eglConfig, programHandle)
     end
-    java_overload :onSurfaceCreated, 3
+    java_overload :onSurfaceCreated, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Khronos::Egl::EGLConfig)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def onSurfaceDestroyed(gl)
     end
-    java_overload :onSurfaceDestroyed, 1
+    java_overload :onSurfaceDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
 
     def self.instanceC()
         CompositeShaderUpdater.java_static_fields unless @java_static_fields_started
@@ -69,10 +69,10 @@ class CompositeShaderUpdater < ShaderUpdater
     end
 
     def self.const_missing(name)
-        if name == "CompositeShaderUpdater"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CompositeShaderUpdater.java_static_fields
+            return CompositeShaderUpdater.const_get(name, false) if CompositeShaderUpdater.const_defined?(name, false)
+            return nil
         end
         super
     end

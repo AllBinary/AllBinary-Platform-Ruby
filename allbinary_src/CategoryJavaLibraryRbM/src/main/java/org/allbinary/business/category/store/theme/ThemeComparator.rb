@@ -15,12 +15,12 @@
 # package org.allbinary.business.category.store.theme
 
 require "java/lang/JavaOverload"
-# require "java/util/Comparator"
+require "java/util/Comparator"
 
 module ::Org; module Allbinary; module Business; module Category; module Store; module Theme
 
 class ThemeComparator
-    include Comparator
+    include ::Java::Util::Comparator
     
 
     def initialize()

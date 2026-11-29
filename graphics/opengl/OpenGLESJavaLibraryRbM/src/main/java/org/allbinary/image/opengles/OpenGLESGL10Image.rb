@@ -27,7 +27,7 @@ class OpenGLESGL10Image < OpenGLESImage
 
     def jfields_org_allbinary_image_opengles_OpenGLESGL10Image
         @textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        @realOpenGLESImageDraw = Class.new(OpenGLESImageDraw.is_a?(Class) ? OpenGLESImageDraw : Object) do
+        @realOpenGLESImageDraw = ->(java_outer_self) { Class.new(OpenGLESImageDraw.is_a?(Class) ? OpenGLESImageDraw : Object) do
         include(OpenGLESImageDraw) unless OpenGLESImageDraw.is_a?(Class)
         @glUtil = ::Org::Allbinary::Opengles::GLUtil.getInstance()
         @displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
@@ -39,9 +39,9 @@ class OpenGLESGL10Image < OpenGLESImage
         @openGLESImageProperties = @openGLESImageProperties
         
 
-        def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
-            imageWidth = self.getWidth()
-            imageHeight = self.getHeight()
+        define_method(:drawRegion) do |gl, viewHeight, x_src, y_src, width, height, x, y, z|
+            imageWidth = java_outer_self.getWidth()
+            imageHeight = java_outer_self.getHeight()
             @regionRectangleFloatArray[7] = (viewHeight).to_f
             @regionRectangleFloatArray[1] = @regionRectangleFloatArray[7] - height
             @regionRectangleFloatArray[3] = width
@@ -61,10 +61,10 @@ class OpenGLESGL10Image < OpenGLESImage
             @glUtil.rotateUVs(@regionTextureRectangleFloatArray, (-@openGLESImageProperties.angle).to_f, u_center, v_center)
             gl.glPushMatrix()
             imageProcessor = @imageProcessor
-            @openGLESImageTranslate.translate(gl, self, (x).to_f, (-y).to_f)
+            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (-y).to_f)
             imageProcessor.scale(gl, @openGLESImageProperties.scaleX, @openGLESImageProperties.scaleY)
             imageProcessor.colorMask(gl, @openGLESImageProperties.redf, @openGLESImageProperties.greenf, @openGLESImageProperties.bluef, @openGLESImageProperties.alphaf)
-            @openGLESImageTranslate.translate2(gl, self)
+            @openGLESImageTranslate.translate2(gl, java_outer_self)
             @regionRectangleVertexFloatBuffer.put(@regionRectangleFloatArray)
             @glUtil.position(@regionRectangleVertexFloatBuffer, 0)
             gl.glVertexPointer(3, ::Javax::Microedition::Khronos::Opengles::GL10::GL_FLOAT, 0, @regionRectangleVertexFloatBuffer)
@@ -84,9 +84,9 @@ class OpenGLESGL10Image < OpenGLESImage
         java_overload :drawRegion, 9
         
 
-        def draw(gl, x, y, z)
-            width = self.getWidth()
-            height = self.getHeight()
+        define_method(:draw) do |gl, x, y, z|
+            width = java_outer_self.getWidth()
+            height = java_outer_self.getHeight()
             @regionRectangleFloatArray[7] = (@displayInfoSingleton.getLastHeight()).to_f
             @regionRectangleFloatArray[1] = @regionRectangleFloatArray[7] - height
             @regionRectangleFloatArray[3] = (width).to_f
@@ -102,11 +102,11 @@ class OpenGLESGL10Image < OpenGLESImage
             @regionTextureRectangleFloatArray[6] = 1.0
             @regionTextureRectangleFloatArray[7] = 0.0
             gl.glPushMatrix()
-            @openGLESImageTranslate.translate(gl, self, (x).to_f, (-y).to_f)
+            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (-y).to_f)
             imageProcessor = @imageProcessor
             imageProcessor.scale(gl, @openGLESImageProperties.scaleX, @openGLESImageProperties.scaleY)
             imageProcessor.colorMask(gl, @openGLESImageProperties.redf, @openGLESImageProperties.greenf, @openGLESImageProperties.bluef, @openGLESImageProperties.alphaf)
-            @openGLESImageTranslate.translate2(gl, self)
+            @openGLESImageTranslate.translate2(gl, java_outer_self)
             @regionRectangleVertexFloatBuffer.put(@regionRectangleFloatArray)
             @glUtil.position(@regionRectangleVertexFloatBuffer, 0)
             gl.glVertexPointer(3, ::Javax::Microedition::Khronos::Opengles::GL10::GL_FLOAT, 0, @regionRectangleVertexFloatBuffer)
@@ -126,7 +126,7 @@ class OpenGLESGL10Image < OpenGLESImage
             gl.glPopMatrix()
         end
         java_overload :draw, 4
-    end.new()
+    end.new() }.call(self)
         @openGLESImageDraw = OpenGLESImageDraw.getInstance()
     end
     
@@ -161,19 +161,19 @@ class OpenGLESGL10Image < OpenGLESImage
             ::Org::Allbinary::Graphics::Opengles::OpenGLLogUtil.getInstance().logError(gl10, self)
         end
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
     
 
     def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
         @openGLESImageDraw.drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
     end
-    java_overload :drawRegion, 9
+    java_overload :drawRegion, 9 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && java_overload_args[8].is_a?(::Integer) end
     
 
     def draw(gl, x, y, z)
         @openGLESImageDraw.draw(gl, x, y, z)
     end
-    java_overload :draw, 4
+    java_overload :draw, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end

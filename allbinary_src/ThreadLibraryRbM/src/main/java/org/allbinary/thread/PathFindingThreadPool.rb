@@ -36,23 +36,23 @@ class PathFindingThreadPool < ThreadPool
     def runTaskWithPriority(task)
         PathFindingThreadPool.superclass.java_super_method(:runTaskWithPriority, 1).bind(self).call(task)
     end
-    java_overload :runTaskWithPriority, 1
+    java_overload :runTaskWithPriority, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PriorityRunnable)) end
     
 
     def runTask(task)
         PathFindingThreadPool.superclass.java_super_method(:runTask, 1).bind(self).call(task)
     end
-    java_overload :runTask, 1
+    java_overload :runTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::Runnable)) end
     
 
     def startTask(task)
     end
-    java_overload :startTask, 1
+    java_overload :startTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::Runnable)) end
     
 
     def completedTask(task)
     end
-    java_overload :completedTask, 1
+    java_overload :completedTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::Runnable)) end
 
     def self.instance()
         PathFindingThreadPool.java_static_fields unless @java_static_fields_started
@@ -76,10 +76,10 @@ class PathFindingThreadPool < ThreadPool
     end
 
     def self.const_missing(name)
-        if name == "PathFindingThreadPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            PathFindingThreadPool.java_static_fields
+            return PathFindingThreadPool.const_get(name, false) if PathFindingThreadPool.const_defined?(name, false)
+            return nil
         end
         super
     end

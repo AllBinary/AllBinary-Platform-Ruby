@@ -36,7 +36,7 @@ class FillAnimation < IndexedAnimation
             self.updateModifiers()
         end
     end
-    java_overload :setBasicColorP, 1
+    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def changeBasicColor(basicColor)
@@ -49,7 +49,7 @@ class FillAnimation < IndexedAnimation
             self.updateModifiers()
         end
     end
-    java_overload :changeBasicColor, 1
+    java_overload :changeBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setAlpha(alpha)
@@ -62,17 +62,17 @@ class FillAnimation < IndexedAnimation
             self.updateModifiers()
         end
     end
-    java_overload :setAlpha, 1
+    java_overload :setAlpha, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setScale(scaleX, scaleY)
     end
-    java_overload :setScale, 2
+    java_overload :setScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def setMaxScale(maxScaleX, maxScaleY)
     end
-    java_overload :setMaxScale, 2
+    java_overload :setMaxScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def updateModifiers()
@@ -83,7 +83,7 @@ class FillAnimation < IndexedAnimation
     def paint(g)
         g.drawRGB(@pixelBuffer, 0, @width, 0, 0, @width, @height, true)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

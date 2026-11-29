@@ -79,7 +79,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @offset = (@heightOffset >> 1) + ((::Org::Allbinary::Graphics::Threed::SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0))
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -94,7 +94,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
             rectangleFilledAnimation.setHeight(height)
         end
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) end
     
 
     def paint(graphics)
@@ -109,7 +109,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @drawStringUtil.paintVerticle(graphics, @label, x + @BORDER, y + @offset, 0)
         graphics.drawRect(x, y, width, height)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -123,10 +123,10 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
     end
 
     def self.const_missing(name)
-        if name == "BasicPopupMenuPaintable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            BasicPopupMenuPaintable.java_static_fields
+            return BasicPopupMenuPaintable.const_get(name, false) if BasicPopupMenuPaintable.const_defined?(name, false)
+            return nil
         end
         super
     end

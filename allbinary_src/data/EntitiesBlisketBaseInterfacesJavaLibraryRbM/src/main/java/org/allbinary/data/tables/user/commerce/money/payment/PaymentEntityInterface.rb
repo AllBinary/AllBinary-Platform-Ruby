@@ -27,49 +27,49 @@ module PaymentEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getLastId, 1
+    java_overload :getLastId, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDefault(userName, index)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setDefault, 2
+    java_overload :setDefault, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def getDefault(userName)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getDefault, 1
+    java_overload :getDefault, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def get(userName)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :get, 1
+    java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def add(userName, paymentInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :add, 2
+    java_overload :add, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentInterface)) end
     
 
     def remove(userName, index)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :remove, 2
+    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def insert(values)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

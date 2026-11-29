@@ -79,10 +79,10 @@ class PaymentGatewayData
     end
 
     def self.const_missing(name)
-        if name == "PaymentGatewayData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CRYPTNUM, :ID, :NAME, :VALUE, :PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE, :PAYMENTPROCESSORINTERFACEFACTORYINTERFACE, :MODE, :SERVERPROTOCOL, :SERVER, :SERVERPORT, :SERVERPATH, :TESTPROTOCOL, :TESTSERVER, :TESTPORT, :TESTPATH, :TIMEOUT, :PROXYPROTOCOL, :PROXYSERVER, :PROXYPATH, :PROXYUSERNAME, :PROXYPASSWORD, :PROXYPORT, :PROXYTIMEOUT, :SPECIAL1, :SPECIAL2, :SPECIAL3, :SPECIAL4, :SPECIAL5, :SPECIAL6, :SPECIAL7, :SPECIAL8, :SPECIAL9].include?(name)
+        if [:CRYPTNUM, :ID, :NAME, :VALUE, :PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE, :PAYMENTPROCESSORINTERFACEFACTORYINTERFACE, :MODE, :SERVERPROTOCOL, :SERVER, :SERVERPORT, :SERVERPATH, :TESTPROTOCOL, :TESTSERVER, :TESTPORT, :TESTPATH, :TIMEOUT, :PROXYPROTOCOL, :PROXYSERVER, :PROXYPATH, :PROXYUSERNAME, :PROXYPASSWORD, :PROXYPORT, :PROXYTIMEOUT, :SPECIAL1, :SPECIAL2, :SPECIAL3, :SPECIAL4, :SPECIAL5, :SPECIAL6, :SPECIAL7, :SPECIAL8, :SPECIAL9].include?(name)
+            PaymentGatewayData.java_static_fields
+            return PaymentGatewayData.const_get(name, false) if PaymentGatewayData.const_defined?(name, false)
+            return nil
         end
         super
     end

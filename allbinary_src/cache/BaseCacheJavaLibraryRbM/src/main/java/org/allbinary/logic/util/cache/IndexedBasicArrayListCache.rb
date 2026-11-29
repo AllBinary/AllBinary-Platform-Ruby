@@ -59,13 +59,13 @@ class IndexedBasicArrayListCache < BaseBasicArrayListCache
             @size = size
         end
     end
-    java_overload :init, 1
+    java_overload :init, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getAt(index)
         return @list.objectArray[index]
     end
-    java_overload :getAt, 1
+    java_overload :getAt, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -78,21 +78,21 @@ class IndexedBasicArrayListCache < BaseBasicArrayListCache
     def addObject(anyType)
         @list.add(anyType)
     end
-    java_overload :addObject, 1
+    java_overload :addObject, 1 do |java_overload_args| true end
     
 
     # throws Exception
     def add(cacheableInterface)
         @list.add(cacheableInterface)
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CacheableInterface)) end
     
 
     # throws Exception
     def addArray(cacheableInterfaces)
         raise StandardError.new("No Imple")
     end
-    java_overload :addArray, 1
+    java_overload :addArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def clear()

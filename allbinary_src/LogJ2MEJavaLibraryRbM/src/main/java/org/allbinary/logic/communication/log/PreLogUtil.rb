@@ -70,10 +70,10 @@ class PreLogUtil
     end
 
     def self.const_missing(name)
-        if name == "PreLogUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:LOG_SUCCESS].include?(name)
+        if [:LOG_SUCCESS].include?(name)
+            PreLogUtil.java_static_fields
+            return PreLogUtil.const_get(name, false) if PreLogUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

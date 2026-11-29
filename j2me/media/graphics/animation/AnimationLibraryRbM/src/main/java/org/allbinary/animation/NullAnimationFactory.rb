@@ -30,7 +30,7 @@ class NullAnimationFactory
         include(Animation) unless Animation.is_a?(Class)
         
 
-        def paintXY(graphics, x, y)
+        define_method(:paintXY) do |graphics, x, y|
         end
         java_overload :paintXY, 3
     end.new()
@@ -78,10 +78,10 @@ class NullAnimationFactory
     end
 
     def self.const_missing(name)
-        if name == "NullAnimationFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_NOT_FOR_USE_ANIMATION_FACTORY, :NULL_ANIMATION_FACTORY].include?(name)
+        if [:NULL_NOT_FOR_USE_ANIMATION_FACTORY, :NULL_ANIMATION_FACTORY].include?(name)
+            NullAnimationFactory.java_static_fields
+            return NullAnimationFactory.const_get(name, false) if NullAnimationFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

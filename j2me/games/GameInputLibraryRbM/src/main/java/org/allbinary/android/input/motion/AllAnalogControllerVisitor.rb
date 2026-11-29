@@ -30,7 +30,7 @@ class AllAnalogControllerVisitor < AnalogControllerVisitor
             analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput)
         end
     end
-    java_overload :process, 2
+    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AnalogLocationInputProcessor)) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; module Analog; autoload :AnalogLocationInput, "org/allbinary/game/input/analog/AnalogLocationInput" unless const_defined?(:AnalogLocationInput, false); end; end; end; end; end

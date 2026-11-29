@@ -56,10 +56,10 @@ class NullKeyInputViewComposite
     end
 
     def self.const_missing(name)
-        if name == "NullKeyInputViewComposite"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_KEY_INPUT_VIEW_COMPOSITE].include?(name)
+        if [:NULL_KEY_INPUT_VIEW_COMPOSITE].include?(name)
+            NullKeyInputViewComposite.java_static_fields
+            return NullKeyInputViewComposite.const_get(name, false) if NullKeyInputViewComposite.const_defined?(name, false)
+            return nil
         end
         super
     end

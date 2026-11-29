@@ -73,10 +73,10 @@ class RelativeRelationship
     end
 
     def self.const_missing(name)
-        if name == "RelativeRelationship"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_RELATIVE_RELATIONSHIP].include?(name)
+        if [:NULL_RELATIVE_RELATIONSHIP].include?(name)
+            RelativeRelationship.java_static_fields
+            return RelativeRelationship.const_get(name, false) if RelativeRelationship.const_defined?(name, false)
+            return nil
         end
         super
     end

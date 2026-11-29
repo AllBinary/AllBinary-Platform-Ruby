@@ -34,12 +34,12 @@ class NoScoreable < Scoreable
 
     def addPoints(points)
     end
-    java_overload :addPoints, 1
+    java_overload :addPoints, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def removePoints(points)
     end
-    java_overload :removePoints, 1
+    java_overload :removePoints, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -53,10 +53,10 @@ class NoScoreable < Scoreable
     end
 
     def self.const_missing(name)
-        if name == "NoScoreable"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            NoScoreable.java_static_fields
+            return NoScoreable.const_get(name, false) if NoScoreable.const_defined?(name, false)
+            return nil
         end
         super
     end

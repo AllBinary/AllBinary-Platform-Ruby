@@ -83,10 +83,10 @@ class LOGGING
     end
 
     def self.const_missing(name)
-        if name == "LOGGING"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:GRAPHICSPAINT, :GRAPHICSCREATION, :GRAPHICSDELETION, :LOADINGERROR, :MENUEVENT, :MOUSEEVENT, :KEYEVENT, :ACTIONEVENT, :ADJUSTMENTEVENT, :COMPONENTEVENT, :CONTAINEREVENT, :FOCUSEVENT, :HIERARCHYEVENT, :INPUTEVENT, :INVOCATIONEVENT, :ITEMEVENT, :PAINTEVENT, :TEXTEVENT, :WINDOWEVENT].include?(name)
+        if [:GRAPHICSPAINT, :GRAPHICSCREATION, :GRAPHICSDELETION, :LOADINGERROR, :MENUEVENT, :MOUSEEVENT, :KEYEVENT, :ACTIONEVENT, :ADJUSTMENTEVENT, :COMPONENTEVENT, :CONTAINEREVENT, :FOCUSEVENT, :HIERARCHYEVENT, :INPUTEVENT, :INVOCATIONEVENT, :ITEMEVENT, :PAINTEVENT, :TEXTEVENT, :WINDOWEVENT].include?(name)
+            LOGGING.java_static_fields
+            return LOGGING.const_get(name, false) if LOGGING.const_defined?(name, false)
+            return nil
         end
         super
     end

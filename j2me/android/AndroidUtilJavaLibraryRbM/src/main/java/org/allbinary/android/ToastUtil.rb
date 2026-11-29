@@ -81,10 +81,10 @@ class ToastUtil
     end
 
     def self.const_missing(name)
-        if name == "ToastUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ToastUtil.java_static_fields
+            return ToastUtil.const_get(name, false) if ToastUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

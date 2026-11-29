@@ -51,7 +51,7 @@ class TextAnimation < ::Org::Allbinary::Animation::IndexedAnimation
         @textChangeListener = TextChangeListener.getInstance()
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1
+    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -64,7 +64,7 @@ class TextAnimation < ::Org::Allbinary::Animation::IndexedAnimation
         @myFontProcessor.process(graphics)
         self.paintXYNoUpdate(graphics, x, y)
     end
-    java_overload :paintXY, 3
+    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintXYNoUpdate(graphics, x, y)
@@ -74,14 +74,14 @@ class TextAnimation < ::Org::Allbinary::Animation::IndexedAnimation
             graphics.drawString(@textArrayP[index], x, y + @offsetY + (index * @fontHeight), @anchor)
         end
     end
-    java_overload :paintXYNoUpdate, 3
+    java_overload :paintXYNoUpdate, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setTextWithOnMeasure(text, textChangeListener)
         self.setText(text)
         @textChangeListener = textChangeListener
     end
-    java_overload :setTextWithOnMeasure, 2
+    java_overload :setTextWithOnMeasure, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(TextChangeListener)) end
     
 
     def setText(text)
@@ -116,7 +116,7 @@ class TextAnimation < ::Org::Allbinary::Animation::IndexedAnimation
         end
         @myFontProcessor = @updateMyFontProcessor
     end
-    java_overload :setText, 1
+    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getTextArray()

@@ -33,7 +33,7 @@ class UserRoleB < UserRole
     def self.getRole(role)
         java_monitor.synchronize do
         UserRoleFactory.getInstance()
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(role)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(role))
             roleVector = UserRoleB.getAll()
             size = roleVector.size()
             (0...size).each do |index|
@@ -75,10 +75,10 @@ class UserRoleB < UserRole
     end
 
     def self.const_missing(name)
-        if name == "UserRoleB"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            UserRoleB.java_static_fields
+            return UserRoleB.const_get(name, false) if UserRoleB.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -30,7 +30,7 @@ class ABTextFieldItem < ABTextItem
 
     def setLabel(label)
     end
-    java_overload :setLabel, 1
+    java_overload :setLabel, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getString()
@@ -41,12 +41,12 @@ class ABTextFieldItem < ABTextItem
 
     def setString(string)
     end
-    java_overload :setString, 1
+    java_overload :setString, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFocus(state)
     end
-    java_overload :setFocus, 1
+    java_overload :setFocus, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getFontHeight()
@@ -57,12 +57,12 @@ class ABTextFieldItem < ABTextItem
 
     def setBackgroundBasicColorP(basicColor)
     end
-    java_overload :setBackgroundBasicColorP, 1
+    java_overload :setBackgroundBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setForegroundBasicColorP(basicColor)
     end
-    java_overload :setForegroundBasicColorP, 1
+    java_overload :setForegroundBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

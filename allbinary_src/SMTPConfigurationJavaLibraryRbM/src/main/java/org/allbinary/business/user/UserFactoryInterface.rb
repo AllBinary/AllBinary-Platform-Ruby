@@ -28,7 +28,7 @@ module UserFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getInstance, 1
+    java_overload :getInstance, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
 end
 
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

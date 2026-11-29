@@ -14,7 +14,6 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.configuration
 
-# require "java/io/File"
 # require "java/util/List"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Configuration
@@ -37,7 +36,7 @@ class InputAutomationModuleConfigurations
     end
 
     def jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2(*java_overload_args)
-        return jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+        return jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Io::File))
         return jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2_2(*java_overload_args)
     end
     
@@ -113,6 +112,7 @@ class InputAutomationModuleConfigurations
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :FileInputStream, "java/io/FileInputStream" unless const_defined?(:FileInputStream, false); end; end
 module ::Java; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; module Document; autoload :DomDocumentHelper, "org/allbinary/data/tree/dom/document/DomDocumentHelper" unless const_defined?(:DomDocumentHelper, false); end; end; end; end; end; end

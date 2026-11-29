@@ -43,10 +43,10 @@ class MineLayerCircularStaticPool
     end
 
     def self.const_missing(name)
-        if name == "MineLayerCircularStaticPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:WEAPON_LAYER_CIRCULAR_STATIC_POOL].include?(name)
+        if [:WEAPON_LAYER_CIRCULAR_STATIC_POOL].include?(name)
+            MineLayerCircularStaticPool.java_static_fields
+            return MineLayerCircularStaticPool.const_get(name, false) if MineLayerCircularStaticPool.const_defined?(name, false)
+            return nil
         end
         super
     end

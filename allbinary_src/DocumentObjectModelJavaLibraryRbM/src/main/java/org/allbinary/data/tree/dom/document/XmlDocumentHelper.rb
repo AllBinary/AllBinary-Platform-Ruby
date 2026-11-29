@@ -15,7 +15,7 @@
 # package org.allbinary.data.tree.dom.document
 
 require "java/lang/Object"
-# require "java/io/StringReader"
+require "java/lang/JavaClass"
 # require "java/io/StringWriter"
 # require "javax/xml/parsers/DocumentBuilderFactory"
 # require "javax/xml/transform/OutputKeys"
@@ -96,7 +96,7 @@ class XmlDocumentHelper
 
     # throws Exception
     def formatWithTransformer(xmlString, transformer)
-        src = ::Org::Xml::Sax::InputSource.new(StringReader.new(xmlString))
+        src = ::Org::Xml::Sax::InputSource.new(::Java::Io::StringReader.new(xmlString))
         document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(src)
         out = StringWriter.new()
         transformer.transform(DOMSource.new(document), StreamResult.new(out))
@@ -141,16 +141,17 @@ class XmlDocumentHelper
     end
 
     def self.const_missing(name)
-        if name == "XmlDocumentHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            XmlDocumentHelper.java_static_fields
+            return XmlDocumentHelper.const_get(name, false) if XmlDocumentHelper.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
 module ::Java; module Io; autoload :ByteArrayOutputStream, "java/io/ByteArrayOutputStream" unless const_defined?(:ByteArrayOutputStream, false); end; end
+module ::Java; module Io; autoload :StringReader, "java/io/StringReader" unless const_defined?(:StringReader, false); end; end
 module ::Java; module Io; autoload :Writer, "java/io/Writer" unless const_defined?(:Writer, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Java; module Bool; autoload :BooleanFactory, "org/allbinary/logic/java/bool/BooleanFactory" unless const_defined?(:BooleanFactory, false); end; end; end; end; end

@@ -809,10 +809,10 @@ class NullGL10
     end
 
     def self.const_missing(name)
-        if name == "NullGL10"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NULL_GL10].include?(name)
+        if [:NULL_GL10].include?(name)
+            NullGL10.java_static_fields
+            return NullGL10.const_get(name, false) if NullGL10.const_defined?(name, false)
+            return nil
         end
         super
     end

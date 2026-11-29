@@ -78,7 +78,7 @@ class AbstractInputAutomationWorker
     # throws Exception
     def startDataWorkers()
         java_monitor.synchronize do
-        if !isAnyDataWorkerRunning()
+        if !(isAnyDataWorkerRunning())
             @captureThread = ::Java::Lang::JavaThread.new(self.getCaptureWorker())
             @logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + @captureThread.getState().to_s, self, "startCaptureWorkers")
             @captureThread.start()

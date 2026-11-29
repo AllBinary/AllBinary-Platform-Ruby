@@ -29,7 +29,7 @@ module BasicGameInputAutomationActionInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :attack, 1
+    java_overload :attack, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
@@ -37,7 +37,7 @@ module BasicGameInputAutomationActionInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :target, 1
+    java_overload :target, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 end; end; end; end; end; end

@@ -39,7 +39,7 @@ class PickupLayerCircularStaticPool < ::Org::Allbinary::Layer::AllBinaryLayerCir
         pickupLayer.init(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterfaceFactoryInterface.getAnimationInterface())
         return pickupLayer
     end
-    java_overload :getInstanceXYZ, 4
+    java_overload :getInstanceXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PickedUpLayerInterfaceFactoryInterface)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -53,10 +53,10 @@ class PickupLayerCircularStaticPool < ::Org::Allbinary::Layer::AllBinaryLayerCir
     end
 
     def self.const_missing(name)
-        if name == "PickupLayerCircularStaticPool"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            PickupLayerCircularStaticPool.java_static_fields
+            return PickupLayerCircularStaticPool.const_get(name, false) if PickupLayerCircularStaticPool.const_defined?(name, false)
+            return nil
         end
         super
     end

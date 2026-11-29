@@ -57,10 +57,10 @@ class HudResources
     end
 
     def self.const_missing(name)
-        if name == "HudResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            HudResources.java_static_fields
+            return HudResources.const_get(name, false) if HudResources.const_defined?(name, false)
+            return nil
         end
         super
     end

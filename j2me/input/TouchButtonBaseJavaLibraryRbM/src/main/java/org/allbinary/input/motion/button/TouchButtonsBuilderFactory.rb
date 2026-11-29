@@ -36,10 +36,10 @@ class TouchButtonsBuilderFactory
     end
 
     def self.const_missing(name)
-        if name == "TouchButtonsBuilderFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NO_TOUCH_BUTTON_BUILDER_FACTORY].include?(name)
+        if [:NO_TOUCH_BUTTON_BUILDER_FACTORY].include?(name)
+            TouchButtonsBuilderFactory.java_static_fields
+            return TouchButtonsBuilderFactory.const_get(name, false) if TouchButtonsBuilderFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

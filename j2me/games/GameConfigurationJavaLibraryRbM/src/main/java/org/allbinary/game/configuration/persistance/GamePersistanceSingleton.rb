@@ -43,10 +43,10 @@ class GamePersistanceSingleton < KeyValuePersistance
     end
 
     def self.const_missing(name)
-        if name == "GamePersistanceSingleton"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:GAME_PERSISTANCE].include?(name)
+        if [:GAME_PERSISTANCE].include?(name)
+            GamePersistanceSingleton.java_static_fields
+            return GamePersistanceSingleton.const_get(name, false) if GamePersistanceSingleton.const_defined?(name, false)
+            return nil
         end
         super
     end

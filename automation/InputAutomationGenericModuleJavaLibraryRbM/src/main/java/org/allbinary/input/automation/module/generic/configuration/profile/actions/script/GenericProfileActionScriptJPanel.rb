@@ -71,7 +71,7 @@ class GenericProfileActionScriptJPanel < JPanel
     def setGenericProfileActionScript(genericProfileActionScript)
         @genericProfileActionScript = genericProfileActionScript
     end
-    java_overload :setGenericProfileActionScript, 1
+    java_overload :setGenericProfileActionScript, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActionScript)) end
     
 
     def getActionScriptJTree()
@@ -83,7 +83,7 @@ class GenericProfileActionScriptJPanel < JPanel
     def setActionScriptJTree(actionScriptJTree)
         @actionScriptJTree = actionScriptJTree
     end
-    java_overload :setActionScriptJTree, 1
+    java_overload :setActionScriptJTree, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -95,13 +95,13 @@ class GenericProfileActionScriptJPanel < JPanel
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
-            def mouseClicked(evt)
+            define_method(:mouseClicked) do |evt|
                 actionScriptJTreeMouseClicked(evt)
             end
             java_overload :mouseClicked, 1
             
 
-            def mouseReleased(evt)
+            define_method(:mouseReleased) do |evt|
                 actionScriptJTreeMouseReleased(evt)
             end
             java_overload :mouseReleased, 1
@@ -126,12 +126,12 @@ class GenericProfileActionScriptJPanel < JPanel
             end
         end
     end
-    java_overload :actionScriptJTreeMouseReleased, 1
+    java_overload :actionScriptJTreeMouseReleased, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def actionScriptJTreeMouseClicked(evt)
     end
-    java_overload :actionScriptJTreeMouseClicked, 1
+    java_overload :actionScriptJTreeMouseClicked, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module Actions; module Script; module Condition; autoload :CustomTreeNodeInterface, "org/allbinary/input/automation/actions/script/condition/CustomTreeNodeInterface" unless const_defined?(:CustomTreeNodeInterface, false); end; end; end; end; end; end; end

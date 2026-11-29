@@ -30,7 +30,7 @@ class ChangedGameFeatureListener < BaseChangedGameFeatureListener
     def isChangedGameConfiguration(gameConfiguration)
         return @list.contains(gameConfiguration)
     end
-    java_overload :isChangedGameConfiguration, 1
+    java_overload :isChangedGameConfiguration, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::GameConfiguration)) end
 
     def self.gameFeatureListener()
         ChangedGameFeatureListener.java_static_fields unless @java_static_fields_started
@@ -54,10 +54,10 @@ class ChangedGameFeatureListener < BaseChangedGameFeatureListener
     end
 
     def self.const_missing(name)
-        if name == "ChangedGameFeatureListener"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ChangedGameFeatureListener.java_static_fields
+            return ChangedGameFeatureListener.const_get(name, false) if ChangedGameFeatureListener.const_defined?(name, false)
+            return nil
         end
         super
     end

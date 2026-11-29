@@ -62,7 +62,7 @@ class XmlRpcRemoteHighScoresClient < ::Org::Allbinary::Logic::Communication::Xml
             return result
         rescue IOError => e
             @logUtil.put(TRYING_OTHER_SERVERS + ::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e), self, @commonStrings.GET, e)
-            if !e.message.startsWith(HOST_NOT_RESOLVED)
+            if !(e.message.startsWith(HOST_NOT_RESOLVED))
                 return self.tryAnother(anyType)
             else
                 raise StandardError.new(HOST_NOT_RESOLVED_MSG)
@@ -75,7 +75,7 @@ class XmlRpcRemoteHighScoresClient < ::Org::Allbinary::Logic::Communication::Xml
             return self.tryAnother(anyType)
         end
     end
-    java_overload :get, 2
+    java_overload :get, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

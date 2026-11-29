@@ -87,7 +87,7 @@ class MultipartRequestParamForwardHelper
     def shouldForward()
         hashMap = @requestMapInterface.getRequestHashMap()
         requestCommand = hashMap.get(::Org::Allbinary::Globals::GLOBALS2::ADMINCOMMAND)
-        if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@command) || (!::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(requestCommand) && (@command <=> requestCommand) == 0)
+        if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@command) || (!(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(requestCommand)) && (@command <=> requestCommand) == 0)
             return true
         end
         return false

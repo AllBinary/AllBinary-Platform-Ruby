@@ -82,7 +82,7 @@ class XmlRpcAbeClient
         else
             self.setServer(0)
         end
-        if getServer() != getStart() && !isIsDone()
+        if getServer() != getStart() && !(isIsDone())
             return self.get(anyType)
         else
             self.setIsDone(true)
@@ -172,10 +172,10 @@ class XmlRpcAbeClient
     end
 
     def self.const_missing(name)
-        if name == "XmlRpcAbeClient"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            XmlRpcAbeClient.java_static_fields
+            return XmlRpcAbeClient.const_get(name, false) if XmlRpcAbeClient.const_defined?(name, false)
+            return nil
         end
         super
     end

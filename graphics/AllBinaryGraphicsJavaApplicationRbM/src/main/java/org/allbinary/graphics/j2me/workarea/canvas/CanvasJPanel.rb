@@ -160,7 +160,7 @@ class CanvasJPanel < JPanel
         self.setCanvasDimension(IntegerDimension.new(x, y))
         @grid.isChanged = true
     end
-    java_overload :setCanvasSize, 2
+    java_overload :setCanvasSize, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def setGrid_j1(point)
@@ -185,6 +185,8 @@ class CanvasJPanel < JPanel
     def setGrid(*java_overload_args)
         return setGrid_j1(*java_overload_args) if java_overload_args.length == 1
         return setGrid_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method setGrid takes #{java_overload_args.length} arguments"
     end
     
@@ -208,13 +210,13 @@ class CanvasJPanel < JPanel
     def setAngle(angle)
         @angle = angle
     end
-    java_overload :setAngle, 1
+    java_overload :setAngle, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def addAngle(angle)
         self.setAngle(@angle + angle)
     end
-    java_overload :addAngle, 1
+    java_overload :addAngle, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def explodeAll()
@@ -265,7 +267,7 @@ class CanvasJPanel < JPanel
         end
         self.repaint()
     end
-    java_overload :explode, 2
+    java_overload :explode, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -315,7 +317,7 @@ class CanvasJPanel < JPanel
         self.getGraphicItemHashMap().put(graphicItemClone.getTreeNode(), graphicItemClone)
         @canvasTreeNode.add(graphicItemClone.getTreeNode())
     end
-    java_overload :duplicateGraphicItem, 1
+    java_overload :duplicateGraphicItem, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Tools::GraphicItemInterface)) end
     
 
     # throws Exception
@@ -328,7 +330,7 @@ class CanvasJPanel < JPanel
             self.duplicateGraphicItem(graphicItem)
         end
     end
-    java_overload :duplicateGraphicItemHashMap, 1
+    java_overload :duplicateGraphicItemHashMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getGraphicItemHashMap()
@@ -374,7 +376,7 @@ class CanvasJPanel < JPanel
             item.paint(graphics, angleDouble, self.getCanvasDimension(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
         end
     end
-    java_overload :drawItems, 1
+    java_overload :drawItems, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def drawGrid(graphics)
@@ -392,7 +394,7 @@ class CanvasJPanel < JPanel
             graphics.drawLine(value, yUpper, value, yLower)
         end
     end
-    java_overload :drawGrid, 1
+    java_overload :drawGrid, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def paint(graphics)
@@ -411,7 +413,7 @@ class CanvasJPanel < JPanel
         rescue StandardError => e
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def repaint()
@@ -454,19 +456,19 @@ class CanvasJPanel < JPanel
         @workAreaJTreeJPanel.expand()
         @workAreaJTreeJPanel.repaint()
     end
-    java_overload :mouseClicked, 1
+    java_overload :mouseClicked, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mouseEntered(mouseEvent)
         ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog(self.logMouseEvent(mouseEvent))
     end
-    java_overload :mouseEntered, 1
+    java_overload :mouseEntered, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mouseExited(mouseEvent)
         ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog(self.logMouseEvent(mouseEvent))
     end
-    java_overload :mouseExited, 1
+    java_overload :mouseExited, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mousePressed(mouseEvent)
@@ -479,7 +481,7 @@ class CanvasJPanel < JPanel
         @grid.isChanged = true
         self.repaint()
     end
-    java_overload :mousePressed, 1
+    java_overload :mousePressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mouseReleased(mouseEvent)
@@ -492,7 +494,7 @@ class CanvasJPanel < JPanel
         @grid.isChanged = true
         self.repaint()
     end
-    java_overload :mouseReleased, 1
+    java_overload :mouseReleased, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mouseDragged(mouseEvent)
@@ -505,7 +507,7 @@ class CanvasJPanel < JPanel
         @grid.isChanged = true
         self.repaint()
     end
-    java_overload :mouseDragged, 1
+    java_overload :mouseDragged, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mouseMoved(mouseEvent)
@@ -518,7 +520,7 @@ class CanvasJPanel < JPanel
         @grid.isChanged = true
         self.repaint()
     end
-    java_overload :mouseMoved, 1
+    java_overload :mouseMoved, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def logMouseEvent(mouseEvent)
@@ -530,7 +532,7 @@ class CanvasJPanel < JPanel
         stringBuffer.appendint(((mouseEvent.getY() / self.getYPixelsPerWorkAreaPixel()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
         return stringBuffer.to_s
     end
-    java_overload :logMouseEvent, 1
+    java_overload :logMouseEvent, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyPressed(keyEvent)
@@ -567,17 +569,17 @@ class CanvasJPanel < JPanel
         @grid.isChanged = true
         self.repaint()
     end
-    java_overload :keyPressed, 1
+    java_overload :keyPressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyReleased(keyEvent)
     end
-    java_overload :keyReleased, 1
+    java_overload :keyReleased, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyTyped(keyEvent)
     end
-    java_overload :keyTyped, 1
+    java_overload :keyTyped, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def delete(evt)
@@ -586,7 +588,7 @@ class CanvasJPanel < JPanel
         @workAreaJTreeJPanel.expand()
         @workAreaJTreeJPanel.repaint()
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEvent)) end
     
 
     def deselect(evt)
@@ -597,7 +599,7 @@ class CanvasJPanel < JPanel
             @workAreaJTreeJPanel.repaint()
         end
     end
-    java_overload :deselect, 1
+    java_overload :deselect, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEvent)) end
     
 
     def highlight(evt)
@@ -608,7 +610,7 @@ class CanvasJPanel < JPanel
             @workAreaJTreeJPanel.repaint()
         end
     end
-    java_overload :highlight, 1
+    java_overload :highlight, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEvent)) end
     
 
     # throws Exception
@@ -639,6 +641,8 @@ class CanvasJPanel < JPanel
     def duplicate(*java_overload_args)
         return duplicate_j0(*java_overload_args) if java_overload_args.length == 0
         return duplicate_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method duplicate takes #{java_overload_args.length} arguments"
     end
     
@@ -650,7 +654,7 @@ class CanvasJPanel < JPanel
             graphicItem.addAngle(event.getAngle())
         end
     end
-    java_overload :rotate, 1
+    java_overload :rotate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEvent)) end
     
 
     def getCanvasDimension()
@@ -662,7 +666,7 @@ class CanvasJPanel < JPanel
     def setCanvasDimension(canvasDimension)
         @canvasDimension = canvasDimension
     end
-    java_overload :setCanvasDimension, 1
+    java_overload :setCanvasDimension, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(IntegerDimension)) end
     
 
     def getGrid()
@@ -714,10 +718,10 @@ class CanvasJPanel < JPanel
     end
 
     def self.const_missing(name)
-        if name == "CanvasJPanel"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            CanvasJPanel.java_static_fields
+            return CanvasJPanel.const_get(name, false) if CanvasJPanel.const_defined?(name, false)
+            return nil
         end
         super
     end

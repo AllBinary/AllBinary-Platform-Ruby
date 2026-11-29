@@ -57,10 +57,10 @@ class GDLazyResources
     end
 
     def self.const_missing(name)
-        if name == "GDLazyResources"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GDLazyResources.java_static_fields
+            return GDLazyResources.const_get(name, false) if GDLazyResources.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -68,10 +68,10 @@ class Orientation
     end
 
     def self.const_missing(name)
-        if name == "Orientation"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NONE, :SINGLETON].include?(name)
+        if [:NONE, :SINGLETON].include?(name)
+            Orientation.java_static_fields
+            return Orientation.const_get(name, false) if Orientation.const_defined?(name, false)
+            return nil
         end
         super
     end

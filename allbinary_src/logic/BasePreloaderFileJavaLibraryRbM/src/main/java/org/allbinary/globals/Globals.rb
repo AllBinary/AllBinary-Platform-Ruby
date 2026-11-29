@@ -87,10 +87,10 @@ class Globals
     end
 
     def self.const_missing(name)
-        if name == "Globals"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            Globals.java_static_fields
+            return Globals.const_get(name, false) if Globals.const_defined?(name, false)
+            return nil
         end
         super
     end

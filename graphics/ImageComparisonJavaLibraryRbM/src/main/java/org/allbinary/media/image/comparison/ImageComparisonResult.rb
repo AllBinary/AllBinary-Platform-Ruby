@@ -69,7 +69,7 @@ class ImageComparisonResult
         end
         @imageWidth = imageWidth
         @imageHeight = imageHeight
-        if !@isSameWidth || !@isSameHeight
+        if !(@isSameWidth) || !(@isSameHeight)
             imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
             @logUtil.putF("Images were not the same size? Most likely a resolution change.", self, @commonStrings.CONSTRUCTOR)
             @logUtil.putF("1: " + imageUtil.toString(bufferedImage), self, @commonStrings.CONSTRUCTOR)

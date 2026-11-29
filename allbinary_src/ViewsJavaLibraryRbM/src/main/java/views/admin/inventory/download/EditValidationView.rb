@@ -50,7 +50,7 @@ class EditValidationView < DownloadableInventoryItemView
 
     # throws Exception
     def isValid()
-        if @id == nil || !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@id)
+        if @id == nil || !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@id))
             return false
         end
         @itemInterface = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(@id)
@@ -82,13 +82,13 @@ class EditValidationView < DownloadableInventoryItemView
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1
+    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws MoneyException
     def validationInfo()
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        if @id == nil || !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@id)
+        if @id == nil || !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@id))
             stringBuffer.append("Id is not valid.<br />")
         end
         if ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(@id) == nil

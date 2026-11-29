@@ -47,7 +47,7 @@ class InputAutomationServiceConsumer
         osgiServiceInterface = nil
         (0...size).each do |index|
             osgiServiceInterface = vector.get(index)
-            if !getOsgiServiceVisitorInterface().visit(osgiServiceInterface)
+            if !(getOsgiServiceVisitorInterface().visit(osgiServiceInterface))
                 raise StandardError.new("Unable to process service: " + (osgiServiceInterface).to_s)
             end
         end

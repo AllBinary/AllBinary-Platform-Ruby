@@ -45,7 +45,7 @@ class GameStatisticsFactory < AndroidGameStatistics
         end
         @stringBuffer.append(string)
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def toString()
@@ -66,10 +66,10 @@ class GameStatisticsFactory < AndroidGameStatistics
     end
 
     def self.const_missing(name)
-        if name == "GameStatisticsFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:SINGLETON].include?(name)
+        if [:SINGLETON].include?(name)
+            GameStatisticsFactory.java_static_fields
+            return GameStatisticsFactory.const_get(name, false) if GameStatisticsFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

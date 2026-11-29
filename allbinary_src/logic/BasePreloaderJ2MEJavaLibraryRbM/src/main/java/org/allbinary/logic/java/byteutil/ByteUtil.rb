@@ -142,10 +142,10 @@ class ByteUtil
     end
 
     def self.const_missing(name)
-        if name == "ByteUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ByteUtil.java_static_fields
+            return ByteUtil.const_get(name, false) if ByteUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

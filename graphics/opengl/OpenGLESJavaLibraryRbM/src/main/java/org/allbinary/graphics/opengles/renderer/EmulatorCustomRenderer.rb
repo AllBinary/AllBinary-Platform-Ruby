@@ -34,10 +34,10 @@ class EmulatorCustomRenderer
     def onSurfaceCreated(gl, eglConfig)
         @logUtil.putF(@commonStrings.START, self, @renderStrings.ON_SURFACE_CREATED)
         initEmulatorFactory = ::Org::Allbinary::Emulator::InitEmulatorFactory.getInstance()
-        if !initEmulatorFactory.isInitEmulator()
+        if !(initEmulatorFactory.isInitEmulator())
             begin
                 _WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
-                while !initEmulatorFactory.isInitEmulator()
+                while !(initEmulatorFactory.isInitEmulator())
                     ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(_WAIT_FOR_EMULATOR, self, @renderStrings.ON_SURFACE_CREATED)
                     sleep((180) / 1000.0)
                 end

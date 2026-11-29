@@ -49,31 +49,31 @@ class ActivityFractureUtilAPI5 < ::Org::Allbinary::Android::Api1::ActivityFractu
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(touchScreenFactory.to_s, self, commonStrings.PROCESS)
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isTouch(activity)
         return self.isFeature(activity, @FEATURE_TOUCHSCREEN)
     end
-    java_overload :isTouch, 1
+    java_overload :isTouch, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isMultiTouch(activity)
         return self.isFeature(activity, @FEATURE_TOUCHSCREEN_MULTITOUCH)
     end
-    java_overload :isMultiTouch, 1
+    java_overload :isMultiTouch, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isMultiTouchDistinct(activity)
         return self.isFeature(activity, @FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT)
     end
-    java_overload :isMultiTouchDistinct, 1
+    java_overload :isMultiTouchDistinct, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isFeature(activity, property)
         return activity.getPackageManager().hasSystemFeature(property)
     end
-    java_overload :isFeature, 2
+    java_overload :isFeature, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
 
     def self.instance5()
         ActivityFractureUtilAPI5.java_static_fields unless @java_static_fields_started
@@ -97,10 +97,10 @@ class ActivityFractureUtilAPI5 < ::Org::Allbinary::Android::Api1::ActivityFractu
     end
 
     def self.const_missing(name)
-        if name == "ActivityFractureUtilAPI5"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ActivityFractureUtilAPI5.java_static_fields
+            return ActivityFractureUtilAPI5.const_get(name, false) if ActivityFractureUtilAPI5.const_defined?(name, false)
+            return nil
         end
         super
     end

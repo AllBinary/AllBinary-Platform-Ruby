@@ -110,10 +110,10 @@ class TransformsGeneratorUtil
     end
 
     def self.const_missing(name)
-        if name == "TransformsGeneratorUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TransformsGeneratorUtil.java_static_fields
+            return TransformsGeneratorUtil.const_get(name, false) if TransformsGeneratorUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

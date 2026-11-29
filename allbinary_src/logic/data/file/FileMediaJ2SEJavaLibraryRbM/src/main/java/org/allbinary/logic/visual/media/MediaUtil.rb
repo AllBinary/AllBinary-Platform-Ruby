@@ -29,7 +29,7 @@ class MediaUtil
 
     # throws Exception
     def saveImageFile(originalImageFile, newImageFileName, category, mediaData, newWidth, newHeight)
-        if originalImageFile == nil || !originalImageFile.isFile()
+        if originalImageFile == nil || !(originalImageFile.isFile())
             raise StandardError.new("Original Image File Does Not Exist.")
         end
         bufferedImage = ImageIOUtil.read(originalImageFile)
@@ -45,7 +45,7 @@ class MediaUtil
         imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
         newBufferedImage = imageUtil.createBufferedImageForSave(bufferedImage, newWidth, newHeight)
         isWritten = ImageIOUtil.write(newBufferedImage, mediaData.getName(), imageFile)
-        if !isWritten
+        if !(isWritten)
             raise StandardError.new("Unable to write.")
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -106,10 +106,10 @@ class MediaUtil
     end
 
     def self.const_missing(name)
-        if name == "MediaUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            MediaUtil.java_static_fields
+            return MediaUtil.const_get(name, false) if MediaUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

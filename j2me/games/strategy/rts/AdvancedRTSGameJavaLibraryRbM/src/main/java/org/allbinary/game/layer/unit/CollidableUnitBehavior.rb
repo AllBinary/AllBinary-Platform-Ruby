@@ -31,7 +31,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
                 ownerLayer = anyType
                 if self.getList().size() > 0
                     allbinaryLayer = self.getList().get(0)
-                    clear = self.steer(ownerLayer, allbinaryLayer)
+                    clear = @java_enclosing_instance.steer(ownerLayer, allbinaryLayer)
                     if clear
                         self.getList().clear()
                         return ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
@@ -45,12 +45,12 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
                 return ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
             end
         end
-        java_overload :visit, 1
+        java_overload :visit, 1 do |java_overload_args| true end
     end
 
     def jfields_org_allbinary_game_layer_unit_CollidableUnitBehavior
         @layerPartialCellPositionsUtil = ::Org::Allbinary::Game::Layer::Geographic::Map::LayerPartialCellPositionsUtil.getInstance()
-        @simpleSteeringVisitor = SimpleSteeringVisitor.new()
+        @simpleSteeringVisitor = SimpleSteeringVisitor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
     end
     
 
@@ -68,7 +68,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
             self.collideUnit(ownerLayer, rtsLayer)
         end
     end
-    java_overload :collideNone, 2
+    java_overload :collideNone, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -86,24 +86,24 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
         end
         raise StandardError.new("Error")
     end
-    java_overload :steer, 2
+    java_overload :steer, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
     def chase(ownerLayer, collidableInterfaceCompositeInterface)
         rtsLayer = collidableInterfaceCompositeInterface
         if rtsLayer.getType() == UnitLayer.getStaticType()
-            if !@simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface)
+            if !(@simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface))
                 @simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface)
             end
             ownerUnitLayer = ownerLayer
             list = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList()
-            if !list.contains(@simpleSteeringVisitor)
+            if !(list.contains(@simpleSteeringVisitor))
                 list.add(@simpleSteeringVisitor)
             end
         end
     end
-    java_overload :chase, 2
+    java_overload :chase, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -119,7 +119,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
         if ownerLayer.getXP() < unitLayer.getXP() && ownerLayer.getX2() > unitLayer.getXP()
             diff = ownerLayer.getWidth() + 1
             @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
-            if !dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)
+            if !(dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList))
                 x = unitLayer.getXP() - diff
                 y = ownerLayer.getYP()
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
@@ -127,7 +127,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
                 ownerLayer.setPosition(x, y, ownerLayer.getZP())
             end
             @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
-            if !dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)
+            if !(dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList))
                 x = unitLayer.getXP() + diff
                 y = unitLayer.getYP()
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
@@ -138,7 +138,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
         if ownerLayer.getYP() < unitLayer.getYP() && ownerLayer.getY2() > unitLayer.getYP()
             diff = ownerLayer.getHeight() + 1
             @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
-            if !dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)
+            if !(dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList))
                 x = ownerLayer.getXP()
                 y = unitLayer.getYP() - diff
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
@@ -146,7 +146,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
                 ownerLayer.setPosition(x, y, ownerLayer.getZP())
             end
             @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
-            if !dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)
+            if !(dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList))
                 x = unitLayer.getXP()
                 y = unitLayer.getYP() + diff
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
@@ -155,7 +155,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
             end
         end
     end
-    java_overload :collideUnit, 2
+    java_overload :collideUnit, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(UnitLayer)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

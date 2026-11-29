@@ -63,7 +63,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             end
         end
     end
-    java_overload :add, 1
+    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
     
 
     def update(paymentGatewayInterface)
@@ -88,7 +88,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             end
         end
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
     
 
     def getPaymentGatewayInterface(storeName, paymentType)
@@ -137,7 +137,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             return nil
         end
     end
-    java_overload :getPaymentGatewayInterface, 2
+    java_overload :getPaymentGatewayInterface, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
     
 
     def findPaymentTypeVectorByStore(storeName)
@@ -166,7 +166,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             return nil
         end
     end
-    java_overload :findPaymentTypeVectorByStore, 1
+    java_overload :findPaymentTypeVectorByStore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def remove(storeName, paymentType)
@@ -184,7 +184,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             end
         end
     end
-    java_overload :remove, 2
+    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
     
 
     def createTableStatement()

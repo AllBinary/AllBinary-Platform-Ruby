@@ -62,7 +62,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
         geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         @notYoursGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1
+    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -95,7 +95,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
         end
         return false
     end
-    java_overload :processDraggingMotionInput, 1
+    java_overload :processDraggingMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def makeSelection()
@@ -173,14 +173,14 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
             end
         end
     end
-    java_overload :processSelectionBoxMotionInput, 1
+    java_overload :processSelectionBoxMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
     def processMotionInput(layerManager)
         if self.getMotionGestureInputList().size() > 0
             endDrag = self.processDraggingMotionInput(layerManager)
-            if !@isDragging
+            if !(@isDragging)
                 self.processSelectionBoxMotionInput(layerManager)
             end
             if endDrag
@@ -189,7 +189,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
         end
         self.getMotionGestureInputList().clear()
     end
-    java_overload :processMotionInput, 1
+    java_overload :processMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def setSelectedRtsFormInput(selectedRtsFormInput)
@@ -198,7 +198,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
         HumanRTSPlayerGameInput.superclass.java_super_method(:setSelectedRtsFormInput, 1).bind(self).call(selectedRtsFormInput)
         self.setSelectedRtsLayer(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance())
     end
-    java_overload :setSelectedRtsFormInput, 1
+    java_overload :setSelectedRtsFormInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Form::RTSFormInput)) end
     
 
     def updateFormForLayer(rtsLayer)
@@ -213,14 +213,14 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
             self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance())
         end
     end
-    java_overload :updateFormForLayer, 1
+    java_overload :updateFormForLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     def updateForm(scrollSelectionForm, rtfFormInput)
         self.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(scrollSelectionForm)
         self.setSelectedRtsFormInput(rtfFormInput)
     end
-    java_overload :updateForm, 2
+    java_overload :updateForm, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::ScrollSelectionForm)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Form::RTSFormInput)) end
     
 
     # throws Exception
@@ -268,7 +268,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
         self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtSLayer)
         self.updatePaintable()
     end
-    java_overload :setSelectedRTSLayer, 2
+    java_overload :setSelectedRTSLayer, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def updatePaintable()
@@ -308,18 +308,18 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
             graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
         end
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def onMotionGestureEvent(motionGestureEvent)
         self.getMotionGestureInputList().add(motionGestureEvent)
     end
-    java_overload :onMotionGestureEvent, 1
+    java_overload :onMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
     
 
     def onScrolledMotionGestureEvent(motionGestureEvent)
     end
-    java_overload :onScrolledMotionGestureEvent, 1
+    java_overload :onScrolledMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
     
 
     def getSelectedRtsLayer()
@@ -331,7 +331,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
     def setSelectedRtsLayer(selectedRtsLayer)
         @selectedRtsLayer = selectedRtsLayer
     end
-    java_overload :setSelectedRtsLayer, 1
+    java_overload :setSelectedRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

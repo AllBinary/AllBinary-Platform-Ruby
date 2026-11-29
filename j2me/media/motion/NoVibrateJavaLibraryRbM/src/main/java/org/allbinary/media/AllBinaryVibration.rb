@@ -43,7 +43,7 @@ class AllBinaryVibration < AllBinaryVibrationME
 
     def vibrate(duration, type, volume)
     end
-    java_overload :vibrate, 3
+    java_overload :vibrate, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -57,10 +57,10 @@ class AllBinaryVibration < AllBinaryVibrationME
     end
 
     def self.const_missing(name)
-        if name == "AllBinaryVibration"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:VIBRATION].include?(name)
+        if [:VIBRATION].include?(name)
+            AllBinaryVibration.java_static_fields
+            return AllBinaryVibration.const_get(name, false) if AllBinaryVibration.const_defined?(name, false)
+            return nil
         end
         super
     end

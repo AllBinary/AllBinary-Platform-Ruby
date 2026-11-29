@@ -32,7 +32,7 @@ class Advertisements
     
 
     def addPage(advertisementProcessorInterface)
-        if !@pageList.contains(advertisementProcessorInterface)
+        if !(@pageList.contains(advertisementProcessorInterface))
             @pageList.add(advertisementProcessorInterface)
         end
     end
@@ -70,7 +70,7 @@ class Advertisements
     
 
     def addBanner(advertisementProcessorInterface)
-        if !@bannerList.contains(advertisementProcessorInterface)
+        if !(@bannerList.contains(advertisementProcessorInterface))
             @bannerList.add(advertisementProcessorInterface)
         end
     end

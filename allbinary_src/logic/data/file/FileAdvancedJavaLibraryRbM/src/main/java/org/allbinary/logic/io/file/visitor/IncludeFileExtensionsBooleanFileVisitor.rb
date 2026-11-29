@@ -50,6 +50,8 @@ class IncludeFileExtensionsBooleanFileVisitor < BooleanFileVisitor
     def visit(*java_overload_args)
         return visit_j1(*java_overload_args) if java_overload_args.length == 1
         return visit_j2(*java_overload_args) if java_overload_args.length == 2
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method visit takes #{java_overload_args.length} arguments"
     end
 end

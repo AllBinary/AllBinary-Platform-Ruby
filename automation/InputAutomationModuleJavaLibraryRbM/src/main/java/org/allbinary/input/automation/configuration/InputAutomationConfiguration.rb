@@ -14,7 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.configuration
 
-# require "java/io/File"
+require "java/lang/JavaClass"
 # require "java/util/List"
 # require "javax/xml/bind/JAXBContext"
 # require "javax/xml/bind/Marshaller"
@@ -43,7 +43,7 @@ class InputAutomationConfiguration
     
 
     def self.getFile()
-        return File.new(FILENAME)
+        return ::Java::Io::File.new(FILENAME)
     end
     
 
@@ -66,7 +66,7 @@ class InputAutomationConfiguration
     # throws Exception
     def save()
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create()
-        file = File.new(FILENAME)
+        file = ::Java::Io::File.new(FILENAME)
         ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copy(::Org::Allbinary::Logic::Io::Path::AbPath.new(file.getAbsolutePath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING), ::Org::Allbinary::Logic::Io::Path::AbPath.new((file.getAbsolutePath()).to_s + ".bak.xml", ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
         jaxbContext = JAXBContext.newInstance(InputAutomationConfiguration)
         marshaller = jaxbContext.createMarshaller()
@@ -87,15 +87,16 @@ class InputAutomationConfiguration
     end
 
     def self.const_missing(name)
-        if name == "InputAutomationConfiguration"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:FILENAME].include?(name)
+        if [:FILENAME].include?(name)
+            InputAutomationConfiguration.java_static_fields
+            return InputAutomationConfiguration.const_get(name, false) if InputAutomationConfiguration.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; module Document; autoload :DomDocumentFileHelper, "org/allbinary/data/tree/dom/document/DomDocumentFileHelper" unless const_defined?(:DomDocumentFileHelper, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; module Document; autoload :DomDocumentHelper, "org/allbinary/data/tree/dom/document/DomDocumentHelper" unless const_defined?(:DomDocumentHelper, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Configuration; autoload :InputAutomationModuleConfiguration, "org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration" unless const_defined?(:InputAutomationModuleConfiguration, false); end; end; end; end; end; end

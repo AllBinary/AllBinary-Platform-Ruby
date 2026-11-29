@@ -35,7 +35,7 @@ class DelayedConstantVelocityMovement < BasicConstantVelocityMovement
 
     def init(speedBasicDecimal, angle, otherAngle)
     end
-    java_overload :init, 3
+    java_overload :init, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -44,7 +44,7 @@ class DelayedConstantVelocityMovement < BasicConstantVelocityMovement
             DelayedConstantVelocityMovement.superclass.java_super_method(:process, 1).bind(self).call(layer)
         end
     end
-    java_overload :process, 1
+    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :AllBinaryGameLayer, "org/allbinary/game/layer/AllBinaryGameLayer" unless const_defined?(:AllBinaryGameLayer, false); end; end; end; end

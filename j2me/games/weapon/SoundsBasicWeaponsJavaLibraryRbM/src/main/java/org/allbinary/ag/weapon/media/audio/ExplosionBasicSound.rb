@@ -53,10 +53,10 @@ class ExplosionBasicSound < ::Org::Allbinary::Media::Audio::CompositeSound
     end
 
     def self.const_missing(name)
-        if name == "ExplosionBasicSound"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ExplosionBasicSound.java_static_fields
+            return ExplosionBasicSound.const_get(name, false) if ExplosionBasicSound.const_defined?(name, false)
+            return nil
         end
         super
     end

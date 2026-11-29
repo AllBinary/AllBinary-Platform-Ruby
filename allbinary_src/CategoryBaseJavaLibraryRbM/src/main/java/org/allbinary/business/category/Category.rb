@@ -252,7 +252,7 @@ class Category
     # throws Exception
     def isValid()
         java_monitor.synchronize do
-        if !@categoryPropertiesInterface.isValid()
+        if !(@categoryPropertiesInterface.isValid())
             return false
         end
         size = @childCategoryVector.size()
@@ -260,12 +260,12 @@ class Category
             anyType = @childCategoryVector.get(index)
             if @PROPERTIES == @typeVector.get(index)
                 categoryPropertiesInterface = anyType
-                if !categoryPropertiesInterface.isValid()
+                if !(categoryPropertiesInterface.isValid())
                     return false
                 end
             elsif @CATEGORY == @typeVector.get(index)
                 categoryInterface = anyType
-                if !categoryInterface.isValid()
+                if !(categoryInterface.isValid())
                     return false
                 end
             end
@@ -341,10 +341,10 @@ class Category
     end
 
     def self.const_missing(name)
-        if name == "Category"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NOT_ROOT].include?(name)
+        if [:NOT_ROOT].include?(name)
+            Category.java_static_fields
+            return Category.const_get(name, false) if Category.const_defined?(name, false)
+            return nil
         end
         super
     end

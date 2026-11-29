@@ -33,10 +33,10 @@ class LayerPartialCellPositionsUtil
         if topRightGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition
             reusableList.add(topRightGeographicMapCellPosition)
         end
-        if bottomLeftGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList.contains(bottomLeftGeographicMapCellPosition)
+        if bottomLeftGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !(reusableList.contains(bottomLeftGeographicMapCellPosition))
             reusableList.add(bottomLeftGeographicMapCellPosition)
         end
-        if bottomRightGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList.contains(bottomRightGeographicMapCellPosition)
+        if bottomRightGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !(reusableList.contains(bottomRightGeographicMapCellPosition))
             reusableList.add(bottomRightGeographicMapCellPosition)
         end
         return reusableList
@@ -56,10 +56,10 @@ class LayerPartialCellPositionsUtil
         if topRightGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition
             reusableList.add(topRightGeographicMapCellPosition)
         end
-        if bottomLeftGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList.contains(bottomLeftGeographicMapCellPosition)
+        if bottomLeftGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !(reusableList.contains(bottomLeftGeographicMapCellPosition))
             reusableList.add(bottomLeftGeographicMapCellPosition)
         end
-        if bottomRightGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList.contains(bottomRightGeographicMapCellPosition)
+        if bottomRightGeographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !(reusableList.contains(bottomRightGeographicMapCellPosition))
             reusableList.add(bottomRightGeographicMapCellPosition)
         end
         return reusableList
@@ -92,10 +92,10 @@ class LayerPartialCellPositionsUtil
     end
 
     def self.const_missing(name)
-        if name == "LayerPartialCellPositionsUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            LayerPartialCellPositionsUtil.java_static_fields
+            return LayerPartialCellPositionsUtil.const_get(name, false) if LayerPartialCellPositionsUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

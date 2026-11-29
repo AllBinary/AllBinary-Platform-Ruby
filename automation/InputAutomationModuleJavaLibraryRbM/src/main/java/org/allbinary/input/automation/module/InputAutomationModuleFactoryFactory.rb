@@ -56,7 +56,7 @@ class InputAutomationModuleFactoryFactory
         @hashMap.put(inputAutomationModuleConfiguration.getName(), inputAutomationModuleInterface)
         @defaultListModelHelper.add(inputAutomationModuleConfiguration.getName())
         helpSet = inputAutomationModuleInterface.getHelpSet()
-        if !::Org::Allbinary::Logic::Java::Help::JavaHelpSetNotifier.isNotified(helpSet)
+        if !(::Org::Allbinary::Logic::Java::Help::JavaHelpSetNotifier.isNotified(helpSet))
             helpSetEvent = HelpSetEvent.new(self, helpSet, HelpSetEvent::HELPSET_ADDED)
             @helpSetListenerInterface.helpSetAdded(helpSetEvent)
         end

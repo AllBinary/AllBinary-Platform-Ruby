@@ -84,10 +84,10 @@ class TransformInfoPropertiesFactory
     end
 
     def self.const_missing(name)
-        if name == "TransformInfoPropertiesFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TransformInfoPropertiesFactory.java_static_fields
+            return TransformInfoPropertiesFactory.const_get(name, false) if TransformInfoPropertiesFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

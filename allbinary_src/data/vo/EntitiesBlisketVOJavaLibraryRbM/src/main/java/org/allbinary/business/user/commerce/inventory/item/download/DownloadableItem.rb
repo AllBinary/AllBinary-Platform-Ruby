@@ -81,13 +81,13 @@ class DownloadableItem
         @licenseFile = hashMap.get(DownloadItemData::LICENSE_FILE)
         @file = hashMap.get(DownloadItemData::FILE)
         value = hashMap.get(DownloadItemData::SIZE)
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(value)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(value))
             @size = (value).to_s
         else
             @size = 0
         end
         validTime = hashMap.get(DownloadItemData::VALID_TIME)
-        if !::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(validTime)
+        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(validTime))
             @validTime = (validTime).to_s
         else
             totalYears = hashMap.get(DownloadItemData::VALID_TIME_YEARS)

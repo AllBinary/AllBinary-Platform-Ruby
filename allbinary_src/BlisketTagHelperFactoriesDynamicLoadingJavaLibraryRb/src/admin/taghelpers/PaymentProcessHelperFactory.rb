@@ -46,10 +46,10 @@ class PaymentProcessHelperFactory
     end
 
     def self.const_missing(name)
-        if name == "PaymentProcessHelperFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:CLASSNAME, :FACTORYNAME].include?(name)
+        if [:CLASSNAME, :FACTORYNAME].include?(name)
+            PaymentProcessHelperFactory.java_static_fields
+            return PaymentProcessHelperFactory.const_get(name, false) if PaymentProcessHelperFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

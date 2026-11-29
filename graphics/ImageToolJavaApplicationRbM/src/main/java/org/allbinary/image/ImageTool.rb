@@ -33,11 +33,11 @@ class ImageTool
     
 
     def self.main(args)
-        EventQueue.invokeLater(Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
+        EventQueue.invokeLater(->(java_outer_self) { Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
-            def run()
+            define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 begin
@@ -48,7 +48,7 @@ class ImageTool
                 end
             end
             java_overload :run, 0
-        end.new())
+        end.new() }.call(self))
     end
 end
 

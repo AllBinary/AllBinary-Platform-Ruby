@@ -57,10 +57,10 @@ class JTreeInterfaceFactory
     end
 
     def self.const_missing(name)
-        if name == "JTreeInterfaceFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            JTreeInterfaceFactory.java_static_fields
+            return JTreeInterfaceFactory.const_get(name, false) if JTreeInterfaceFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

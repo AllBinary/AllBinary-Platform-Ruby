@@ -16,7 +16,6 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
-# require "java/io/FileNotFoundException"
 # require "java/io/IOException"
 require "java/io/InputStream"
 # require "java/nio/channels/FileChannel"
@@ -41,7 +40,7 @@ class AbFileInputStream < ::Java::Io::InputStream
     def mark(readlimit)
         @fileInputStream.mark(readlimit)
     end
-    java_overload :mark, 1
+    java_overload :mark, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def markSupported()
@@ -100,6 +99,8 @@ class AbFileInputStream < ::Java::Io::InputStream
         return read_j0(*java_overload_args) if java_overload_args.length == 0
         return read_j1(*java_overload_args) if java_overload_args.length == 1
         return read_j3(*java_overload_args) if java_overload_args.length == 3
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method read takes #{java_overload_args.length} arguments"
     end
     
@@ -108,10 +109,11 @@ class AbFileInputStream < ::Java::Io::InputStream
     def skip(n)
         return @fileInputStream.skip(n)
     end
-    java_overload :skip, 1
+    java_overload :skip, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Java; module Io; autoload :FileInputStream, "java/io/FileInputStream" unless const_defined?(:FileInputStream, false); end; end
+module ::Java; module Io; autoload :FileNotFoundException, "java/io/FileNotFoundException" unless const_defined?(:FileNotFoundException, false); end; end
 
 end; end; end; end
 

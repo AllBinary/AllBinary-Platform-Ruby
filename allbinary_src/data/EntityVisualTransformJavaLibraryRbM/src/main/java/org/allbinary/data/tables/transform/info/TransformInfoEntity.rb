@@ -57,7 +57,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             end
         end
     end
-    java_overload :insert, 1
+    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def delete(value)
@@ -72,7 +72,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             end
         end
     end
-    java_overload :delete, 1
+    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -97,7 +97,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             return nil
         end
     end
-    java_overload :get, 3
+    java_overload :get, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Java::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) end
     
 
     # throws Exception
@@ -112,7 +112,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         end
         return objectConfigVector
     end
-    java_overload :getObjectConfigs, 1
+    java_overload :getObjectConfigs, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -126,7 +126,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         end
         return viewNameVector
     end
-    java_overload :getNames, 1
+    java_overload :getNames, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -175,7 +175,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
     def update(updatedValues)
         TransformInfoEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME, updatedValues.get(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME), updatedValues)
     end
-    java_overload :update, 1
+    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def dropTable()

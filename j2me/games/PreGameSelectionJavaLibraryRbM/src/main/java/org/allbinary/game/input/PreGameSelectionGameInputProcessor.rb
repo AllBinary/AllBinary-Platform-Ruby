@@ -66,7 +66,7 @@ class PreGameSelectionGameInputProcessor < ::Org::Allbinary::Canvas::Processor
         @nextGameState = nil unless instance_variable_defined?(:@nextGameState)
         @playerGameInput = nil unless instance_variable_defined?(:@playerGameInput)
         @lockedIndex = nil unless instance_variable_defined?(:@lockedIndex)
-        @abRunnable = PreGameSelectionRunnable.new(self)
+        @abRunnable = PreGameSelectionRunnable.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
     end
     
 
@@ -102,8 +102,8 @@ class PreGameSelectionGameInputProcessor < ::Org::Allbinary::Canvas::Processor
                 end
             elsif key == ::Javax::Microedition::Lcdui::Canvas::KEY_NUM0
                 selectedIndex = @preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex()
-                if selectedIndex < @lockedIndex || !::Org::Allbinary::Logic::System::Security::Licensing::LockedUtil.getInstance().isLocked()
-                    if !@abRunnable.isRunning()
+                if selectedIndex < @lockedIndex || !(::Org::Allbinary::Logic::System::Security::Licensing::LockedUtil.getInstance().isLocked())
+                    if !(@abRunnable.isRunning())
                         @abRunnable.setRunning(true)
                         ::Org::Allbinary::ThreadPackage::ThreadObjectUtil.getInstance().processThread(@abRunnable)
                     end
@@ -115,7 +115,7 @@ class PreGameSelectionGameInputProcessor < ::Org::Allbinary::Canvas::Processor
         end
         list.clear()
     end
-    java_overload :onInput, 1
+    java_overload :onInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def getPreGameSelectorPaintable()
@@ -127,7 +127,7 @@ class PreGameSelectionGameInputProcessor < ::Org::Allbinary::Canvas::Processor
     # throws Exception
     def processInput(layerManager)
     end
-    java_overload :processInput, 1
+    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def initInputProcessors()

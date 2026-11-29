@@ -66,7 +66,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def initCommands(cmdListener)
         @logUtil.putF(@commonStrings.NOT_IMPLEMENTED, self, "initCommands")
     end
-    java_overload :initCommands, 1
+    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def isMainCanvas()
@@ -82,12 +82,12 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def setThread(thread)
         @thread = thread
     end
-    java_overload :setThread, 1
+    java_overload :setThread, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def setRunning(running)
         @running = running
-        if !@running
+        if !(@running)
             @thread = ::Org::Allbinary::ThreadPackage::NullThread::NULL_THREAD
             (self).java_monitor.synchronize do
                 @threadObjectUtil.notifyObject(self)
@@ -95,7 +95,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@IS_RUNNING).appendboolean(@running).to_s, self, @SET_RUNNING)
     end
-    java_overload :setRunning, 1
+    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isRunning()
@@ -131,7 +131,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         @pauseWait = wait * 3
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("setWait - delay: ").appendint(((@loopTimeHelper.delay).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @commonStrings.CONSTRUCTOR)
     end
-    java_overload :setWait, 1
+    java_overload :setWait, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getWait()
@@ -176,7 +176,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     # throws Exception
     def waitOnNotify(wait)
         java_monitor.synchronize do
-        if !@notified
+        if !(@notified)
             if wait > 0
                 @threadObjectUtil.waitObjectFor(self, wait)
             else
@@ -185,7 +185,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         end
         end
     end
-    java_overload :waitOnNotify, 1
+    java_overload :waitOnNotify, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -205,7 +205,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def processGameSleep(sleep)
         sleep((sleep) / 1000.0)
     end
-    java_overload :processGameSleep, 1
+    java_overload :processGameSleep, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -213,13 +213,13 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         @runnableCanvasRefreshHelper.process()
         if self.isPaused()
             stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            if self.isRunning() && !self.isSingleThread()
+            if self.isRunning() && !(self.isSingleThread())
                 stringMaker.delete(0, stringMaker.length())
                 currentTimeMillis = @systemWrapper.currentTimeMillis()
                 @logUtil.putF(stringMaker.append(@START_PAUSE).appendlong(currentTimeMillis).append(@PAUSE_SLEEP).appendlong(@pauseWait).to_s, self, @PROCESS_LOOP_SLEEP)
-                while self.isPaused() && self.isRunning() && !self.isSingleThread()
+                while self.isPaused() && self.isRunning() && !(self.isSingleThread())
                     self.processSleep()
-                    if !self.isPausable()
+                    if !(self.isPausable())
                         stringMaker.delete(0, stringMaker.length())
                         @logUtil.putF(stringMaker.append(@END_PAUSE).appendlong(currentTimeMillis).to_s, self, @PROCESS_LOOP_SLEEP)
                         return

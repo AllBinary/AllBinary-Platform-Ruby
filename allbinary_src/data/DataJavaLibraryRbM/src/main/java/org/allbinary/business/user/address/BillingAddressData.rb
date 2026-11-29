@@ -51,10 +51,10 @@ class BillingAddressData
     end
 
     def self.const_missing(name)
-        if name == "BillingAddressData"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:MAX, :MIN, :MULTIPLE, :STATES, :SETTOSHIPPINGADDRESS, :SELECT, :SETTOSHIPPINGADDRESSNAME, :BILLINGADDRESSES, :BILLINGADDRESS, :ID, :ADDRESS, :NAME, :STREET, :CITY, :STATE, :CODE, :COUNTRY].include?(name)
+        if [:MAX, :MIN, :MULTIPLE, :STATES, :SETTOSHIPPINGADDRESS, :SELECT, :SETTOSHIPPINGADDRESSNAME, :BILLINGADDRESSES, :BILLINGADDRESS, :ID, :ADDRESS, :NAME, :STREET, :CITY, :STATE, :CODE, :COUNTRY].include?(name)
+            BillingAddressData.java_static_fields
+            return BillingAddressData.const_get(name, false) if BillingAddressData.const_defined?(name, false)
+            return nil
         end
         super
     end

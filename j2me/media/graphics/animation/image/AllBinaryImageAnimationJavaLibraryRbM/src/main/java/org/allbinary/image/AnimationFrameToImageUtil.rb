@@ -69,10 +69,10 @@ class AnimationFrameToImageUtil
     end
 
     def self.const_missing(name)
-        if name == "AnimationFrameToImageUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            AnimationFrameToImageUtil.java_static_fields
+            return AnimationFrameToImageUtil.const_get(name, false) if AnimationFrameToImageUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

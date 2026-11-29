@@ -39,7 +39,7 @@ class LogoImageFileUtil
         if @fileName == nil
             raise StandardError.new("Image File Name Was Null")
         end
-        if !@directory.create(@imageFileAbPath)
+        if !(@directory.create(@imageFileAbPath))
             raise StandardError.new("Unable to save file to non creatable directory")
         end
         originalImageFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(@imageFileAbPath.to_s + @fileName)

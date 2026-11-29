@@ -61,16 +61,16 @@ class ConstrainedMotionRectangles < MotionRectangles
                 next
             end
             isValid = self.getMotionRectangleConstraintsInterface().isValid(self.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle.getRectangle())
-            if !isValid
+            if !(isValid)
                 next
             end
-            if !isTooSmall && !isAreaTooSmall && !isTooBig && isValid
+            if !(isTooSmall) && !(isAreaTooSmall) && !(isTooBig) && isValid
                 vector.add(motionRectangle)
             end
         end
         self.setVector(vector)
     end
-    java_overload :applyMotionRectangleConstraints, 1
+    java_overload :applyMotionRectangleConstraints, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangles)) end
     
 
     def getMotionRectangleConstraintsInterface()
@@ -82,7 +82,7 @@ class ConstrainedMotionRectangles < MotionRectangles
     def setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
         @motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
     end
-    java_overload :setMotionRectangleConstraintsInterface, 1
+    java_overload :setMotionRectangleConstraintsInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangleConstraintsInterface)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -96,10 +96,10 @@ class ConstrainedMotionRectangles < MotionRectangles
     end
 
     def self.const_missing(name)
-        if name == "ConstrainedMotionRectangles"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            ConstrainedMotionRectangles.java_static_fields
+            return ConstrainedMotionRectangles.const_get(name, false) if ConstrainedMotionRectangles.const_defined?(name, false)
+            return nil
         end
         super
     end

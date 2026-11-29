@@ -47,7 +47,7 @@ class GeographicMapCellPositionFactory < GeographicMapCellPositionBaseFactory
             return geographicMapCellPositionFactoryCanBeNull
         end
     end
-    java_overload :getInstance, 1
+    java_overload :getInstance, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicGeographicMap)) end
     
 
     def self.getHashtable()
@@ -76,10 +76,10 @@ class GeographicMapCellPositionFactory < GeographicMapCellPositionBaseFactory
     end
 
     def self.const_missing(name)
-        if name == "GeographicMapCellPositionFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            GeographicMapCellPositionFactory.java_static_fields
+            return GeographicMapCellPositionFactory.const_get(name, false) if GeographicMapCellPositionFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

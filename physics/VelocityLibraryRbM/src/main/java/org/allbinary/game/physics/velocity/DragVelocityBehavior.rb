@@ -34,7 +34,7 @@ class DragVelocityBehavior < VelocityBehaviorBase
             basicDecimal.divideint(denominator)
         end
     end
-    java_overload :reduce, 3
+    java_overload :reduce, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def reduceX(velocityProperties, nominator, denominator)
@@ -44,7 +44,7 @@ class DragVelocityBehavior < VelocityBehaviorBase
             basicDecimal.divideint(denominator)
         end
     end
-    java_overload :reduceX, 3
+    java_overload :reduceX, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def reduceY(velocityProperties, nominator, denominator)
@@ -54,7 +54,7 @@ class DragVelocityBehavior < VelocityBehaviorBase
             basicDecimal.divideint(denominator)
         end
     end
-    java_overload :reduceY, 3
+    java_overload :reduceY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 
     def self.instance()
         DragVelocityBehavior.java_static_fields unless @java_static_fields_started
@@ -78,10 +78,10 @@ class DragVelocityBehavior < VelocityBehaviorBase
     end
 
     def self.const_missing(name)
-        if name == "DragVelocityBehavior"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            DragVelocityBehavior.java_static_fields
+            return DragVelocityBehavior.const_get(name, false) if DragVelocityBehavior.const_defined?(name, false)
+            return nil
         end
         super
     end

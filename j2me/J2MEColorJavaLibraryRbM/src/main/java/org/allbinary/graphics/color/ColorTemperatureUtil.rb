@@ -76,10 +76,10 @@ class ColorTemperatureUtil
     end
 
     def self.const_missing(name)
-        if name == "ColorTemperatureUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ColorTemperatureUtil.java_static_fields
+            return ColorTemperatureUtil.const_get(name, false) if ColorTemperatureUtil.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -48,13 +48,13 @@ class PickupLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         @animationInterface = animationInterface
         self.setDestroyed(false)
     end
-    java_overload :init, 2
+    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PickedUpLayerInterfaceFactoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Animation::Animation)) end
     
 
     def initXYZ(x, y, z)
         self.setPosition(x, y, z)
     end
-    java_overload :initXYZ, 3
+    java_overload :initXYZ, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paint(graphics)
@@ -63,7 +63,7 @@ class PickupLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         viewY = viewPosition.getY()
         @animationInterface.paintXY(graphics, viewX, viewY)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
@@ -72,7 +72,7 @@ class PickupLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         viewY = viewPosition.getY()
         @animationInterface.paintThreedXYZ(graphics, viewX, viewY, 3)
     end
-    java_overload :paintThreed, 1
+    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getPickedUpLayerInterfaceFactoryInterface()
@@ -99,18 +99,18 @@ class PickupLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
             ::Org::Allbinary::Game::Combat::Destroy::DestroyedLayerProcessor.getInstance().add(self)
         end
     end
-    java_overload :setDestroyed, 1
+    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def damage(damage, damageType)
     end
-    java_overload :damage, 2
+    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getDamage(damageType)
         return 0
     end
-    java_overload :getDamage, 1
+    java_overload :getDamage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -118,7 +118,7 @@ class PickupLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         openGLSurfaceChangedInterface = @animationInterface
         openGLSurfaceChangedInterface.set(gl)
     end
-    java_overload :set, 1
+    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end

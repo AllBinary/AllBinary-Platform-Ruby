@@ -24,6 +24,7 @@ class StringMaker
     
 
     def append(string)
+        string = "null" if string.nil?
         stringLength = string.length
         self.ensureCapacity(@currentLength + stringLength)
         @charArray[@currentLength, (stringLength) - (0)] = string[0...stringLength].chars
@@ -106,7 +107,7 @@ class StringMaker
             end
             copy = (Array.new(newCapacity, "\0")).tap { |java_array| java_array.instance_variable_set(:@java_component, :C) }
             min = self.min(@charArray.length, newCapacity)
-            copy[0, min] = @charArray[0, min]
+            ::Java::Lang::System.arraycopy(@charArray, 0, copy, 0, min)
             @charArray = copy
         end
     end

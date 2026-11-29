@@ -69,6 +69,8 @@ class StoreCategoryFactory < ::Org::Allbinary::Business::Category::CategoryAbstr
     def getRootInstance(*java_overload_args)
         return getRootInstance_j0(*java_overload_args) if java_overload_args.length == 0
         return getRootInstance_j1(*java_overload_args) if java_overload_args.length == 1
+        return super(*java_overload_args) if defined?(super)
+    
         raise ArgumentError, "No method getRootInstance takes #{java_overload_args.length} arguments"
     end
     
@@ -86,7 +88,7 @@ class StoreCategoryFactory < ::Org::Allbinary::Business::Category::CategoryAbstr
             return nil
         end
     end
-    java_overload :getRootInstanceFromNode, 1
+    java_overload :getRootInstanceFromNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
 end
 
 module ::Org; module Allbinary; module Business; module Category; autoload :Category, "org/allbinary/business/category/Category" unless const_defined?(:Category, false); end; end; end; end

@@ -53,7 +53,7 @@ class GenericBodyCustomizerView < ::Views::Business::Context::Modules::Storefron
         end
         return ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Business::Page::PageData.getInstance().NAME, pageName)
     end
-    java_overload :toXmlNode, 1
+    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -84,10 +84,10 @@ class GenericBodyCustomizerView < ::Views::Business::Context::Modules::Storefron
     end
 
     def self.const_missing(name)
-        if name == "GenericBodyCustomizerView"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [:NAME].include?(name)
+        if [:NAME].include?(name)
+            GenericBodyCustomizerView.java_static_fields
+            return GenericBodyCustomizerView.const_get(name, false) if GenericBodyCustomizerView.const_defined?(name, false)
+            return nil
         end
         super
     end

@@ -49,13 +49,13 @@ class BasicGameDemoPaintable < ::Org::Allbinary::Graphics::Paint::StatePaintable
             self.setCurrentStatePaintable(@ownershipPaintable)
         end
     end
-    java_overload :setState, 1
+    java_overload :setState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint(graphics)
         self.getCurrentStatePaintable().paint(graphics)
     end
-    java_overload :paint, 1
+    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getHelpPaintableInterface()
@@ -67,7 +67,7 @@ class BasicGameDemoPaintable < ::Org::Allbinary::Graphics::Paint::StatePaintable
     def setCurrentStatePaintable(currentStatePaintable)
         @currentStatePaintable = currentStatePaintable
     end
-    java_overload :setCurrentStatePaintable, 1
+    java_overload :setCurrentStatePaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::Paintable)) end
     
 
     def getCurrentStatePaintable()

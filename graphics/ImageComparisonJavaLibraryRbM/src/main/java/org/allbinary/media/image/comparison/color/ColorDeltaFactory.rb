@@ -77,10 +77,10 @@ class ColorDeltaFactory
     end
 
     def self.const_missing(name)
-        if name == "ColorDeltaFactory"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ColorDeltaFactory.java_static_fields
+            return ColorDeltaFactory.const_get(name, false) if ColorDeltaFactory.const_defined?(name, false)
+            return nil
         end
         super
     end

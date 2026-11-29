@@ -15,7 +15,6 @@
 # package org.allbinary.emulator.device
 
 require "java/lang/JavaOverload"
-# require "java/io/File"
 require "org/allbinary/emulator/device/TrueTypeFontUtilBase"
 
 module ::Org; module Allbinary; module Emulator; module Device
@@ -125,7 +124,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
             return @fontImage
         end
     end
-    java_overload :getFontBitmapGL, 4
+    java_overload :getFontBitmapGL, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getFontWidths(filename, fontSize)
@@ -179,7 +178,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         @_characterWidth[0] = (fontSize >> 1) - 2
         return @_characterWidth
     end
-    java_overload :getFontWidths, 2
+    java_overload :getFontWidths, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.instance()
         TrueTypeFontUtil.java_static_fields unless @java_static_fields_started
@@ -203,15 +202,16 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
     end
 
     def self.const_missing(name)
-        if name == "TrueTypeFontUtil"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            TrueTypeFontUtil.java_static_fields
+            return TrueTypeFontUtil.const_get(name, false) if TrueTypeFontUtil.const_defined?(name, false)
+            return nil
         end
         super
     end
 end
 
+module ::Java; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Java; module Io; autoload :FileOutputStream, "java/io/FileOutputStream" unless const_defined?(:FileOutputStream, false); end; end
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL10, "javax/microedition/khronos/opengles/GL10" unless const_defined?(:GL10, false); end; end; end; end
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end

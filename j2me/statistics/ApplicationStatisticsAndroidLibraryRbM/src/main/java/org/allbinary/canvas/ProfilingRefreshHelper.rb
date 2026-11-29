@@ -47,7 +47,7 @@ class ProfilingRefreshHelper < AndroidGameStatistics
         @bestFrameProcessingTime = 2147483647
         @worstFrameProcessingTime = 0
     end
-    java_overload :initView, 1
+    java_overload :initView, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::View)) end
     
 
     def nextFrame()
@@ -95,10 +95,10 @@ class ProfilingRefreshHelper < AndroidGameStatistics
     end
 
     def self.const_missing(name)
-        if name == "ProfilingRefreshHelper"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            ProfilingRefreshHelper.java_static_fields
+            return ProfilingRefreshHelper.const_get(name, false) if ProfilingRefreshHelper.const_defined?(name, false)
+            return nil
         end
         super
     end

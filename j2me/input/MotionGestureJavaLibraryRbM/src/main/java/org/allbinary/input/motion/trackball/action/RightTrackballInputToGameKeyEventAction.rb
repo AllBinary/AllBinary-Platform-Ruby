@@ -56,10 +56,10 @@ class RightTrackballInputToGameKeyEventAction < ::Org::Allbinary::Game::Input::M
     end
 
     def self.const_missing(name)
-        if name == "RightTrackballInputToGameKeyEventAction"
-            java_static_fields unless @java_static_fields_started
-            return const_get(name, false) if const_defined?(name, false)
-            return nil if [].include?(name)
+        if [].include?(name)
+            RightTrackballInputToGameKeyEventAction.java_static_fields
+            return RightTrackballInputToGameKeyEventAction.const_get(name, false) if RightTrackballInputToGameKeyEventAction.const_defined?(name, false)
+            return nil
         end
         super
     end
