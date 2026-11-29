@@ -24,7 +24,7 @@ class SecondaryThreadPool < ThreadPool
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_thread_SecondaryThreadPool_instance
     end
     
 
@@ -53,19 +53,19 @@ class SecondaryThreadPool < ThreadPool
 
     def self.instance()
         SecondaryThreadPool.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_thread_SecondaryThreadPool_instance) ? @@jfields_org_allbinary_thread_SecondaryThreadPool_instance : nil
     end
 
     def self.instance=(value)
         SecondaryThreadPool.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_thread_SecondaryThreadPool_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = SecondaryThreadPool.new("Secondary", 1, ThreadPool::NORMAL_PRIORITY)
+            @@jfields_org_allbinary_thread_SecondaryThreadPool_instance = SecondaryThreadPool.new("Secondary", 1, ThreadPool::NORMAL_PRIORITY)
         rescue StandardError
             @java_static_fields_started = false
             raise

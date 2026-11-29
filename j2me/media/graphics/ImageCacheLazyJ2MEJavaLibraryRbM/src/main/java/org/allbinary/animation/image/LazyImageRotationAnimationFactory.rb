@@ -24,7 +24,7 @@ class LazyImageRotationAnimationFactory
     attr_accessor :layoutIndex, :animationInterfaceFactoryInterface, :scaleProperties
 
     def jfields_org_allbinary_animation_image_LazyImageRotationAnimationFactory
-        @layoutIndex = nil unless instance_variable_defined?(:@layoutIndex)
+        @layoutIndex = 0 unless instance_variable_defined?(:@layoutIndex)
         @animationInterfaceFactoryInterface = nil unless instance_variable_defined?(:@animationInterfaceFactoryInterface)
         @scaleProperties = ::Org::Allbinary::Media::ScaleProperties.instance
     end

@@ -30,7 +30,7 @@ class AndroidInfoFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_android_AndroidInfoFactory_instance
     end
     
 
@@ -40,19 +40,19 @@ class AndroidInfoFactory
 
     def self.instance()
         AndroidInfoFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_android_AndroidInfoFactory_instance) ? @@jfields_org_allbinary_android_AndroidInfoFactory_instance : nil
     end
 
     def self.instance=(value)
         AndroidInfoFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_android_AndroidInfoFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AndroidInfoFactory.new()
+            @@jfields_org_allbinary_android_AndroidInfoFactory_instance = AndroidInfoFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -22,9 +22,9 @@ class RelativeRelationship
 
     def jfields_org_allbinary_graphics_RelativeRelationship
         @typesAllowedList = nil unless instance_variable_defined?(:@typesAllowedList)
-        @x = nil unless instance_variable_defined?(:@x)
-        @y = nil unless instance_variable_defined?(:@y)
-        @z = nil unless instance_variable_defined?(:@z)
+        @x = 0 unless instance_variable_defined?(:@x)
+        @y = 0 unless instance_variable_defined?(:@y)
+        @z = 0 unless instance_variable_defined?(:@z)
     end
     
 

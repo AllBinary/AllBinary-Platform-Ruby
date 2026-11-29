@@ -35,7 +35,7 @@ class CategoryData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_category_CategoryData_instance
     end
     
 
@@ -45,19 +45,19 @@ class CategoryData
 
     def self.instance()
         CategoryData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_category_CategoryData_instance) ? @@jfields_org_allbinary_business_category_CategoryData_instance : nil
     end
 
     def self.instance=(value)
         CategoryData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_category_CategoryData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CategoryData.new()
+            @@jfields_org_allbinary_business_category_CategoryData_instance = CategoryData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

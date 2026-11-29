@@ -33,7 +33,7 @@ class CollidableAlwaysPickupNeverCollideBehaviorFactory < CollidableBaseBehavior
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_game_collision_CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceC
     end
     
 
@@ -44,19 +44,19 @@ class CollidableAlwaysPickupNeverCollideBehaviorFactory < CollidableBaseBehavior
 
     def self.instanceC()
         CollidableAlwaysPickupNeverCollideBehaviorFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_game_collision_CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceC) ? @@jfields_org_allbinary_game_collision_CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceC : nil
     end
 
     def self.instanceC=(value)
         CollidableAlwaysPickupNeverCollideBehaviorFactory.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_game_collision_CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = CollidableAlwaysPickupNeverCollideBehaviorFactory.new()
+            @@jfields_org_allbinary_game_collision_CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceC = CollidableAlwaysPickupNeverCollideBehaviorFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

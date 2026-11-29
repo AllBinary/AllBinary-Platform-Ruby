@@ -32,7 +32,7 @@ class SmallIntegerSingletonFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_math_SmallIntegerSingletonFactory_instance
     end
     
 
@@ -141,19 +141,19 @@ class SmallIntegerSingletonFactory
 
     def self.instance()
         SmallIntegerSingletonFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_math_SmallIntegerSingletonFactory_instance) ? @@jfields_org_allbinary_logic_math_SmallIntegerSingletonFactory_instance : nil
     end
 
     def self.instance=(value)
         SmallIntegerSingletonFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_math_SmallIntegerSingletonFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = SmallIntegerSingletonFactory.new()
+            @@jfields_org_allbinary_logic_math_SmallIntegerSingletonFactory_instance = SmallIntegerSingletonFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

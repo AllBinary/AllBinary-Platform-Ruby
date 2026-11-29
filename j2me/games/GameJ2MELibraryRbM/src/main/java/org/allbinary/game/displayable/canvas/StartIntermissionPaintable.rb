@@ -29,13 +29,13 @@ class StartIntermissionPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdate
         @basicSetColorUtil = ::Org::Allbinary::Graphics::Color::BasicColorSetUtil.getInstance()
         @gameCanvas = nil unless instance_variable_defined?(:@gameCanvas)
         @stringArray = nil unless instance_variable_defined?(:@stringArray)
-        @fontSize = nil unless instance_variable_defined?(:@fontSize)
+        @fontSize = 0 unless instance_variable_defined?(:@fontSize)
         @font = nil unless instance_variable_defined?(:@font)
         @lastWidth = nil unless instance_variable_defined?(:@lastWidth)
         @updateMyFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @myFontProcessor = @updateMyFontProcessor
         @basicColor = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().BLACK
-        @color = nil unless instance_variable_defined?(:@color)
+        @color = 0 unless instance_variable_defined?(:@color)
         @lineYOffsetArray = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_INT_ARRAY
         @hasChanged = true
         @anchor = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT

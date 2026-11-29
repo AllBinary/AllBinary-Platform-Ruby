@@ -35,7 +35,7 @@ class VirtualKeyboardEventHandler < ::Org::Allbinary::Logic::Util::Event::Handle
     
 
     def self.getInstance()
-        return @@gameKeyEventHandler
+        return @@jfields_org_allbinary_input_event_VirtualKeyboardEventHandler_gameKeyEventHandler
     end
     
 
@@ -71,19 +71,19 @@ class VirtualKeyboardEventHandler < ::Org::Allbinary::Logic::Util::Event::Handle
 
     def self.gameKeyEventHandler()
         VirtualKeyboardEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@gameKeyEventHandler) ? @@gameKeyEventHandler : nil
+        return defined?(@@jfields_org_allbinary_input_event_VirtualKeyboardEventHandler_gameKeyEventHandler) ? @@jfields_org_allbinary_input_event_VirtualKeyboardEventHandler_gameKeyEventHandler : nil
     end
 
     def self.gameKeyEventHandler=(value)
         VirtualKeyboardEventHandler.java_static_fields unless @java_static_fields_started
-        @@gameKeyEventHandler = value
+        @@jfields_org_allbinary_input_event_VirtualKeyboardEventHandler_gameKeyEventHandler = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@gameKeyEventHandler = VirtualKeyboardEventHandler.new()
+            @@jfields_org_allbinary_input_event_VirtualKeyboardEventHandler_gameKeyEventHandler = VirtualKeyboardEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

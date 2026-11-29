@@ -23,7 +23,7 @@ class LockableFormPaintableFactory < ItemPaintableFactory
     attr_accessor :lockedIndex
 
     def jfields_org_allbinary_graphics_form_LockableFormPaintableFactory
-        @lockedIndex = nil unless instance_variable_defined?(:@lockedIndex)
+        @lockedIndex = 0 unless instance_variable_defined?(:@lockedIndex)
     end
     
 

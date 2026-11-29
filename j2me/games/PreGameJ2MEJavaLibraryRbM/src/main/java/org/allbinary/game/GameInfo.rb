@@ -27,7 +27,7 @@ class GameInfo
         @gameMode = nil unless instance_variable_defined?(:@gameMode)
         @playerType = nil unless instance_variable_defined?(:@playerType)
         @highestLevel = 0 unless instance_variable_defined?(:@highestLevel)
-        @currentLevel = nil unless instance_variable_defined?(:@currentLevel)
+        @currentLevel = 0 unless instance_variable_defined?(:@currentLevel)
         @NEW_LEVEL = "New Level: "
         @SET_CURRENT_LEVEL = "setCurrentLevel"
         @NEXT_GAME_LEVEL = "nextGameLevel"

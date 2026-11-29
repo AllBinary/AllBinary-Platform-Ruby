@@ -21,7 +21,7 @@ class GameTickTimeDelayHelperFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_time_GameTickTimeDelayHelperFactory_instance
     end
     
 
@@ -30,19 +30,19 @@ class GameTickTimeDelayHelperFactory
 
     def self.instance()
         GameTickTimeDelayHelperFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_time_GameTickTimeDelayHelperFactory_instance) ? @@jfields_org_allbinary_time_GameTickTimeDelayHelperFactory_instance : nil
     end
 
     def self.instance=(value)
         GameTickTimeDelayHelperFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_time_GameTickTimeDelayHelperFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GameTickTimeDelayHelper.new(-1)
+            @@jfields_org_allbinary_time_GameTickTimeDelayHelperFactory_instance = GameTickTimeDelayHelper.new(-1)
         rescue StandardError
             @java_static_fields_started = false
             raise

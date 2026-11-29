@@ -27,7 +27,7 @@ class ErrorData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_error_ErrorData_instance
     end
     
 
@@ -37,19 +37,19 @@ class ErrorData
 
     def self.instance()
         ErrorData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_error_ErrorData_instance) ? @@jfields_org_allbinary_business_error_ErrorData_instance : nil
     end
 
     def self.instance=(value)
         ErrorData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_error_ErrorData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ErrorData.new()
+            @@jfields_org_allbinary_business_error_ErrorData_instance = ErrorData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

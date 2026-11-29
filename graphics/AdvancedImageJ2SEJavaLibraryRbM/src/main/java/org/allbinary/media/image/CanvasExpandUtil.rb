@@ -32,7 +32,7 @@ class CanvasExpandUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_CanvasExpandUtil_instance
     end
     
 
@@ -52,19 +52,19 @@ class CanvasExpandUtil
 
     def self.instance()
         CanvasExpandUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_CanvasExpandUtil_instance) ? @@jfields_org_allbinary_media_image_CanvasExpandUtil_instance : nil
     end
 
     def self.instance=(value)
         CanvasExpandUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_CanvasExpandUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CanvasExpandUtil.new()
+            @@jfields_org_allbinary_media_image_CanvasExpandUtil_instance = CanvasExpandUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

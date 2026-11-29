@@ -35,7 +35,7 @@ class UserName
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_user_username_UserName_instance
     end
     
 
@@ -106,19 +106,19 @@ class UserName
 
     def self.instance()
         UserName.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_user_username_UserName_instance) ? @@jfields_org_allbinary_business_user_username_UserName_instance : nil
     end
 
     def self.instance=(value)
         UserName.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_user_username_UserName_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = UserName.new()
+            @@jfields_org_allbinary_business_user_username_UserName_instance = UserName.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

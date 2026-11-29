@@ -24,7 +24,7 @@ class ArcedMultiBeamWeaponPart < BasicWeaponPart
 
     def jfields_org_allbinary_game_part_weapon_ArcedMultiBeamWeaponPart
         @weaponLayerCircularStaticPool = nil unless instance_variable_defined?(:@weaponLayerCircularStaticPool)
-        @total = nil unless instance_variable_defined?(:@total)
+        @total = 0 unless instance_variable_defined?(:@total)
         @TOTAL_ANGLE = ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
     end
     

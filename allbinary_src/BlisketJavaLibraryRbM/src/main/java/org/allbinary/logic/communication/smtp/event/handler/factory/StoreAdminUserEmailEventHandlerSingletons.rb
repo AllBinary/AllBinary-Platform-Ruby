@@ -28,7 +28,7 @@ class StoreAdminUserEmailEventHandlerSingletons
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_communication_smtp_event_handler_factory_StoreAdminUserEmailEventHandlerSingletons_instance
     end
     
 
@@ -64,19 +64,19 @@ class StoreAdminUserEmailEventHandlerSingletons
 
     def self.instance()
         StoreAdminUserEmailEventHandlerSingletons.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_communication_smtp_event_handler_factory_StoreAdminUserEmailEventHandlerSingletons_instance) ? @@jfields_org_allbinary_logic_communication_smtp_event_handler_factory_StoreAdminUserEmailEventHandlerSingletons_instance : nil
     end
 
     def self.instance=(value)
         StoreAdminUserEmailEventHandlerSingletons.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_communication_smtp_event_handler_factory_StoreAdminUserEmailEventHandlerSingletons_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = StoreAdminUserEmailEventHandlerSingletons.new()
+            @@jfields_org_allbinary_logic_communication_smtp_event_handler_factory_StoreAdminUserEmailEventHandlerSingletons_instance = StoreAdminUserEmailEventHandlerSingletons.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

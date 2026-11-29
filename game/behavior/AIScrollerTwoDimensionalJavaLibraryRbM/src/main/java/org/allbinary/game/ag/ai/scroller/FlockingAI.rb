@@ -23,7 +23,7 @@ class FlockingAI < ::Org::Allbinary::Game::Ai::BasicAI
     attr_accessor :allowedDistance
 
     def jfields_org_allbinary_game_ag_ai_scroller_FlockingAI
-        @allowedDistance = nil unless instance_variable_defined?(:@allowedDistance)
+        @allowedDistance = 0 unless instance_variable_defined?(:@allowedDistance)
     end
     
 

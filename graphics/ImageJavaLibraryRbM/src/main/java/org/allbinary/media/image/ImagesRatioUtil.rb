@@ -30,7 +30,7 @@ class ImagesRatioUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_ImagesRatioUtil_instance
     end
     
 
@@ -128,19 +128,19 @@ class ImagesRatioUtil
 
     def self.instance()
         ImagesRatioUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_ImagesRatioUtil_instance) ? @@jfields_org_allbinary_media_image_ImagesRatioUtil_instance : nil
     end
 
     def self.instance=(value)
         ImagesRatioUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_ImagesRatioUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ImagesRatioUtil.new()
+            @@jfields_org_allbinary_media_image_ImagesRatioUtil_instance = ImagesRatioUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

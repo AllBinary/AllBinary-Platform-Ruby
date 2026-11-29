@@ -31,7 +31,7 @@ class StoreFrontOrdersHistoryStatisticsData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_context_modules_storefront_statistics_orders_history_StoreFrontOrdersHistoryStatisticsData_instance
     end
     
 
@@ -41,19 +41,19 @@ class StoreFrontOrdersHistoryStatisticsData
 
     def self.instance()
         StoreFrontOrdersHistoryStatisticsData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_context_modules_storefront_statistics_orders_history_StoreFrontOrdersHistoryStatisticsData_instance) ? @@jfields_org_allbinary_business_context_modules_storefront_statistics_orders_history_StoreFrontOrdersHistoryStatisticsData_instance : nil
     end
 
     def self.instance=(value)
         StoreFrontOrdersHistoryStatisticsData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_context_modules_storefront_statistics_orders_history_StoreFrontOrdersHistoryStatisticsData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = StoreFrontOrdersHistoryStatisticsData.new()
+            @@jfields_org_allbinary_business_context_modules_storefront_statistics_orders_history_StoreFrontOrdersHistoryStatisticsData_instance = StoreFrontOrdersHistoryStatisticsData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

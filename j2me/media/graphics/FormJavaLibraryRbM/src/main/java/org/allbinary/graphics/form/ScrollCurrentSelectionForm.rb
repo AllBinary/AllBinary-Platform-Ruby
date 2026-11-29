@@ -25,7 +25,7 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
     attr_accessor :moveForSmallScreen, :updateMyFontProcessor, :myFontProcessor, :processor, :preItemIndexDx, :dx, :dy, :maxWidth
 
     def jfields_org_allbinary_graphics_form_ScrollCurrentSelectionForm
-        @moveForSmallScreen = nil unless instance_variable_defined?(:@moveForSmallScreen)
+        @moveForSmallScreen = false unless instance_variable_defined?(:@moveForSmallScreen)
         @updateMyFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @myFontProcessor = @updateMyFontProcessor
         @processor = ::Org::Allbinary::Canvas::Processor.getInstance()

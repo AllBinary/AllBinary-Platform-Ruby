@@ -28,7 +28,7 @@ class ExitRunnable
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @midlet = nil unless instance_variable_defined?(:@midlet)
         @processor = nil unless instance_variable_defined?(:@processor)
-        @isProgress = nil unless instance_variable_defined?(:@isProgress)
+        @isProgress = false unless instance_variable_defined?(:@isProgress)
     end
     
 

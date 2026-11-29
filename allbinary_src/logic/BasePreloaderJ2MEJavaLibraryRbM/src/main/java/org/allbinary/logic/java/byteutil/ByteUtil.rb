@@ -21,7 +21,7 @@ class ByteUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_java_byteutil_ByteUtil_instance
     end
     
 
@@ -122,19 +122,19 @@ class ByteUtil
 
     def self.instance()
         ByteUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_java_byteutil_ByteUtil_instance) ? @@jfields_org_allbinary_logic_java_byteutil_ByteUtil_instance : nil
     end
 
     def self.instance=(value)
         ByteUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_java_byteutil_ByteUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ByteUtil.new()
+            @@jfields_org_allbinary_logic_java_byteutil_ByteUtil_instance = ByteUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

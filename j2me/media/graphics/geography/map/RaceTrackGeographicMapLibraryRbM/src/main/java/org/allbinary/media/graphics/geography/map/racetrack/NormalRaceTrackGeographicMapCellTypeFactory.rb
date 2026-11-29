@@ -23,7 +23,7 @@ class NormalRaceTrackGeographicMapCellTypeFactory < RaceTrackGeographicMapCellTy
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_media_graphics_geography_map_racetrack_NormalRaceTrackGeographicMapCellTypeFactory_instanceC
     end
     
 
@@ -36,19 +36,19 @@ class NormalRaceTrackGeographicMapCellTypeFactory < RaceTrackGeographicMapCellTy
 
     def self.instanceC()
         NormalRaceTrackGeographicMapCellTypeFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_media_graphics_geography_map_racetrack_NormalRaceTrackGeographicMapCellTypeFactory_instanceC) ? @@jfields_org_allbinary_media_graphics_geography_map_racetrack_NormalRaceTrackGeographicMapCellTypeFactory_instanceC : nil
     end
 
     def self.instanceC=(value)
         NormalRaceTrackGeographicMapCellTypeFactory.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_media_graphics_geography_map_racetrack_NormalRaceTrackGeographicMapCellTypeFactory_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = NormalRaceTrackGeographicMapCellTypeFactory.new()
+            @@jfields_org_allbinary_media_graphics_geography_map_racetrack_NormalRaceTrackGeographicMapCellTypeFactory_instanceC = NormalRaceTrackGeographicMapCellTypeFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

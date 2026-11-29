@@ -28,7 +28,7 @@ class CompositeShaderUpdater < ShaderUpdater
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_graphics_opengles_shader_CompositeShaderUpdater_instanceC
     end
     
 
@@ -49,19 +49,19 @@ class CompositeShaderUpdater < ShaderUpdater
 
     def self.instanceC()
         CompositeShaderUpdater.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_CompositeShaderUpdater_instanceC) ? @@jfields_org_allbinary_graphics_opengles_shader_CompositeShaderUpdater_instanceC : nil
     end
 
     def self.instanceC=(value)
         CompositeShaderUpdater.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_graphics_opengles_shader_CompositeShaderUpdater_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = CompositeShaderUpdater.new(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getArrayInstance(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getArrayInstance(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getArrayInstance(), ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_INT_ARRAY)
+            @@jfields_org_allbinary_graphics_opengles_shader_CompositeShaderUpdater_instanceC = CompositeShaderUpdater.new(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getArrayInstance(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getArrayInstance(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getArrayInstance(), ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_INT_ARRAY)
         rescue StandardError
             @java_static_fields_started = false
             raise

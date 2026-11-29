@@ -36,7 +36,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_game_layer_waypoint_WaypointSelectedLogHelper_instanceC
     end
     
 
@@ -154,19 +154,19 @@ class WaypointSelectedLogHelper < WaypointLogHelper
 
     def self.instanceC()
         WaypointSelectedLogHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_game_layer_waypoint_WaypointSelectedLogHelper_instanceC) ? @@jfields_org_allbinary_game_layer_waypoint_WaypointSelectedLogHelper_instanceC : nil
     end
 
     def self.instanceC=(value)
         WaypointSelectedLogHelper.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_game_layer_waypoint_WaypointSelectedLogHelper_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = WaypointSelectedLogHelper.new()
+            @@jfields_org_allbinary_game_layer_waypoint_WaypointSelectedLogHelper_instanceC = WaypointSelectedLogHelper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

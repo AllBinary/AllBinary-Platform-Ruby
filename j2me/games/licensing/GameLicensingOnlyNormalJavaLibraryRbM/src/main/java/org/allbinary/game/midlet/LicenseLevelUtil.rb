@@ -21,7 +21,7 @@ class LicenseLevelUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_midlet_LicenseLevelUtil_instance
     end
     
 
@@ -31,19 +31,19 @@ class LicenseLevelUtil
 
     def self.instance()
         LicenseLevelUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_midlet_LicenseLevelUtil_instance) ? @@jfields_org_allbinary_game_midlet_LicenseLevelUtil_instance : nil
     end
 
     def self.instance=(value)
         LicenseLevelUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_midlet_LicenseLevelUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LicenseLevelUtil.new()
+            @@jfields_org_allbinary_game_midlet_LicenseLevelUtil_instance = LicenseLevelUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

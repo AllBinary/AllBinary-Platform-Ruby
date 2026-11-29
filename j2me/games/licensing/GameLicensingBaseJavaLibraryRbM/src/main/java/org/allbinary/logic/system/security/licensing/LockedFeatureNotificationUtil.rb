@@ -30,7 +30,7 @@ class LockedFeatureNotificationUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_system_security_licensing_LockedFeatureNotificationUtil_instance
     end
     
 
@@ -50,19 +50,19 @@ class LockedFeatureNotificationUtil
 
     def self.instance()
         LockedFeatureNotificationUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_system_security_licensing_LockedFeatureNotificationUtil_instance) ? @@jfields_org_allbinary_logic_system_security_licensing_LockedFeatureNotificationUtil_instance : nil
     end
 
     def self.instance=(value)
         LockedFeatureNotificationUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_system_security_licensing_LockedFeatureNotificationUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LockedFeatureNotificationUtil.new()
+            @@jfields_org_allbinary_logic_system_security_licensing_LockedFeatureNotificationUtil_instance = LockedFeatureNotificationUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

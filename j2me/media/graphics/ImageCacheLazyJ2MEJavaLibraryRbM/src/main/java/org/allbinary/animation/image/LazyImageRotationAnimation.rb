@@ -76,8 +76,8 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
 
     def jfields_org_allbinary_animation_image_LazyImageRotationAnimation
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @layoutIndex = nil unless instance_variable_defined?(:@layoutIndex)
-        @instanceId = nil unless instance_variable_defined?(:@instanceId)
+        @layoutIndex = 0 unless instance_variable_defined?(:@layoutIndex)
+        @instanceId = 0 unless instance_variable_defined?(:@instanceId)
         @animationInterfaceFactoryInterface = nil unless instance_variable_defined?(:@animationInterfaceFactoryInterface)
         @NULL_INDEX_ANIMATION = nil unless instance_variable_defined?(:@NULL_INDEX_ANIMATION)
         @animation = nil unless instance_variable_defined?(:@animation)

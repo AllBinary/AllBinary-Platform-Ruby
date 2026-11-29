@@ -25,10 +25,10 @@ class CaptionAnimation < ::Org::Allbinary::Animation::Animation
     def jfields_org_allbinary_animation_caption_CaptionAnimation
         @animationInterface = nil unless instance_variable_defined?(:@animationInterface)
         @overlayAnimationInterface = nil unless instance_variable_defined?(:@overlayAnimationInterface)
-        @captionDx = nil unless instance_variable_defined?(:@captionDx)
-        @captionDy = nil unless instance_variable_defined?(:@captionDy)
-        @dx = nil unless instance_variable_defined?(:@dx)
-        @dy = nil unless instance_variable_defined?(:@dy)
+        @captionDx = 0 unless instance_variable_defined?(:@captionDx)
+        @captionDy = 0 unless instance_variable_defined?(:@captionDy)
+        @dx = 0 unless instance_variable_defined?(:@dx)
+        @dy = 0 unless instance_variable_defined?(:@dy)
     end
     
 

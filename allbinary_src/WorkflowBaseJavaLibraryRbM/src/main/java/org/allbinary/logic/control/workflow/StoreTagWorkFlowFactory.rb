@@ -28,7 +28,7 @@ class StoreTagWorkFlowFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance
     end
     
 
@@ -46,7 +46,7 @@ class StoreTagWorkFlowFactory
                 stringBuffer.append("Creating WorkFlow: ")
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
-                stringBuffer.append(@@instance.class.java_name)
+                stringBuffer.append(@@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance.class.java_name)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 @logUtil.putF(stringBuffer.to_s, self, commonStrings.GET_INSTANCE)
             end
@@ -64,7 +64,7 @@ class StoreTagWorkFlowFactory
                 stringBuffer.append("Error Creating WorkFlow: ")
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
-                stringBuffer.append(@@instance.class.java_name)
+                stringBuffer.append(@@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance.class.java_name)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 @logUtil.put(stringBuffer.to_s, self, commonStrings.GET_INSTANCE, e)
             end
@@ -76,7 +76,7 @@ class StoreTagWorkFlowFactory
                 stringBuffer.append("Error Creating WorkFlow: ")
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
-                stringBuffer.append(@@instance.class.java_name)
+                stringBuffer.append(@@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance.class.java_name)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 @logUtil.put(stringBuffer.to_s, self, commonStrings.GET_INSTANCE, e)
             end
@@ -86,19 +86,19 @@ class StoreTagWorkFlowFactory
 
     def self.instance()
         StoreTagWorkFlowFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance) ? @@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance : nil
     end
 
     def self.instance=(value)
         StoreTagWorkFlowFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = StoreTagWorkFlowFactory.new()
+            @@jfields_org_allbinary_logic_control_workflow_StoreTagWorkFlowFactory_instance = StoreTagWorkFlowFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

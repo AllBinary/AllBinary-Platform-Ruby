@@ -26,7 +26,7 @@ class BasicStoreFrontFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_context_modules_storefronts_BasicStoreFrontFactory_instance
     end
     
 
@@ -51,19 +51,19 @@ class BasicStoreFrontFactory
 
     def self.instance()
         BasicStoreFrontFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_context_modules_storefronts_BasicStoreFrontFactory_instance) ? @@jfields_org_allbinary_business_context_modules_storefronts_BasicStoreFrontFactory_instance : nil
     end
 
     def self.instance=(value)
         BasicStoreFrontFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_context_modules_storefronts_BasicStoreFrontFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BasicStoreFrontFactory.new()
+            @@jfields_org_allbinary_business_context_modules_storefronts_BasicStoreFrontFactory_instance = BasicStoreFrontFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

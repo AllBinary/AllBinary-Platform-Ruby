@@ -21,7 +21,7 @@ class ThreedResources
     
 
     def self.getThreedResources()
-        return @@threedResources
+        return @@jfields_org_allbinary_ThreedResources_threedResources
     end
     
 
@@ -30,19 +30,19 @@ class ThreedResources
 
     def self.threedResources()
         ThreedResources.java_static_fields unless @java_static_fields_started
-        return defined?(@@threedResources) ? @@threedResources : nil
+        return defined?(@@jfields_org_allbinary_ThreedResources_threedResources) ? @@jfields_org_allbinary_ThreedResources_threedResources : nil
     end
 
     def self.threedResources=(value)
         ThreedResources.java_static_fields unless @java_static_fields_started
-        @@threedResources = value
+        @@jfields_org_allbinary_ThreedResources_threedResources = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@threedResources = ThreedResources.new()
+            @@jfields_org_allbinary_ThreedResources_threedResources = ThreedResources.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

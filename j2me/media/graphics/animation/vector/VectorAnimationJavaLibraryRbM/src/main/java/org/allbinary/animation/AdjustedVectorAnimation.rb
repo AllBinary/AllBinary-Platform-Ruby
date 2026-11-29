@@ -23,8 +23,8 @@ class AdjustedVectorAnimation < VectorAnimation
     attr_accessor :dx, :dy
 
     def jfields_org_allbinary_animation_AdjustedVectorAnimation
-        @dx = nil unless instance_variable_defined?(:@dx)
-        @dy = nil unless instance_variable_defined?(:@dy)
+        @dx = 0 unless instance_variable_defined?(:@dx)
+        @dy = 0 unless instance_variable_defined?(:@dy)
     end
     
 

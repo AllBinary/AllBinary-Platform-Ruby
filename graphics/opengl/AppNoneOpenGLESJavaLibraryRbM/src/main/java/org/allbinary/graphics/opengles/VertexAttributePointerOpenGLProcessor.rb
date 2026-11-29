@@ -23,7 +23,7 @@ class VertexAttributePointerOpenGLProcessor < ::Org::Allbinary::Graphics::Threed
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_VertexAttributePointerOpenGLProcessor_instance
     end
     
 
@@ -39,19 +39,19 @@ class VertexAttributePointerOpenGLProcessor < ::Org::Allbinary::Graphics::Threed
 
     def self.instance()
         VertexAttributePointerOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_VertexAttributePointerOpenGLProcessor_instance) ? @@jfields_org_allbinary_graphics_opengles_VertexAttributePointerOpenGLProcessor_instance : nil
     end
 
     def self.instance=(value)
         VertexAttributePointerOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_VertexAttributePointerOpenGLProcessor_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = VertexAttributePointerOpenGLProcessor.new()
+            @@jfields_org_allbinary_graphics_opengles_VertexAttributePointerOpenGLProcessor_instance = VertexAttributePointerOpenGLProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

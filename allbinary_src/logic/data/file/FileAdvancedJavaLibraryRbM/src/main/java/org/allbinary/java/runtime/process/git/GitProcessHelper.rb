@@ -31,7 +31,7 @@ class GitProcessHelper
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_java_runtime_process_git_GitProcessHelper_instance
     end
     
 
@@ -94,19 +94,19 @@ class GitProcessHelper
 
     def self.instance()
         GitProcessHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_java_runtime_process_git_GitProcessHelper_instance) ? @@jfields_org_allbinary_java_runtime_process_git_GitProcessHelper_instance : nil
     end
 
     def self.instance=(value)
         GitProcessHelper.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_java_runtime_process_git_GitProcessHelper_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GitProcessHelper.new()
+            @@jfields_org_allbinary_java_runtime_process_git_GitProcessHelper_instance = GitProcessHelper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -34,7 +34,7 @@ class TransformTemplateCustomizerUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_visual_transform_template_util_TransformTemplateCustomizerUtil_instance
     end
     
 
@@ -77,19 +77,19 @@ class TransformTemplateCustomizerUtil
 
     def self.instance()
         TransformTemplateCustomizerUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_transform_template_util_TransformTemplateCustomizerUtil_instance) ? @@jfields_org_allbinary_logic_visual_transform_template_util_TransformTemplateCustomizerUtil_instance : nil
     end
 
     def self.instance=(value)
         TransformTemplateCustomizerUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_visual_transform_template_util_TransformTemplateCustomizerUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TransformTemplateCustomizerUtil.new()
+            @@jfields_org_allbinary_logic_visual_transform_template_util_TransformTemplateCustomizerUtil_instance = TransformTemplateCustomizerUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

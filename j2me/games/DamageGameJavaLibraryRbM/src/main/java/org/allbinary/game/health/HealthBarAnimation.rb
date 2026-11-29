@@ -26,7 +26,7 @@ class HealthBarAnimation < ::Org::Allbinary::Animation::Animation
         @basicColorFactory = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance()
         @x2 = 0 unless instance_variable_defined?(:@x2)
         @thickness = 0 unless instance_variable_defined?(:@thickness)
-        @location = nil unless instance_variable_defined?(:@location)
+        @location = 0 unless instance_variable_defined?(:@location)
         @allbinaryLayer = nil unless instance_variable_defined?(:@allbinaryLayer)
     end
     

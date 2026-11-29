@@ -34,7 +34,7 @@ class DrawVerticalStringUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_draw_DrawVerticalStringUtil_instance
     end
     
 
@@ -122,19 +122,19 @@ class DrawVerticalStringUtil
 
     def self.instance()
         DrawVerticalStringUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_draw_DrawVerticalStringUtil_instance) ? @@jfields_org_allbinary_graphics_draw_DrawVerticalStringUtil_instance : nil
     end
 
     def self.instance=(value)
         DrawVerticalStringUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_draw_DrawVerticalStringUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DrawVerticalStringUtil.new()
+            @@jfields_org_allbinary_graphics_draw_DrawVerticalStringUtil_instance = DrawVerticalStringUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

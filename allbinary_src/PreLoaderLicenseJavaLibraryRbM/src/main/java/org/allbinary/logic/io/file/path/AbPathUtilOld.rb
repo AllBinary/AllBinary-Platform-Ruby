@@ -30,7 +30,7 @@ class AbPathUtilOld
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_io_file_path_AbPathUtilOld_instance
     end
     
 
@@ -212,12 +212,12 @@ class AbPathUtilOld
 
     def self.instance()
         AbPathUtilOld.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_io_file_path_AbPathUtilOld_instance) ? @@jfields_org_allbinary_logic_io_file_path_AbPathUtilOld_instance : nil
     end
 
     def self.instance=(value)
         AbPathUtilOld.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_io_file_path_AbPathUtilOld_instance = value
     end
 
     def self.java_static_fields
@@ -225,7 +225,7 @@ class AbPathUtilOld
         @java_static_fields_started = true
         const_set(:MIN, 4)
         begin
-            @@instance = AbPathUtilOld.new()
+            @@jfields_org_allbinary_logic_io_file_path_AbPathUtilOld_instance = AbPathUtilOld.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

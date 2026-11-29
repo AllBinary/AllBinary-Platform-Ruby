@@ -28,7 +28,7 @@ class ExceptionUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_java_exception_ExceptionUtil_instance
     end
     
 
@@ -51,19 +51,19 @@ class ExceptionUtil
 
     def self.instance()
         ExceptionUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_java_exception_ExceptionUtil_instance) ? @@jfields_org_allbinary_logic_java_exception_ExceptionUtil_instance : nil
     end
 
     def self.instance=(value)
         ExceptionUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_java_exception_ExceptionUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ExceptionUtil.new()
+            @@jfields_org_allbinary_logic_java_exception_ExceptionUtil_instance = ExceptionUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

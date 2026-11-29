@@ -38,24 +38,24 @@ class HtmlInputData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_visual_dhtml_html_input_HtmlInputData_instance
     end
 
     def self.instance()
         HtmlInputData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_dhtml_html_input_HtmlInputData_instance) ? @@jfields_org_allbinary_logic_visual_dhtml_html_input_HtmlInputData_instance : nil
     end
 
     def self.instance=(value)
         HtmlInputData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_visual_dhtml_html_input_HtmlInputData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = HtmlInputData.new()
+            @@jfields_org_allbinary_logic_visual_dhtml_html_input_HtmlInputData_instance = HtmlInputData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

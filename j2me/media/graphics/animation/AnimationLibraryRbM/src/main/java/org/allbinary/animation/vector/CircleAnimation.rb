@@ -26,8 +26,8 @@ class CircleAnimation < ::Org::Allbinary::Animation::Animation
 
     def jfields_org_allbinary_animation_vector_CircleAnimation
         @TOTAL_ANGLE = ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
     end
     
 

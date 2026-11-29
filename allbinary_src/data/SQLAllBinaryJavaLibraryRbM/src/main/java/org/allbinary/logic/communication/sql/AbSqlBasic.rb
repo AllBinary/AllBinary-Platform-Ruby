@@ -29,7 +29,7 @@ class AbSqlBasic
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @sqlConnectionPool = ::Org::Allbinary::Logic::Communication::Sql::Connection::Pool::SqlConnectionPool.getInstance()
         @databaseConnectionInfoInterface = nil unless instance_variable_defined?(:@databaseConnectionInfoInterface)
-        @connectAttemptCounter = nil unless instance_variable_defined?(:@connectAttemptCounter)
+        @connectAttemptCounter = 0 unless instance_variable_defined?(:@connectAttemptCounter)
         @conn = nil unless instance_variable_defined?(:@conn)
         @stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()

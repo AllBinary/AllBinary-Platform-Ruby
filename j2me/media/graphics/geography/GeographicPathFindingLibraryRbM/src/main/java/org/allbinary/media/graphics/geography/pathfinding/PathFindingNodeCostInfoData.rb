@@ -27,7 +27,7 @@ class PathFindingNodeCostInfoData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_graphics_geography_pathfinding_PathFindingNodeCostInfoData_instance
     end
     
 
@@ -37,19 +37,19 @@ class PathFindingNodeCostInfoData
 
     def self.instance()
         PathFindingNodeCostInfoData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_graphics_geography_pathfinding_PathFindingNodeCostInfoData_instance) ? @@jfields_org_allbinary_media_graphics_geography_pathfinding_PathFindingNodeCostInfoData_instance : nil
     end
 
     def self.instance=(value)
         PathFindingNodeCostInfoData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_graphics_geography_pathfinding_PathFindingNodeCostInfoData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PathFindingNodeCostInfoData.new()
+            @@jfields_org_allbinary_media_graphics_geography_pathfinding_PathFindingNodeCostInfoData_instance = PathFindingNodeCostInfoData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -21,7 +21,7 @@ class LayerPlacementType
     attr_accessor :type
 
     def jfields_org_allbinary_game_layer_LayerPlacementType
-        @type = nil unless instance_variable_defined?(:@type)
+        @type = 0 unless instance_variable_defined?(:@type)
     end
     
 

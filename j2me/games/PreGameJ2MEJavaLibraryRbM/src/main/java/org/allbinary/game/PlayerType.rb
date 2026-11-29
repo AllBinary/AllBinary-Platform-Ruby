@@ -22,7 +22,7 @@ class PlayerType
     attr_accessor :id, :name
 
     def jfields_org_allbinary_game_PlayerType
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
         @name = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
     

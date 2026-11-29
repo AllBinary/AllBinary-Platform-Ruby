@@ -31,7 +31,7 @@ class ShaderUpdater
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_shader_ShaderUpdater_instance
     end
     
 
@@ -40,19 +40,19 @@ class ShaderUpdater
 
     def self.instance()
         ShaderUpdater.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_ShaderUpdater_instance) ? @@jfields_org_allbinary_graphics_opengles_shader_ShaderUpdater_instance : nil
     end
 
     def self.instance=(value)
         ShaderUpdater.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_shader_ShaderUpdater_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ShaderUpdater.new()
+            @@jfields_org_allbinary_graphics_opengles_shader_ShaderUpdater_instance = ShaderUpdater.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

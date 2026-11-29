@@ -30,25 +30,25 @@ class ColorChangeEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::B
 
     def self.getInstance()
         java_monitor.synchronize do
-        return @@eventHandler
+        return @@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler
         end
     end
 
     def self.eventHandler()
         ColorChangeEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@eventHandler) ? @@eventHandler : nil
+        return defined?(@@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler) ? @@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler : nil
     end
 
     def self.eventHandler=(value)
         ColorChangeEventHandler.java_static_fields unless @java_static_fields_started
-        @@eventHandler = value
+        @@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@eventHandler = ColorChangeEventHandler.new()
+            @@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler = ColorChangeEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

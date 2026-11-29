@@ -24,24 +24,24 @@ class PropertyInitUtil
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("PropertyInitUtil: ").appendint(value).to_s, logUtil, commonStrings.CONSTRUCTOR)
-        return @@instance
+        return @@jfields_org_allbinary_logic_PropertyInitUtil_instance
     end
 
     def self.instance()
         PropertyInitUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_PropertyInitUtil_instance) ? @@jfields_org_allbinary_logic_PropertyInitUtil_instance : nil
     end
 
     def self.instance=(value)
         PropertyInitUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_PropertyInitUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PropertyInitUtil.new()
+            @@jfields_org_allbinary_logic_PropertyInitUtil_instance = PropertyInitUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

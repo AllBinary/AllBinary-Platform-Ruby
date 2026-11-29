@@ -30,7 +30,7 @@ class LayerCoveringCellPositionsUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_geographic_map_LayerCoveringCellPositionsUtil_instance
     end
     
 
@@ -57,19 +57,19 @@ class LayerCoveringCellPositionsUtil
 
     def self.instance()
         LayerCoveringCellPositionsUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_geographic_map_LayerCoveringCellPositionsUtil_instance) ? @@jfields_org_allbinary_game_layer_geographic_map_LayerCoveringCellPositionsUtil_instance : nil
     end
 
     def self.instance=(value)
         LayerCoveringCellPositionsUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_geographic_map_LayerCoveringCellPositionsUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LayerCoveringCellPositionsUtil.new()
+            @@jfields_org_allbinary_game_layer_geographic_map_LayerCoveringCellPositionsUtil_instance = LayerCoveringCellPositionsUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

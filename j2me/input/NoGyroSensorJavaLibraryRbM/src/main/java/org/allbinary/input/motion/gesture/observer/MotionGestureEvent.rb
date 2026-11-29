@@ -25,7 +25,7 @@ class MotionGestureEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventO
 
     def jfields_org_allbinary_input_motion_gesture_observer_MotionGestureEvent
         @motionGesture = ::Org::Allbinary::Input::Motion::Gesture::TouchMotionGestureFactory.getInstance().NO_MOTION
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
         @previousPoint = ::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO
         @currentPoint = ::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO
         @commonLabels = ::Org::Allbinary::StringPackage::CommonLabels.getInstance()

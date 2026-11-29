@@ -28,7 +28,7 @@ class WeblisketFinder
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_init_WeblisketFinder_instance
     end
     
 
@@ -77,12 +77,12 @@ class WeblisketFinder
 
     def self.instance()
         WeblisketFinder.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_init_WeblisketFinder_instance) ? @@jfields_org_allbinary_business_init_WeblisketFinder_instance : nil
     end
 
     def self.instance=(value)
         WeblisketFinder.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_init_WeblisketFinder_instance = value
     end
 
     def self.java_static_fields
@@ -90,7 +90,7 @@ class WeblisketFinder
         @java_static_fields_started = true
         const_set(:KEY, "installerdata.dat")
         begin
-            @@instance = WeblisketFinder.new()
+            @@jfields_org_allbinary_business_init_WeblisketFinder_instance = WeblisketFinder.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

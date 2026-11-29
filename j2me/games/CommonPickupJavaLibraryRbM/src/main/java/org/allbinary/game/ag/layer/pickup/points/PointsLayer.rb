@@ -23,7 +23,7 @@ class PointsLayer < ::Org::Allbinary::Layer::AllBinaryLayer
     attr_accessor :points
 
     def jfields_org_allbinary_game_ag_layer_pickup_points_PointsLayer
-        @points = nil unless instance_variable_defined?(:@points)
+        @points = 0 unless instance_variable_defined?(:@points)
     end
     
 

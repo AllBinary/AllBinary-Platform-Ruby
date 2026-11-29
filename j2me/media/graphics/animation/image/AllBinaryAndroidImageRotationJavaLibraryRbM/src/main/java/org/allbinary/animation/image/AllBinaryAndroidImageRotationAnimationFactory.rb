@@ -23,8 +23,8 @@ class AllBinaryAndroidImageRotationAnimationFactory < BaseImageAnimationFactory
     attr_accessor :angleIncrement, :resizeCanvasForRotation
 
     def jfields_org_allbinary_animation_image_AllBinaryAndroidImageRotationAnimationFactory
-        @angleIncrement = nil unless instance_variable_defined?(:@angleIncrement)
-        @resizeCanvasForRotation = nil unless instance_variable_defined?(:@resizeCanvasForRotation)
+        @angleIncrement = 0 unless instance_variable_defined?(:@angleIncrement)
+        @resizeCanvasForRotation = false unless instance_variable_defined?(:@resizeCanvasForRotation)
     end
     
 

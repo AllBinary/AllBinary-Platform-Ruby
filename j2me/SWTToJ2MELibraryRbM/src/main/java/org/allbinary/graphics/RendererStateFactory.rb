@@ -31,7 +31,7 @@ class RendererStateFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_RendererStateFactory_instance
     end
     
 
@@ -56,19 +56,19 @@ class RendererStateFactory
 
     def self.instance()
         RendererStateFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_RendererStateFactory_instance) ? @@jfields_org_allbinary_graphics_RendererStateFactory_instance : nil
     end
 
     def self.instance=(value)
         RendererStateFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_RendererStateFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = RendererStateFactory.new()
+            @@jfields_org_allbinary_graphics_RendererStateFactory_instance = RendererStateFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

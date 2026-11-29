@@ -23,7 +23,7 @@ class PreGameLockableFormPaintableFactory < ::Org::Allbinary::Graphics::Form::It
     attr_accessor :lockedIndex
 
     def jfields_org_allbinary_game_displayable_canvas_PreGameLockableFormPaintableFactory
-        @lockedIndex = nil unless instance_variable_defined?(:@lockedIndex)
+        @lockedIndex = 0 unless instance_variable_defined?(:@lockedIndex)
     end
     
 

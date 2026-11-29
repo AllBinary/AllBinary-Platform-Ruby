@@ -139,12 +139,12 @@ class InstallerInfo
 
     def self.instance()
         InstallerInfo.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_init_InstallerInfo_instance) ? @@jfields_org_allbinary_business_init_InstallerInfo_instance : nil
     end
 
     def self.instance=(value)
         InstallerInfo.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_init_InstallerInfo_instance = value
     end
 
     def self.userName()
@@ -183,7 +183,7 @@ class InstallerInfo
         const_set(:INITFILENAME, "installerdata.dat")
         @@hasRead = false
         begin
-            @@instance = InstallerInfo.new()
+            @@jfields_org_allbinary_business_init_InstallerInfo_instance = InstallerInfo.new()
             const_set(:PACKAGE, ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH)
             @@userName = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
             @@password = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING

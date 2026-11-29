@@ -23,7 +23,7 @@ class InGameMenuBehavior < BaseMenuBehavior
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_game_displayable_canvas_InGameMenuBehavior_instanceC
     end
     
 
@@ -68,19 +68,19 @@ class InGameMenuBehavior < BaseMenuBehavior
 
     def self.instanceC()
         InGameMenuBehavior.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_canvas_InGameMenuBehavior_instanceC) ? @@jfields_org_allbinary_game_displayable_canvas_InGameMenuBehavior_instanceC : nil
     end
 
     def self.instanceC=(value)
         InGameMenuBehavior.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_game_displayable_canvas_InGameMenuBehavior_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = InGameMenuBehavior.new()
+            @@jfields_org_allbinary_game_displayable_canvas_InGameMenuBehavior_instanceC = InGameMenuBehavior.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

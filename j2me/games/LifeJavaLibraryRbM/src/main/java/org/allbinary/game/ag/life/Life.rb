@@ -24,9 +24,9 @@ class Life
     attr_accessor :lives, :startLives, :maxlives
 
     def jfields_org_allbinary_game_ag_life_Life
-        @lives = nil unless instance_variable_defined?(:@lives)
-        @startLives = nil unless instance_variable_defined?(:@startLives)
-        @maxlives = nil unless instance_variable_defined?(:@maxlives)
+        @lives = 0 unless instance_variable_defined?(:@lives)
+        @startLives = 0 unless instance_variable_defined?(:@startLives)
+        @maxlives = 0 unless instance_variable_defined?(:@maxlives)
     end
     
 

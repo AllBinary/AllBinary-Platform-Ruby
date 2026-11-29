@@ -44,7 +44,7 @@ class LayerManagerLogging < LayerManagerLoggingBase
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_layer_LayerManagerLogging_instance
     end
     
 
@@ -117,12 +117,12 @@ class LayerManagerLogging < LayerManagerLoggingBase
 
     def self.instance()
         LayerManagerLogging.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_layer_LayerManagerLogging_instance) ? @@jfields_org_allbinary_layer_LayerManagerLogging_instance : nil
     end
 
     def self.instance=(value)
         LayerManagerLogging.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_layer_LayerManagerLogging_instance = value
     end
 
     def self.removeFailed()
@@ -140,7 +140,7 @@ class LayerManagerLogging < LayerManagerLoggingBase
         @java_static_fields_started = true
         @@removeFailed = false
         begin
-            @@instance = LayerManagerLogging.new()
+            @@jfields_org_allbinary_layer_LayerManagerLogging_instance = LayerManagerLogging.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

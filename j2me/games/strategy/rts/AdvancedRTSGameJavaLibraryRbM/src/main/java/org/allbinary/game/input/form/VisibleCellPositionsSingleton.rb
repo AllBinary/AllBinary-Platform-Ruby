@@ -37,7 +37,7 @@ class VisibleCellPositionsSingleton
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_form_VisibleCellPositionsSingleton_instance
     end
     
 
@@ -172,19 +172,19 @@ class VisibleCellPositionsSingleton
 
     def self.instance()
         VisibleCellPositionsSingleton.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_form_VisibleCellPositionsSingleton_instance) ? @@jfields_org_allbinary_game_input_form_VisibleCellPositionsSingleton_instance : nil
     end
 
     def self.instance=(value)
         VisibleCellPositionsSingleton.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_form_VisibleCellPositionsSingleton_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = VisibleCellPositionsSingleton.new()
+            @@jfields_org_allbinary_game_input_form_VisibleCellPositionsSingleton_instance = VisibleCellPositionsSingleton.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

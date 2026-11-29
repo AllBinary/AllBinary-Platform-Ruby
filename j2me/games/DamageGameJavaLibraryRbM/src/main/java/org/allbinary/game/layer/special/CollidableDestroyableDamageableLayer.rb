@@ -33,8 +33,8 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
     def jfields_org_allbinary_game_layer_special_CollidableDestroyableDamageableLayer
         @groupInterface = nil unless instance_variable_defined?(:@groupInterface)
         @readyForExplosion = false unless instance_variable_defined?(:@readyForExplosion)
-        @initWidth = nil unless instance_variable_defined?(:@initWidth)
-        @initHeight = nil unless instance_variable_defined?(:@initHeight)
+        @initWidth = 0 unless instance_variable_defined?(:@initWidth)
+        @initHeight = 0 unless instance_variable_defined?(:@initHeight)
         @initX = 0 unless instance_variable_defined?(:@initX)
         @initY = 0 unless instance_variable_defined?(:@initY)
         @initZ = 0 unless instance_variable_defined?(:@initZ)

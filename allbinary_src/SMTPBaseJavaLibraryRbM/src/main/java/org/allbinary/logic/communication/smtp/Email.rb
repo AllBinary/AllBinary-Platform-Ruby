@@ -39,7 +39,7 @@ class Email
         @msg = nil unless instance_variable_defined?(:@msg)
         @properties = nil unless instance_variable_defined?(:@properties)
         @bs = nil unless instance_variable_defined?(:@bs)
-        @isDebug = nil unless instance_variable_defined?(:@isDebug)
+        @isDebug = false unless instance_variable_defined?(:@isDebug)
     end
 
     def initialize(*args)

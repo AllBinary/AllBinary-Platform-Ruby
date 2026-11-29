@@ -26,7 +26,7 @@ class PermissionItemsEntityFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_permissions_PermissionItemsEntityFactory_instance
     end
     
 
@@ -50,19 +50,19 @@ class PermissionItemsEntityFactory
 
     def self.instance()
         PermissionItemsEntityFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tables_user_commerce_inventory_item_permissions_PermissionItemsEntityFactory_instance) ? @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_permissions_PermissionItemsEntityFactory_instance : nil
     end
 
     def self.instance=(value)
         PermissionItemsEntityFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_permissions_PermissionItemsEntityFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PermissionItemsEntityFactory.new()
+            @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_permissions_PermissionItemsEntityFactory_instance = PermissionItemsEntityFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

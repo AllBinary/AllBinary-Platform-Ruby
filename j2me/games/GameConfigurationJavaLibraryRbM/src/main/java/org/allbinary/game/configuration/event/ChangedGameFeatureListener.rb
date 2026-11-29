@@ -23,7 +23,7 @@ class ChangedGameFeatureListener < BaseChangedGameFeatureListener
     
 
     def self.getInstance()
-        return @@gameFeatureListener
+        return @@jfields_org_allbinary_game_configuration_event_ChangedGameFeatureListener_gameFeatureListener
     end
     
 
@@ -34,19 +34,19 @@ class ChangedGameFeatureListener < BaseChangedGameFeatureListener
 
     def self.gameFeatureListener()
         ChangedGameFeatureListener.java_static_fields unless @java_static_fields_started
-        return defined?(@@gameFeatureListener) ? @@gameFeatureListener : nil
+        return defined?(@@jfields_org_allbinary_game_configuration_event_ChangedGameFeatureListener_gameFeatureListener) ? @@jfields_org_allbinary_game_configuration_event_ChangedGameFeatureListener_gameFeatureListener : nil
     end
 
     def self.gameFeatureListener=(value)
         ChangedGameFeatureListener.java_static_fields unless @java_static_fields_started
-        @@gameFeatureListener = value
+        @@jfields_org_allbinary_game_configuration_event_ChangedGameFeatureListener_gameFeatureListener = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@gameFeatureListener = ChangedGameFeatureListener.new()
+            @@jfields_org_allbinary_game_configuration_event_ChangedGameFeatureListener_gameFeatureListener = ChangedGameFeatureListener.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

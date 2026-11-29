@@ -22,7 +22,7 @@ class GeologicalResource
 
     def jfields_org_allbinary_game_layer_geological_resources_GeologicalResource
         @total = 0 unless instance_variable_defined?(:@total)
-        @initTotal = nil unless instance_variable_defined?(:@initTotal)
+        @initTotal = 0 unless instance_variable_defined?(:@initTotal)
     end
     
 

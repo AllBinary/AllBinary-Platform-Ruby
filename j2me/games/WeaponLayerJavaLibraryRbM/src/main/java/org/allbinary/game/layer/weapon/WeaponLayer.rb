@@ -35,7 +35,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
         @scoreableInterface = ::Org::Allbinary::Game::Score::NoScoreable.getInstance()
         @movement = nil unless instance_variable_defined?(:@movement)
         @weaponProperties = ::Org::Allbinary::Game::Combat::Weapon::WeaponProperties::NULL_WEAPON_PROPERTIES
-        @multiPlayerType = nil unless instance_variable_defined?(:@multiPlayerType)
+        @multiPlayerType = 0 unless instance_variable_defined?(:@multiPlayerType)
         @collidableWeaponBehavior = CollidableWeaponBehavior.getNullInstance()
     end
     

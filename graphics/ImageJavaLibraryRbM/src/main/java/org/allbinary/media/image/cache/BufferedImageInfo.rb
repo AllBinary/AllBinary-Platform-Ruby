@@ -21,9 +21,9 @@ class BufferedImageInfo
     attr_accessor :width, :height, :type
 
     def jfields_org_allbinary_media_image_cache_BufferedImageInfo
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
-        @type = nil unless instance_variable_defined?(:@type)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
+        @type = 0 unless instance_variable_defined?(:@type)
     end
     
 

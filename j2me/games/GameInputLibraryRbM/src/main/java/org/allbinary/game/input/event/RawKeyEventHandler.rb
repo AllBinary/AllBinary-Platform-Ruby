@@ -27,7 +27,7 @@ class RawKeyEventHandler
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_event_RawKeyEventHandler_instance
     end
     
 
@@ -127,12 +127,12 @@ class RawKeyEventHandler
 
     def self.instance()
         RawKeyEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_event_RawKeyEventHandler_instance) ? @@jfields_org_allbinary_game_input_event_RawKeyEventHandler_instance : nil
     end
 
     def self.instance=(value)
         RawKeyEventHandler.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_event_RawKeyEventHandler_instance = value
     end
 
     def self.java_static_fields
@@ -141,7 +141,7 @@ class RawKeyEventHandler
         const_set(:TOTAL_LISTENERS, "Total Listeners: ")
         const_set(:LISTENER_LABEL, " Listener: ")
         begin
-            @@instance = RawKeyEventHandler.new()
+            @@jfields_org_allbinary_game_input_event_RawKeyEventHandler_instance = RawKeyEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

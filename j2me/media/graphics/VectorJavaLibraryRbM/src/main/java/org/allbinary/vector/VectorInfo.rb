@@ -21,10 +21,10 @@ class VectorInfo
     attr_accessor :width, :height, :points, :totalFrames
 
     def jfields_org_allbinary_vector_VectorInfo
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
         @points = nil unless instance_variable_defined?(:@points)
-        @totalFrames = nil unless instance_variable_defined?(:@totalFrames)
+        @totalFrames = 0 unless instance_variable_defined?(:@totalFrames)
     end
     
 

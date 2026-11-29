@@ -23,7 +23,7 @@ class SWTRunnableProcessor < SWTProcessor
     
 
     def self.getInstance()
-        return @@instanceR
+        return @@jfields_org_allbinary_emulator_swt_SWTRunnableProcessor_instanceR
     end
     
 
@@ -33,19 +33,19 @@ class SWTRunnableProcessor < SWTProcessor
 
     def self.instanceR()
         SWTRunnableProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceR) ? @@instanceR : nil
+        return defined?(@@jfields_org_allbinary_emulator_swt_SWTRunnableProcessor_instanceR) ? @@jfields_org_allbinary_emulator_swt_SWTRunnableProcessor_instanceR : nil
     end
 
     def self.instanceR=(value)
         SWTRunnableProcessor.java_static_fields unless @java_static_fields_started
-        @@instanceR = value
+        @@jfields_org_allbinary_emulator_swt_SWTRunnableProcessor_instanceR = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceR = SWTRunnableProcessor.new()
+            @@jfields_org_allbinary_emulator_swt_SWTRunnableProcessor_instanceR = SWTRunnableProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

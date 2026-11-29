@@ -41,8 +41,8 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         @repaintBehavior = nil unless instance_variable_defined?(:@repaintBehavior)
         @updateMyFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @myFontProcessor = @updateMyFontProcessor
-        @foregroundColor = nil unless instance_variable_defined?(:@foregroundColor)
-        @backgroundColor = nil unless instance_variable_defined?(:@backgroundColor)
+        @foregroundColor = 0 unless instance_variable_defined?(:@foregroundColor)
+        @backgroundColor = 0 unless instance_variable_defined?(:@backgroundColor)
         @menuInputProcessor = NoMenuInputProcessor.getInstance()
         @menuPaintable = ::Org::Allbinary::Graphics::Paint::NullPaintable.getInstance()
         @menuForm = ::Org::Allbinary::Graphics::Form::PaintableForm.getNullPaintableForm()
@@ -167,7 +167,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     
 
     def getSourceId()
-        return @@id
+        return @@jfields_org_allbinary_game_displayable_canvas_GameCommandCanvas_id
     end
     java_overload :getSourceId, 0
     
@@ -266,18 +266,18 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
 
     def self.id()
         GameCommandCanvas.java_static_fields unless @java_static_fields_started
-        return defined?(@@id) ? @@id : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_canvas_GameCommandCanvas_id) ? @@jfields_org_allbinary_game_displayable_canvas_GameCommandCanvas_id : nil
     end
 
     def self.id=(value)
         GameCommandCanvas.java_static_fields unless @java_static_fields_started
-        @@id = value
+        @@jfields_org_allbinary_game_displayable_canvas_GameCommandCanvas_id = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@id = 0
+        @@jfields_org_allbinary_game_displayable_canvas_GameCommandCanvas_id = 0
         begin
         rescue StandardError
             @java_static_fields_started = false

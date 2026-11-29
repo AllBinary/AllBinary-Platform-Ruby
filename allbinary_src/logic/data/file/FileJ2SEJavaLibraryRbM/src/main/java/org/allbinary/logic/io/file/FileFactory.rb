@@ -21,7 +21,7 @@ class FileFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_io_file_FileFactory_instance
     end
     
 
@@ -55,19 +55,19 @@ class FileFactory
 
     def self.instance()
         FileFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_io_file_FileFactory_instance) ? @@jfields_org_allbinary_logic_io_file_FileFactory_instance : nil
     end
 
     def self.instance=(value)
         FileFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_io_file_FileFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = FileFactory.new()
+            @@jfields_org_allbinary_logic_io_file_FileFactory_instance = FileFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -27,11 +27,11 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         attr_accessor :baseTextX, :baseY, :row, :prefixLength, :positionBeforeMeasurement
 
         def jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable_BuildingNumberHud
-            @baseTextX = nil unless instance_variable_defined?(:@baseTextX)
-            @baseY = nil unless instance_variable_defined?(:@baseY)
-            @row = nil unless instance_variable_defined?(:@row)
-            @prefixLength = nil unless instance_variable_defined?(:@prefixLength)
-            @positionBeforeMeasurement = nil unless instance_variable_defined?(:@positionBeforeMeasurement)
+            @baseTextX = 0 unless instance_variable_defined?(:@baseTextX)
+            @baseY = 0 unless instance_variable_defined?(:@baseY)
+            @row = 0 unless instance_variable_defined?(:@row)
+            @prefixLength = 0 unless instance_variable_defined?(:@prefixLength)
+            @positionBeforeMeasurement = false unless instance_variable_defined?(:@positionBeforeMeasurement)
         end
         
 
@@ -73,7 +73,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable_instance
     end
     
 
@@ -157,19 +157,19 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
 
     def self.instance()
         BuildingInfoHudPaintable.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable_instance) ? @@jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable_instance : nil
     end
 
     def self.instance=(value)
         BuildingInfoHudPaintable.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BuildingInfoHudPaintable.new()
+            @@jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable_instance = BuildingInfoHudPaintable.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

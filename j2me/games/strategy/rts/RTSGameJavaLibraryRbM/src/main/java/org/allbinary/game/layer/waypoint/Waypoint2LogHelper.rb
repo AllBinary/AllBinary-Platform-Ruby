@@ -21,7 +21,7 @@ class Waypoint2LogHelper
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_waypoint_Waypoint2LogHelper_instance
     end
     
 
@@ -110,19 +110,19 @@ class Waypoint2LogHelper
 
     def self.instance()
         Waypoint2LogHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_waypoint_Waypoint2LogHelper_instance) ? @@jfields_org_allbinary_game_layer_waypoint_Waypoint2LogHelper_instance : nil
     end
 
     def self.instance=(value)
         Waypoint2LogHelper.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_waypoint_Waypoint2LogHelper_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = Waypoint2LogHelper.new()
+            @@jfields_org_allbinary_game_layer_waypoint_Waypoint2LogHelper_instance = Waypoint2LogHelper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

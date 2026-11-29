@@ -1268,7 +1268,7 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def getSourceId()
-        return @@id
+        return @@jfields_org_allbinary_game_displayable_canvas_AllBinaryGameCanvas_id
     end
     java_overload :getSourceId, 0
     
@@ -1627,18 +1627,18 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def self.id()
         AllBinaryGameCanvas.java_static_fields unless @java_static_fields_started
-        return defined?(@@id) ? @@id : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_canvas_AllBinaryGameCanvas_id) ? @@jfields_org_allbinary_game_displayable_canvas_AllBinaryGameCanvas_id : nil
     end
 
     def self.id=(value)
         AllBinaryGameCanvas.java_static_fields unless @java_static_fields_started
-        @@id = value
+        @@jfields_org_allbinary_game_displayable_canvas_AllBinaryGameCanvas_id = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@id = 0
+        @@jfields_org_allbinary_game_displayable_canvas_AllBinaryGameCanvas_id = 0
         const_set(:TYPE, 2)
         begin
         rescue StandardError

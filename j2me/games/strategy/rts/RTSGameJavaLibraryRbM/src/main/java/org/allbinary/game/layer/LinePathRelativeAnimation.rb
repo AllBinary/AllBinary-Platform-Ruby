@@ -23,7 +23,7 @@ class LinePathRelativeAnimation < LinePathAnimation
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_game_layer_LinePathRelativeAnimation_instanceC
     end
     
 
@@ -34,19 +34,19 @@ class LinePathRelativeAnimation < LinePathAnimation
 
     def self.instanceC()
         LinePathRelativeAnimation.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_game_layer_LinePathRelativeAnimation_instanceC) ? @@jfields_org_allbinary_game_layer_LinePathRelativeAnimation_instanceC : nil
     end
 
     def self.instanceC=(value)
         LinePathRelativeAnimation.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_game_layer_LinePathRelativeAnimation_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = LinePathRelativeAnimation.new()
+            @@jfields_org_allbinary_game_layer_LinePathRelativeAnimation_instanceC = LinePathRelativeAnimation.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

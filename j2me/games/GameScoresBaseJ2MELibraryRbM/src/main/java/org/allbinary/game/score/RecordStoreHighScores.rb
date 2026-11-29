@@ -51,10 +51,10 @@ class RecordStoreHighScores < HighScores
 
     def self.getInstance(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
         java_monitor.synchronize do
-        highScoresCanBeNull = @@hashTable.get(highScoreName)
+        highScoresCanBeNull = @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable.get(highScoreName)
         if highScoresCanBeNull == nil
             highScores = RecordStoreHighScores.new(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
-            @@hashTable.put(highScores.getName(), highScores)
+            @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable.put(highScores.getName(), highScores)
             return highScores
         end
         return highScoresCanBeNull
@@ -263,19 +263,19 @@ class RecordStoreHighScores < HighScores
 
     def self.hashTable()
         RecordStoreHighScores.java_static_fields unless @java_static_fields_started
-        return defined?(@@hashTable) ? @@hashTable : nil
+        return defined?(@@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable) ? @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable : nil
     end
 
     def self.hashTable=(value)
         RecordStoreHighScores.java_static_fields unless @java_static_fields_started
-        @@hashTable = value
+        @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@hashTable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
+            @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
         rescue StandardError
             @java_static_fields_started = false
             raise

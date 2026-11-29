@@ -39,7 +39,7 @@ class XmlDocumentHelper
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tree_dom_document_XmlDocumentHelper_instance
     end
     
 
@@ -121,19 +121,19 @@ class XmlDocumentHelper
 
     def self.instance()
         XmlDocumentHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tree_dom_document_XmlDocumentHelper_instance) ? @@jfields_org_allbinary_data_tree_dom_document_XmlDocumentHelper_instance : nil
     end
 
     def self.instance=(value)
         XmlDocumentHelper.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tree_dom_document_XmlDocumentHelper_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = XmlDocumentHelper.new()
+            @@jfields_org_allbinary_data_tree_dom_document_XmlDocumentHelper_instance = XmlDocumentHelper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

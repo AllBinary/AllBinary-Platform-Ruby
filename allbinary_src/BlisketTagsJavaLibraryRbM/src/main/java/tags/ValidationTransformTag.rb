@@ -29,7 +29,7 @@ class ValidationTransformTag < TransformTag
     def jfields_tags_ValidationTransformTag
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @xslFile = nil unless instance_variable_defined?(:@xslFile)
-        @logic = nil unless instance_variable_defined?(:@logic)
+        @logic = false unless instance_variable_defined?(:@logic)
     end
     
 

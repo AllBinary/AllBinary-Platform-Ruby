@@ -64,9 +64,9 @@ class CategoryRequestHelper < ModifyTable
             if size > 0
                 xmlRequest = keyArray[0]
                 index = 1
-                while index < size && !(xmlRequest.start_with?(@@categoryRequest))
+                while index < size && !(xmlRequest.start_with?(@@jfields_admin_taghelpers_CategoryRequestHelper_categoryRequest))
                     xmlRequest = keyArray[index]
-                    if xmlRequest.start_with?(@@categoryRequest)
+                    if xmlRequest.start_with?(@@jfields_admin_taghelpers_CategoryRequestHelper_categoryRequest)
                         break
                     end
                 end
@@ -239,19 +239,19 @@ class CategoryRequestHelper < ModifyTable
 
     def self.categoryRequest()
         CategoryRequestHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@categoryRequest) ? @@categoryRequest : nil
+        return defined?(@@jfields_admin_taghelpers_CategoryRequestHelper_categoryRequest) ? @@jfields_admin_taghelpers_CategoryRequestHelper_categoryRequest : nil
     end
 
     def self.categoryRequest=(value)
         CategoryRequestHelper.java_static_fields unless @java_static_fields_started
-        @@categoryRequest = value
+        @@jfields_admin_taghelpers_CategoryRequestHelper_categoryRequest = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@categoryRequest = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("<").append(::Org::Allbinary::Business::Category::CategoryData.getInstance().REQUEST).append(">").to_s
+            @@jfields_admin_taghelpers_CategoryRequestHelper_categoryRequest = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("<").append(::Org::Allbinary::Business::Category::CategoryData.getInstance().REQUEST).append(">").to_s
         rescue StandardError
             @java_static_fields_started = false
             raise

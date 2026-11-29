@@ -28,7 +28,7 @@ class ValidationOnlyTempUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_views_ValidationOnlyTempUtil_instance
     end
     
 
@@ -55,19 +55,19 @@ class ValidationOnlyTempUtil
 
     def self.instance()
         ValidationOnlyTempUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_views_ValidationOnlyTempUtil_instance) ? @@jfields_views_ValidationOnlyTempUtil_instance : nil
     end
 
     def self.instance=(value)
         ValidationOnlyTempUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_views_ValidationOnlyTempUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ValidationOnlyTempUtil.new()
+            @@jfields_views_ValidationOnlyTempUtil_instance = ValidationOnlyTempUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -28,7 +28,7 @@ class GameInitializedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handle
     
 
     def self.getInstance()
-        return @@gameKeyEventHandler
+        return @@jfields_org_allbinary_game_configuration_event_GameInitializedEventHandler_gameKeyEventHandler
     end
     
 
@@ -41,19 +41,19 @@ class GameInitializedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handle
 
     def self.gameKeyEventHandler()
         GameInitializedEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@gameKeyEventHandler) ? @@gameKeyEventHandler : nil
+        return defined?(@@jfields_org_allbinary_game_configuration_event_GameInitializedEventHandler_gameKeyEventHandler) ? @@jfields_org_allbinary_game_configuration_event_GameInitializedEventHandler_gameKeyEventHandler : nil
     end
 
     def self.gameKeyEventHandler=(value)
         GameInitializedEventHandler.java_static_fields unless @java_static_fields_started
-        @@gameKeyEventHandler = value
+        @@jfields_org_allbinary_game_configuration_event_GameInitializedEventHandler_gameKeyEventHandler = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@gameKeyEventHandler = GameInitializedEventHandler.new()
+            @@jfields_org_allbinary_game_configuration_event_GameInitializedEventHandler_gameKeyEventHandler = GameInitializedEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

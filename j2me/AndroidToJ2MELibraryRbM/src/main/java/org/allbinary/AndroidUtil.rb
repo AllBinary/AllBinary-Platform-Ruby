@@ -21,7 +21,7 @@ class AndroidUtil
     
 
     def self.isMemoryRestrictive()
-        if @@version < 30
+        if @@jfields_org_allbinary_AndroidUtil_version < 30
             return true
         end
         return false
@@ -34,12 +34,12 @@ class AndroidUtil
 
     def self.version()
         AndroidUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@version) ? @@version : nil
+        return defined?(@@jfields_org_allbinary_AndroidUtil_version) ? @@jfields_org_allbinary_AndroidUtil_version : nil
     end
 
     def self.version=(value)
         AndroidUtil.java_static_fields unless @java_static_fields_started
-        @@version = value
+        @@jfields_org_allbinary_AndroidUtil_version = value
     end
 
     def self.java_static_fields
@@ -47,7 +47,7 @@ class AndroidUtil
         @java_static_fields_started = true
         begin
             const_set(:NULL_ACTIVITY, ::Android::App::Activity.new())
-            @@version = Integer(::Android::Os::Build::VERSION.SDK)
+            @@jfields_org_allbinary_AndroidUtil_version = Integer(::Android::Os::Build::VERSION.SDK)
         rescue StandardError
             @java_static_fields_started = false
             raise

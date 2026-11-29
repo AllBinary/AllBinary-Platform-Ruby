@@ -27,25 +27,25 @@ class PointHelper
     
 
     def self.getCenterPoint(rectangle)
-        x = rectangle.getX() + rectangle.getWidth() / @@two
-        y = rectangle.getY() + rectangle.getHeight() / @@two
+        x = rectangle.getX() + rectangle.getWidth() / @@jfields_org_allbinary_input_automation_PointHelper_two
+        y = rectangle.getY() + rectangle.getHeight() / @@jfields_org_allbinary_input_automation_PointHelper_two
         return PointFactory.getInstance((x).to_i, (y).to_i)
     end
 
     def self.two()
         PointHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@two) ? @@two : nil
+        return defined?(@@jfields_org_allbinary_input_automation_PointHelper_two) ? @@jfields_org_allbinary_input_automation_PointHelper_two : nil
     end
 
     def self.two=(value)
         PointHelper.java_static_fields unless @java_static_fields_started
-        @@two = value
+        @@jfields_org_allbinary_input_automation_PointHelper_two = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@two = 2.0
+        @@jfields_org_allbinary_input_automation_PointHelper_two = 2.0
         begin
         rescue StandardError
             @java_static_fields_started = false

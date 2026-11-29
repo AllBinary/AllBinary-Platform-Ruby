@@ -26,7 +26,7 @@ class GameInputMotionEventProcessorAPI5 < ::Org::Allbinary::Android::Input::Moti
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         @motionRecognizerArray = nil unless instance_variable_defined?(:@motionRecognizerArray)
-        @TOTAL_MINUS_ONE = nil unless instance_variable_defined?(:@TOTAL_MINUS_ONE)
+        @TOTAL_MINUS_ONE = 0 unless instance_variable_defined?(:@TOTAL_MINUS_ONE)
     end
     
 

@@ -131,12 +131,12 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
 
     def self.instance()
         BasicEmailQueue.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_communication_smtp_queue_BasicEmailQueue_instance) ? @@jfields_org_allbinary_logic_communication_smtp_queue_BasicEmailQueue_instance : nil
     end
 
     def self.instance=(value)
         BasicEmailQueue.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_communication_smtp_queue_BasicEmailQueue_instance = value
     end
 
     def self.basicEmailQueue()
@@ -153,7 +153,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BasicEmailQueue.new()
+            @@jfields_org_allbinary_logic_communication_smtp_queue_BasicEmailQueue_instance = BasicEmailQueue.new()
             @@basicEmailQueue = nil
         rescue StandardError
             @java_static_fields_started = false

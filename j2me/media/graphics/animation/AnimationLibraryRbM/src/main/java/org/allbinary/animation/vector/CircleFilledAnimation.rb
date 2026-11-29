@@ -25,8 +25,8 @@ class CircleFilledAnimation < ::Org::Allbinary::Animation::Animation
     attr_accessor :width, :height
 
     def jfields_org_allbinary_animation_vector_CircleFilledAnimation
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
     end
     
 

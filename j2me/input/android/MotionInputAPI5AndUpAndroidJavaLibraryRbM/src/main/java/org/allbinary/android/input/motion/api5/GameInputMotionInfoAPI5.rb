@@ -23,7 +23,7 @@ class GameInputMotionInfoAPI5 < ::Org::Allbinary::Android::Input::Motion::GameIn
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_android_input_motion_api5_GameInputMotionInfoAPI5_instance
     end
     
 
@@ -33,19 +33,19 @@ class GameInputMotionInfoAPI5 < ::Org::Allbinary::Android::Input::Motion::GameIn
 
     def self.instance()
         GameInputMotionInfoAPI5.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_android_input_motion_api5_GameInputMotionInfoAPI5_instance) ? @@jfields_org_allbinary_android_input_motion_api5_GameInputMotionInfoAPI5_instance : nil
     end
 
     def self.instance=(value)
         GameInputMotionInfoAPI5.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_android_input_motion_api5_GameInputMotionInfoAPI5_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GameInputMotionInfoAPI5.new()
+            @@jfields_org_allbinary_android_input_motion_api5_GameInputMotionInfoAPI5_instance = GameInputMotionInfoAPI5.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

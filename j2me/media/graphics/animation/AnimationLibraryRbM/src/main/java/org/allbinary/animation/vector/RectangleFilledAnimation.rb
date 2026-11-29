@@ -25,8 +25,8 @@ class RectangleFilledAnimation < ::Org::Allbinary::Animation::Animation
     attr_accessor :widthP, :heightP
 
     def jfields_org_allbinary_animation_vector_RectangleFilledAnimation
-        @widthP = nil unless instance_variable_defined?(:@widthP)
-        @heightP = nil unless instance_variable_defined?(:@heightP)
+        @widthP = 0 unless instance_variable_defined?(:@widthP)
+        @heightP = 0 unless instance_variable_defined?(:@heightP)
     end
     
 

@@ -31,7 +31,7 @@ class MirrorImageUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_MirrorImageUtil_instance
     end
     
 
@@ -90,19 +90,19 @@ class MirrorImageUtil
 
     def self.instance()
         MirrorImageUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_MirrorImageUtil_instance) ? @@jfields_org_allbinary_media_image_MirrorImageUtil_instance : nil
     end
 
     def self.instance=(value)
         MirrorImageUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_MirrorImageUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = MirrorImageUtil.new()
+            @@jfields_org_allbinary_media_image_MirrorImageUtil_instance = MirrorImageUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

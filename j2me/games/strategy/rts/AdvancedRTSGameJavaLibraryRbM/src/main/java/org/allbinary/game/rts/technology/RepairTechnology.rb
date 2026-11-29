@@ -25,7 +25,7 @@ class RepairTechnology
 
     def jfields_org_allbinary_game_rts_technology_RepairTechnology
         @level = 0 unless instance_variable_defined?(:@level)
-        @maxLevel = nil unless instance_variable_defined?(:@maxLevel)
+        @maxLevel = 0 unless instance_variable_defined?(:@maxLevel)
     end
     
 

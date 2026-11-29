@@ -23,7 +23,7 @@ class ColorAttributePointerOpenGLProcessor < ::Org::Allbinary::Graphics::Threed:
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_ColorAttributePointerOpenGLProcessor_instance
     end
     
 
@@ -39,19 +39,19 @@ class ColorAttributePointerOpenGLProcessor < ::Org::Allbinary::Graphics::Threed:
 
     def self.instance()
         ColorAttributePointerOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_ColorAttributePointerOpenGLProcessor_instance) ? @@jfields_org_allbinary_graphics_opengles_ColorAttributePointerOpenGLProcessor_instance : nil
     end
 
     def self.instance=(value)
         ColorAttributePointerOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_ColorAttributePointerOpenGLProcessor_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ColorAttributePointerOpenGLProcessor.new()
+            @@jfields_org_allbinary_graphics_opengles_ColorAttributePointerOpenGLProcessor_instance = ColorAttributePointerOpenGLProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

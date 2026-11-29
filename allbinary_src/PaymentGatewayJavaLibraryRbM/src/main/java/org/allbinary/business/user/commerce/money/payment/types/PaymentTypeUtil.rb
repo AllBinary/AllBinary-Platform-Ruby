@@ -36,7 +36,7 @@ class PaymentTypeUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_user_commerce_money_payment_types_PaymentTypeUtil_instance
     end
     
 
@@ -142,19 +142,19 @@ class PaymentTypeUtil
 
     def self.instance()
         PaymentTypeUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_user_commerce_money_payment_types_PaymentTypeUtil_instance) ? @@jfields_org_allbinary_business_user_commerce_money_payment_types_PaymentTypeUtil_instance : nil
     end
 
     def self.instance=(value)
         PaymentTypeUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_user_commerce_money_payment_types_PaymentTypeUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PaymentTypeUtil.new()
+            @@jfields_org_allbinary_business_user_commerce_money_payment_types_PaymentTypeUtil_instance = PaymentTypeUtil.new()
             static_init
         rescue StandardError
             @java_static_fields_started = false

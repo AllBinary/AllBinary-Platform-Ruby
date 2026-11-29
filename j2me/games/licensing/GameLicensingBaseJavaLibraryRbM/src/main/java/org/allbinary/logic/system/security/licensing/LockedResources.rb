@@ -30,24 +30,24 @@ class LockedResources
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_system_security_licensing_LockedResources_instance
     end
 
     def self.instance()
         LockedResources.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_system_security_licensing_LockedResources_instance) ? @@jfields_org_allbinary_logic_system_security_licensing_LockedResources_instance : nil
     end
 
     def self.instance=(value)
         LockedResources.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_system_security_licensing_LockedResources_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LockedResources.new()
+            @@jfields_org_allbinary_logic_system_security_licensing_LockedResources_instance = LockedResources.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

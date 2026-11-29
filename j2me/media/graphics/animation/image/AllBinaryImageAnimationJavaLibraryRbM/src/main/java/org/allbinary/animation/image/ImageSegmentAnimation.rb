@@ -23,10 +23,10 @@ class ImageSegmentAnimation < ImageAnimation
     attr_accessor :startX, :startY, :drawWidth, :drawHeight, :circularIndexUtil, :sequenceArray
 
     def jfields_org_allbinary_animation_image_ImageSegmentAnimation
-        @startX = nil unless instance_variable_defined?(:@startX)
-        @startY = nil unless instance_variable_defined?(:@startY)
-        @drawWidth = nil unless instance_variable_defined?(:@drawWidth)
-        @drawHeight = nil unless instance_variable_defined?(:@drawHeight)
+        @startX = 0 unless instance_variable_defined?(:@startX)
+        @startY = 0 unless instance_variable_defined?(:@startY)
+        @drawWidth = 0 unless instance_variable_defined?(:@drawWidth)
+        @drawHeight = 0 unless instance_variable_defined?(:@drawHeight)
         @circularIndexUtil = nil unless instance_variable_defined?(:@circularIndexUtil)
         @sequenceArray = nil unless instance_variable_defined?(:@sequenceArray)
     end

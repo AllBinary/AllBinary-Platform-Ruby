@@ -24,9 +24,9 @@ class TweenedImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
 
     def jfields_org_allbinary_animation_image_TweenedImageAnimation
         @image = nil unless instance_variable_defined?(:@image)
-        @dx = nil unless instance_variable_defined?(:@dx)
-        @dy = nil unless instance_variable_defined?(:@dy)
-        @totalFrames = nil unless instance_variable_defined?(:@totalFrames)
+        @dx = 0 unless instance_variable_defined?(:@dx)
+        @dy = 0 unless instance_variable_defined?(:@dy)
+        @totalFrames = 0 unless instance_variable_defined?(:@totalFrames)
         @circularIndexUtil = nil unless instance_variable_defined?(:@circularIndexUtil)
         @anchor = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT
     end

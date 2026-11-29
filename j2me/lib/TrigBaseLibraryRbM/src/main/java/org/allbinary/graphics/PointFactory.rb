@@ -30,7 +30,7 @@ class PointFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_PointFactory_instance
     end
     
 
@@ -54,19 +54,19 @@ class PointFactory
 
     def self.instance()
         PointFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_PointFactory_instance) ? @@jfields_org_allbinary_graphics_PointFactory_instance : nil
     end
 
     def self.instance=(value)
         PointFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_PointFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PointFactory.new()
+            @@jfields_org_allbinary_graphics_PointFactory_instance = PointFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -34,24 +34,24 @@ class LayerPlacementTypeFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_LayerPlacementTypeFactory_instance
     end
 
     def self.instance()
         LayerPlacementTypeFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_LayerPlacementTypeFactory_instance) ? @@jfields_org_allbinary_game_layer_LayerPlacementTypeFactory_instance : nil
     end
 
     def self.instance=(value)
         LayerPlacementTypeFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_LayerPlacementTypeFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LayerPlacementTypeFactory.new()
+            @@jfields_org_allbinary_game_layer_LayerPlacementTypeFactory_instance = LayerPlacementTypeFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

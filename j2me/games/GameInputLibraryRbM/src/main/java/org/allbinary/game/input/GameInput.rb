@@ -26,7 +26,7 @@ class GameInput
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @gameKeyEventList = nil unless instance_variable_defined?(:@gameKeyEventList)
         @removalGameKeyEventList = nil unless instance_variable_defined?(:@removalGameKeyEventList)
-        @isRemoveDuplicateKeyPresses = nil unless instance_variable_defined?(:@isRemoveDuplicateKeyPresses)
+        @isRemoveDuplicateKeyPresses = false unless instance_variable_defined?(:@isRemoveDuplicateKeyPresses)
     end
     
 

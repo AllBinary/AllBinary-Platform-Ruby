@@ -47,8 +47,8 @@ class TransformHttpRequestDocument
             contentType = ::Org::Allbinary::Logic::Communication::Http::AcceptableResponseGenerator.getInstance().get(pageContext.getRequest())
             @document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create()
             contentTypeNode = @document.createElement(contentType)
-            languageTypeNode = @document.createElement(@@language)
-            localTypeNode = @document.createElement(@@local)
+            languageTypeNode = @document.createElement(@@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_language)
+            localTypeNode = @document.createElement(@@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_local)
             @baseNode = localTypeNode
             languageTypeNode.appendChild(localTypeNode)
             contentTypeNode.appendChild(languageTypeNode)
@@ -71,8 +71,8 @@ class TransformHttpRequestDocument
             contentType = searchRequest.getContentType()
             @document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create()
             contentTypeNode = @document.createElement(contentType)
-            languageTypeNode = @document.createElement(@@language)
-            localTypeNode = @document.createElement(@@local)
+            languageTypeNode = @document.createElement(@@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_language)
+            localTypeNode = @document.createElement(@@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_local)
             @baseNode = localTypeNode
             languageTypeNode.appendChild(localTypeNode)
             contentTypeNode.appendChild(languageTypeNode)
@@ -115,29 +115,29 @@ class TransformHttpRequestDocument
 
     def self.language()
         TransformHttpRequestDocument.java_static_fields unless @java_static_fields_started
-        return defined?(@@language) ? @@language : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_language) ? @@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_language : nil
     end
 
     def self.language=(value)
         TransformHttpRequestDocument.java_static_fields unless @java_static_fields_started
-        @@language = value
+        @@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_language = value
     end
 
     def self.local()
         TransformHttpRequestDocument.java_static_fields unless @java_static_fields_started
-        return defined?(@@local) ? @@local : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_local) ? @@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_local : nil
     end
 
     def self.local=(value)
         TransformHttpRequestDocument.java_static_fields unless @java_static_fields_started
-        @@local = value
+        @@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_local = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@language = "en"
-        @@local = "US"
+        @@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_language = "en"
+        @@jfields_org_allbinary_logic_visual_transform_data_TransformHttpRequestDocument_local = "US"
         begin
         rescue StandardError
             @java_static_fields_started = false

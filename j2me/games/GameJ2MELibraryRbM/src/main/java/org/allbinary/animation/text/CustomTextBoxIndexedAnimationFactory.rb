@@ -26,7 +26,7 @@ class CustomTextBoxIndexedAnimationFactory
     def jfields_org_allbinary_animation_text_CustomTextBoxIndexedAnimationFactory
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @scaleProperties = nil unless instance_variable_defined?(:@scaleProperties)
-        @maxLength = nil unless instance_variable_defined?(:@maxLength)
+        @maxLength = 0 unless instance_variable_defined?(:@maxLength)
     end
     
 

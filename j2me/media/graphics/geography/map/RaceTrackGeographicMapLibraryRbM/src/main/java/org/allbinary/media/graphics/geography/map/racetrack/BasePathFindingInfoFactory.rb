@@ -26,8 +26,8 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor
             attr_accessor :startLineId, :finishLineId, :pathFindingInfoFactory, :geographicMapInterface, :pathFindingInfo, :mapArray
 
             def jfields_org_allbinary_media_graphics_geography_map_racetrack_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor
-                @startLineId = nil unless instance_variable_defined?(:@startLineId)
-                @finishLineId = nil unless instance_variable_defined?(:@finishLineId)
+                @startLineId = 0 unless instance_variable_defined?(:@startLineId)
+                @finishLineId = 0 unless instance_variable_defined?(:@finishLineId)
                 @pathFindingInfoFactory = nil unless instance_variable_defined?(:@pathFindingInfoFactory)
                 @geographicMapInterface = nil unless instance_variable_defined?(:@geographicMapInterface)
                 @pathFindingInfo = nil unless instance_variable_defined?(:@pathFindingInfo)

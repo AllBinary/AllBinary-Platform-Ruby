@@ -23,7 +23,7 @@ class BasicTopViewGeographicMapCellType
     def jfields_org_allbinary_media_graphics_geography_map_topview_BasicTopViewGeographicMapCellType
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @name = nil unless instance_variable_defined?(:@name)
-        @cost = nil unless instance_variable_defined?(:@cost)
+        @cost = 0 unless instance_variable_defined?(:@cost)
         @types = nil unless instance_variable_defined?(:@types)
     end
     

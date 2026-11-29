@@ -23,7 +23,7 @@ class AlphaProcessor < ModifierBaseProcessor
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_animation_image_AlphaProcessor_instanceC
     end
     
 
@@ -34,19 +34,19 @@ class AlphaProcessor < ModifierBaseProcessor
 
     def self.instanceC()
         AlphaProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_animation_image_AlphaProcessor_instanceC) ? @@jfields_org_allbinary_animation_image_AlphaProcessor_instanceC : nil
     end
 
     def self.instanceC=(value)
         AlphaProcessor.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_animation_image_AlphaProcessor_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = AlphaProcessor.new()
+            @@jfields_org_allbinary_animation_image_AlphaProcessor_instanceC = AlphaProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

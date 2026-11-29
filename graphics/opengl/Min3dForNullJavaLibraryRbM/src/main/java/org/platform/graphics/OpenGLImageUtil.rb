@@ -11,24 +11,24 @@ class OpenGLImageUtil < ::Org::Allbinary::Image::Opengles::OpenGLImageUtilBase
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_platform_graphics_OpenGLImageUtil_instance
     end
 
     def self.instance()
         OpenGLImageUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_platform_graphics_OpenGLImageUtil_instance) ? @@jfields_org_platform_graphics_OpenGLImageUtil_instance : nil
     end
 
     def self.instance=(value)
         OpenGLImageUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_platform_graphics_OpenGLImageUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = OpenGLImageUtil.new()
+            @@jfields_org_platform_graphics_OpenGLImageUtil_instance = OpenGLImageUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

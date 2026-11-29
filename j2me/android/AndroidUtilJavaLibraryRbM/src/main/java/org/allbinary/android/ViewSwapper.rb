@@ -9,7 +9,7 @@ class ViewSwapper
     attr_accessor :rootViewId, :activity, :currentMainViewId, :mainViewArray, :topViewArray
 
     def jfields_org_allbinary_android_ViewSwapper
-        @rootViewId = nil unless instance_variable_defined?(:@rootViewId)
+        @rootViewId = 0 unless instance_variable_defined?(:@rootViewId)
         @activity = nil unless instance_variable_defined?(:@activity)
         @currentMainViewId = -1
         @mainViewArray = ViewSwapper::NULL_VIEW_ARRAY

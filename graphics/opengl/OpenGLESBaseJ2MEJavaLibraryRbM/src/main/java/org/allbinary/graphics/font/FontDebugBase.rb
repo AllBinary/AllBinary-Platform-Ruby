@@ -19,7 +19,7 @@ class FontDebugBase
     
 
     def self.getInstance()
-        return @@instanceBase
+        return @@jfields_org_allbinary_graphics_font_FontDebugBase_instanceBase
     end
     
 
@@ -36,19 +36,19 @@ class FontDebugBase
 
     def self.instanceBase()
         FontDebugBase.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceBase) ? @@instanceBase : nil
+        return defined?(@@jfields_org_allbinary_graphics_font_FontDebugBase_instanceBase) ? @@jfields_org_allbinary_graphics_font_FontDebugBase_instanceBase : nil
     end
 
     def self.instanceBase=(value)
         FontDebugBase.java_static_fields unless @java_static_fields_started
-        @@instanceBase = value
+        @@jfields_org_allbinary_graphics_font_FontDebugBase_instanceBase = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceBase = FontDebugBase.new()
+            @@jfields_org_allbinary_graphics_font_FontDebugBase_instanceBase = FontDebugBase.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

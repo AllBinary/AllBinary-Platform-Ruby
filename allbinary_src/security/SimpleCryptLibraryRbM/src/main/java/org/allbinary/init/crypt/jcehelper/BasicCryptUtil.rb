@@ -32,7 +32,7 @@ class BasicCryptUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_init_crypt_jcehelper_BasicCryptUtil_instance
     end
     
 
@@ -58,19 +58,19 @@ class BasicCryptUtil
 
     def self.instance()
         BasicCryptUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_init_crypt_jcehelper_BasicCryptUtil_instance) ? @@jfields_org_allbinary_init_crypt_jcehelper_BasicCryptUtil_instance : nil
     end
 
     def self.instance=(value)
         BasicCryptUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_init_crypt_jcehelper_BasicCryptUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BasicCryptUtil.new()
+            @@jfields_org_allbinary_init_crypt_jcehelper_BasicCryptUtil_instance = BasicCryptUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -37,24 +37,24 @@ class URIResolverStrings
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tree_dom_URIResolverStrings_instance
     end
 
     def self.instance()
         URIResolverStrings.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tree_dom_URIResolverStrings_instance) ? @@jfields_org_allbinary_data_tree_dom_URIResolverStrings_instance : nil
     end
 
     def self.instance=(value)
         URIResolverStrings.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tree_dom_URIResolverStrings_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = URIResolverStrings.new()
+            @@jfields_org_allbinary_data_tree_dom_URIResolverStrings_instance = URIResolverStrings.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

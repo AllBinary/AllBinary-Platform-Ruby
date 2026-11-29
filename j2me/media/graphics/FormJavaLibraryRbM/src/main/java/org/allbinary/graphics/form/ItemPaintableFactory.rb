@@ -23,31 +23,31 @@ class ItemPaintableFactory < ItemPaintable
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_form_ItemPaintableFactory_instance
     end
     
 
     # throws Exception
     def getInstanceItemPaintable(paintableForm)
-        return @@instance
+        return @@jfields_org_allbinary_graphics_form_ItemPaintableFactory_instance
     end
     java_overload :getInstanceItemPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PaintableForm)) end
 
     def self.instance()
         ItemPaintableFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_form_ItemPaintableFactory_instance) ? @@jfields_org_allbinary_graphics_form_ItemPaintableFactory_instance : nil
     end
 
     def self.instance=(value)
         ItemPaintableFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_form_ItemPaintableFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ItemPaintableFactory.new()
+            @@jfields_org_allbinary_graphics_form_ItemPaintableFactory_instance = ItemPaintableFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

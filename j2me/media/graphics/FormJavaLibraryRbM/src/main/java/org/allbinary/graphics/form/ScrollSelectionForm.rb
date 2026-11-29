@@ -24,13 +24,13 @@ class ScrollSelectionForm < PaintableForm
 
     def jfields_org_allbinary_graphics_form_ScrollSelectionForm
         @rectangleCollisionUtil = ::Org::Allbinary::MathPackage::RectangleCollisionUtil.getInstance()
-        @border = nil unless instance_variable_defined?(:@border)
-        @halfBorder = nil unless instance_variable_defined?(:@halfBorder)
+        @border = 0 unless instance_variable_defined?(:@border)
+        @halfBorder = 0 unless instance_variable_defined?(:@halfBorder)
         @buttonBasicColor = nil unless instance_variable_defined?(:@buttonBasicColor)
         @scrollSelectionFormFormTypeItemIndexPaintable = ItemIndexPaintable.getInstance()
         @formTypeItemIndexDx = ItemIndexDx.getInstance()
         @paintable = ItemPaintableFactory.getInstance()
-        @adjustedExtraBorder = nil unless instance_variable_defined?(:@adjustedExtraBorder)
+        @adjustedExtraBorder = 0 unless instance_variable_defined?(:@adjustedExtraBorder)
     end
     
 

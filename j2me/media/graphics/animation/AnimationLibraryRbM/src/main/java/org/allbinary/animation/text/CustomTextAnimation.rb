@@ -26,7 +26,7 @@ class CustomTextAnimation < TextAnimation
 
     def jfields_org_allbinary_animation_text_CustomTextAnimation
         @fontDebugFactory = ::Org::Allbinary::Graphics::Font::FontDebugFactory.getInstance()
-        @fontSize = nil unless instance_variable_defined?(:@fontSize)
+        @fontSize = 0 unless instance_variable_defined?(:@fontSize)
         @font = nil unless instance_variable_defined?(:@font)
         @lastText = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().INIT_STRING
         @hasChanged = true

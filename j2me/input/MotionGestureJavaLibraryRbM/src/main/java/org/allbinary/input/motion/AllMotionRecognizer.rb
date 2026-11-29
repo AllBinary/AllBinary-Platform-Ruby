@@ -27,7 +27,7 @@ class AllMotionRecognizer < MotionRecognizer
         @motionGestureRecognizer = nil unless instance_variable_defined?(:@motionGestureRecognizer)
         @touchButtonProcessing = false
         @touchButtonRecognizer = nil unless instance_variable_defined?(:@touchButtonRecognizer)
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
         @lastX = 0 unless instance_variable_defined?(:@lastX)
         @lastY = 0 unless instance_variable_defined?(:@lastY)
     end
@@ -48,7 +48,7 @@ class AllMotionRecognizer < MotionRecognizer
             @touchButtonProcessing = true
         end
         if !(@touchButtonProcessing)
-            point = @@pointCircularPool.getNextInstance()
+            point = @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool.getNextInstance()
             point.setX(x)
             point.setY(y)
             @motionGestureRecognizer.processPressedMotionEvent(point, deviceId, modifiers)
@@ -62,7 +62,7 @@ class AllMotionRecognizer < MotionRecognizer
         if @touchButtonRecognizer.releaseTouchButtonInput(x, y, deviceId)
         end
         if !(@touchButtonProcessing)
-            point = @@pointCircularPool.getNextInstance()
+            point = @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool.getNextInstance()
             point.setX(x)
             point.setY(y)
             @motionGestureRecognizer.processReleasedMotionEvent(point, deviceId, modifiers)
@@ -80,7 +80,7 @@ class AllMotionRecognizer < MotionRecognizer
             @touchButtonRecognizer.pressTouchButtonInput(x, y, deviceId)
         end
         if !(@touchButtonProcessing)
-            point = @@pointCircularPool.getNextInstance()
+            point = @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool.getNextInstance()
             point.setX(x)
             point.setY(y)
             @motionGestureRecognizer.processDraggedMotionEvent(point, deviceId, modifiers)
@@ -94,7 +94,7 @@ class AllMotionRecognizer < MotionRecognizer
         if x != @lastX || y != @lastY
             @lastX = x
             @lastY = y
-            point = @@pointCircularPool.getNextInstance()
+            point = @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool.getNextInstance()
             point.setX(x)
             point.setY(y)
             @motionGestureRecognizer.processMovedMotionEvent(point, deviceId, modifiers)
@@ -105,7 +105,7 @@ class AllMotionRecognizer < MotionRecognizer
 
     # throws Exception
     def processScrolledMotionEvent(x, y, deviceId, modifiers)
-        point = @@pointCircularPool.getNextInstance()
+        point = @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool.getNextInstance()
         point.setX(x)
         point.setY(y)
         @motionGestureRecognizer.processScrolledMotionEvent(point, deviceId, modifiers)
@@ -130,12 +130,12 @@ class AllMotionRecognizer < MotionRecognizer
 
     def self.pointCircularPool()
         AllMotionRecognizer.java_static_fields unless @java_static_fields_started
-        return defined?(@@pointCircularPool) ? @@pointCircularPool : nil
+        return defined?(@@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool) ? @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool : nil
     end
 
     def self.pointCircularPool=(value)
         AllMotionRecognizer.java_static_fields unless @java_static_fields_started
-        @@pointCircularPool = value
+        @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool = value
     end
 
     def self.java_static_fields
@@ -143,7 +143,7 @@ class AllMotionRecognizer < MotionRecognizer
         @java_static_fields_started = true
         @@index = 0
         begin
-            @@pointCircularPool = ::Org::Allbinary::Graphics::GPointCircularPool.new(40)
+            @@jfields_org_allbinary_input_motion_AllMotionRecognizer_pointCircularPool = ::Org::Allbinary::Graphics::GPointCircularPool.new(40)
         rescue StandardError
             @java_static_fields_started = false
             raise

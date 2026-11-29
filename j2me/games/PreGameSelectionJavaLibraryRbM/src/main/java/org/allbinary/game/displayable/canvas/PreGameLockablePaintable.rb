@@ -23,7 +23,7 @@ class PreGameLockablePaintable < ::Org::Allbinary::Graphics::Form::LockablePaint
     attr_accessor :halfWidth, :paintableForm
 
     def jfields_org_allbinary_game_displayable_canvas_PreGameLockablePaintable
-        @halfWidth = nil unless instance_variable_defined?(:@halfWidth)
+        @halfWidth = 0 unless instance_variable_defined?(:@halfWidth)
         @paintableForm = nil unless instance_variable_defined?(:@paintableForm)
     end
     

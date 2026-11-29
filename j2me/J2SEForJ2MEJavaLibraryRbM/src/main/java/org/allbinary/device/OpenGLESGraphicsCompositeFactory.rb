@@ -30,7 +30,7 @@ class OpenGLESGraphicsCompositeFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_device_OpenGLESGraphicsCompositeFactory_instance
     end
     
 
@@ -45,19 +45,19 @@ class OpenGLESGraphicsCompositeFactory
 
     def self.instance()
         OpenGLESGraphicsCompositeFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_device_OpenGLESGraphicsCompositeFactory_instance) ? @@jfields_org_allbinary_device_OpenGLESGraphicsCompositeFactory_instance : nil
     end
 
     def self.instance=(value)
         OpenGLESGraphicsCompositeFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_device_OpenGLESGraphicsCompositeFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = OpenGLESGraphicsCompositeFactory.new()
+            @@jfields_org_allbinary_device_OpenGLESGraphicsCompositeFactory_instance = OpenGLESGraphicsCompositeFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -21,7 +21,7 @@ class AllMotionRecognizer
     attr_accessor :id
 
     def jfields_org_allbinary_input_motion_AllMotionRecognizer
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
     end
     
 

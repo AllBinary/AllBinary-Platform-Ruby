@@ -14,7 +14,7 @@ class AnalogLocationInputFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_analog_AnalogLocationInputFactory_instance
     end
     
 
@@ -46,19 +46,19 @@ class AnalogLocationInputFactory
 
     def self.instance()
         AnalogLocationInputFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_analog_AnalogLocationInputFactory_instance) ? @@jfields_org_allbinary_game_input_analog_AnalogLocationInputFactory_instance : nil
     end
 
     def self.instance=(value)
         AnalogLocationInputFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_analog_AnalogLocationInputFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AnalogLocationInputFactory.new()
+            @@jfields_org_allbinary_game_input_analog_AnalogLocationInputFactory_instance = AnalogLocationInputFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -25,8 +25,8 @@ class BasicGeographicMapCellPositionFactory
         @geographicMapCellPositionArray = nil unless instance_variable_defined?(:@geographicMapCellPositionArray)
         @geographicMapInterface = nil unless instance_variable_defined?(:@geographicMapInterface)
         @geographicMapCellPositionFactoryInterface = nil unless instance_variable_defined?(:@geographicMapCellPositionFactoryInterface)
-        @columns = nil unless instance_variable_defined?(:@columns)
-        @rows = nil unless instance_variable_defined?(:@rows)
+        @columns = 0 unless instance_variable_defined?(:@columns)
+        @rows = 0 unless instance_variable_defined?(:@rows)
         @tiledLayer = nil unless instance_variable_defined?(:@tiledLayer)
     end
     

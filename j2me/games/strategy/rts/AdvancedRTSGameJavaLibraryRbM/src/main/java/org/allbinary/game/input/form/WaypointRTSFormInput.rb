@@ -31,7 +31,7 @@ class WaypointRTSFormInput < RTSFormInput
         @roadCollisionGameNotificationEvent = nil unless instance_variable_defined?(:@roadCollisionGameNotificationEvent)
         @newWaypointGameNotificationEvent = nil unless instance_variable_defined?(:@newWaypointGameNotificationEvent)
         @noMoneyGameNotificationEvent = nil unless instance_variable_defined?(:@noMoneyGameNotificationEvent)
-        @isPrimaryWaypointCreator = nil unless instance_variable_defined?(:@isPrimaryWaypointCreator)
+        @isPrimaryWaypointCreator = false unless instance_variable_defined?(:@isPrimaryWaypointCreator)
         @stickyAssociatedRtsLayer = ::Org::Allbinary::Game::Layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER
     end
     

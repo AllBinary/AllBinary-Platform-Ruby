@@ -20,7 +20,7 @@ class FileItemUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_apache_commons_fileupload_FileItemUtil_instance
     end
     
 
@@ -80,19 +80,19 @@ class FileItemUtil
 
     def self.instance()
         FileItemUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_apache_commons_fileupload_FileItemUtil_instance) ? @@jfields_org_apache_commons_fileupload_FileItemUtil_instance : nil
     end
 
     def self.instance=(value)
         FileItemUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_apache_commons_fileupload_FileItemUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = FileItemUtil.new()
+            @@jfields_org_apache_commons_fileupload_FileItemUtil_instance = FileItemUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

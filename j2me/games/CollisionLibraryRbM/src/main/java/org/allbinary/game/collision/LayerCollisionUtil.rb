@@ -26,7 +26,7 @@ class LayerCollisionUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_collision_LayerCollisionUtil_instance
     end
     
 
@@ -48,19 +48,19 @@ class LayerCollisionUtil
 
     def self.instance()
         LayerCollisionUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_collision_LayerCollisionUtil_instance) ? @@jfields_org_allbinary_game_collision_LayerCollisionUtil_instance : nil
     end
 
     def self.instance=(value)
         LayerCollisionUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_collision_LayerCollisionUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LayerCollisionUtil.new()
+            @@jfields_org_allbinary_game_collision_LayerCollisionUtil_instance = LayerCollisionUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

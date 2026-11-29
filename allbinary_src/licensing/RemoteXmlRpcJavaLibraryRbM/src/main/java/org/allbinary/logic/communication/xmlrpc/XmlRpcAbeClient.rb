@@ -26,10 +26,10 @@ class XmlRpcAbeClient
         @remoteMethod = nil unless instance_variable_defined?(:@remoteMethod)
         @clientInfo = nil unless instance_variable_defined?(:@clientInfo)
         @client = ::Org::Apache::Xmlrpc::NullXmlRpcHandler::NULL_XML_RPC_HANDLER
-        @server = nil unless instance_variable_defined?(:@server)
+        @server = 0 unless instance_variable_defined?(:@server)
         @start = 0 unless instance_variable_defined?(:@start)
         @maxServers = 0 unless instance_variable_defined?(:@maxServers)
-        @isDone = nil unless instance_variable_defined?(:@isDone)
+        @isDone = false unless instance_variable_defined?(:@isDone)
         @START_SERVER = "Start With Server #"
         @TRYING = "Trying Server #"
         @SEP = ::Org::Allbinary::StringPackage::CommonLabels.getInstance().COLON_SEP

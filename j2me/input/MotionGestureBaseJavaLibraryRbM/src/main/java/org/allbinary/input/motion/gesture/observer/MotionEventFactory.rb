@@ -25,7 +25,7 @@ class MotionEventFactory
 
     def jfields_org_allbinary_input_motion_gesture_observer_MotionEventFactory
         @source = nil unless instance_variable_defined?(:@source)
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
     end
     
 

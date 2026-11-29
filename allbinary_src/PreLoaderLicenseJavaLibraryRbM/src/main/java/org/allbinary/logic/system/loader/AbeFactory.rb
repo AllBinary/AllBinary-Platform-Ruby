@@ -30,7 +30,7 @@ class AbeFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_system_loader_AbeFactory_instance
     end
     
 
@@ -135,19 +135,19 @@ class AbeFactory
 
     def self.instance()
         AbeFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_system_loader_AbeFactory_instance) ? @@jfields_org_allbinary_logic_system_loader_AbeFactory_instance : nil
     end
 
     def self.instance=(value)
         AbeFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_system_loader_AbeFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AbeFactory.new()
+            @@jfields_org_allbinary_logic_system_loader_AbeFactory_instance = AbeFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

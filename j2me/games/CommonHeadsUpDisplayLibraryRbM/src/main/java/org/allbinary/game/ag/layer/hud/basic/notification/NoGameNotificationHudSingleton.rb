@@ -27,7 +27,7 @@ class NoGameNotificationHudSingleton
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_ag_layer_hud_basic_notification_NoGameNotificationHudSingleton_instance
     end
     
 
@@ -49,19 +49,19 @@ class NoGameNotificationHudSingleton
 
     def self.instance()
         NoGameNotificationHudSingleton.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_ag_layer_hud_basic_notification_NoGameNotificationHudSingleton_instance) ? @@jfields_org_allbinary_game_ag_layer_hud_basic_notification_NoGameNotificationHudSingleton_instance : nil
     end
 
     def self.instance=(value)
         NoGameNotificationHudSingleton.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_ag_layer_hud_basic_notification_NoGameNotificationHudSingleton_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = NoGameNotificationHudSingleton.new()
+            @@jfields_org_allbinary_game_ag_layer_hud_basic_notification_NoGameNotificationHudSingleton_instance = NoGameNotificationHudSingleton.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

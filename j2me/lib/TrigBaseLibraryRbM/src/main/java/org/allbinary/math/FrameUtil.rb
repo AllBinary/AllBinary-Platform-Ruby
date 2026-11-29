@@ -24,7 +24,7 @@ class FrameUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_math_FrameUtil_instance
     end
     
 
@@ -62,19 +62,19 @@ class FrameUtil
 
     def self.instance()
         FrameUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_math_FrameUtil_instance) ? @@jfields_org_allbinary_math_FrameUtil_instance : nil
     end
 
     def self.instance=(value)
         FrameUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_math_FrameUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = FrameUtil.new()
+            @@jfields_org_allbinary_math_FrameUtil_instance = FrameUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -9,7 +9,7 @@ class AnalogLocationInput
     attr_accessor :playerId, :customGPoint, :rz, :rightTrigger, :leftTrigger
 
     def jfields_org_allbinary_game_input_analog_AnalogLocationInput
-        @playerId = nil unless instance_variable_defined?(:@playerId)
+        @playerId = 0 unless instance_variable_defined?(:@playerId)
         @customGPoint = nil unless instance_variable_defined?(:@customGPoint)
         @rz = 0 unless instance_variable_defined?(:@rz)
         @rightTrigger = 0 unless instance_variable_defined?(:@rightTrigger)

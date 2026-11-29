@@ -24,7 +24,7 @@ class HorizontalManeuverAI < ::Org::Allbinary::Game::Ai::BasicAI
 
     def jfields_org_allbinary_game_ag_ai_tactical_HorizontalManeuverAI
         @currentRelativeAngle = 0
-        @currentSpeed = nil unless instance_variable_defined?(:@currentSpeed)
+        @currentSpeed = 0 unless instance_variable_defined?(:@currentSpeed)
     end
     
 

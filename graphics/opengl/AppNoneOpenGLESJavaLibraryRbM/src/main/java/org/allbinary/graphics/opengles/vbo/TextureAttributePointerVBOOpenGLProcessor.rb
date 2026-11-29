@@ -23,7 +23,7 @@ class TextureAttributePointerVBOOpenGLProcessor < ::Org::Allbinary::Graphics::Th
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_vbo_TextureAttributePointerVBOOpenGLProcessor_instance
     end
     
 
@@ -39,19 +39,19 @@ class TextureAttributePointerVBOOpenGLProcessor < ::Org::Allbinary::Graphics::Th
 
     def self.instance()
         TextureAttributePointerVBOOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_vbo_TextureAttributePointerVBOOpenGLProcessor_instance) ? @@jfields_org_allbinary_graphics_opengles_vbo_TextureAttributePointerVBOOpenGLProcessor_instance : nil
     end
 
     def self.instance=(value)
         TextureAttributePointerVBOOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_vbo_TextureAttributePointerVBOOpenGLProcessor_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TextureAttributePointerVBOOpenGLProcessor.new()
+            @@jfields_org_allbinary_graphics_opengles_vbo_TextureAttributePointerVBOOpenGLProcessor_instance = TextureAttributePointerVBOOpenGLProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

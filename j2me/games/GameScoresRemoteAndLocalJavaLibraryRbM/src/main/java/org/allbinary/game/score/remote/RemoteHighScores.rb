@@ -56,10 +56,10 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
         java_monitor.synchronize do
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         begin
-            highScores = @@hashTable.get(gameInfo)
+            highScores = @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable.get(gameInfo)
             if highScores == nil
                 highScores = RemoteHighScores.new(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-                @@hashTable.put(gameInfo, highScores)
+                @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable.put(gameInfo, highScores)
             end
             return highScores
         rescue StandardError => e
@@ -123,19 +123,19 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
 
     def self.hashTable()
         RemoteHighScores.java_static_fields unless @java_static_fields_started
-        return defined?(@@hashTable) ? @@hashTable : nil
+        return defined?(@@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable) ? @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable : nil
     end
 
     def self.hashTable=(value)
         RemoteHighScores.java_static_fields unless @java_static_fields_started
-        @@hashTable = value
+        @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@hashTable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
+            @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
         rescue StandardError
             @java_static_fields_started = false
             raise

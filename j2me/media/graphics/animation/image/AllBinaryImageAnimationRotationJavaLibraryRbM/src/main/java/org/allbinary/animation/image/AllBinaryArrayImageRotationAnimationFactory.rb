@@ -24,7 +24,7 @@ class AllBinaryArrayImageRotationAnimationFactory < BaseImageAnimationFactory
 
     def jfields_org_allbinary_animation_image_AllBinaryArrayImageRotationAnimationFactory
         @imageArray = ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE_ARRAY
-        @angleIncrement = nil unless instance_variable_defined?(:@angleIncrement)
+        @angleIncrement = 0 unless instance_variable_defined?(:@angleIncrement)
     end
     
 

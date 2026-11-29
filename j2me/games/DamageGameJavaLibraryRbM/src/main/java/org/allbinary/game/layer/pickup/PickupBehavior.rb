@@ -25,7 +25,7 @@ class PickupBehavior
 
     def jfields_org_allbinary_game_layer_pickup_PickupBehavior
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @countedIndex = nil unless instance_variable_defined?(:@countedIndex)
+        @countedIndex = 0 unless instance_variable_defined?(:@countedIndex)
         @ownerLayerInterface = nil unless instance_variable_defined?(:@ownerLayerInterface)
     end
     

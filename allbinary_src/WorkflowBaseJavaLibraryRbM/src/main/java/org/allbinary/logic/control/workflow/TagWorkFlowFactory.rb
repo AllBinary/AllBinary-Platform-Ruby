@@ -28,7 +28,7 @@ class TagWorkFlowFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_control_workflow_TagWorkFlowFactory_instance
     end
     
 
@@ -55,7 +55,7 @@ class TagWorkFlowFactory
                 stringBuffer.append("Failed To Get Instance: ")
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
-                stringBuffer.append(@@instance.class.java_name)
+                stringBuffer.append(@@jfields_org_allbinary_logic_control_workflow_TagWorkFlowFactory_instance.class.java_name)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 @logUtil.put(stringBuffer.to_s, self, commonStrings.GET_INSTANCE, e)
             end
@@ -67,7 +67,7 @@ class TagWorkFlowFactory
                 stringBuffer.append("Failed To Get Instance: ")
                 stringBuffer.append(workFlowClassName)
                 stringBuffer.append("->")
-                stringBuffer.append(@@instance.class.java_name)
+                stringBuffer.append(@@jfields_org_allbinary_logic_control_workflow_TagWorkFlowFactory_instance.class.java_name)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 @logUtil.put(stringBuffer.to_s, self, commonStrings.GET_INSTANCE, e)
             end
@@ -77,19 +77,19 @@ class TagWorkFlowFactory
 
     def self.instance()
         TagWorkFlowFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_control_workflow_TagWorkFlowFactory_instance) ? @@jfields_org_allbinary_logic_control_workflow_TagWorkFlowFactory_instance : nil
     end
 
     def self.instance=(value)
         TagWorkFlowFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_control_workflow_TagWorkFlowFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TagWorkFlowFactory.new()
+            @@jfields_org_allbinary_logic_control_workflow_TagWorkFlowFactory_instance = TagWorkFlowFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

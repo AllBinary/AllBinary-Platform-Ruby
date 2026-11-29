@@ -28,7 +28,7 @@ class FileUtil2
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_io_file_FileUtil2_instance
     end
     
 
@@ -49,19 +49,19 @@ class FileUtil2
 
     def self.instance()
         FileUtil2.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_io_file_FileUtil2_instance) ? @@jfields_org_allbinary_logic_io_file_FileUtil2_instance : nil
     end
 
     def self.instance=(value)
         FileUtil2.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_io_file_FileUtil2_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = FileUtil2.new()
+            @@jfields_org_allbinary_logic_io_file_FileUtil2_instance = FileUtil2.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -30,7 +30,7 @@ class AnimationFactoryImageScaleUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_image_AnimationFactoryImageScaleUtil_instance
     end
     
 
@@ -72,19 +72,19 @@ class AnimationFactoryImageScaleUtil
 
     def self.instance()
         AnimationFactoryImageScaleUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_image_AnimationFactoryImageScaleUtil_instance) ? @@jfields_org_allbinary_image_AnimationFactoryImageScaleUtil_instance : nil
     end
 
     def self.instance=(value)
         AnimationFactoryImageScaleUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_image_AnimationFactoryImageScaleUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AnimationFactoryImageScaleUtil.new()
+            @@jfields_org_allbinary_image_AnimationFactoryImageScaleUtil_instance = AnimationFactoryImageScaleUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

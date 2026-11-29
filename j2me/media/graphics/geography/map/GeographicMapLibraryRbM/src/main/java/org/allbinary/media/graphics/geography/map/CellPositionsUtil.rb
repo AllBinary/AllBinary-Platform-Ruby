@@ -31,7 +31,7 @@ class CellPositionsUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_graphics_geography_map_CellPositionsUtil_instance
     end
     
 
@@ -91,19 +91,19 @@ class CellPositionsUtil
 
     def self.instance()
         CellPositionsUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_graphics_geography_map_CellPositionsUtil_instance) ? @@jfields_org_allbinary_media_graphics_geography_map_CellPositionsUtil_instance : nil
     end
 
     def self.instance=(value)
         CellPositionsUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_graphics_geography_map_CellPositionsUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CellPositionsUtil.new()
+            @@jfields_org_allbinary_media_graphics_geography_map_CellPositionsUtil_instance = CellPositionsUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

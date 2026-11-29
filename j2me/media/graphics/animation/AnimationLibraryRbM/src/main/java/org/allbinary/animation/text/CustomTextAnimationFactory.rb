@@ -28,7 +28,7 @@ class CustomTextAnimationFactory
         @animationBehaviorFactory = nil unless instance_variable_defined?(:@animationBehaviorFactory)
         @basicColor = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().BLACK
         @text = nil unless instance_variable_defined?(:@text)
-        @initScaleHeight = nil unless instance_variable_defined?(:@initScaleHeight)
+        @initScaleHeight = 0 unless instance_variable_defined?(:@initScaleHeight)
         @dx = 0
         @dy = 0
         @font = nil unless instance_variable_defined?(:@font)

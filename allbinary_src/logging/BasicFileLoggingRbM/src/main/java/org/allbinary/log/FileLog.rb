@@ -32,7 +32,7 @@ class FileLog
     def self.createLogFile()
         java_monitor.synchronize do
         begin
-            @@logFile = ::Java::Io::File.new(@@logPath, @@fileName)
+            @@logFile = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, @@jfields_org_allbinary_log_FileLog_fileName)
             if !(@@firstTime)
                 @@fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFile))
             else
@@ -55,11 +55,11 @@ class FileLog
         java_monitor.synchronize do
         begin
             stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            @@logFileBak = ::Java::Io::File.new(@@logPath, stringMaker.append(@@backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
+            @@logFileBak = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, stringMaker.append(@@jfields_org_allbinary_log_FileLog_backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
             while @@logFileBak.isFile()
                 @@backupIndex += 1
                 stringMaker.delete(0, stringMaker.length())
-                @@logFileBak = ::Java::Io::File.new(@@logPath, stringMaker.append(@@backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
+                @@logFileBak = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, stringMaker.append(@@jfields_org_allbinary_log_FileLog_backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
             end
             line = ""
             tmpOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFileBak))
@@ -99,17 +99,17 @@ class FileLog
                 end
             end
             length = @@logFile.length()
-            if length > @@logLength
+            if length > @@jfields_org_allbinary_log_FileLog_logLength
                 if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
                     return String.new("Couldn't Create a Backup file")
                 end
             end
-            className = String.new(@@stringUtil.NULL_STRING)
+            className = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             if functionName == nil
-                functionName = String.new(@@stringUtil.NULL_STRING)
+                functionName = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             if specialMessage == nil
-                specialMessage = String.new(@@stringUtil.NULL_STRING)
+                specialMessage = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             if anyType.class.java_name != nil
                 className = String.new(anyType.class.java_name)
@@ -143,16 +143,16 @@ class FileLog
                 end
             end
             length = @@logFile.length()
-            if length > @@logLength
+            if length > @@jfields_org_allbinary_log_FileLog_logLength
                 if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
                     return String.new("Couldn't Create a Backup file")
                 end
             end
             if functionName == nil
-                functionName = String.new(@@stringUtil.NULL_STRING)
+                functionName = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             if specialMessage == nil
-                specialMessage = String.new(@@stringUtil.NULL_STRING)
+                specialMessage = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             message = ::Org::Allbinary::Logic::Communication::Log::LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
             @@fileOut.write(message, 0, message.length)
@@ -183,67 +183,67 @@ class FileLog
     
 
     def self.getFilePath()
-        return @@logPath + @@fileName
+        return @@jfields_org_allbinary_log_FileLog_logPath + @@jfields_org_allbinary_log_FileLog_fileName
     end
 
     def self.stringUtil()
         FileLog.java_static_fields unless @java_static_fields_started
-        return defined?(@@stringUtil) ? @@stringUtil : nil
+        return defined?(@@jfields_org_allbinary_log_FileLog_stringUtil) ? @@jfields_org_allbinary_log_FileLog_stringUtil : nil
     end
 
     def self.stringUtil=(value)
         FileLog.java_static_fields unless @java_static_fields_started
-        @@stringUtil = value
+        @@jfields_org_allbinary_log_FileLog_stringUtil = value
     end
 
     def self.logLength()
         FileLog.java_static_fields unless @java_static_fields_started
-        return defined?(@@logLength) ? @@logLength : nil
+        return defined?(@@jfields_org_allbinary_log_FileLog_logLength) ? @@jfields_org_allbinary_log_FileLog_logLength : nil
     end
 
     def self.logLength=(value)
         FileLog.java_static_fields unless @java_static_fields_started
-        @@logLength = value
+        @@jfields_org_allbinary_log_FileLog_logLength = value
     end
 
     def self.logPath()
         FileLog.java_static_fields unless @java_static_fields_started
-        return defined?(@@logPath) ? @@logPath : nil
+        return defined?(@@jfields_org_allbinary_log_FileLog_logPath) ? @@jfields_org_allbinary_log_FileLog_logPath : nil
     end
 
     def self.logPath=(value)
         FileLog.java_static_fields unless @java_static_fields_started
-        @@logPath = value
+        @@jfields_org_allbinary_log_FileLog_logPath = value
     end
 
     def self.extension()
         FileLog.java_static_fields unless @java_static_fields_started
-        return defined?(@@extension) ? @@extension : nil
+        return defined?(@@jfields_org_allbinary_log_FileLog_extension) ? @@jfields_org_allbinary_log_FileLog_extension : nil
     end
 
     def self.extension=(value)
         FileLog.java_static_fields unless @java_static_fields_started
-        @@extension = value
+        @@jfields_org_allbinary_log_FileLog_extension = value
     end
 
     def self.fileName()
         FileLog.java_static_fields unless @java_static_fields_started
-        return defined?(@@fileName) ? @@fileName : nil
+        return defined?(@@jfields_org_allbinary_log_FileLog_fileName) ? @@jfields_org_allbinary_log_FileLog_fileName : nil
     end
 
     def self.fileName=(value)
         FileLog.java_static_fields unless @java_static_fields_started
-        @@fileName = value
+        @@jfields_org_allbinary_log_FileLog_fileName = value
     end
 
     def self.backupFileName()
         FileLog.java_static_fields unless @java_static_fields_started
-        return defined?(@@backupFileName) ? @@backupFileName : nil
+        return defined?(@@jfields_org_allbinary_log_FileLog_backupFileName) ? @@jfields_org_allbinary_log_FileLog_backupFileName : nil
     end
 
     def self.backupFileName=(value)
         FileLog.java_static_fields unless @java_static_fields_started
-        @@backupFileName = value
+        @@jfields_org_allbinary_log_FileLog_backupFileName = value
     end
 
     def self.firstTime()
@@ -299,16 +299,16 @@ class FileLog
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@logLength = 33000000
-        @@logPath = "g:\\log\\"
+        @@jfields_org_allbinary_log_FileLog_logLength = 33000000
+        @@jfields_org_allbinary_log_FileLog_logPath = "g:\\log\\"
         const_set(:ORG_ALLBINARY, "org.allbinary: ")
         @@firstTime = true
         begin
-            @@stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
-            @@extension = String.new("dat")
-            @@fileName = String.new("log." + (@@extension).to_s)
-            @@backupFileName = @@fileName.concat(".bak")
-            @@logFile = ::Java::Io::File.new(@@logPath, @@fileName)
+            @@jfields_org_allbinary_log_FileLog_stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
+            @@jfields_org_allbinary_log_FileLog_extension = String.new("dat")
+            @@jfields_org_allbinary_log_FileLog_fileName = String.new("log." + (@@jfields_org_allbinary_log_FileLog_extension).to_s)
+            @@jfields_org_allbinary_log_FileLog_backupFileName = @@jfields_org_allbinary_log_FileLog_fileName.concat(".bak")
+            @@logFile = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, @@jfields_org_allbinary_log_FileLog_fileName)
             @@logFileBak = nil
             @@fileOut = nil
             @@backupIndex = 0

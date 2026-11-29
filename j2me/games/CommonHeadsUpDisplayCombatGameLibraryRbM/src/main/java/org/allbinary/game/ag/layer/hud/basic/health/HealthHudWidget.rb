@@ -27,7 +27,7 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     attr_accessor :healthScale, :animationInterface, :healthInterface, :max, :xArray, :gameTickTimeDelayHelper, :timeDelayHelper, :slowBeatTimeDelayHelper, :mediumBeatTimeDelayHelper, :fastBeatTimeDelayHelper
 
     def jfields_org_allbinary_game_ag_layer_hud_basic_health_HealthHudWidget
-        @healthScale = nil unless instance_variable_defined?(:@healthScale)
+        @healthScale = 0 unless instance_variable_defined?(:@healthScale)
         @animationInterface = nil unless instance_variable_defined?(:@animationInterface)
         @healthInterface = nil unless instance_variable_defined?(:@healthInterface)
         @max = 0 unless instance_variable_defined?(:@max)

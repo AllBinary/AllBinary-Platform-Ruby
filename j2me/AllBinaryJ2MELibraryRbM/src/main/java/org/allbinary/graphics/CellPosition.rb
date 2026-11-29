@@ -23,9 +23,9 @@ class CellPosition < ::Org::Allbinary::Graph::V
     attr_accessor :id, :column, :row
 
     def jfields_org_allbinary_graphics_CellPosition
-        @id = nil unless instance_variable_defined?(:@id)
-        @column = nil unless instance_variable_defined?(:@column)
-        @row = nil unless instance_variable_defined?(:@row)
+        @id = 0 unless instance_variable_defined?(:@id)
+        @column = 0 unless instance_variable_defined?(:@column)
+        @row = 0 unless instance_variable_defined?(:@row)
     end
     
 

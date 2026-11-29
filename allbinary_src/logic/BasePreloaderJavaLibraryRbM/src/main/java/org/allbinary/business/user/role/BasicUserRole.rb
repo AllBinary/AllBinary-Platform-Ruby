@@ -24,11 +24,11 @@ class BasicUserRole
     attr_accessor :m_int_RoleId, :role, :displayValue, :sessionTimeout, :sessionInactivityTimeout
 
     def jfields_org_allbinary_business_user_role_BasicUserRole
-        @m_int_RoleId = nil unless instance_variable_defined?(:@m_int_RoleId)
+        @m_int_RoleId = 0 unless instance_variable_defined?(:@m_int_RoleId)
         @role = nil unless instance_variable_defined?(:@role)
         @displayValue = nil unless instance_variable_defined?(:@displayValue)
-        @sessionTimeout = nil unless instance_variable_defined?(:@sessionTimeout)
-        @sessionInactivityTimeout = nil unless instance_variable_defined?(:@sessionInactivityTimeout)
+        @sessionTimeout = 0 unless instance_variable_defined?(:@sessionTimeout)
+        @sessionInactivityTimeout = 0 unless instance_variable_defined?(:@sessionInactivityTimeout)
     end
 
     def initialize(*args)

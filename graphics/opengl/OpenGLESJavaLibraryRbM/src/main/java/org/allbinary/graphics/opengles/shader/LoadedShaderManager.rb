@@ -21,24 +21,24 @@ class LoadedShaderManager
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_shader_LoadedShaderManager_instance
     end
 
     def self.instance()
         LoadedShaderManager.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_LoadedShaderManager_instance) ? @@jfields_org_allbinary_graphics_opengles_shader_LoadedShaderManager_instance : nil
     end
 
     def self.instance=(value)
         LoadedShaderManager.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_shader_LoadedShaderManager_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ShaderManager.new(-1, -1)
+            @@jfields_org_allbinary_graphics_opengles_shader_LoadedShaderManager_instance = ShaderManager.new(-1, -1)
         rescue StandardError
             @java_static_fields_started = false
             raise

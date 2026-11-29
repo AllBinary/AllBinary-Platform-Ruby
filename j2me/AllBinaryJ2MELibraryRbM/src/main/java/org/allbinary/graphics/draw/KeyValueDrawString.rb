@@ -26,7 +26,7 @@ class KeyValueDrawString
     def jfields_org_allbinary_graphics_draw_KeyValueDrawString
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @LABEL = nil unless instance_variable_defined?(:@LABEL)
-        @labelX = nil unless instance_variable_defined?(:@labelX)
+        @labelX = 0 unless instance_variable_defined?(:@labelX)
         @valueX = 0 unless instance_variable_defined?(:@valueX)
         @value = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end

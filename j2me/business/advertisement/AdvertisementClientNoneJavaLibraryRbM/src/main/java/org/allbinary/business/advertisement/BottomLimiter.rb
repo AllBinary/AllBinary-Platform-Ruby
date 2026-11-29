@@ -29,7 +29,7 @@ class BottomLimiter
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_advertisement_BottomLimiter_instance
     end
     
 
@@ -67,19 +67,19 @@ class BottomLimiter
 
     def self.instance()
         BottomLimiter.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_advertisement_BottomLimiter_instance) ? @@jfields_org_allbinary_business_advertisement_BottomLimiter_instance : nil
     end
 
     def self.instance=(value)
         BottomLimiter.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_advertisement_BottomLimiter_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BottomLimiter.new()
+            @@jfields_org_allbinary_business_advertisement_BottomLimiter_instance = BottomLimiter.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

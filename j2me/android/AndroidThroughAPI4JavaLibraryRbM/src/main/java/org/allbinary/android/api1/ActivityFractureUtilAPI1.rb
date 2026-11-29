@@ -23,7 +23,7 @@ class ActivityFractureUtilAPI1 < ::Org::Allbinary::Android::ActivityFractureUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_android_api1_ActivityFractureUtilAPI1_instance
     end
     
 
@@ -40,19 +40,19 @@ class ActivityFractureUtilAPI1 < ::Org::Allbinary::Android::ActivityFractureUtil
 
     def self.instance()
         ActivityFractureUtilAPI1.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_android_api1_ActivityFractureUtilAPI1_instance) ? @@jfields_org_allbinary_android_api1_ActivityFractureUtilAPI1_instance : nil
     end
 
     def self.instance=(value)
         ActivityFractureUtilAPI1.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_android_api1_ActivityFractureUtilAPI1_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ActivityFractureUtilAPI1.new()
+            @@jfields_org_allbinary_android_api1_ActivityFractureUtilAPI1_instance = ActivityFractureUtilAPI1.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

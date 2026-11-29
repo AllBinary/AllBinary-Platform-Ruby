@@ -31,7 +31,7 @@ class GravityUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_physics_acceleration_GravityUtil_instance
     end
     
 
@@ -41,19 +41,19 @@ class GravityUtil
 
     def self.instance()
         GravityUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_physics_acceleration_GravityUtil_instance) ? @@jfields_org_allbinary_game_physics_acceleration_GravityUtil_instance : nil
     end
 
     def self.instance=(value)
         GravityUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_physics_acceleration_GravityUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GravityUtil.new()
+            @@jfields_org_allbinary_game_physics_acceleration_GravityUtil_instance = GravityUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

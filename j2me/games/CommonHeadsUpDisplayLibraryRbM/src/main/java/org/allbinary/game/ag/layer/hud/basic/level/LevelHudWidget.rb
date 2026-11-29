@@ -25,8 +25,8 @@ class LevelHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     attr_accessor :level, :maxlevel, :levelString, :levelNumberCharArray, :levelNumberTotalDigits, :offset, :primitiveLongUtil
 
     def jfields_org_allbinary_game_ag_layer_hud_basic_level_LevelHudWidget
-        @level = nil unless instance_variable_defined?(:@level)
-        @maxlevel = nil unless instance_variable_defined?(:@maxlevel)
+        @level = 0 unless instance_variable_defined?(:@level)
+        @maxlevel = 0 unless instance_variable_defined?(:@maxlevel)
         @levelString = nil unless instance_variable_defined?(:@levelString)
         @levelNumberCharArray = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_CHAR_ARRAY
         @levelNumberTotalDigits = 0 unless instance_variable_defined?(:@levelNumberTotalDigits)

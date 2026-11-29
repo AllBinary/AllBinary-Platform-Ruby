@@ -23,10 +23,10 @@ class VehicleFrictionProperties < ::Org::Allbinary::Game::Physics::FrictionPrope
     attr_accessor :TIRE_FRICTION_NOMINATOR, :BRAKE_FRICTION_NOMINATOR, :AIR_FRICTION_NOMINATOR, :CRASH_FRICTION_NOMINATOR
 
     def jfields_org_allbinary_game_layer_VehicleFrictionProperties
-        @TIRE_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@TIRE_FRICTION_NOMINATOR)
-        @BRAKE_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@BRAKE_FRICTION_NOMINATOR)
-        @AIR_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@AIR_FRICTION_NOMINATOR)
-        @CRASH_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@CRASH_FRICTION_NOMINATOR)
+        @TIRE_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@TIRE_FRICTION_NOMINATOR)
+        @BRAKE_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@BRAKE_FRICTION_NOMINATOR)
+        @AIR_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@AIR_FRICTION_NOMINATOR)
+        @CRASH_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@CRASH_FRICTION_NOMINATOR)
     end
     
 

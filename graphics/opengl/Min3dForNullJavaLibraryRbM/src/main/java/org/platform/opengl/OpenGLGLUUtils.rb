@@ -10,7 +10,7 @@ class OpenGLGLUUtils
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_platform_opengl_OpenGLGLUUtils_instance
     end
     
 
@@ -40,19 +40,19 @@ class OpenGLGLUUtils
 
     def self.instance()
         OpenGLGLUUtils.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_platform_opengl_OpenGLGLUUtils_instance) ? @@jfields_org_platform_opengl_OpenGLGLUUtils_instance : nil
     end
 
     def self.instance=(value)
         OpenGLGLUUtils.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_platform_opengl_OpenGLGLUUtils_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = OpenGLGLUUtils.new()
+            @@jfields_org_platform_opengl_OpenGLGLUUtils_instance = OpenGLGLUUtils.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

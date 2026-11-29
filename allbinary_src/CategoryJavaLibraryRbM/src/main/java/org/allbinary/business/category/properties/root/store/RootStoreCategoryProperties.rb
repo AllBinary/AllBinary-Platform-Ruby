@@ -32,7 +32,7 @@ class RootStoreCategoryProperties
         @fileAbPath = nil unless instance_variable_defined?(:@fileAbPath)
         @abPath = nil unless instance_variable_defined?(:@abPath)
         @category = nil unless instance_variable_defined?(:@category)
-        @isRealRoot = nil unless instance_variable_defined?(:@isRealRoot)
+        @isRealRoot = false unless instance_variable_defined?(:@isRealRoot)
         @webAppAbPath = nil unless instance_variable_defined?(:@webAppAbPath)
         @transformInfoInterface = nil unless instance_variable_defined?(:@transformInfoInterface)
     end

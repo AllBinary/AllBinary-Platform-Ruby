@@ -23,7 +23,7 @@ class NumberLayersSequenceAI < SequenceAI
     attr_accessor :numberOfLayersLeft
 
     def jfields_org_allbinary_game_ag_ai_sequence_NumberLayersSequenceAI
-        @numberOfLayersLeft = nil unless instance_variable_defined?(:@numberOfLayersLeft)
+        @numberOfLayersLeft = 0 unless instance_variable_defined?(:@numberOfLayersLeft)
     end
     
 

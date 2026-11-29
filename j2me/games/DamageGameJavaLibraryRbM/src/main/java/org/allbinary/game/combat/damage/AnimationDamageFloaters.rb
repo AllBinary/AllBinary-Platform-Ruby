@@ -27,8 +27,8 @@ class AnimationDamageFloaters < DamageFloaters
         @layerInterface = nil unless instance_variable_defined?(:@layerInterface)
         @animationInterfaceArray = nil unless instance_variable_defined?(:@animationInterfaceArray)
         @circularIndexUtil = nil unless instance_variable_defined?(:@circularIndexUtil)
-        @dx = nil unless instance_variable_defined?(:@dx)
-        @dy = nil unless instance_variable_defined?(:@dy)
+        @dx = 0 unless instance_variable_defined?(:@dx)
+        @dy = 0 unless instance_variable_defined?(:@dy)
     end
     
 

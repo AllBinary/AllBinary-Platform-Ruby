@@ -26,7 +26,7 @@ class PaymentEntityFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tables_user_commerce_money_payment_PaymentEntityFactory_instance
     end
     
 
@@ -49,19 +49,19 @@ class PaymentEntityFactory
 
     def self.instance()
         PaymentEntityFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tables_user_commerce_money_payment_PaymentEntityFactory_instance) ? @@jfields_org_allbinary_data_tables_user_commerce_money_payment_PaymentEntityFactory_instance : nil
     end
 
     def self.instance=(value)
         PaymentEntityFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tables_user_commerce_money_payment_PaymentEntityFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PaymentEntityFactory.new()
+            @@jfields_org_allbinary_data_tables_user_commerce_money_payment_PaymentEntityFactory_instance = PaymentEntityFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

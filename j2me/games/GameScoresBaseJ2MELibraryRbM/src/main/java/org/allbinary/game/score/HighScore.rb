@@ -22,10 +22,10 @@ class HighScore
     attr_accessor :id, :name, :gameInfo, :score, :scoreString
 
     def jfields_org_allbinary_game_score_HighScore
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
         @name = nil unless instance_variable_defined?(:@name)
         @gameInfo = nil unless instance_variable_defined?(:@gameInfo)
-        @score = nil unless instance_variable_defined?(:@score)
+        @score = 0 unless instance_variable_defined?(:@score)
         @scoreString = nil unless instance_variable_defined?(:@scoreString)
     end
     

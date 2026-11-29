@@ -33,7 +33,7 @@ class AlwaysRepaintBehavior < RepaintBehavior
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_game_displayable_AlwaysRepaintBehavior_instanceC
     end
     
 
@@ -56,19 +56,19 @@ class AlwaysRepaintBehavior < RepaintBehavior
 
     def self.instanceC()
         AlwaysRepaintBehavior.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_AlwaysRepaintBehavior_instanceC) ? @@jfields_org_allbinary_game_displayable_AlwaysRepaintBehavior_instanceC : nil
     end
 
     def self.instanceC=(value)
         AlwaysRepaintBehavior.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_game_displayable_AlwaysRepaintBehavior_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = AlwaysRepaintBehavior.new()
+            @@jfields_org_allbinary_game_displayable_AlwaysRepaintBehavior_instanceC = AlwaysRepaintBehavior.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

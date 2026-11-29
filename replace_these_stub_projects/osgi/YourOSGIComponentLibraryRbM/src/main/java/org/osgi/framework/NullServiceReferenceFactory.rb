@@ -30,24 +30,24 @@ class NullServiceReferenceFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_osgi_framework_NullServiceReferenceFactory_instance
     end
 
     def self.instance()
         NullServiceReferenceFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_osgi_framework_NullServiceReferenceFactory_instance) ? @@jfields_org_osgi_framework_NullServiceReferenceFactory_instance : nil
     end
 
     def self.instance=(value)
         NullServiceReferenceFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_osgi_framework_NullServiceReferenceFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = NullServiceReferenceFactory.new()
+            @@jfields_org_osgi_framework_NullServiceReferenceFactory_instance = NullServiceReferenceFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -30,7 +30,7 @@ class BasicUserRoles
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_user_role_BasicUserRoles_instance
     end
     
 
@@ -54,19 +54,19 @@ class BasicUserRoles
 
     def self.instance()
         BasicUserRoles.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_user_role_BasicUserRoles_instance) ? @@jfields_org_allbinary_business_user_role_BasicUserRoles_instance : nil
     end
 
     def self.instance=(value)
         BasicUserRoles.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_user_role_BasicUserRoles_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BasicUserRoles.new()
+            @@jfields_org_allbinary_business_user_role_BasicUserRoles_instance = BasicUserRoles.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

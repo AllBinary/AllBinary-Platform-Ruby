@@ -30,7 +30,7 @@ class DestroyedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
 
     def self.getInstance()
         java_monitor.synchronize do
-        return @@instance
+        return @@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance
         end
     end
     
@@ -92,19 +92,19 @@ class DestroyedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
 
     def self.instance()
         DestroyedEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance) ? @@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance : nil
     end
 
     def self.instance=(value)
         DestroyedEventHandler.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DestroyedEventHandler.new()
+            @@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance = DestroyedEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

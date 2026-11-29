@@ -30,7 +30,7 @@ class UnitTechnologySingletonFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_rts_technology_UnitTechnologySingletonFactory_instance
     end
     
 
@@ -99,19 +99,19 @@ class UnitTechnologySingletonFactory
 
     def self.instance()
         UnitTechnologySingletonFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_rts_technology_UnitTechnologySingletonFactory_instance) ? @@jfields_org_allbinary_game_rts_technology_UnitTechnologySingletonFactory_instance : nil
     end
 
     def self.instance=(value)
         UnitTechnologySingletonFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_rts_technology_UnitTechnologySingletonFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = UnitTechnologySingletonFactory.new()
+            @@jfields_org_allbinary_game_rts_technology_UnitTechnologySingletonFactory_instance = UnitTechnologySingletonFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -24,8 +24,8 @@ class Direction
     def jfields_org_allbinary_direction_Direction
         @name = nil unless instance_variable_defined?(:@name)
         @otherName = nil unless instance_variable_defined?(:@otherName)
-        @value = nil unless instance_variable_defined?(:@value)
-        @frameFactor = nil unless instance_variable_defined?(:@frameFactor)
+        @value = 0 unless instance_variable_defined?(:@value)
+        @frameFactor = 0 unless instance_variable_defined?(:@frameFactor)
     end
     
 

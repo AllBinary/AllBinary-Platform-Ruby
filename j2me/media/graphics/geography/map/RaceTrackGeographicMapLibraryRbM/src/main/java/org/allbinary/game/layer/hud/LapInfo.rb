@@ -21,8 +21,8 @@ class LapInfo
     attr_accessor :numberOfLaps, :totalLaps
 
     def jfields_org_allbinary_game_layer_hud_LapInfo
-        @numberOfLaps = nil unless instance_variable_defined?(:@numberOfLaps)
-        @totalLaps = nil unless instance_variable_defined?(:@totalLaps)
+        @numberOfLaps = 0 unless instance_variable_defined?(:@numberOfLaps)
+        @totalLaps = 0 unless instance_variable_defined?(:@totalLaps)
     end
     
 

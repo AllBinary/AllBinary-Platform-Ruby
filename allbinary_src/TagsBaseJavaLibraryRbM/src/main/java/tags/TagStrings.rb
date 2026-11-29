@@ -30,24 +30,24 @@ class TagStrings
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_tags_TagStrings_instance
     end
 
     def self.instance()
         TagStrings.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_tags_TagStrings_instance) ? @@jfields_tags_TagStrings_instance : nil
     end
 
     def self.instance=(value)
         TagStrings.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_tags_TagStrings_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TagStrings.new()
+            @@jfields_tags_TagStrings_instance = TagStrings.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

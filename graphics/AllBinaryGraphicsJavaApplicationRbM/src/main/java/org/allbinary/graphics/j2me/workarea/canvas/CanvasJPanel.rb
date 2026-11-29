@@ -386,7 +386,7 @@ class CanvasJPanel < JPanel
         yUpper = yAdjust
         xRight = self.getWidth() - xAdjust
         yLower = self.getHeight() - yAdjust
-        graphics.setColor(@@gridColor)
+        graphics.setColor(@@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_gridColor)
         (yAdjust..self.getHeight() - yAdjust).step(self.getYPixelsPerWorkAreaPixel()) do |value|
             graphics.drawLine(xLeft, value, xRight, value)
         end
@@ -400,7 +400,7 @@ class CanvasJPanel < JPanel
     def paint(graphics)
         begin
             if self.getGrid().isChanged
-                graphics.setColor(@@backgroundColor)
+                graphics.setColor(@@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_backgroundColor)
                 graphics.fillRect(0, 0, getWidth(), getHeight())
                 if self.getGrid().getZoom() > 2 && self.getGrid().isGridOn && self.getGrid().isGridPossible
                     self.setDefaultGrid()
@@ -686,22 +686,22 @@ class CanvasJPanel < JPanel
 
     def self.gridColor()
         CanvasJPanel.java_static_fields unless @java_static_fields_started
-        return defined?(@@gridColor) ? @@gridColor : nil
+        return defined?(@@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_gridColor) ? @@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_gridColor : nil
     end
 
     def self.gridColor=(value)
         CanvasJPanel.java_static_fields unless @java_static_fields_started
-        @@gridColor = value
+        @@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_gridColor = value
     end
 
     def self.backgroundColor()
         CanvasJPanel.java_static_fields unless @java_static_fields_started
-        return defined?(@@backgroundColor) ? @@backgroundColor : nil
+        return defined?(@@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_backgroundColor) ? @@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_backgroundColor : nil
     end
 
     def self.backgroundColor=(value)
         CanvasJPanel.java_static_fields unless @java_static_fields_started
-        @@backgroundColor = value
+        @@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_backgroundColor = value
     end
 
     def self.java_static_fields
@@ -709,8 +709,8 @@ class CanvasJPanel < JPanel
         @java_static_fields_started = true
         @@frame = 0
         begin
-            @@gridColor = Color.new(::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().WHITE.to_i)
-            @@backgroundColor = Color.new(::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().CLEAR_COLOR.to_i)
+            @@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_gridColor = Color.new(::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().WHITE.to_i)
+            @@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_backgroundColor = Color.new(::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().CLEAR_COLOR.to_i)
         rescue StandardError
             @java_static_fields_started = false
             raise

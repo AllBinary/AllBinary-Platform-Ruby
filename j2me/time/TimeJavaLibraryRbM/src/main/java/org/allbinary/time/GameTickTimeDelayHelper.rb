@@ -22,8 +22,8 @@ class GameTickTimeDelayHelper
 
     def jfields_org_allbinary_time_GameTickTimeDelayHelper
         @timeDelta = 0 unless instance_variable_defined?(:@timeDelta)
-        @startTime = nil unless instance_variable_defined?(:@startTime)
-        @lastStartTime = nil unless instance_variable_defined?(:@lastStartTime)
+        @startTime = 0 unless instance_variable_defined?(:@startTime)
+        @lastStartTime = 0 unless instance_variable_defined?(:@lastStartTime)
     end
     
 

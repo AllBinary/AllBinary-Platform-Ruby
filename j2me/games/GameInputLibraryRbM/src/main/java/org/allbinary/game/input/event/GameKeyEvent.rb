@@ -23,9 +23,9 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     attr_accessor :sourceId, :repeated, :key, :gameActionKey, :originalKey
 
     def jfields_org_allbinary_game_input_event_GameKeyEvent
-        @sourceId = nil unless instance_variable_defined?(:@sourceId)
+        @sourceId = 0 unless instance_variable_defined?(:@sourceId)
         @repeated = false unless instance_variable_defined?(:@repeated)
-        @key = nil unless instance_variable_defined?(:@key)
+        @key = 0 unless instance_variable_defined?(:@key)
         @gameActionKey = 0 unless instance_variable_defined?(:@gameActionKey)
         @originalKey = 0 unless instance_variable_defined?(:@originalKey)
     end

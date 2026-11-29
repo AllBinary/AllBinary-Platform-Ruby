@@ -241,7 +241,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
     
 
     def getSourceId()
-        return @@id
+        return @@jfields_org_allbinary_game_layer_RTSLayer_id
     end
     java_overload :getSourceId, 0
     
@@ -643,18 +643,18 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
 
     def self.id()
         RTSLayer.java_static_fields unless @java_static_fields_started
-        return defined?(@@id) ? @@id : nil
+        return defined?(@@jfields_org_allbinary_game_layer_RTSLayer_id) ? @@jfields_org_allbinary_game_layer_RTSLayer_id : nil
     end
 
     def self.id=(value)
         RTSLayer.java_static_fields unless @java_static_fields_started
-        @@id = value
+        @@jfields_org_allbinary_game_layer_RTSLayer_id = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@id = 0
+        @@jfields_org_allbinary_game_layer_RTSLayer_id = 0
         const_set(:MAIN_INDEX, 0)
         const_set(:SECONDARY_INDEX, 1)
         begin

@@ -29,19 +29,19 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instance
     end
     
 
     def getInstanceForDevice(deviceId)
         playerInputId = @playerInputIdFactory.getPlayerForDevice(deviceId)
-        return @@instanceArray[playerInputId]
+        return @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[playerInputId]
     end
     java_overload :getInstanceForDevice, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getInstanceForPlayer(playerInputId)
-        return @@instanceArray[playerInputId]
+        return @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[playerInputId]
     end
     java_overload :getInstanceForPlayer, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
@@ -54,8 +54,8 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
 
     def removeAllListeners()
         DownGameKeyEventHandler.superclass.java_super_method(:removeAllListeners, 0).bind(self).call()
-        (@@instanceArray.length - 1).step(0, -(1)) do |index|
-            @@instanceArray[index].removeAllListeners()
+        (@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[index].removeAllListeners()
         end
     end
     java_overload :removeAllListeners, 0
@@ -63,8 +63,8 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
 
     def removeListenerSingleThreaded(eventListenerInterface)
         DownGameKeyEventHandler.superclass.java_super_method(:removeListenerSingleThreaded, 1).bind(self).call(eventListenerInterface)
-        (@@instanceArray.length - 1).step(0, -(1)) do |index|
-            @@instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
+        (@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
         end
     end
     java_overload :removeListenerSingleThreaded, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
@@ -73,8 +73,8 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
     def removeListener(eventListenerInterface)
         java_monitor.synchronize do
         DownGameKeyEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
-        (@@instanceArray.length - 1).step(0, -(1)) do |index|
-            @@instanceArray[index].removeListener(eventListenerInterface)
+        (@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[index].removeListener(eventListenerInterface)
         end
         end
     end
@@ -82,30 +82,30 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
 
     def self.instance()
         DownGameKeyEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instance) ? @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instance : nil
     end
 
     def self.instance=(value)
         DownGameKeyEventHandler.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instance = value
     end
 
     def self.instanceArray()
         DownGameKeyEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceArray) ? @@instanceArray : nil
+        return defined?(@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray) ? @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray : nil
     end
 
     def self.instanceArray=(value)
         DownGameKeyEventHandler.java_static_fields unless @java_static_fields_started
-        @@instanceArray = value
+        @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DownGameKeyEventHandler.new()
-            @@instanceArray = [DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new()]
+            @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instance = DownGameKeyEventHandler.new()
+            @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray = [DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new(), DownGameKeyEventHandlerBase.new()]
         rescue StandardError
             @java_static_fields_started = false
             raise

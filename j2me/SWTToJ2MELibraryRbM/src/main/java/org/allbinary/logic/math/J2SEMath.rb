@@ -21,7 +21,7 @@ class J2SEMath
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_math_J2SEMath_instance
     end
     
 
@@ -41,19 +41,19 @@ class J2SEMath
 
     def self.instance()
         J2SEMath.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_math_J2SEMath_instance) ? @@jfields_org_allbinary_logic_math_J2SEMath_instance : nil
     end
 
     def self.instance=(value)
         J2SEMath.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_math_J2SEMath_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = J2SEMath.new()
+            @@jfields_org_allbinary_logic_math_J2SEMath_instance = J2SEMath.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

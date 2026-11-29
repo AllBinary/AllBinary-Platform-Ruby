@@ -26,7 +26,7 @@ class ColorData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_visual_dhtml_style_color_ColorData_instance
     end
     
 
@@ -36,19 +36,19 @@ class ColorData
 
     def self.instance()
         ColorData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_dhtml_style_color_ColorData_instance) ? @@jfields_org_allbinary_logic_visual_dhtml_style_color_ColorData_instance : nil
     end
 
     def self.instance=(value)
         ColorData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_visual_dhtml_style_color_ColorData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ColorData.new()
+            @@jfields_org_allbinary_logic_visual_dhtml_style_color_ColorData_instance = ColorData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

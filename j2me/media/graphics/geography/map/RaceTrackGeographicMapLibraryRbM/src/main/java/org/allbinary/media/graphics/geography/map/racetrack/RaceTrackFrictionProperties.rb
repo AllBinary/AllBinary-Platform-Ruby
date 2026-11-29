@@ -21,8 +21,8 @@ class RaceTrackFrictionProperties
     attr_accessor :ROAD_FRICTION_NOMINATOR, :GROUND_FRICTION_NOMINATOR
 
     def jfields_org_allbinary_media_graphics_geography_map_racetrack_RaceTrackFrictionProperties
-        @ROAD_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@ROAD_FRICTION_NOMINATOR)
-        @GROUND_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@GROUND_FRICTION_NOMINATOR)
+        @ROAD_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@ROAD_FRICTION_NOMINATOR)
+        @GROUND_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@GROUND_FRICTION_NOMINATOR)
     end
     
 

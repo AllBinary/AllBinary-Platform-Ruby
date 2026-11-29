@@ -41,8 +41,8 @@ class JOGL10
         @TARGET = "target: "
         @gl10 = nil unless instance_variable_defined?(:@gl10)
         @glu = nil unless instance_variable_defined?(:@glu)
-        @GL_LINE = nil unless instance_variable_defined?(:@GL_LINE)
-        @GL_QUAD_STRIP = nil unless instance_variable_defined?(:@GL_QUAD_STRIP)
+        @GL_LINE = 0 unless instance_variable_defined?(:@GL_LINE)
+        @GL_QUAD_STRIP = 0 unless instance_variable_defined?(:@GL_QUAD_STRIP)
     end
     
 

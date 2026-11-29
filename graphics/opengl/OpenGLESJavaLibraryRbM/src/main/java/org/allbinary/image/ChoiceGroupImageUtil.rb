@@ -21,7 +21,7 @@ class ChoiceGroupImageUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_image_ChoiceGroupImageUtil_instance
     end
     
 
@@ -81,19 +81,19 @@ class ChoiceGroupImageUtil
 
     def self.instance()
         ChoiceGroupImageUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_image_ChoiceGroupImageUtil_instance) ? @@jfields_org_allbinary_image_ChoiceGroupImageUtil_instance : nil
     end
 
     def self.instance=(value)
         ChoiceGroupImageUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_image_ChoiceGroupImageUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ChoiceGroupImageUtil.new()
+            @@jfields_org_allbinary_image_ChoiceGroupImageUtil_instance = ChoiceGroupImageUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

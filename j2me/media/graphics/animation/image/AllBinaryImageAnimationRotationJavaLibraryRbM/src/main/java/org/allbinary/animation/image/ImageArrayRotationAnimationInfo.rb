@@ -22,10 +22,10 @@ class ImageArrayRotationAnimationInfo
 
     def jfields_org_allbinary_animation_image_ImageArrayRotationAnimationInfo
         @imageArray = nil unless instance_variable_defined?(:@imageArray)
-        @angleIncrement = nil unless instance_variable_defined?(:@angleIncrement)
-        @totalAngle = nil unless instance_variable_defined?(:@totalAngle)
-        @dx = nil unless instance_variable_defined?(:@dx)
-        @dy = nil unless instance_variable_defined?(:@dy)
+        @angleIncrement = 0 unless instance_variable_defined?(:@angleIncrement)
+        @totalAngle = 0 unless instance_variable_defined?(:@totalAngle)
+        @dx = 0 unless instance_variable_defined?(:@dx)
+        @dy = 0 unless instance_variable_defined?(:@dy)
     end
     
 

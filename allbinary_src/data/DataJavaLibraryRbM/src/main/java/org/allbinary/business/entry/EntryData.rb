@@ -34,7 +34,7 @@ class EntryData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_entry_EntryData_instance
     end
     
 
@@ -44,19 +44,19 @@ class EntryData
 
     def self.instance()
         EntryData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_entry_EntryData_instance) ? @@jfields_org_allbinary_business_entry_EntryData_instance : nil
     end
 
     def self.instance=(value)
         EntryData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_entry_EntryData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = EntryData.new()
+            @@jfields_org_allbinary_business_entry_EntryData_instance = EntryData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

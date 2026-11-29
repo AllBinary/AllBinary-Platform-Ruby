@@ -23,9 +23,9 @@ class SimplePathFinderGraphVisitorFactory < ::Org::Allbinary::Media::Graphics::G
     attr_accessor :edgeMinimum, :minPathWeight, :maxPathWeight
 
     def jfields_org_allbinary_game_media_graphics_geography_map_racetrack_SimplePathFinderGraphVisitorFactory
-        @edgeMinimum = nil unless instance_variable_defined?(:@edgeMinimum)
-        @minPathWeight = nil unless instance_variable_defined?(:@minPathWeight)
-        @maxPathWeight = nil unless instance_variable_defined?(:@maxPathWeight)
+        @edgeMinimum = 0 unless instance_variable_defined?(:@edgeMinimum)
+        @minPathWeight = 0 unless instance_variable_defined?(:@minPathWeight)
+        @maxPathWeight = 0 unless instance_variable_defined?(:@maxPathWeight)
     end
     
 

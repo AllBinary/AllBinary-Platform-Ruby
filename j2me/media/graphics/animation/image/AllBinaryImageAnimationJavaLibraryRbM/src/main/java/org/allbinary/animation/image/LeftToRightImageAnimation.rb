@@ -23,7 +23,7 @@ class LeftToRightImageAnimation < ImageSegmentAnimation
     attr_accessor :currentWidth, :anchor
 
     def jfields_org_allbinary_animation_image_LeftToRightImageAnimation
-        @currentWidth = nil unless instance_variable_defined?(:@currentWidth)
+        @currentWidth = 0 unless instance_variable_defined?(:@currentWidth)
         @anchor = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT
     end
     

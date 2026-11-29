@@ -22,7 +22,7 @@ class ResourceLoadingLevel
 
     def jfields_org_allbinary_game_resource_ResourceLoadingLevel
         @name = nil unless instance_variable_defined?(:@name)
-        @level = nil unless instance_variable_defined?(:@level)
+        @level = 0 unless instance_variable_defined?(:@level)
     end
     
 

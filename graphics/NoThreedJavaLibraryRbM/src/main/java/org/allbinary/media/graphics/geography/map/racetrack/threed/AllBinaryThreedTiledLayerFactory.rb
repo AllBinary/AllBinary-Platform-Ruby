@@ -21,7 +21,7 @@ class AllBinaryThreedTiledLayerFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_graphics_geography_map_racetrack_threed_AllBinaryThreedTiledLayerFactory_instance
     end
     
 
@@ -32,19 +32,19 @@ class AllBinaryThreedTiledLayerFactory
 
     def self.instance()
         AllBinaryThreedTiledLayerFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_graphics_geography_map_racetrack_threed_AllBinaryThreedTiledLayerFactory_instance) ? @@jfields_org_allbinary_media_graphics_geography_map_racetrack_threed_AllBinaryThreedTiledLayerFactory_instance : nil
     end
 
     def self.instance=(value)
         AllBinaryThreedTiledLayerFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_graphics_geography_map_racetrack_threed_AllBinaryThreedTiledLayerFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AllBinaryThreedTiledLayerFactory.new()
+            @@jfields_org_allbinary_media_graphics_geography_map_racetrack_threed_AllBinaryThreedTiledLayerFactory_instance = AllBinaryThreedTiledLayerFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

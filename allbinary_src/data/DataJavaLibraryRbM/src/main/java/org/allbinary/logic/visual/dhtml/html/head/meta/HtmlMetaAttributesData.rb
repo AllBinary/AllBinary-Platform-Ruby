@@ -27,7 +27,7 @@ class HtmlMetaAttributesData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_visual_dhtml_html_head_meta_HtmlMetaAttributesData_instance
     end
     
 
@@ -37,19 +37,19 @@ class HtmlMetaAttributesData
 
     def self.instance()
         HtmlMetaAttributesData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_dhtml_html_head_meta_HtmlMetaAttributesData_instance) ? @@jfields_org_allbinary_logic_visual_dhtml_html_head_meta_HtmlMetaAttributesData_instance : nil
     end
 
     def self.instance=(value)
         HtmlMetaAttributesData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_visual_dhtml_html_head_meta_HtmlMetaAttributesData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = HtmlMetaAttributesData.new()
+            @@jfields_org_allbinary_logic_visual_dhtml_html_head_meta_HtmlMetaAttributesData_instance = HtmlMetaAttributesData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

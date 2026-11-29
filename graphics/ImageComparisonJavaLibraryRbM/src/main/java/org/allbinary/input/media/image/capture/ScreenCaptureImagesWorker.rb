@@ -101,7 +101,7 @@ class ScreenCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler:
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@index = nil
+            @@index = 0
         rescue StandardError
             @java_static_fields_started = false
             raise

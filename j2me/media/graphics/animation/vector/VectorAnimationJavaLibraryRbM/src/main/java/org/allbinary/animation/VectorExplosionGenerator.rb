@@ -29,7 +29,7 @@ class VectorExplosionGenerator
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_animation_VectorExplosionGenerator_instance
     end
     
 
@@ -133,19 +133,19 @@ class VectorExplosionGenerator
 
     def self.instance()
         VectorExplosionGenerator.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_animation_VectorExplosionGenerator_instance) ? @@jfields_org_allbinary_animation_VectorExplosionGenerator_instance : nil
     end
 
     def self.instance=(value)
         VectorExplosionGenerator.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_animation_VectorExplosionGenerator_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = VectorExplosionGenerator.new()
+            @@jfields_org_allbinary_animation_VectorExplosionGenerator_instance = VectorExplosionGenerator.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

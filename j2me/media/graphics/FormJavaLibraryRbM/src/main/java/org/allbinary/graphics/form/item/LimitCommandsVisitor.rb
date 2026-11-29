@@ -23,7 +23,7 @@ class LimitCommandsVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
     attr_accessor :isNotSmallDisplay
 
     def jfields_org_allbinary_graphics_form_item_LimitCommandsVisitor
-        @isNotSmallDisplay = nil unless instance_variable_defined?(:@isNotSmallDisplay)
+        @isNotSmallDisplay = false unless instance_variable_defined?(:@isNotSmallDisplay)
     end
     
 

@@ -31,7 +31,7 @@ class RepaintBehavior
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_displayable_RepaintBehavior_instance
     end
     
 
@@ -52,19 +52,19 @@ class RepaintBehavior
 
     def self.instance()
         RepaintBehavior.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_RepaintBehavior_instance) ? @@jfields_org_allbinary_game_displayable_RepaintBehavior_instance : nil
     end
 
     def self.instance=(value)
         RepaintBehavior.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_displayable_RepaintBehavior_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = RepaintBehavior.new()
+            @@jfields_org_allbinary_game_displayable_RepaintBehavior_instance = RepaintBehavior.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

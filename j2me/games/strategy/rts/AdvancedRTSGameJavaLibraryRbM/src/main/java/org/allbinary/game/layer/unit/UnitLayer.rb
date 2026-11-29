@@ -33,7 +33,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         @layerDistanceUtil = ::Org::Allbinary::MathPackage::LayerDistanceUtil.getInstance()
         @angleFactory = ::Org::Allbinary::MathPackage::AngleFactory.getInstance()
         @cellPositionFactory = ::Org::Allbinary::Graphics::CellPositionFactory.getInstance()
-        @maxResourceLoad = nil unless instance_variable_defined?(:@maxResourceLoad)
+        @maxResourceLoad = 0 unless instance_variable_defined?(:@maxResourceLoad)
         @vehicleProperties = nil unless instance_variable_defined?(:@vehicleProperties)
         @accelerationBasicDecimal = ::Org::Allbinary::Logic::MathPackage::BasicDecimal.new(1600)
         @decelerationBasicDecimal = ::Org::Allbinary::Logic::MathPackage::BasicDecimal.new(-1000)
@@ -830,17 +830,17 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     
 
     def self.getPartialpositionlist()
-        return @@partialPositionList
+        return @@jfields_org_allbinary_game_layer_unit_UnitLayer_partialPositionList
     end
 
     def self.partialPositionList()
         UnitLayer.java_static_fields unless @java_static_fields_started
-        return defined?(@@partialPositionList) ? @@partialPositionList : nil
+        return defined?(@@jfields_org_allbinary_game_layer_unit_UnitLayer_partialPositionList) ? @@jfields_org_allbinary_game_layer_unit_UnitLayer_partialPositionList : nil
     end
 
     def self.partialPositionList=(value)
         UnitLayer.java_static_fields unless @java_static_fields_started
-        @@partialPositionList = value
+        @@jfields_org_allbinary_game_layer_unit_UnitLayer_partialPositionList = value
     end
 
     def self.java_static_fields
@@ -849,7 +849,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         const_set(:SENSOR_RANGE_MULTIPLIER, 6)
         const_set(:MOVE, "Moving")
         begin
-            @@partialPositionList = ::Org::Allbinary::Util::BasicArrayListS.new(4)
+            @@jfields_org_allbinary_game_layer_unit_UnitLayer_partialPositionList = ::Org::Allbinary::Util::BasicArrayListS.new(4)
         rescue StandardError
             @java_static_fields_started = false
             raise

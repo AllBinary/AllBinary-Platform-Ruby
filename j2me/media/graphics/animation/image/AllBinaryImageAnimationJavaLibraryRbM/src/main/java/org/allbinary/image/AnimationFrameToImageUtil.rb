@@ -22,13 +22,13 @@ class AnimationFrameToImageUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance
     end
     
 
     # throws Exception
     def getInstanceTranslate(width, height, animationInterface)
-        image = GameFeatureImageCacheFactory.getInstance().get(@@instance.class.java_name, ((width * 3) >> 1), ((height * 3) >> 1))
+        image = GameFeatureImageCacheFactory.getInstance().get(@@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance.class.java_name, ((width * 3) >> 1), ((height * 3) >> 1))
         graphics = image.getGraphics()
         tranlateX = (width >> 2)
         tranlateY = (height >> 2)
@@ -41,7 +41,7 @@ class AnimationFrameToImageUtil
 
     # throws Exception
     def getInstanceWH(width, height, animationInterface)
-        image = GameFeatureImageCacheFactory.getInstance().get(@@instance.class.java_name, width, height)
+        image = GameFeatureImageCacheFactory.getInstance().get(@@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance.class.java_name, width, height)
         graphics = image.getGraphics()
         animationInterface.paintXY(graphics, 0, 0)
         return image
@@ -49,19 +49,19 @@ class AnimationFrameToImageUtil
 
     def self.instance()
         AnimationFrameToImageUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance) ? @@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance : nil
     end
 
     def self.instance=(value)
         AnimationFrameToImageUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AnimationFrameToImageUtil.new()
+            @@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance = AnimationFrameToImageUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

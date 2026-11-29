@@ -27,7 +27,7 @@ class StoreCustomizerComponentUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_views_business_context_modules_storefront_customizer_StoreCustomizerComponentUtil_instance
     end
     
 
@@ -78,19 +78,19 @@ class StoreCustomizerComponentUtil
 
     def self.instance()
         StoreCustomizerComponentUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_views_business_context_modules_storefront_customizer_StoreCustomizerComponentUtil_instance) ? @@jfields_views_business_context_modules_storefront_customizer_StoreCustomizerComponentUtil_instance : nil
     end
 
     def self.instance=(value)
         StoreCustomizerComponentUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_views_business_context_modules_storefront_customizer_StoreCustomizerComponentUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = StoreCustomizerComponentUtil.new()
+            @@jfields_views_business_context_modules_storefront_customizer_StoreCustomizerComponentUtil_instance = StoreCustomizerComponentUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

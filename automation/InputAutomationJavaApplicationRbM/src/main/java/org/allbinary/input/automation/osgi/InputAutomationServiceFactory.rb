@@ -35,7 +35,7 @@ class InputAutomationServiceFactory
     
 
     def self.getInstance()
-        return @@inputAutomationServiceFactory
+        return @@jfields_org_allbinary_input_automation_osgi_InputAutomationServiceFactory_inputAutomationServiceFactory
     end
     
 
@@ -52,19 +52,19 @@ class InputAutomationServiceFactory
 
     def self.inputAutomationServiceFactory()
         InputAutomationServiceFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@inputAutomationServiceFactory) ? @@inputAutomationServiceFactory : nil
+        return defined?(@@jfields_org_allbinary_input_automation_osgi_InputAutomationServiceFactory_inputAutomationServiceFactory) ? @@jfields_org_allbinary_input_automation_osgi_InputAutomationServiceFactory_inputAutomationServiceFactory : nil
     end
 
     def self.inputAutomationServiceFactory=(value)
         InputAutomationServiceFactory.java_static_fields unless @java_static_fields_started
-        @@inputAutomationServiceFactory = value
+        @@jfields_org_allbinary_input_automation_osgi_InputAutomationServiceFactory_inputAutomationServiceFactory = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@inputAutomationServiceFactory = InputAutomationServiceFactory.new()
+            @@jfields_org_allbinary_input_automation_osgi_InputAutomationServiceFactory_inputAutomationServiceFactory = InputAutomationServiceFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

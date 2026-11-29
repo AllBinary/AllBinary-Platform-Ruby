@@ -23,7 +23,7 @@ class TopToBottomImageAnimation < ImageSegmentAnimation
     attr_accessor :currentHeight, :anchor
 
     def jfields_org_allbinary_animation_image_TopToBottomImageAnimation
-        @currentHeight = nil unless instance_variable_defined?(:@currentHeight)
+        @currentHeight = 0 unless instance_variable_defined?(:@currentHeight)
         @anchor = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT
     end
     

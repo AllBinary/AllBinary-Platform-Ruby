@@ -30,7 +30,7 @@ class LogoValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
         @logoFileItem = nil unless instance_variable_defined?(:@logoFileItem)
         @logoAbPath = nil unless instance_variable_defined?(:@logoAbPath)
         @logoFile = nil unless instance_variable_defined?(:@logoFile)
-        @isFile = nil unless instance_variable_defined?(:@isFile)
+        @isFile = false unless instance_variable_defined?(:@isFile)
     end
 
     def initialize(*args)

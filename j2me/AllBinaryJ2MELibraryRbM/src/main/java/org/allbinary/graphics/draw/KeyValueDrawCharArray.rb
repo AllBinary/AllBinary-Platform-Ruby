@@ -26,7 +26,7 @@ class KeyValueDrawCharArray
     def jfields_org_allbinary_graphics_draw_KeyValueDrawCharArray
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @LABEL = nil unless instance_variable_defined?(:@LABEL)
-        @labelX = nil unless instance_variable_defined?(:@labelX)
+        @labelX = 0 unless instance_variable_defined?(:@labelX)
         @valueX = 0 unless instance_variable_defined?(:@valueX)
         @value = ::Org::Allbinary::Logic::Java::Character::CharArrayFactory.getInstance().getZeroCharArray()
         @len = 0 unless instance_variable_defined?(:@len)

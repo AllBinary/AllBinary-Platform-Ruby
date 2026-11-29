@@ -21,24 +21,24 @@ class NullOpenGLTextureProcessor
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_shader_NullOpenGLTextureProcessor_instance
     end
 
     def self.instance()
         NullOpenGLTextureProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_NullOpenGLTextureProcessor_instance) ? @@jfields_org_allbinary_graphics_opengles_shader_NullOpenGLTextureProcessor_instance : nil
     end
 
     def self.instance=(value)
         NullOpenGLTextureProcessor.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_shader_NullOpenGLTextureProcessor_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = OpenGLObject3dProcessor.new()
+            @@jfields_org_allbinary_graphics_opengles_shader_NullOpenGLTextureProcessor_instance = OpenGLObject3dProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

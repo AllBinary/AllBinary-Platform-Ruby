@@ -124,7 +124,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
     # throws Exception
     def processTick(allBinaryLayerManager)
         if @waypointPathRunnable.isRunning()
-            if @waypointPathsListP != @@runningWaypointPathList
+            if @waypointPathsListP != @@jfields_org_allbinary_game_layer_unit_UnitWaypointBehavior2_runningWaypointPathList
                 @waypointPathRunnable.setRunning(false)
                 if @waitingOnTargetPath
                     self.setTargetPath()
@@ -431,7 +431,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
 
     # throws Exception
     def runWaypointPathTask(waypointLayer)
-        self.setWaypointPathsList(@@runningWaypointPathList)
+        self.setWaypointPathsList(@@jfields_org_allbinary_game_layer_unit_UnitWaypointBehavior2_runningWaypointPathList)
         if @waypointPathRunnable.isRunning()
             raise StandardError.new("Should never be running here")
         end
@@ -546,12 +546,12 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
 
     def self.runningWaypointPathList()
         UnitWaypointBehavior2.java_static_fields unless @java_static_fields_started
-        return defined?(@@runningWaypointPathList) ? @@runningWaypointPathList : nil
+        return defined?(@@jfields_org_allbinary_game_layer_unit_UnitWaypointBehavior2_runningWaypointPathList) ? @@jfields_org_allbinary_game_layer_unit_UnitWaypointBehavior2_runningWaypointPathList : nil
     end
 
     def self.runningWaypointPathList=(value)
         UnitWaypointBehavior2.java_static_fields unless @java_static_fields_started
-        @@runningWaypointPathList = value
+        @@jfields_org_allbinary_game_layer_unit_UnitWaypointBehavior2_runningWaypointPathList = value
     end
 
     def self.java_static_fields
@@ -560,7 +560,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
         const_set(:TARGET_DISTANCE, "Target Distance")
         const_set(:TARGET_LAYER, "Target Layer")
         begin
-            @@runningWaypointPathList = ::Org::Allbinary::Util::BasicArrayListD.new()
+            @@jfields_org_allbinary_game_layer_unit_UnitWaypointBehavior2_runningWaypointPathList = ::Org::Allbinary::Util::BasicArrayListD.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

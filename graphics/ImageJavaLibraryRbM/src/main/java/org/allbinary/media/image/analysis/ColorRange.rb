@@ -25,12 +25,12 @@ class ColorRange
     attr_accessor :minRed, :maxRed, :minGreen, :maxGreen, :minBlue, :maxBlue
 
     def jfields_org_allbinary_media_image_analysis_ColorRange
-        @minRed = nil unless instance_variable_defined?(:@minRed)
-        @maxRed = nil unless instance_variable_defined?(:@maxRed)
-        @minGreen = nil unless instance_variable_defined?(:@minGreen)
-        @maxGreen = nil unless instance_variable_defined?(:@maxGreen)
-        @minBlue = nil unless instance_variable_defined?(:@minBlue)
-        @maxBlue = nil unless instance_variable_defined?(:@maxBlue)
+        @minRed = 0 unless instance_variable_defined?(:@minRed)
+        @maxRed = 0 unless instance_variable_defined?(:@maxRed)
+        @minGreen = 0 unless instance_variable_defined?(:@minGreen)
+        @maxGreen = 0 unless instance_variable_defined?(:@maxGreen)
+        @minBlue = 0 unless instance_variable_defined?(:@minBlue)
+        @maxBlue = 0 unless instance_variable_defined?(:@maxBlue)
     end
     
 

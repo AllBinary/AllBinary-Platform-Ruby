@@ -22,7 +22,7 @@ class GameAdStateFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_advertisement_GameAdStateFactory_instance
     end
     
 
@@ -47,19 +47,19 @@ class GameAdStateFactory
 
     def self.instance()
         GameAdStateFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_advertisement_GameAdStateFactory_instance) ? @@jfields_org_allbinary_business_advertisement_GameAdStateFactory_instance : nil
     end
 
     def self.instance=(value)
         GameAdStateFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_advertisement_GameAdStateFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GameAdStateFactory.new()
+            @@jfields_org_allbinary_business_advertisement_GameAdStateFactory_instance = GameAdStateFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -34,7 +34,7 @@ class ImageArrayRotationUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_ImageArrayRotationUtil_instance
     end
     
 
@@ -59,19 +59,19 @@ class ImageArrayRotationUtil
 
     def self.instance()
         ImageArrayRotationUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_ImageArrayRotationUtil_instance) ? @@jfields_org_allbinary_media_image_ImageArrayRotationUtil_instance : nil
     end
 
     def self.instance=(value)
         ImageArrayRotationUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_ImageArrayRotationUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ImageArrayRotationUtil.new()
+            @@jfields_org_allbinary_media_image_ImageArrayRotationUtil_instance = ImageArrayRotationUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

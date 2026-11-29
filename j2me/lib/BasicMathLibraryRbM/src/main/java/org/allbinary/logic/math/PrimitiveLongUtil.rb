@@ -22,9 +22,9 @@ class PrimitiveLongUtil
 
     def jfields_org_allbinary_logic_math_PrimitiveLongUtil
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @powerOfTen = nil unless instance_variable_defined?(:@powerOfTen)
-        @maxValue = nil unless instance_variable_defined?(:@maxValue)
-        @maxDigits = nil unless instance_variable_defined?(:@maxDigits)
+        @powerOfTen = 0 unless instance_variable_defined?(:@powerOfTen)
+        @maxValue = 0 unless instance_variable_defined?(:@maxValue)
+        @maxDigits = 0 unless instance_variable_defined?(:@maxDigits)
         @charArray = nil unless instance_variable_defined?(:@charArray)
         @currentTotalDigits = 0 unless instance_variable_defined?(:@currentTotalDigits)
         @primitiveLongSingleton = PrimitiveLongSingleton.getInstance()

@@ -21,24 +21,24 @@ class CacheTypeFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_util_cache_CacheTypeFactory_instance
     end
 
     def self.instance()
         CacheTypeFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_util_cache_CacheTypeFactory_instance) ? @@jfields_org_allbinary_logic_util_cache_CacheTypeFactory_instance : nil
     end
 
     def self.instance=(value)
         CacheTypeFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_util_cache_CacheTypeFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CacheTypeFactory.new()
+            @@jfields_org_allbinary_logic_util_cache_CacheTypeFactory_instance = CacheTypeFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

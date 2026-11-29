@@ -31,7 +31,7 @@ class BasicTopViewGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
         @STAIRS_UP_CELL_TYPE = nil unless instance_variable_defined?(:@STAIRS_UP_CELL_TYPE)
         @STAIRS_DOWN_CELL_TYPE = nil unless instance_variable_defined?(:@STAIRS_DOWN_CELL_TYPE)
         @OTHER_CELL_TYPE = nil unless instance_variable_defined?(:@OTHER_CELL_TYPE)
-        @maxTileId = nil unless instance_variable_defined?(:@maxTileId)
+        @maxTileId = 0 unless instance_variable_defined?(:@maxTileId)
     end
     
 

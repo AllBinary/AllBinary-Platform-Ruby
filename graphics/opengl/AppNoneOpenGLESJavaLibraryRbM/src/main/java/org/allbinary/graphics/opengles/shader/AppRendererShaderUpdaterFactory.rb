@@ -35,7 +35,7 @@ class AppRendererShaderUpdaterFactory < ShaderUpdater
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_graphics_opengles_shader_AppRendererShaderUpdaterFactory_instanceC
     end
     
 
@@ -51,19 +51,19 @@ class AppRendererShaderUpdaterFactory < ShaderUpdater
 
     def self.instanceC()
         AppRendererShaderUpdaterFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_AppRendererShaderUpdaterFactory_instanceC) ? @@jfields_org_allbinary_graphics_opengles_shader_AppRendererShaderUpdaterFactory_instanceC : nil
     end
 
     def self.instanceC=(value)
         AppRendererShaderUpdaterFactory.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_graphics_opengles_shader_AppRendererShaderUpdaterFactory_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = AppRendererShaderUpdaterFactory.new()
+            @@jfields_org_allbinary_graphics_opengles_shader_AppRendererShaderUpdaterFactory_instanceC = AppRendererShaderUpdaterFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -28,19 +28,19 @@ class UpKeyEventHandler < UpKeyEventHandlerBase
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instance
     end
     
 
     def getInstanceForDevice(deviceId)
         playerInputId = @playerInputIdFactory.getPlayerForDevice(deviceId)
-        return @@instanceArray[playerInputId]
+        return @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray[playerInputId]
     end
     java_overload :getInstanceForDevice, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getInstanceForPlayer(playerInputId)
-        return @@instanceArray[playerInputId]
+        return @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray[playerInputId]
     end
     java_overload :getInstanceForPlayer, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
@@ -53,8 +53,8 @@ class UpKeyEventHandler < UpKeyEventHandlerBase
 
     def removeAllListeners()
         UpKeyEventHandler.superclass.java_super_method(:removeAllListeners, 0).bind(self).call()
-        (@@instanceArray.length - 1).step(0, -(1)) do |index|
-            @@instanceArray[index].removeAllListeners()
+        (@@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray[index].removeAllListeners()
         end
     end
     java_overload :removeAllListeners, 0
@@ -62,8 +62,8 @@ class UpKeyEventHandler < UpKeyEventHandlerBase
 
     def removeListenerSingleThreaded(eventListenerInterface)
         UpKeyEventHandler.superclass.java_super_method(:removeListenerSingleThreaded, 1).bind(self).call(eventListenerInterface)
-        (@@instanceArray.length - 1).step(0, -(1)) do |index|
-            @@instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
+        (@@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
         end
     end
     java_overload :removeListenerSingleThreaded, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
@@ -71,38 +71,38 @@ class UpKeyEventHandler < UpKeyEventHandlerBase
 
     def removeListener(eventListenerInterface)
         UpKeyEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
-        (@@instanceArray.length - 1).step(0, -(1)) do |index|
-            @@instanceArray[index].removeListener(eventListenerInterface)
+        (@@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray[index].removeListener(eventListenerInterface)
         end
     end
     java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.instance()
         UpKeyEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instance) ? @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instance : nil
     end
 
     def self.instance=(value)
         UpKeyEventHandler.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instance = value
     end
 
     def self.instanceArray()
         UpKeyEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceArray) ? @@instanceArray : nil
+        return defined?(@@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray) ? @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray : nil
     end
 
     def self.instanceArray=(value)
         UpKeyEventHandler.java_static_fields unless @java_static_fields_started
-        @@instanceArray = value
+        @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = UpKeyEventHandler.new()
-            @@instanceArray = [UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new()]
+            @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instance = UpKeyEventHandler.new()
+            @@jfields_org_allbinary_game_input_event_UpKeyEventHandler_instanceArray = [UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new(), UpKeyEventHandlerBase.new()]
         rescue StandardError
             @java_static_fields_started = false
             raise

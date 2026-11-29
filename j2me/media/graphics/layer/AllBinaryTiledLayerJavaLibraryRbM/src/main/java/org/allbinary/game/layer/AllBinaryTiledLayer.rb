@@ -28,12 +28,12 @@ class AllBinaryTiledLayer < ::Org::Allbinary::Layer::Layer
     attr_accessor :cellWidth, :cellHeight, :halfWidth, :halfHeight, :halfCellWidth, :halfCellHeight, :dataId
 
     def jfields_org_allbinary_game_layer_AllBinaryTiledLayer
-        @cellWidth = nil unless instance_variable_defined?(:@cellWidth)
-        @cellHeight = nil unless instance_variable_defined?(:@cellHeight)
-        @halfWidth = nil unless instance_variable_defined?(:@halfWidth)
-        @halfHeight = nil unless instance_variable_defined?(:@halfHeight)
-        @halfCellWidth = nil unless instance_variable_defined?(:@halfCellWidth)
-        @halfCellHeight = nil unless instance_variable_defined?(:@halfCellHeight)
+        @cellWidth = 0 unless instance_variable_defined?(:@cellWidth)
+        @cellHeight = 0 unless instance_variable_defined?(:@cellHeight)
+        @halfWidth = 0 unless instance_variable_defined?(:@halfWidth)
+        @halfHeight = 0 unless instance_variable_defined?(:@halfHeight)
+        @halfCellWidth = 0 unless instance_variable_defined?(:@halfCellWidth)
+        @halfCellHeight = 0 unless instance_variable_defined?(:@halfCellHeight)
         @dataId = nil unless instance_variable_defined?(:@dataId)
     end
     

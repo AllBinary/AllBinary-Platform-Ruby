@@ -21,14 +21,14 @@ class CommonButtons
     attr_accessor :STANDARD_BUTTON_SIZE, :NORMAL_BUTTON, :LARGE_BUTTON
 
     def jfields_org_allbinary_input_motion_button_CommonButtons
-        @STANDARD_BUTTON_SIZE = nil unless instance_variable_defined?(:@STANDARD_BUTTON_SIZE)
+        @STANDARD_BUTTON_SIZE = 0 unless instance_variable_defined?(:@STANDARD_BUTTON_SIZE)
         @NORMAL_BUTTON = nil unless instance_variable_defined?(:@NORMAL_BUTTON)
         @LARGE_BUTTON = nil unless instance_variable_defined?(:@LARGE_BUTTON)
     end
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_input_motion_button_CommonButtons_instance
     end
     
 
@@ -55,19 +55,19 @@ class CommonButtons
 
     def self.instance()
         CommonButtons.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_input_motion_button_CommonButtons_instance) ? @@jfields_org_allbinary_input_motion_button_CommonButtons_instance : nil
     end
 
     def self.instance=(value)
         CommonButtons.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_input_motion_button_CommonButtons_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CommonButtons.new()
+            @@jfields_org_allbinary_input_motion_button_CommonButtons_instance = CommonButtons.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

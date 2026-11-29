@@ -40,18 +40,18 @@ class LicensingException < StandardError
 
     def self.serialVersionUID()
         LicensingException.java_static_fields unless @java_static_fields_started
-        return defined?(@@serialVersionUID) ? @@serialVersionUID : nil
+        return defined?(@@jfields_org_allbinary_logic_system_security_licensing_LicensingException_serialVersionUID) ? @@jfields_org_allbinary_logic_system_security_licensing_LicensingException_serialVersionUID : nil
     end
 
     def self.serialVersionUID=(value)
         LicensingException.java_static_fields unless @java_static_fields_started
-        @@serialVersionUID = value
+        @@jfields_org_allbinary_logic_system_security_licensing_LicensingException_serialVersionUID = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@serialVersionUID = 1
+        @@jfields_org_allbinary_logic_system_security_licensing_LicensingException_serialVersionUID = 1
         begin
         rescue StandardError
             @java_static_fields_started = false

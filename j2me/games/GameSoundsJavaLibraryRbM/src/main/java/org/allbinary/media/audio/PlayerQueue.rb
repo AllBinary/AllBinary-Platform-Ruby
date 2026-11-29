@@ -23,7 +23,7 @@ class PlayerQueue
     def jfields_org_allbinary_media_audio_PlayerQueue
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @list = ::Org::Allbinary::Util::BasicArrayListD.new()
-        @max = nil unless instance_variable_defined?(:@max)
+        @max = 0 unless instance_variable_defined?(:@max)
     end
     
 

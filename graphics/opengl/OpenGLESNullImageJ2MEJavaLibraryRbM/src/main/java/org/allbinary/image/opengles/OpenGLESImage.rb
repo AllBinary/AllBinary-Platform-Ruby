@@ -69,12 +69,12 @@ class OpenGLESImage
 
     def self.texture2dList()
         OpenGLESImage.java_static_fields unless @java_static_fields_started
-        return defined?(@@texture2dList) ? @@texture2dList : nil
+        return defined?(@@jfields_org_allbinary_image_opengles_OpenGLESImage_texture2dList) ? @@jfields_org_allbinary_image_opengles_OpenGLESImage_texture2dList : nil
     end
 
     def self.texture2dList=(value)
         OpenGLESImage.java_static_fields unless @java_static_fields_started
-        @@texture2dList = value
+        @@jfields_org_allbinary_image_opengles_OpenGLESImage_texture2dList = value
     end
 
     def self.java_static_fields
@@ -83,7 +83,7 @@ class OpenGLESImage
         const_set(:TYPE, 4)
         begin
             const_set(:NULL_OPENGL_IMAGE, OpenGLESImage.new(::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE, ::Org::Allbinary::Platform::Graphics::PlatformBitmapBaseFactory::NULL_PLATFORM_BITMAP_BASE_FACTORY, ::Org::Allbinary::Platform::Opengles::PlatformTextureBaseFactory::NULL_PLATFORM_TEXTURE_BASE_FACTORY))
-            @@texture2dList = ::Org::Allbinary::Util::BasicArrayListD.new()
+            @@jfields_org_allbinary_image_opengles_OpenGLESImage_texture2dList = ::Org::Allbinary::Util::BasicArrayListD.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -25,7 +25,7 @@ class BaseGameInitialization
 
     def jfields_org_allbinary_game_init_BaseGameInitialization
         @resourceInitializationArray = nil unless instance_variable_defined?(:@resourceInitializationArray)
-        @portion = nil unless instance_variable_defined?(:@portion)
+        @portion = 0 unless instance_variable_defined?(:@portion)
         @initialized = false unless instance_variable_defined?(:@initialized)
         @EARLY_RESOURCES = 0
         @GAME_RESOURCES = 1

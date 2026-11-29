@@ -23,8 +23,8 @@ class XYOscillateVelocityMovement < BasicConstantVelocityMovement
     attr_accessor :oscillateMin, :oscillateMax, :oscillate, :oscillatePositive
 
     def jfields_org_allbinary_physics_movement_XYOscillateVelocityMovement
-        @oscillateMin = nil unless instance_variable_defined?(:@oscillateMin)
-        @oscillateMax = nil unless instance_variable_defined?(:@oscillateMax)
+        @oscillateMin = 0 unless instance_variable_defined?(:@oscillateMin)
+        @oscillateMax = 0 unless instance_variable_defined?(:@oscillateMax)
         @oscillate = 0 unless instance_variable_defined?(:@oscillate)
         @oscillatePositive = false unless instance_variable_defined?(:@oscillatePositive)
     end

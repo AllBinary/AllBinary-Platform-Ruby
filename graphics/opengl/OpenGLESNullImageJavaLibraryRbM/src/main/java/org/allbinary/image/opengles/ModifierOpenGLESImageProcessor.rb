@@ -23,24 +23,24 @@ class ModifierOpenGLESImageProcessor < OpenGLESImageProcessor
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_image_opengles_ModifierOpenGLESImageProcessor_instanceC
     end
 
     def self.instanceC()
         ModifierOpenGLESImageProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_image_opengles_ModifierOpenGLESImageProcessor_instanceC) ? @@jfields_org_allbinary_image_opengles_ModifierOpenGLESImageProcessor_instanceC : nil
     end
 
     def self.instanceC=(value)
         ModifierOpenGLESImageProcessor.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_image_opengles_ModifierOpenGLESImageProcessor_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = ModifierOpenGLESImageProcessor.new()
+            @@jfields_org_allbinary_image_opengles_ModifierOpenGLESImageProcessor_instanceC = ModifierOpenGLESImageProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

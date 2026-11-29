@@ -21,8 +21,8 @@ class GameInputMotionInfo
     attr_accessor :MAX_API, :MAX_POINTERS
 
     def jfields_org_allbinary_android_input_motion_GameInputMotionInfo
-        @MAX_API = nil unless instance_variable_defined?(:@MAX_API)
-        @MAX_POINTERS = nil unless instance_variable_defined?(:@MAX_POINTERS)
+        @MAX_API = 0 unless instance_variable_defined?(:@MAX_API)
+        @MAX_POINTERS = 0 unless instance_variable_defined?(:@MAX_POINTERS)
     end
     
 

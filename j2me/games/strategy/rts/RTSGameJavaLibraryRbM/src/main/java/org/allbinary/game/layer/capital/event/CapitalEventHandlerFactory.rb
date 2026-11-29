@@ -21,39 +21,39 @@ class CapitalEventHandlerFactory
     
 
     def self.static_init
-        (@@capitalEventHandlerArray.length - 1).step(0, -(1)) do |index|
-            @@capitalEventHandlerArray[index] = CapitalEventHandler.new()
+        (@@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray[index] = CapitalEventHandler.new()
         end
     end
     
 
     def self.getInstance(groupInterface)
         groupId = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        return @@capitalEventHandlerArray[groupId]
+        return @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray[groupId]
     end
     
 
     def self.removeAll()
-        (@@capitalEventHandlerArray.length - 1).step(0, -(1)) do |index|
-            @@capitalEventHandlerArray[index].removeAllListeners()
+        (@@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray[index].removeAllListeners()
         end
     end
 
     def self.capitalEventHandlerArray()
         CapitalEventHandlerFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@capitalEventHandlerArray) ? @@capitalEventHandlerArray : nil
+        return defined?(@@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray) ? @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray : nil
     end
 
     def self.capitalEventHandlerArray=(value)
         CapitalEventHandlerFactory.java_static_fields unless @java_static_fields_started
-        @@capitalEventHandlerArray = value
+        @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@capitalEventHandlerArray = Array.new(10, nil)
+            @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray = Array.new(10, nil)
             static_init
         rescue StandardError
             @java_static_fields_started = false

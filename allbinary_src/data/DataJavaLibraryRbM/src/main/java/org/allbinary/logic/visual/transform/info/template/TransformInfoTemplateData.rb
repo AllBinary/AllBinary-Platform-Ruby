@@ -27,7 +27,7 @@ class TransformInfoTemplateData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_visual_transform_info_template_TransformInfoTemplateData_instance
     end
     
 
@@ -37,19 +37,19 @@ class TransformInfoTemplateData
 
     def self.instance()
         TransformInfoTemplateData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_transform_info_template_TransformInfoTemplateData_instance) ? @@jfields_org_allbinary_logic_visual_transform_info_template_TransformInfoTemplateData_instance : nil
     end
 
     def self.instance=(value)
         TransformInfoTemplateData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_visual_transform_info_template_TransformInfoTemplateData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TransformInfoTemplateData.new()
+            @@jfields_org_allbinary_logic_visual_transform_info_template_TransformInfoTemplateData_instance = TransformInfoTemplateData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

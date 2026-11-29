@@ -200,7 +200,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def getSourceId()
-        return @@id
+        return @@jfields_org_allbinary_game_displayable_canvas_StartCanvas_id
     end
     java_overload :getSourceId, 0
     
@@ -723,18 +723,18 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def self.id()
         StartCanvas.java_static_fields unless @java_static_fields_started
-        return defined?(@@id) ? @@id : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_canvas_StartCanvas_id) ? @@jfields_org_allbinary_game_displayable_canvas_StartCanvas_id : nil
     end
 
     def self.id=(value)
         StartCanvas.java_static_fields unless @java_static_fields_started
-        @@id = value
+        @@jfields_org_allbinary_game_displayable_canvas_StartCanvas_id = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@id = 0
+        @@jfields_org_allbinary_game_displayable_canvas_StartCanvas_id = 0
         const_set(:BOT_GAME_STATS, "Bot Game Statistics: ")
         begin
         rescue StandardError

@@ -23,13 +23,13 @@ class ShaderManager
     def jfields_org_allbinary_graphics_opengles_shader_ShaderManager
         @LOAD_SHADER = "loadShader"
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        @GL_VERTEX_SHADER = nil unless instance_variable_defined?(:@GL_VERTEX_SHADER)
-        @GL_FRAGMENT_SHADER = nil unless instance_variable_defined?(:@GL_FRAGMENT_SHADER)
+        @GL_VERTEX_SHADER = 0 unless instance_variable_defined?(:@GL_VERTEX_SHADER)
+        @GL_FRAGMENT_SHADER = 0 unless instance_variable_defined?(:@GL_FRAGMENT_SHADER)
     end
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_shader_ShaderManager_instance
     end
     
 
@@ -51,19 +51,19 @@ class ShaderManager
 
     def self.instance()
         ShaderManager.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_ShaderManager_instance) ? @@jfields_org_allbinary_graphics_opengles_shader_ShaderManager_instance : nil
     end
 
     def self.instance=(value)
         ShaderManager.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_shader_ShaderManager_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ShaderManager.new(-1, -1)
+            @@jfields_org_allbinary_graphics_opengles_shader_ShaderManager_instance = ShaderManager.new(-1, -1)
         rescue StandardError
             @java_static_fields_started = false
             raise

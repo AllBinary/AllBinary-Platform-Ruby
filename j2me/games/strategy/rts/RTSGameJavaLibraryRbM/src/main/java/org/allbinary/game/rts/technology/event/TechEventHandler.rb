@@ -27,7 +27,7 @@ class TechEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::BasicEve
     
 
     def self.getInstance()
-        return @@eventHandler
+        return @@jfields_org_allbinary_game_rts_technology_event_TechEventHandler_eventHandler
     end
     
 
@@ -40,19 +40,19 @@ class TechEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::BasicEve
 
     def self.eventHandler()
         TechEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@eventHandler) ? @@eventHandler : nil
+        return defined?(@@jfields_org_allbinary_game_rts_technology_event_TechEventHandler_eventHandler) ? @@jfields_org_allbinary_game_rts_technology_event_TechEventHandler_eventHandler : nil
     end
 
     def self.eventHandler=(value)
         TechEventHandler.java_static_fields unless @java_static_fields_started
-        @@eventHandler = value
+        @@jfields_org_allbinary_game_rts_technology_event_TechEventHandler_eventHandler = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@eventHandler = TechEventHandler.new()
+            @@jfields_org_allbinary_game_rts_technology_event_TechEventHandler_eventHandler = TechEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

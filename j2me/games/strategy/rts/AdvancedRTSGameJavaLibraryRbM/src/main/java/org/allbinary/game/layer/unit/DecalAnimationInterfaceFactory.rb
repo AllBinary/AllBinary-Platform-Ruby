@@ -21,7 +21,7 @@ class DecalAnimationInterfaceFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_unit_DecalAnimationInterfaceFactory_instance
     end
     
 
@@ -38,19 +38,19 @@ class DecalAnimationInterfaceFactory
 
     def self.instance()
         DecalAnimationInterfaceFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_unit_DecalAnimationInterfaceFactory_instance) ? @@jfields_org_allbinary_game_layer_unit_DecalAnimationInterfaceFactory_instance : nil
     end
 
     def self.instance=(value)
         DecalAnimationInterfaceFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_unit_DecalAnimationInterfaceFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DecalAnimationInterfaceFactory.new()
+            @@jfields_org_allbinary_game_layer_unit_DecalAnimationInterfaceFactory_instance = DecalAnimationInterfaceFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

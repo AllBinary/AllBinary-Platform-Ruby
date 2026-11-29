@@ -35,7 +35,7 @@ class BasicHudFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_graphics_hud_BasicHudFactory_instance
     end
     
 
@@ -45,19 +45,19 @@ class BasicHudFactory
 
     def self.instance()
         BasicHudFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_graphics_hud_BasicHudFactory_instance) ? @@jfields_org_allbinary_game_graphics_hud_BasicHudFactory_instance : nil
     end
 
     def self.instance=(value)
         BasicHudFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_graphics_hud_BasicHudFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BasicHudFactory.new()
+            @@jfields_org_allbinary_game_graphics_hud_BasicHudFactory_instance = BasicHudFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

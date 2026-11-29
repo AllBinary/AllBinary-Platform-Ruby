@@ -26,7 +26,7 @@ class CssPropertyValueData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_visual_dhtml_style_css_property_CssPropertyValueData_instance
     end
     
 
@@ -36,19 +36,19 @@ class CssPropertyValueData
 
     def self.instance()
         CssPropertyValueData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_dhtml_style_css_property_CssPropertyValueData_instance) ? @@jfields_org_allbinary_logic_visual_dhtml_style_css_property_CssPropertyValueData_instance : nil
     end
 
     def self.instance=(value)
         CssPropertyValueData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_visual_dhtml_style_css_property_CssPropertyValueData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CssPropertyValueData.new()
+            @@jfields_org_allbinary_logic_visual_dhtml_style_css_property_CssPropertyValueData_instance = CssPropertyValueData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

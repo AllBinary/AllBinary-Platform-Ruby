@@ -36,11 +36,11 @@ class GeographicMapCellPositionFactory < GeographicMapCellPositionBaseFactory
     def getInstance(geographicMapInterface)
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        geographicMapCellPositionFactoryCanBeNull = @@hashtable.get(allBinaryTiledLayer.getDataId())
+        geographicMapCellPositionFactoryCanBeNull = @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable.get(allBinaryTiledLayer.getDataId())
         if geographicMapCellPositionFactoryCanBeNull == nil
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(((allBinaryTiledLayer.getDataId().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, commonStrings.GET_INSTANCE)
             geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory.new(geographicMapInterface)
-            @@hashtable.put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull)
+            @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable.put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull)
             return geographicMapCellPositionFactoryCanBeNull
         else
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(((allBinaryTiledLayer.getDataId().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, commonStrings.GET_INSTANCE)
@@ -51,24 +51,24 @@ class GeographicMapCellPositionFactory < GeographicMapCellPositionBaseFactory
     
 
     def self.getHashtable()
-        return @@hashtable
+        return @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable
     end
 
     def self.hashtable()
         GeographicMapCellPositionFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@hashtable) ? @@hashtable : nil
+        return defined?(@@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable) ? @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable : nil
     end
 
     def self.hashtable=(value)
         GeographicMapCellPositionFactory.java_static_fields unless @java_static_fields_started
-        @@hashtable = value
+        @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@hashtable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
+            @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
         rescue StandardError
             @java_static_fields_started = false
             raise

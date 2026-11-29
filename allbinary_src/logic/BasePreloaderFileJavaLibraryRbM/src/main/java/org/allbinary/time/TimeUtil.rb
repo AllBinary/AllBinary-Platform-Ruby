@@ -21,7 +21,7 @@ class TimeUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_time_TimeUtil_instance
     end
     
 
@@ -57,38 +57,38 @@ class TimeUtil
     
 
     def getTotalTime(yearString, monthString, dayString, hourString, minuteString, secondString)
-        time = @@calendar.getTimeInMillis()
-        self.setExpirationCalendar(@@calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
-        timeDelta = @@calendar.getTimeInMillis()
+        time = @@jfields_org_allbinary_time_TimeUtil_calendar.getTimeInMillis()
+        self.setExpirationCalendar(@@jfields_org_allbinary_time_TimeUtil_calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
+        timeDelta = @@jfields_org_allbinary_time_TimeUtil_calendar.getTimeInMillis()
         return timeDelta - time
     end
 
     def self.instance()
         TimeUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_time_TimeUtil_instance) ? @@jfields_org_allbinary_time_TimeUtil_instance : nil
     end
 
     def self.instance=(value)
         TimeUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_time_TimeUtil_instance = value
     end
 
     def self.calendar()
         TimeUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@calendar) ? @@calendar : nil
+        return defined?(@@jfields_org_allbinary_time_TimeUtil_calendar) ? @@jfields_org_allbinary_time_TimeUtil_calendar : nil
     end
 
     def self.calendar=(value)
         TimeUtil.java_static_fields unless @java_static_fields_started
-        @@calendar = value
+        @@jfields_org_allbinary_time_TimeUtil_calendar = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TimeUtil.new()
-            @@calendar = ::Java::Util::Calendar.getInstance()
+            @@jfields_org_allbinary_time_TimeUtil_instance = TimeUtil.new()
+            @@jfields_org_allbinary_time_TimeUtil_calendar = ::Java::Util::Calendar.getInstance()
         rescue StandardError
             @java_static_fields_started = false
             raise

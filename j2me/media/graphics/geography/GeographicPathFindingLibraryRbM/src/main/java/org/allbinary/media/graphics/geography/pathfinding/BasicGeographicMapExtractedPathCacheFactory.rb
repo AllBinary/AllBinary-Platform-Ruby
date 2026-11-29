@@ -17,7 +17,7 @@ class BasicGeographicMapExtractedPathCacheFactory < ::Org::Allbinary::Logic::Uti
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_graphics_geography_pathfinding_BasicGeographicMapExtractedPathCacheFactory_instance
     end
     
 
@@ -57,19 +57,19 @@ class BasicGeographicMapExtractedPathCacheFactory < ::Org::Allbinary::Logic::Uti
 
     def self.instance()
         BasicGeographicMapExtractedPathCacheFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_graphics_geography_pathfinding_BasicGeographicMapExtractedPathCacheFactory_instance) ? @@jfields_org_allbinary_media_graphics_geography_pathfinding_BasicGeographicMapExtractedPathCacheFactory_instance : nil
     end
 
     def self.instance=(value)
         BasicGeographicMapExtractedPathCacheFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_graphics_geography_pathfinding_BasicGeographicMapExtractedPathCacheFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = BasicGeographicMapExtractedPathCacheFactory.new()
+            @@jfields_org_allbinary_media_graphics_geography_pathfinding_BasicGeographicMapExtractedPathCacheFactory_instance = BasicGeographicMapExtractedPathCacheFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

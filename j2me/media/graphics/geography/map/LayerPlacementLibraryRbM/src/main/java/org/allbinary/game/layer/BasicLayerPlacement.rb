@@ -22,8 +22,8 @@ class BasicLayerPlacement
 
     def jfields_org_allbinary_game_layer_BasicLayerPlacement
         @layerType = nil unless instance_variable_defined?(:@layerType)
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
     end
     
 

@@ -23,7 +23,7 @@ class HudTimer
     def jfields_org_allbinary_game_ag_layer_hud_basic_time_HudTimer
         @startTime = -1
         @hundredthTime = 0 unless instance_variable_defined?(:@hundredthTime)
-        @maxTime = nil unless instance_variable_defined?(:@maxTime)
+        @maxTime = 0 unless instance_variable_defined?(:@maxTime)
         @modifier = 0 unless instance_variable_defined?(:@modifier)
         @hundrethsString = ::Org::Allbinary::Logic::MathPackage::PrimitiveLongSingleton.getInstance().ZERO
         @totalDigits = 1

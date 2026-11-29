@@ -25,11 +25,11 @@ class VelocityWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     def jfields_org_allbinary_game_layer_hud_basic_VelocityWidget
         @KILOMETERS_PER_HOUR_STR = [" ", "k", "m", "/", "h"]
         @totalChars = @KILOMETERS_PER_HOUR_STR.length
-        @velocity = nil unless instance_variable_defined?(:@velocity)
-        @maxVelocity = nil unless instance_variable_defined?(:@maxVelocity)
+        @velocity = 0 unless instance_variable_defined?(:@velocity)
+        @maxVelocity = 0 unless instance_variable_defined?(:@maxVelocity)
         @string = ::Org::Allbinary::Logic::MathPackage::PrimitiveLongSingleton.getInstance().ZERO
         @totalDigits = 1
-        @powerOfTenVelocity = nil unless instance_variable_defined?(:@powerOfTenVelocity)
+        @powerOfTenVelocity = 0 unless instance_variable_defined?(:@powerOfTenVelocity)
         @primitiveLongUtil = nil unless instance_variable_defined?(:@primitiveLongUtil)
         @offset = 0
         @offset2 = 0

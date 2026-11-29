@@ -33,24 +33,24 @@ class GameSpeed
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_configuration_GameSpeed_instance
     end
 
     def self.instance()
         GameSpeed.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_configuration_GameSpeed_instance) ? @@jfields_org_allbinary_game_configuration_GameSpeed_instance : nil
     end
 
     def self.instance=(value)
         GameSpeed.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_configuration_GameSpeed_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GameSpeed.new()
+            @@jfields_org_allbinary_game_configuration_GameSpeed_instance = GameSpeed.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

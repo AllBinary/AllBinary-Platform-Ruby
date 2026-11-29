@@ -23,24 +23,24 @@ class AllBinaryMediaManagerShutdown
     # throws Exception
     def self.shutdown(soundsFactoryInterface)
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        logUtil.putF("No Media Shutdown for Android Process", @@instance, "shutdown")
+        logUtil.putF("No Media Shutdown for Android Process", @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance, "shutdown")
     end
 
     def self.instance()
         AllBinaryMediaManagerShutdown.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance) ? @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance : nil
     end
 
     def self.instance=(value)
         AllBinaryMediaManagerShutdown.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AllBinaryMediaManagerShutdown.new()
+            @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance = AllBinaryMediaManagerShutdown.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

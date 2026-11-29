@@ -32,7 +32,7 @@ class ShapeTypeFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_animation_ShapeTypeFactory_instance
     end
     
 
@@ -45,19 +45,19 @@ class ShapeTypeFactory
 
     def self.instance()
         ShapeTypeFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_animation_ShapeTypeFactory_instance) ? @@jfields_org_allbinary_animation_ShapeTypeFactory_instance : nil
     end
 
     def self.instance=(value)
         ShapeTypeFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_animation_ShapeTypeFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ShapeTypeFactory.new()
+            @@jfields_org_allbinary_animation_ShapeTypeFactory_instance = ShapeTypeFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

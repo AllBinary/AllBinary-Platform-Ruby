@@ -32,7 +32,7 @@ class AbFileSystem
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_io_file_AbFileSystem_instance
     end
     
 
@@ -102,19 +102,19 @@ class AbFileSystem
 
     def self.instance()
         AbFileSystem.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_io_file_AbFileSystem_instance) ? @@jfields_org_allbinary_logic_io_file_AbFileSystem_instance : nil
     end
 
     def self.instance=(value)
         AbFileSystem.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_io_file_AbFileSystem_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AbFileSystem.new()
+            @@jfields_org_allbinary_logic_io_file_AbFileSystem_instance = AbFileSystem.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -31,7 +31,7 @@ class DrawStringUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_draw_DrawStringUtil_instance
     end
     
 
@@ -82,19 +82,19 @@ class DrawStringUtil
 
     def self.instance()
         DrawStringUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_draw_DrawStringUtil_instance) ? @@jfields_org_allbinary_graphics_draw_DrawStringUtil_instance : nil
     end
 
     def self.instance=(value)
         DrawStringUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_draw_DrawStringUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DrawStringUtil.new()
+            @@jfields_org_allbinary_graphics_draw_DrawStringUtil_instance = DrawStringUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

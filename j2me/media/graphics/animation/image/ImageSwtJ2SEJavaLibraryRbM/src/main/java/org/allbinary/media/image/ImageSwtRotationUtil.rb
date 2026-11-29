@@ -31,7 +31,7 @@ class ImageSwtRotationUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_ImageSwtRotationUtil_instance
     end
     
 
@@ -116,19 +116,19 @@ class ImageSwtRotationUtil
 
     def self.instance()
         ImageSwtRotationUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_ImageSwtRotationUtil_instance) ? @@jfields_org_allbinary_media_image_ImageSwtRotationUtil_instance : nil
     end
 
     def self.instance=(value)
         ImageSwtRotationUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_ImageSwtRotationUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ImageSwtRotationUtil.new()
+            @@jfields_org_allbinary_media_image_ImageSwtRotationUtil_instance = ImageSwtRotationUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

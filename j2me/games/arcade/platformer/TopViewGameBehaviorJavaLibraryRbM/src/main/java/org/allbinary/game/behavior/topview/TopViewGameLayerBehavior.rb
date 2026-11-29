@@ -23,7 +23,7 @@ class TopViewGameLayerBehavior < ::Org::Allbinary::Game::Layer::Behavior::GameLa
     attr_accessor :maxGravityActionIndex, :isJumpAction, :isJumpOver, :isFallingWithoutJumpAttempt, :gravityActionIndex
 
     def jfields_org_allbinary_game_behavior_topview_TopViewGameLayerBehavior
-        @maxGravityActionIndex = nil unless instance_variable_defined?(:@maxGravityActionIndex)
+        @maxGravityActionIndex = 0 unless instance_variable_defined?(:@maxGravityActionIndex)
         @isJumpAction = true
         @isJumpOver = false
         @isFallingWithoutJumpAttempt = false

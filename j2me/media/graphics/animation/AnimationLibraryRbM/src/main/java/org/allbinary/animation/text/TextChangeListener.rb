@@ -21,7 +21,7 @@ class TextChangeListener
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_animation_text_TextChangeListener_instance
     end
     
 
@@ -30,19 +30,19 @@ class TextChangeListener
 
     def self.instance()
         TextChangeListener.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_animation_text_TextChangeListener_instance) ? @@jfields_org_allbinary_animation_text_TextChangeListener_instance : nil
     end
 
     def self.instance=(value)
         TextChangeListener.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_animation_text_TextChangeListener_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TextChangeListener.new()
+            @@jfields_org_allbinary_animation_text_TextChangeListener_instance = TextChangeListener.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

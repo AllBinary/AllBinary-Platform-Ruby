@@ -11,7 +11,7 @@ class TimeTypeTest
         attr_accessor :hour
 
         def jfields_org_allbinary_time_TimeTypeTest_TestableTimeTypeUtil
-            @hour = nil unless instance_variable_defined?(:@hour)
+            @hour = 0 unless instance_variable_defined?(:@hour)
         end
         
 

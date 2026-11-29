@@ -33,7 +33,7 @@ class CollidableNeverCollideBehaviorFactory < CollidableBaseBehaviorFactory
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_game_collision_CollidableNeverCollideBehaviorFactory_instanceC
     end
     
 
@@ -44,19 +44,19 @@ class CollidableNeverCollideBehaviorFactory < CollidableBaseBehaviorFactory
 
     def self.instanceC()
         CollidableNeverCollideBehaviorFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_game_collision_CollidableNeverCollideBehaviorFactory_instanceC) ? @@jfields_org_allbinary_game_collision_CollidableNeverCollideBehaviorFactory_instanceC : nil
     end
 
     def self.instanceC=(value)
         CollidableNeverCollideBehaviorFactory.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_game_collision_CollidableNeverCollideBehaviorFactory_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = CollidableNeverCollideBehaviorFactory.new()
+            @@jfields_org_allbinary_game_collision_CollidableNeverCollideBehaviorFactory_instanceC = CollidableNeverCollideBehaviorFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

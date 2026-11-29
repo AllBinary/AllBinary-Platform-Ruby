@@ -26,8 +26,8 @@ class GeographicMapTopViewGameLayerBehavior1 < GeographicMapTopViewLayerBehavior
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @gravityUtil = ::Org::Allbinary::Game::Physics::Acceleration::GravityUtil.getInstance()
         @geographicMapBehavior = ::Org::Allbinary::Media::Graphics::Geography::Map::MultiGeographicMapBehavior.new()
-        @autoStepBlocks = nil unless instance_variable_defined?(:@autoStepBlocks)
-        @offsetY = nil unless instance_variable_defined?(:@offsetY)
+        @autoStepBlocks = false unless instance_variable_defined?(:@autoStepBlocks)
+        @offsetY = 0 unless instance_variable_defined?(:@offsetY)
         @previousGeographicMapCellPosition = ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
     end
     

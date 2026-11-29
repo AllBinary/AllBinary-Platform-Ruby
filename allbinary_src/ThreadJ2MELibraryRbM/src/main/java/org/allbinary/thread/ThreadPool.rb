@@ -28,11 +28,11 @@ class ThreadPool
         @threadPoolStrings = ThreadPoolStrings.getInstance()
         @threadObjectUtil = ThreadObjectUtil.getInstance()
         @poolName = nil unless instance_variable_defined?(:@poolName)
-        @priority = nil unless instance_variable_defined?(:@priority)
+        @priority = 0 unless instance_variable_defined?(:@priority)
         @isAlive = false
         @taskQueue = ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance()
         @threadID = 0 unless instance_variable_defined?(:@threadID)
-        @numThreads = nil unless instance_variable_defined?(:@numThreads)
+        @numThreads = 0 unless instance_variable_defined?(:@numThreads)
         @runningTask = false unless instance_variable_defined?(:@runningTask)
     end
     

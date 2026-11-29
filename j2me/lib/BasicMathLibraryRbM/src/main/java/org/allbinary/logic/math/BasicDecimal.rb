@@ -21,7 +21,7 @@ class BasicDecimal
     attr_accessor :units, :scaled, :factor, :factorValue
 
     def jfields_org_allbinary_logic_math_BasicDecimal
-        @units = nil unless instance_variable_defined?(:@units)
+        @units = 0 unless instance_variable_defined?(:@units)
         @scaled = 0 unless instance_variable_defined?(:@scaled)
         @factor = ScaleFactorFactory.getInstance().DEFAULT_SCALE_FACTOR
         @factorValue = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE

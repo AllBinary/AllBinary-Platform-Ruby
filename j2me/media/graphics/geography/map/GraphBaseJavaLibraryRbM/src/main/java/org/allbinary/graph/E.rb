@@ -9,24 +9,24 @@ class E
     
 
     def newInstance()
-        return @@e
+        return @@jfields_org_allbinary_graph_E_e
     end
 
     def self.e()
         E.java_static_fields unless @java_static_fields_started
-        return defined?(@@e) ? @@e : nil
+        return defined?(@@jfields_org_allbinary_graph_E_e) ? @@jfields_org_allbinary_graph_E_e : nil
     end
 
     def self.e=(value)
         E.java_static_fields unless @java_static_fields_started
-        @@e = value
+        @@jfields_org_allbinary_graph_E_e = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@e = E.new()
+            @@jfields_org_allbinary_graph_E_e = E.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

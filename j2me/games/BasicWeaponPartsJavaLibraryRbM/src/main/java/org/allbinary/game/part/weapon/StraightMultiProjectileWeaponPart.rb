@@ -24,7 +24,7 @@ class StraightMultiProjectileWeaponPart < BasicWeaponPart
 
     def jfields_org_allbinary_game_part_weapon_StraightMultiProjectileWeaponPart
         @weaponLayerCircularStaticPool = nil unless instance_variable_defined?(:@weaponLayerCircularStaticPool)
-        @total = nil unless instance_variable_defined?(:@total)
+        @total = 0 unless instance_variable_defined?(:@total)
         @noDecimalTrigTable = ::Org::Allbinary::MathPackage::NoDecimalTrigTable.getInstance()
     end
     

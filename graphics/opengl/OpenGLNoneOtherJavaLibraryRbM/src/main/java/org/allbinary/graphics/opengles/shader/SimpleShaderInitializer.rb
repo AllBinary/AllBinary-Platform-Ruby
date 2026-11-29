@@ -23,24 +23,24 @@ class SimpleShaderInitializer < ShaderInitializer
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_graphics_opengles_shader_SimpleShaderInitializer_instanceC
     end
 
     def self.instanceC()
         SimpleShaderInitializer.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_SimpleShaderInitializer_instanceC) ? @@jfields_org_allbinary_graphics_opengles_shader_SimpleShaderInitializer_instanceC : nil
     end
 
     def self.instanceC=(value)
         SimpleShaderInitializer.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_graphics_opengles_shader_SimpleShaderInitializer_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = SimpleShaderInitializer.new()
+            @@jfields_org_allbinary_graphics_opengles_shader_SimpleShaderInitializer_instanceC = SimpleShaderInitializer.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

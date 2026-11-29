@@ -34,7 +34,7 @@ class FormTypeFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_form_FormTypeFactory_instance
     end
     
 
@@ -51,19 +51,19 @@ class FormTypeFactory
 
     def self.instance()
         FormTypeFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_form_FormTypeFactory_instance) ? @@jfields_org_allbinary_graphics_form_FormTypeFactory_instance : nil
     end
 
     def self.instance=(value)
         FormTypeFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_form_FormTypeFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = FormTypeFactory.new()
+            @@jfields_org_allbinary_graphics_form_FormTypeFactory_instance = FormTypeFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

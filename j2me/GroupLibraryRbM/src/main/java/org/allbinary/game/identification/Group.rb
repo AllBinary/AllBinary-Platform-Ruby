@@ -25,7 +25,7 @@ class Group
 
     def jfields_org_allbinary_game_identification_Group
         @name = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
-        @teamId = nil unless instance_variable_defined?(:@teamId)
+        @teamId = 0 unless instance_variable_defined?(:@teamId)
         @string = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
     

@@ -25,8 +25,8 @@ class PathFindingNodeCostInfo
 
     def jfields_org_allbinary_media_graphics_geography_pathfinding_PathFindingNodeCostInfo
         @pathFindingNodeCostInfoData = PathFindingNodeCostInfoData.getInstance()
-        @costFromStartP = nil unless instance_variable_defined?(:@costFromStartP)
-        @costToEndP = nil unless instance_variable_defined?(:@costToEndP)
+        @costFromStartP = 0 unless instance_variable_defined?(:@costFromStartP)
+        @costToEndP = 0 unless instance_variable_defined?(:@costToEndP)
         @totalCostP = 0 unless instance_variable_defined?(:@totalCostP)
     end
     

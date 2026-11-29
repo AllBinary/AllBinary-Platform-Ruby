@@ -63,9 +63,9 @@ class PtsDamageFloaters < DamageFloaters
         (@lastDamage.length - 1).step(0, -(1)) do |index|
             if @lastDamage[index] != 0
                 delta = 10 * (index + 2)
-                @basicSetColorUtil.setBasicColorP(graphics, @@basicColorArrayIndexer.get())
+                @basicSetColorUtil.setBasicColorP(graphics, @@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer.get())
                 graphics.drawChars(@lastDamageString[index], 0, @lastDamageStringSizeArray[index], x - @myRandomFactory.getNextInt(delta), y - delta, 0)
-                @@basicColorArrayIndexer.next_()
+                @@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer.next_()
             end
             @lastDamage[index] = 0
         end
@@ -74,19 +74,19 @@ class PtsDamageFloaters < DamageFloaters
 
     def self.basicColorArrayIndexer()
         PtsDamageFloaters.java_static_fields unless @java_static_fields_started
-        return defined?(@@basicColorArrayIndexer) ? @@basicColorArrayIndexer : nil
+        return defined?(@@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer) ? @@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer : nil
     end
 
     def self.basicColorArrayIndexer=(value)
         PtsDamageFloaters.java_static_fields unless @java_static_fields_started
-        @@basicColorArrayIndexer = value
+        @@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@basicColorArrayIndexer = ::Org::Allbinary::Graphics::Color::BasicColorArrayIndexer.new([::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().WHITE, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().RED, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().YELLOW, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().BLUE])
+            @@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer = ::Org::Allbinary::Graphics::Color::BasicColorArrayIndexer.new([::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().WHITE, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().RED, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().YELLOW, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().BLUE])
         rescue StandardError
             @java_static_fields_started = false
             raise

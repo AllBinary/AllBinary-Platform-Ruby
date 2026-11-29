@@ -27,7 +27,7 @@ class SensorActionFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_SensorActionFactory_instance
     end
     
 
@@ -37,19 +37,19 @@ class SensorActionFactory
 
     def self.instance()
         SensorActionFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_SensorActionFactory_instance) ? @@jfields_org_allbinary_game_layer_SensorActionFactory_instance : nil
     end
 
     def self.instance=(value)
         SensorActionFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_SensorActionFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = SensorActionFactory.new()
+            @@jfields_org_allbinary_game_layer_SensorActionFactory_instance = SensorActionFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

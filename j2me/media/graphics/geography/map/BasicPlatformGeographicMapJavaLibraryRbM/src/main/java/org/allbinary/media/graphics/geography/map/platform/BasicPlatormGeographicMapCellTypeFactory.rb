@@ -28,7 +28,7 @@ class BasicPlatormGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
         @BLOCK_CELL_TYPE = nil unless instance_variable_defined?(:@BLOCK_CELL_TYPE)
         @JUMP_THRU_CELL_TYPE = nil unless instance_variable_defined?(:@JUMP_THRU_CELL_TYPE)
         @LADDER_CELL_TYPE = nil unless instance_variable_defined?(:@LADDER_CELL_TYPE)
-        @maxTileId = nil unless instance_variable_defined?(:@maxTileId)
+        @maxTileId = 0 unless instance_variable_defined?(:@maxTileId)
     end
     
 

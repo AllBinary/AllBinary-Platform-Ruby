@@ -23,7 +23,7 @@ class ParentInventoryTagHelper
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_admin_tags_ParentInventoryTagHelper_instance
     end
     
 
@@ -44,19 +44,19 @@ class ParentInventoryTagHelper
 
     def self.instance()
         ParentInventoryTagHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_admin_tags_ParentInventoryTagHelper_instance) ? @@jfields_admin_tags_ParentInventoryTagHelper_instance : nil
     end
 
     def self.instance=(value)
         ParentInventoryTagHelper.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_admin_tags_ParentInventoryTagHelper_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ParentInventoryTagHelper.new()
+            @@jfields_admin_tags_ParentInventoryTagHelper_instance = ParentInventoryTagHelper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

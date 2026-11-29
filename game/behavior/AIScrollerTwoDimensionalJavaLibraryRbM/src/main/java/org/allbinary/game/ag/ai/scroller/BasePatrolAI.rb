@@ -24,7 +24,7 @@ class BasePatrolAI < ::Org::Allbinary::Game::Ai::BasicAI
 
     def jfields_org_allbinary_game_ag_ai_scroller_BasePatrolAI
         @maxDistance = nil unless instance_variable_defined?(:@maxDistance)
-        @currentDistance = nil unless instance_variable_defined?(:@currentDistance)
+        @currentDistance = 0 unless instance_variable_defined?(:@currentDistance)
         @xTotalDistance = 0 unless instance_variable_defined?(:@xTotalDistance)
         @lastKeyDirection = ::Javax::Microedition::Lcdui::Canvas::RIGHT
         @keyDirection = ::Javax::Microedition::Lcdui::Canvas::RIGHT

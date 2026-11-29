@@ -33,7 +33,7 @@ class UserConfigurationInterfaceFactory
 
     # throws Exception
     def self.getInstance_j1_2(userRole)
-        abPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH, (@@configurationName).to_s + userRole.to_s + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + (UserConfigurationData::UNCRYPTED_EXTENSION).to_s)
+        abPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH, (@@jfields_org_allbinary_business_user_modules_configuration_UserConfigurationInterfaceFactory_configurationName).to_s + userRole.to_s + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + (UserConfigurationData::UNCRYPTED_EXTENSION).to_s)
         documentString = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(UserConfigurationData::UNCRYPTED_EXTENSION, UserConfigurationData::ENCRYPTED_EXTENSION).get(abPath)
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(documentString)
         return UserConfigurationInterfaceFactory.getInstance(document)
@@ -58,18 +58,18 @@ class UserConfigurationInterfaceFactory
 
     def self.configurationName()
         UserConfigurationInterfaceFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@configurationName) ? @@configurationName : nil
+        return defined?(@@jfields_org_allbinary_business_user_modules_configuration_UserConfigurationInterfaceFactory_configurationName) ? @@jfields_org_allbinary_business_user_modules_configuration_UserConfigurationInterfaceFactory_configurationName : nil
     end
 
     def self.configurationName=(value)
         UserConfigurationInterfaceFactory.java_static_fields unless @java_static_fields_started
-        @@configurationName = value
+        @@jfields_org_allbinary_business_user_modules_configuration_UserConfigurationInterfaceFactory_configurationName = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
-        @@configurationName = "DefaultUserConfiguration"
+        @@jfields_org_allbinary_business_user_modules_configuration_UserConfigurationInterfaceFactory_configurationName = "DefaultUserConfiguration"
         begin
         rescue StandardError
             @java_static_fields_started = false

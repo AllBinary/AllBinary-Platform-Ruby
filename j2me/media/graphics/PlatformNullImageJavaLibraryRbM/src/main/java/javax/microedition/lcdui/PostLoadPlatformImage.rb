@@ -24,24 +24,24 @@ class PostLoadPlatformImage < PlatformImage
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_javax_microedition_lcdui_PostLoadPlatformImage_instance
     end
 
     def self.instance()
         PostLoadPlatformImage.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_javax_microedition_lcdui_PostLoadPlatformImage_instance) ? @@jfields_javax_microedition_lcdui_PostLoadPlatformImage_instance : nil
     end
 
     def self.instance=(value)
         PostLoadPlatformImage.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_javax_microedition_lcdui_PostLoadPlatformImage_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PostLoadPlatformImage.new()
+            @@jfields_javax_microedition_lcdui_PostLoadPlatformImage_instance = PostLoadPlatformImage.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

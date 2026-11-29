@@ -35,7 +35,7 @@ class ScaleProcessor < ScaleBaseProcessor
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_animation_image_ScaleProcessor_instanceC
     end
     
 
@@ -50,19 +50,19 @@ class ScaleProcessor < ScaleBaseProcessor
 
     def self.instanceC()
         ScaleProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_animation_image_ScaleProcessor_instanceC) ? @@jfields_org_allbinary_animation_image_ScaleProcessor_instanceC : nil
     end
 
     def self.instanceC=(value)
         ScaleProcessor.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_animation_image_ScaleProcessor_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = ScaleProcessor.new()
+            @@jfields_org_allbinary_animation_image_ScaleProcessor_instanceC = ScaleProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

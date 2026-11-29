@@ -23,7 +23,7 @@ class NullShaderComposite < ShaderComposite
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_shader_NullShaderComposite_instance
     end
     
 
@@ -34,19 +34,19 @@ class NullShaderComposite < ShaderComposite
 
     def self.instance()
         NullShaderComposite.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_shader_NullShaderComposite_instance) ? @@jfields_org_allbinary_graphics_opengles_shader_NullShaderComposite_instance : nil
     end
 
     def self.instance=(value)
         NullShaderComposite.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_shader_NullShaderComposite_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = Class.new(NullShaderComposite.is_a?(Class) ? NullShaderComposite : Object) do
+            @@jfields_org_allbinary_graphics_opengles_shader_NullShaderComposite_instance = Class.new(NullShaderComposite.is_a?(Class) ? NullShaderComposite : Object) do
         include(NullShaderComposite) unless NullShaderComposite.is_a?(Class)
         
 

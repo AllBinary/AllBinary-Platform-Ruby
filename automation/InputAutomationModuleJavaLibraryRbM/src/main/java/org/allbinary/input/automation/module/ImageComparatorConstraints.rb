@@ -30,7 +30,7 @@ class ImageComparatorConstraints
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @avoidVector = nil unless instance_variable_defined?(:@avoidVector)
         @maxNonMatchingPixelDeltas = 0 unless instance_variable_defined?(:@maxNonMatchingPixelDeltas)
-        @doImageComparisonEveryNthFrame = nil unless instance_variable_defined?(:@doImageComparisonEveryNthFrame)
+        @doImageComparisonEveryNthFrame = 0 unless instance_variable_defined?(:@doImageComparisonEveryNthFrame)
     end
     
 

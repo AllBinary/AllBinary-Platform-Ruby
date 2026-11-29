@@ -36,7 +36,7 @@ class StdUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_StdUtil_instance
     end
     
 
@@ -61,19 +61,19 @@ class StdUtil
 
     def self.instance()
         StdUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_StdUtil_instance) ? @@jfields_org_allbinary_logic_StdUtil_instance : nil
     end
 
     def self.instance=(value)
         StdUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_StdUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = StdUtil.new()
+            @@jfields_org_allbinary_logic_StdUtil_instance = StdUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

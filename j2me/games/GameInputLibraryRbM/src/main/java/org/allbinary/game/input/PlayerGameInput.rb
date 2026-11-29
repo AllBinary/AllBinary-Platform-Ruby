@@ -27,7 +27,7 @@ class PlayerGameInput < GameInput
 
     def jfields_org_allbinary_game_input_PlayerGameInput
         @gameInputStrings = GameInputStrings.getInstance()
-        @playerInputId = nil unless instance_variable_defined?(:@playerInputId)
+        @playerInputId = 0 unless instance_variable_defined?(:@playerInputId)
     end
     
 

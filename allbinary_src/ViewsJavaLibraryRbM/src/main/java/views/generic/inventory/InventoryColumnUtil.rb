@@ -31,7 +31,7 @@ class InventoryColumnUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_views_generic_inventory_InventoryColumnUtil_instance
     end
     
 
@@ -52,19 +52,19 @@ class InventoryColumnUtil
 
     def self.instance()
         InventoryColumnUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_views_generic_inventory_InventoryColumnUtil_instance) ? @@jfields_views_generic_inventory_InventoryColumnUtil_instance : nil
     end
 
     def self.instance=(value)
         InventoryColumnUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_views_generic_inventory_InventoryColumnUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = InventoryColumnUtil.new()
+            @@jfields_views_generic_inventory_InventoryColumnUtil_instance = InventoryColumnUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

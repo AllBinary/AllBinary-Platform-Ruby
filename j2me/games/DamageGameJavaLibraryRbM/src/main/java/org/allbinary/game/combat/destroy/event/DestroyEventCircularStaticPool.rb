@@ -26,7 +26,7 @@ class DestroyEventCircularStaticPool
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_combat_destroy_event_DestroyEventCircularStaticPool_instance
     end
     
 
@@ -49,19 +49,19 @@ class DestroyEventCircularStaticPool
 
     def self.instance()
         DestroyEventCircularStaticPool.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_combat_destroy_event_DestroyEventCircularStaticPool_instance) ? @@jfields_org_allbinary_game_combat_destroy_event_DestroyEventCircularStaticPool_instance : nil
     end
 
     def self.instance=(value)
         DestroyEventCircularStaticPool.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_combat_destroy_event_DestroyEventCircularStaticPool_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DestroyEventCircularStaticPool.new()
+            @@jfields_org_allbinary_game_combat_destroy_event_DestroyEventCircularStaticPool_instance = DestroyEventCircularStaticPool.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

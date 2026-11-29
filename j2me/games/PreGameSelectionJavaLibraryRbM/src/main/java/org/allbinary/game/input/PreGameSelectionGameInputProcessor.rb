@@ -65,7 +65,7 @@ class PreGameSelectionGameInputProcessor < ::Org::Allbinary::Canvas::Processor
         @inputTimeHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(650)
         @nextGameState = nil unless instance_variable_defined?(:@nextGameState)
         @playerGameInput = nil unless instance_variable_defined?(:@playerGameInput)
-        @lockedIndex = nil unless instance_variable_defined?(:@lockedIndex)
+        @lockedIndex = 0 unless instance_variable_defined?(:@lockedIndex)
         @abRunnable = PreGameSelectionRunnable.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
     end
     

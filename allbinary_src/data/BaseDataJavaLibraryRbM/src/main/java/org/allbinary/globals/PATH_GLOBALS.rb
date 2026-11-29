@@ -30,7 +30,7 @@ class PATH_GLOBALS
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_globals_PATH_GLOBALS_instance
     end
     
 
@@ -65,19 +65,19 @@ class PATH_GLOBALS
 
     def self.instance()
         PATH_GLOBALS.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_globals_PATH_GLOBALS_instance) ? @@jfields_org_allbinary_globals_PATH_GLOBALS_instance : nil
     end
 
     def self.instance=(value)
         PATH_GLOBALS.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_globals_PATH_GLOBALS_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PATH_GLOBALS.new()
+            @@jfields_org_allbinary_globals_PATH_GLOBALS_instance = PATH_GLOBALS.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

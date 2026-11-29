@@ -73,19 +73,19 @@ class BasicGameResources
 
     def self.stringBuffer()
         BasicGameResources.java_static_fields unless @java_static_fields_started
-        return defined?(@@stringBuffer) ? @@stringBuffer : nil
+        return defined?(@@jfields_org_allbinary_game_layer_resources_BasicGameResources_stringBuffer) ? @@jfields_org_allbinary_game_layer_resources_BasicGameResources_stringBuffer : nil
     end
 
     def self.stringBuffer=(value)
         BasicGameResources.java_static_fields unless @java_static_fields_started
-        @@stringBuffer = value
+        @@jfields_org_allbinary_game_layer_resources_BasicGameResources_stringBuffer = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            @@jfields_org_allbinary_game_layer_resources_BasicGameResources_stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

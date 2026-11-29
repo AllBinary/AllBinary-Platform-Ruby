@@ -28,7 +28,7 @@ class HardwareFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_system_hardware_HardwareFactory_instance
     end
     
 
@@ -56,19 +56,19 @@ class HardwareFactory
 
     def self.instance()
         HardwareFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_system_hardware_HardwareFactory_instance) ? @@jfields_org_allbinary_logic_system_hardware_HardwareFactory_instance : nil
     end
 
     def self.instance=(value)
         HardwareFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_system_hardware_HardwareFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = HardwareFactory.new()
+            @@jfields_org_allbinary_logic_system_hardware_HardwareFactory_instance = HardwareFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

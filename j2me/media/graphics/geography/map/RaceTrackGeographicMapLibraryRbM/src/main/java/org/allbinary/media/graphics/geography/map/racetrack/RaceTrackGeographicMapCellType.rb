@@ -24,7 +24,7 @@ class RaceTrackGeographicMapCellType < ::Org::Allbinary::Media::Graphics::Geogra
 
     def jfields_org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMapCellType
         @name = nil unless instance_variable_defined?(:@name)
-        @travelCost = nil unless instance_variable_defined?(:@travelCost)
+        @travelCost = 0 unless instance_variable_defined?(:@travelCost)
     end
     
 

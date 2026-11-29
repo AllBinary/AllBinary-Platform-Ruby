@@ -22,7 +22,7 @@ class TimeStampUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_time_TimeStampUtil_instance
     end
     
 
@@ -38,19 +38,19 @@ class TimeStampUtil
 
     def self.instance()
         TimeStampUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_time_TimeStampUtil_instance) ? @@jfields_org_allbinary_time_TimeStampUtil_instance : nil
     end
 
     def self.instance=(value)
         TimeStampUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_time_TimeStampUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TimeStampUtil.new()
+            @@jfields_org_allbinary_time_TimeStampUtil_instance = TimeStampUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

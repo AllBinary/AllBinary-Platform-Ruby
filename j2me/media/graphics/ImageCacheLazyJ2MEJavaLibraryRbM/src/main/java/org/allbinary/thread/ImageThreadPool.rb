@@ -30,7 +30,7 @@ class ImageThreadPool < ThreadPool
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_thread_ImageThreadPool_instance
     end
     
 
@@ -59,19 +59,19 @@ class ImageThreadPool < ThreadPool
 
     def self.instance()
         ImageThreadPool.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_thread_ImageThreadPool_instance) ? @@jfields_org_allbinary_thread_ImageThreadPool_instance : nil
     end
 
     def self.instance=(value)
         ImageThreadPool.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_thread_ImageThreadPool_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ImageThreadPool.new("ImageLoader", 1, ThreadPool::NORMAL_PRIORITY)
+            @@jfields_org_allbinary_thread_ImageThreadPool_instance = ImageThreadPool.new("ImageLoader", 1, ThreadPool::NORMAL_PRIORITY)
         rescue StandardError
             @java_static_fields_started = false
             raise

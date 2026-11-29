@@ -24,9 +24,9 @@ class TextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Validate
 
     def jfields_org_allbinary_graphics_form_item_validation_TextFieldItemValidator
         @textFieldItem = nil unless instance_variable_defined?(:@textFieldItem)
-        @min = nil unless instance_variable_defined?(:@min)
-        @max = nil unless instance_variable_defined?(:@max)
-        @allowOnEmpty = nil unless instance_variable_defined?(:@allowOnEmpty)
+        @min = 0 unless instance_variable_defined?(:@min)
+        @max = 0 unless instance_variable_defined?(:@max)
+        @allowOnEmpty = false unless instance_variable_defined?(:@allowOnEmpty)
     end
     
 

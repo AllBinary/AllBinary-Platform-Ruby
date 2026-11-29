@@ -28,10 +28,10 @@ class CountedLayersHudPaintable
     def jfields_org_allbinary_game_part_CountedLayersHudPaintable
         @displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         @partInterfaceArray = nil unless instance_variable_defined?(:@partInterfaceArray)
-        @countedTotalStringColor = nil unless instance_variable_defined?(:@countedTotalStringColor)
-        @countedPartsBorder = nil unless instance_variable_defined?(:@countedPartsBorder)
-        @startIndex = nil unless instance_variable_defined?(:@startIndex)
-        @dropSize = nil unless instance_variable_defined?(:@dropSize)
+        @countedTotalStringColor = 0 unless instance_variable_defined?(:@countedTotalStringColor)
+        @countedPartsBorder = 0 unless instance_variable_defined?(:@countedPartsBorder)
+        @startIndex = 0 unless instance_variable_defined?(:@startIndex)
+        @dropSize = 0 unless instance_variable_defined?(:@dropSize)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @height = 0 unless instance_variable_defined?(:@height)
     end

@@ -24,7 +24,7 @@ class NoHardwareComponent
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_system_hardware_components_interfaces_NoHardwareComponent_instance
     end
     
 
@@ -45,19 +45,19 @@ class NoHardwareComponent
 
     def self.instance()
         NoHardwareComponent.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_system_hardware_components_interfaces_NoHardwareComponent_instance) ? @@jfields_org_allbinary_logic_system_hardware_components_interfaces_NoHardwareComponent_instance : nil
     end
 
     def self.instance=(value)
         NoHardwareComponent.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_system_hardware_components_interfaces_NoHardwareComponent_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = NoHardwareComponent.new()
+            @@jfields_org_allbinary_logic_system_hardware_components_interfaces_NoHardwareComponent_instance = NoHardwareComponent.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

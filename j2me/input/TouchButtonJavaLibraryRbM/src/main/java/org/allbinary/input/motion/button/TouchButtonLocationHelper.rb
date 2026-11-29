@@ -21,12 +21,12 @@ class TouchButtonLocationHelper
     attr_accessor :totalColumns, :totalRows, :columnsRemainder, :rowsRemainder, :columnsRemainderHalf, :rowsRemainderHalf
 
     def jfields_org_allbinary_input_motion_button_TouchButtonLocationHelper
-        @totalColumns = nil unless instance_variable_defined?(:@totalColumns)
-        @totalRows = nil unless instance_variable_defined?(:@totalRows)
-        @columnsRemainder = nil unless instance_variable_defined?(:@columnsRemainder)
-        @rowsRemainder = nil unless instance_variable_defined?(:@rowsRemainder)
-        @columnsRemainderHalf = nil unless instance_variable_defined?(:@columnsRemainderHalf)
-        @rowsRemainderHalf = nil unless instance_variable_defined?(:@rowsRemainderHalf)
+        @totalColumns = 0 unless instance_variable_defined?(:@totalColumns)
+        @totalRows = 0 unless instance_variable_defined?(:@totalRows)
+        @columnsRemainder = 0 unless instance_variable_defined?(:@columnsRemainder)
+        @rowsRemainder = 0 unless instance_variable_defined?(:@rowsRemainder)
+        @columnsRemainderHalf = 0 unless instance_variable_defined?(:@columnsRemainderHalf)
+        @rowsRemainderHalf = 0 unless instance_variable_defined?(:@rowsRemainderHalf)
     end
     
 

@@ -30,7 +30,7 @@ class DemoLimitedCommandTextItemArrayFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_displayable_canvas_DemoLimitedCommandTextItemArrayFactory_instance
     end
     
 
@@ -40,19 +40,19 @@ class DemoLimitedCommandTextItemArrayFactory
 
     def self.instance()
         DemoLimitedCommandTextItemArrayFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_canvas_DemoLimitedCommandTextItemArrayFactory_instance) ? @@jfields_org_allbinary_game_displayable_canvas_DemoLimitedCommandTextItemArrayFactory_instance : nil
     end
 
     def self.instance=(value)
         DemoLimitedCommandTextItemArrayFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_displayable_canvas_DemoLimitedCommandTextItemArrayFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DemoLimitedCommandTextItemArrayFactory.new()
+            @@jfields_org_allbinary_game_displayable_canvas_DemoLimitedCommandTextItemArrayFactory_instance = DemoLimitedCommandTextItemArrayFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

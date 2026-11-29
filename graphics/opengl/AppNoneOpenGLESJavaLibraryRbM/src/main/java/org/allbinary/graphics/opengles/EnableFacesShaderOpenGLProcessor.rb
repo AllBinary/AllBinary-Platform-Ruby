@@ -11,7 +11,7 @@ class EnableFacesShaderOpenGLProcessor < ::Org::Allbinary::Graphics::Threed::Min
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_EnableFacesShaderOpenGLProcessor_instance
     end
     
 
@@ -26,19 +26,19 @@ class EnableFacesShaderOpenGLProcessor < ::Org::Allbinary::Graphics::Threed::Min
 
     def self.instance()
         EnableFacesShaderOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_EnableFacesShaderOpenGLProcessor_instance) ? @@jfields_org_allbinary_graphics_opengles_EnableFacesShaderOpenGLProcessor_instance : nil
     end
 
     def self.instance=(value)
         EnableFacesShaderOpenGLProcessor.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_EnableFacesShaderOpenGLProcessor_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = EnableFacesShaderOpenGLProcessor.new()
+            @@jfields_org_allbinary_graphics_opengles_EnableFacesShaderOpenGLProcessor_instance = EnableFacesShaderOpenGLProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

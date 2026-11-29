@@ -31,24 +31,24 @@ class ABToGBUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_canvas_ABToGBUtil_instance
     end
 
     def self.instance()
         ABToGBUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_canvas_ABToGBUtil_instance) ? @@jfields_org_allbinary_game_canvas_ABToGBUtil_instance : nil
     end
 
     def self.instance=(value)
         ABToGBUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_canvas_ABToGBUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ABToGBUtil.new()
+            @@jfields_org_allbinary_game_canvas_ABToGBUtil_instance = ABToGBUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

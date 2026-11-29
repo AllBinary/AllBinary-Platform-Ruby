@@ -26,8 +26,8 @@ class CanvasDrawLineString
     def jfields_org_allbinary_graphics_draw_CanvasDrawLineString
         @drawStringUtil = DrawStringUtil.getInstance()
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
-        @x = nil unless instance_variable_defined?(:@x)
-        @y = nil unless instance_variable_defined?(:@y)
+        @x = 0 unless instance_variable_defined?(:@x)
+        @y = 0 unless instance_variable_defined?(:@y)
         @fontHeight = 0
     end
     

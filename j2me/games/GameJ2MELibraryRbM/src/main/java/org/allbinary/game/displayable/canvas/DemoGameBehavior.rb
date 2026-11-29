@@ -30,7 +30,7 @@ class DemoGameBehavior
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_displayable_canvas_DemoGameBehavior_instance
     end
     
 
@@ -90,19 +90,19 @@ class DemoGameBehavior
 
     def self.instance()
         DemoGameBehavior.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_displayable_canvas_DemoGameBehavior_instance) ? @@jfields_org_allbinary_game_displayable_canvas_DemoGameBehavior_instance : nil
     end
 
     def self.instance=(value)
         DemoGameBehavior.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_displayable_canvas_DemoGameBehavior_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = DemoGameBehavior.new()
+            @@jfields_org_allbinary_game_displayable_canvas_DemoGameBehavior_instance = DemoGameBehavior.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

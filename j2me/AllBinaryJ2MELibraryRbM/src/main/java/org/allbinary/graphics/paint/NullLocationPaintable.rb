@@ -23,24 +23,24 @@ class NullLocationPaintable < LocationPaintable
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_graphics_paint_NullLocationPaintable_instanceC
     end
 
     def self.instanceC()
         NullLocationPaintable.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_graphics_paint_NullLocationPaintable_instanceC) ? @@jfields_org_allbinary_graphics_paint_NullLocationPaintable_instanceC : nil
     end
 
     def self.instanceC=(value)
         NullLocationPaintable.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_graphics_paint_NullLocationPaintable_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = NullLocationPaintable.new()
+            @@jfields_org_allbinary_graphics_paint_NullLocationPaintable_instanceC = NullLocationPaintable.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

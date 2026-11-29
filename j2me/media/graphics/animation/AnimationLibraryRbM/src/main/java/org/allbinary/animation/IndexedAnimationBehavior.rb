@@ -23,8 +23,8 @@ class IndexedAnimationBehavior < AnimationBehavior
     attr_accessor :frameDelayTime, :loopTotal, :elapsedTime, :loopIndex
 
     def jfields_org_allbinary_animation_IndexedAnimationBehavior
-        @frameDelayTime = nil unless instance_variable_defined?(:@frameDelayTime)
-        @loopTotal = nil unless instance_variable_defined?(:@loopTotal)
+        @frameDelayTime = 0 unless instance_variable_defined?(:@frameDelayTime)
+        @loopTotal = 0 unless instance_variable_defined?(:@loopTotal)
         @elapsedTime = 0 unless instance_variable_defined?(:@elapsedTime)
         @loopIndex = 0 unless instance_variable_defined?(:@loopIndex)
     end

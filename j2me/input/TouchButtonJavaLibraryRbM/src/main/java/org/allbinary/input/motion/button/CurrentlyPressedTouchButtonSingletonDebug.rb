@@ -41,7 +41,7 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_input_motion_button_CurrentlyPressedTouchButtonSingletonDebug_instanceC
     end
     
 
@@ -140,19 +140,19 @@ class CurrentlyPressedTouchButtonSingletonDebug < CurrentlyPressedTouchButtonSin
 
     def self.instanceC()
         CurrentlyPressedTouchButtonSingletonDebug.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_input_motion_button_CurrentlyPressedTouchButtonSingletonDebug_instanceC) ? @@jfields_org_allbinary_input_motion_button_CurrentlyPressedTouchButtonSingletonDebug_instanceC : nil
     end
 
     def self.instanceC=(value)
         CurrentlyPressedTouchButtonSingletonDebug.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_input_motion_button_CurrentlyPressedTouchButtonSingletonDebug_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = CurrentlyPressedTouchButtonSingletonDebug.new()
+            @@jfields_org_allbinary_input_motion_button_CurrentlyPressedTouchButtonSingletonDebug_instanceC = CurrentlyPressedTouchButtonSingletonDebug.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

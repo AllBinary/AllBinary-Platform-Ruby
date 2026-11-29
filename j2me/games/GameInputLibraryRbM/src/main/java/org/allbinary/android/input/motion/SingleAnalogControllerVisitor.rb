@@ -23,7 +23,7 @@ class SingleAnalogControllerVisitor < AnalogControllerVisitor
     attr_accessor :playerInputId
 
     def jfields_org_allbinary_android_input_motion_SingleAnalogControllerVisitor
-        @playerInputId = nil unless instance_variable_defined?(:@playerInputId)
+        @playerInputId = 0 unless instance_variable_defined?(:@playerInputId)
     end
     
 

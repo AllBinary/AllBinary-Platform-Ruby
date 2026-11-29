@@ -30,11 +30,11 @@ class TitleAnimation < SpecialAnimation
         @basicColorArray = nil unless instance_variable_defined?(:@basicColorArray)
         @dxArray = nil unless instance_variable_defined?(:@dxArray)
         @dyArray = nil unless instance_variable_defined?(:@dyArray)
-        @widthP = nil unless instance_variable_defined?(:@widthP)
+        @widthP = 0 unless instance_variable_defined?(:@widthP)
         @animationInterfaceArray = nil unless instance_variable_defined?(:@animationInterfaceArray)
-        @sizeP = nil unless instance_variable_defined?(:@sizeP)
-        @y = nil unless instance_variable_defined?(:@y)
-        @lastFrameStartTime = nil unless instance_variable_defined?(:@lastFrameStartTime)
+        @sizeP = 0 unless instance_variable_defined?(:@sizeP)
+        @y = 0 unless instance_variable_defined?(:@y)
+        @lastFrameStartTime = 0 unless instance_variable_defined?(:@lastFrameStartTime)
         @displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         @CLEAR_COLOR = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().CLEAR_COLOR
     end

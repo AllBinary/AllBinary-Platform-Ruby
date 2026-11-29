@@ -23,7 +23,7 @@ class ChangeColorProcessor < ModifierBaseProcessor
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_animation_image_ChangeColorProcessor_instanceC
     end
     
 
@@ -34,19 +34,19 @@ class ChangeColorProcessor < ModifierBaseProcessor
 
     def self.instanceC()
         ChangeColorProcessor.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_animation_image_ChangeColorProcessor_instanceC) ? @@jfields_org_allbinary_animation_image_ChangeColorProcessor_instanceC : nil
     end
 
     def self.instanceC=(value)
         ChangeColorProcessor.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_animation_image_ChangeColorProcessor_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = ChangeColorProcessor.new()
+            @@jfields_org_allbinary_animation_image_ChangeColorProcessor_instanceC = ChangeColorProcessor.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

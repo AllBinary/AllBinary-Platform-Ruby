@@ -21,7 +21,7 @@ class HtmlMetaAttributeData
     attr_accessor :id, :name
 
     def jfields_org_allbinary_logic_visual_dhtml_html_head_meta_HtmlMetaAttributeData
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
         @name = nil unless instance_variable_defined?(:@name)
     end
     

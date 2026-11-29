@@ -27,7 +27,7 @@ class AdvancedRTSGameLayer < RTSLayer
     def jfields_org_allbinary_game_layer_AdvancedRTSGameLayer
         @shakeListener = nil unless instance_variable_defined?(:@shakeListener)
         @vibration = nil unless instance_variable_defined?(:@vibration)
-        @duration = nil unless instance_variable_defined?(:@duration)
+        @duration = 0 unless instance_variable_defined?(:@duration)
         @parentLayer = NullPathFindingLayer::NULL_PATH_FINDING_LAYER
         @waypointBehaviorBase = ::Org::Allbinary::Game::Tick::NullTickable.getInstance()
     end

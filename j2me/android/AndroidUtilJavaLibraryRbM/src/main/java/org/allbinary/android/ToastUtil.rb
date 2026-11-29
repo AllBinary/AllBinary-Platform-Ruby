@@ -17,7 +17,7 @@ class ToastUtil
         def jfields_org_allbinary_android_ToastUtil_MakeToast
             @context = nil unless instance_variable_defined?(:@context)
             @string = nil unless instance_variable_defined?(:@string)
-            @time = nil unless instance_variable_defined?(:@time)
+            @time = 0 unless instance_variable_defined?(:@time)
         end
         
 
@@ -51,7 +51,7 @@ class ToastUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_android_ToastUtil_instance
     end
     
 
@@ -61,19 +61,19 @@ class ToastUtil
 
     def self.instance()
         ToastUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_android_ToastUtil_instance) ? @@jfields_org_allbinary_android_ToastUtil_instance : nil
     end
 
     def self.instance=(value)
         ToastUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_android_ToastUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ToastUtil.new()
+            @@jfields_org_allbinary_android_ToastUtil_instance = ToastUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

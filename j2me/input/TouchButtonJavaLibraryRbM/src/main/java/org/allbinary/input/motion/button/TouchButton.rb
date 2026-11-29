@@ -29,8 +29,8 @@ class TouchButton < ::Org::Allbinary::Graphics::Paint::Paintable
         @animationInterface = nil unless instance_variable_defined?(:@animationInterface)
         @hintAnimationInterface = nil unless instance_variable_defined?(:@hintAnimationInterface)
         @rawRectangle = nil unless instance_variable_defined?(:@rawRectangle)
-        @xBorder = nil unless instance_variable_defined?(:@xBorder)
-        @yBorder = nil unless instance_variable_defined?(:@yBorder)
+        @xBorder = 0 unless instance_variable_defined?(:@xBorder)
+        @yBorder = 0 unless instance_variable_defined?(:@yBorder)
         @rectangleP = ::Org::Allbinary::Graphics::RectangleFactory::SINGLETON
         @cellPositionP = nil unless instance_variable_defined?(:@cellPositionP)
         @animationX = 0 unless instance_variable_defined?(:@animationX)

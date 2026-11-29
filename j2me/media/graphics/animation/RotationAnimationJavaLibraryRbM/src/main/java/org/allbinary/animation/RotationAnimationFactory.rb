@@ -26,8 +26,8 @@ class RotationAnimationFactory
     attr_accessor :totalAngle, :angleIncrement
 
     def jfields_org_allbinary_animation_RotationAnimationFactory
-        @totalAngle = nil unless instance_variable_defined?(:@totalAngle)
-        @angleIncrement = nil unless instance_variable_defined?(:@angleIncrement)
+        @totalAngle = 0 unless instance_variable_defined?(:@totalAngle)
+        @angleIncrement = 0 unless instance_variable_defined?(:@angleIncrement)
     end
     
 

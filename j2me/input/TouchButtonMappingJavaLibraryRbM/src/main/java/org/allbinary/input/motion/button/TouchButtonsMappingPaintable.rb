@@ -24,7 +24,7 @@ class TouchButtonsMappingPaintable < ::Org::Allbinary::Graphics::Paint::Paintabl
 
     def jfields_org_allbinary_input_motion_button_TouchButtonsMappingPaintable
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @foregroundColor = nil unless instance_variable_defined?(:@foregroundColor)
+        @foregroundColor = 0 unless instance_variable_defined?(:@foregroundColor)
         @paintableTable = Array.new(0) { Array.new(0, nil) }
         @touchButtonLocationHelper = TouchButtonLocationHelper.new()
     end

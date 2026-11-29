@@ -25,7 +25,7 @@ class CompositeRTSFormInput < RTSFormInput
     def jfields_org_allbinary_game_input_form_CompositeRTSFormInput
         @rtsFormInputArray = nil unless instance_variable_defined?(:@rtsFormInputArray)
         @itemIndex = nil unless instance_variable_defined?(:@itemIndex)
-        @isPrimaryWaypointCreator = nil unless instance_variable_defined?(:@isPrimaryWaypointCreator)
+        @isPrimaryWaypointCreator = false unless instance_variable_defined?(:@isPrimaryWaypointCreator)
     end
     
 

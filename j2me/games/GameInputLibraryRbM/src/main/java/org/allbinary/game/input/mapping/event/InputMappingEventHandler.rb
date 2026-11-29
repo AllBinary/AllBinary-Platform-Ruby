@@ -28,7 +28,7 @@ class InputMappingEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     
 
     def self.getInstance()
-        return @@gameKeyEventHandler
+        return @@jfields_org_allbinary_game_input_mapping_event_InputMappingEventHandler_gameKeyEventHandler
     end
     
 
@@ -41,19 +41,19 @@ class InputMappingEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
 
     def self.gameKeyEventHandler()
         InputMappingEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@gameKeyEventHandler) ? @@gameKeyEventHandler : nil
+        return defined?(@@jfields_org_allbinary_game_input_mapping_event_InputMappingEventHandler_gameKeyEventHandler) ? @@jfields_org_allbinary_game_input_mapping_event_InputMappingEventHandler_gameKeyEventHandler : nil
     end
 
     def self.gameKeyEventHandler=(value)
         InputMappingEventHandler.java_static_fields unless @java_static_fields_started
-        @@gameKeyEventHandler = value
+        @@jfields_org_allbinary_game_input_mapping_event_InputMappingEventHandler_gameKeyEventHandler = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@gameKeyEventHandler = InputMappingEventHandler.new()
+            @@jfields_org_allbinary_game_input_mapping_event_InputMappingEventHandler_gameKeyEventHandler = InputMappingEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

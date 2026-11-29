@@ -30,25 +30,25 @@ class AnimationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
 
     def self.getInstance()
         java_monitor.synchronize do
-        return @@eventHandler
+        return @@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler
         end
     end
 
     def self.eventHandler()
         AnimationEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@eventHandler) ? @@eventHandler : nil
+        return defined?(@@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler) ? @@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler : nil
     end
 
     def self.eventHandler=(value)
         AnimationEventHandler.java_static_fields unless @java_static_fields_started
-        @@eventHandler = value
+        @@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@eventHandler = AnimationEventHandler.new()
+            @@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler = AnimationEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -24,7 +24,7 @@ class Angle
     attr_accessor :value
 
     def jfields_org_allbinary_math_Angle
-        @value = nil unless instance_variable_defined?(:@value)
+        @value = 0 unless instance_variable_defined?(:@value)
     end
     
 

@@ -26,7 +26,7 @@ class TransformInfoPropertiesFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_visual_transform_info_TransformInfoPropertiesFactory_instance
     end
     
 
@@ -64,19 +64,19 @@ class TransformInfoPropertiesFactory
 
     def self.instance()
         TransformInfoPropertiesFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_visual_transform_info_TransformInfoPropertiesFactory_instance) ? @@jfields_org_allbinary_logic_visual_transform_info_TransformInfoPropertiesFactory_instance : nil
     end
 
     def self.instance=(value)
         TransformInfoPropertiesFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_visual_transform_info_TransformInfoPropertiesFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TransformInfoPropertiesFactory.new()
+            @@jfields_org_allbinary_logic_visual_transform_info_TransformInfoPropertiesFactory_instance = TransformInfoPropertiesFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

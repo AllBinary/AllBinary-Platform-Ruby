@@ -23,9 +23,9 @@ class CharacterFrictionProperties < ::Org::Allbinary::Game::Physics::FrictionPro
     attr_accessor :WATER_FRICTION_NOMINATOR, :AIR_FRICTION_NOMINATOR, :COLLISION_FRICTION_NOMINATOR
 
     def jfields_org_allbinary_game_behavior_topview_CharacterFrictionProperties
-        @WATER_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@WATER_FRICTION_NOMINATOR)
-        @AIR_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@AIR_FRICTION_NOMINATOR)
-        @COLLISION_FRICTION_NOMINATOR = nil unless instance_variable_defined?(:@COLLISION_FRICTION_NOMINATOR)
+        @WATER_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@WATER_FRICTION_NOMINATOR)
+        @AIR_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@AIR_FRICTION_NOMINATOR)
+        @COLLISION_FRICTION_NOMINATOR = 0 unless instance_variable_defined?(:@COLLISION_FRICTION_NOMINATOR)
     end
     
 

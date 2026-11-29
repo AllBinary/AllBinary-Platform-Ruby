@@ -21,7 +21,7 @@ class LinePathAnimation
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_LinePathAnimation_instance
     end
     
 
@@ -31,19 +31,19 @@ class LinePathAnimation
 
     def self.instance()
         LinePathAnimation.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_LinePathAnimation_instance) ? @@jfields_org_allbinary_game_layer_LinePathAnimation_instance : nil
     end
 
     def self.instance=(value)
         LinePathAnimation.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_LinePathAnimation_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LinePathAnimation.new()
+            @@jfields_org_allbinary_game_layer_LinePathAnimation_instance = LinePathAnimation.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

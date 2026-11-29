@@ -26,7 +26,7 @@ class CategoryHierarchy
     def jfields_org_allbinary_business_category_hierarchy_CategoryHierarchy
         @rootCategoryInterface = nil unless instance_variable_defined?(:@rootCategoryInterface)
         @parentCategoryInterface = nil unless instance_variable_defined?(:@parentCategoryInterface)
-        @level = nil unless instance_variable_defined?(:@level)
+        @level = 0 unless instance_variable_defined?(:@level)
     end
 
     def initialize(*args)

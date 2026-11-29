@@ -22,7 +22,7 @@ class GeographicMapCellType
 
     def jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellType
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @type = nil unless instance_variable_defined?(:@type)
+        @type = 0 unless instance_variable_defined?(:@type)
     end
     
 

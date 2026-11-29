@@ -24,7 +24,7 @@ class TimedFireAI < ::Org::Allbinary::Game::Ai::BasicAI
 
     def jfields_org_allbinary_game_ag_ai_scroller_TimedFireAI
         @maxFireDelayTimeHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(0)
-        @delay = nil unless instance_variable_defined?(:@delay)
+        @delay = 0 unless instance_variable_defined?(:@delay)
     end
     
 

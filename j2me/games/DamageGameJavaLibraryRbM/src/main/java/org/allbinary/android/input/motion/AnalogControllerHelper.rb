@@ -21,7 +21,7 @@ class AnalogControllerHelper
     attr_accessor :reduceTimeFactor, :SCALE_VALUE, :rightTimeElapsedHelper, :leftTimeElapsedHelper, :downTimeElapsedHelper, :upTimeElapsedHelper
 
     def jfields_org_allbinary_android_input_motion_AnalogControllerHelper
-        @reduceTimeFactor = nil unless instance_variable_defined?(:@reduceTimeFactor)
+        @reduceTimeFactor = 0 unless instance_variable_defined?(:@reduceTimeFactor)
         @SCALE_VALUE = AnalogControllerConfigurationFactory.getInstance().SCALE_VALUE
         @rightTimeElapsedHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(0)
         @leftTimeElapsedHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(0)

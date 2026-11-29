@@ -26,15 +26,15 @@ class BasicColor
 
     def jfields_org_allbinary_graphics_color_BasicColor
         @name = nil unless instance_variable_defined?(:@name)
-        @value = nil unless instance_variable_defined?(:@value)
-        @redComponent = nil unless instance_variable_defined?(:@redComponent)
-        @greenComponent = nil unless instance_variable_defined?(:@greenComponent)
-        @blueComponent = nil unless instance_variable_defined?(:@blueComponent)
-        @alphaComponent = nil unless instance_variable_defined?(:@alphaComponent)
-        @red = nil unless instance_variable_defined?(:@red)
-        @green = nil unless instance_variable_defined?(:@green)
-        @blue = nil unless instance_variable_defined?(:@blue)
-        @alpha = nil unless instance_variable_defined?(:@alpha)
+        @value = 0 unless instance_variable_defined?(:@value)
+        @redComponent = 0.0 unless instance_variable_defined?(:@redComponent)
+        @greenComponent = 0.0 unless instance_variable_defined?(:@greenComponent)
+        @blueComponent = 0.0 unless instance_variable_defined?(:@blueComponent)
+        @alphaComponent = 0.0 unless instance_variable_defined?(:@alphaComponent)
+        @red = 0 unless instance_variable_defined?(:@red)
+        @green = 0 unless instance_variable_defined?(:@green)
+        @blue = 0 unless instance_variable_defined?(:@blue)
+        @alpha = 0 unless instance_variable_defined?(:@alpha)
     end
     
 

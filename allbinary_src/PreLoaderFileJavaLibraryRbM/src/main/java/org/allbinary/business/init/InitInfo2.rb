@@ -30,7 +30,7 @@ class InitInfo2
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_init_InitInfo2_instance
     end
     
 
@@ -45,19 +45,19 @@ class InitInfo2
 
     def self.instance()
         InitInfo2.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_init_InitInfo2_instance) ? @@jfields_org_allbinary_business_init_InitInfo2_instance : nil
     end
 
     def self.instance=(value)
         InitInfo2.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_init_InitInfo2_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = InitInfo2.new()
+            @@jfields_org_allbinary_business_init_InitInfo2_instance = InitInfo2.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

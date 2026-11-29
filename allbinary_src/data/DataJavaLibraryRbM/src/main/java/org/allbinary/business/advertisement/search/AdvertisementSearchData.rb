@@ -29,7 +29,7 @@ class AdvertisementSearchData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_business_advertisement_search_AdvertisementSearchData_instance
     end
     
 
@@ -39,19 +39,19 @@ class AdvertisementSearchData
 
     def self.instance()
         AdvertisementSearchData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_business_advertisement_search_AdvertisementSearchData_instance) ? @@jfields_org_allbinary_business_advertisement_search_AdvertisementSearchData_instance : nil
     end
 
     def self.instance=(value)
         AdvertisementSearchData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_business_advertisement_search_AdvertisementSearchData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AdvertisementSearchData.new()
+            @@jfields_org_allbinary_business_advertisement_search_AdvertisementSearchData_instance = AdvertisementSearchData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

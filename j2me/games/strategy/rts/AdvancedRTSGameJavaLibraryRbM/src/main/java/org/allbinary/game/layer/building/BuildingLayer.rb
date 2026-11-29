@@ -29,8 +29,8 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def jfields_org_allbinary_game_layer_building_BuildingLayer
         @buildingLevelCost = 0 unless instance_variable_defined?(:@buildingLevelCost)
         @productivity = 0 unless instance_variable_defined?(:@productivity)
-        @efficiency = nil unless instance_variable_defined?(:@efficiency)
-        @efficiencyPerLevel = nil unless instance_variable_defined?(:@efficiencyPerLevel)
+        @efficiency = 0 unless instance_variable_defined?(:@efficiency)
+        @efficiencyPerLevel = 0 unless instance_variable_defined?(:@efficiencyPerLevel)
         @trackingEvent = nil unless instance_variable_defined?(:@trackingEvent)
         @damageFloaters = nil unless instance_variable_defined?(:@damageFloaters)
         @damageFloatersPaintableInterface = nil unless instance_variable_defined?(:@damageFloatersPaintableInterface)

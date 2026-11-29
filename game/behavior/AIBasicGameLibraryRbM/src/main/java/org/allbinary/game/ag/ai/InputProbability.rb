@@ -23,7 +23,7 @@ class InputProbability
     def jfields_org_allbinary_game_ag_ai_InputProbability
         @likelyhoodIntegerArray = nil unless instance_variable_defined?(:@likelyhoodIntegerArray)
         @repeatLikelyhoodIntegerArray = nil unless instance_variable_defined?(:@repeatLikelyhoodIntegerArray)
-        @max = nil unless instance_variable_defined?(:@max)
+        @max = 0 unless instance_variable_defined?(:@max)
         @timeDelayHelper = nil unless instance_variable_defined?(:@timeDelayHelper)
     end
     

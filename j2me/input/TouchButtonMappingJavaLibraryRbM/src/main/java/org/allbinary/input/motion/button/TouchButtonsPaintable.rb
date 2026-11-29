@@ -24,7 +24,7 @@ class TouchButtonsPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
 
     def jfields_org_allbinary_input_motion_button_TouchButtonsPaintable
         @foregroundBasicColor = nil unless instance_variable_defined?(:@foregroundBasicColor)
-        @foregroundColor = nil unless instance_variable_defined?(:@foregroundColor)
+        @foregroundColor = 0 unless instance_variable_defined?(:@foregroundColor)
         @basicSetColorUtil = ::Org::Allbinary::Graphics::Color::BasicColorSetUtil.getInstance()
         @touchButtonFactory = TouchButtonFactory.getInstance()
     end

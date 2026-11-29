@@ -24,7 +24,7 @@ class AllBinaryJ2METiledLayer < AllBinaryTiledLayer
 
     def jfields_org_allbinary_game_layer_AllBinaryJ2METiledLayer
         @tiledLayerP = nil unless instance_variable_defined?(:@tiledLayerP)
-        @debugColor = nil unless instance_variable_defined?(:@debugColor)
+        @debugColor = 0 unless instance_variable_defined?(:@debugColor)
         @font2 = ::Javax::Microedition::Lcdui::Font.getFont(::Javax::Microedition::Lcdui::Font::FACE_SYSTEM, ::Javax::Microedition::Lcdui::Font::STYLE_PLAIN, 4)
     end
     

@@ -26,7 +26,7 @@ class ImageScaleUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_ImageScaleUtil_instance
     end
     
 
@@ -79,19 +79,19 @@ class ImageScaleUtil
 
     def self.instance()
         ImageScaleUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_ImageScaleUtil_instance) ? @@jfields_org_allbinary_media_image_ImageScaleUtil_instance : nil
     end
 
     def self.instance=(value)
         ImageScaleUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_ImageScaleUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ImageScaleUtil.new()
+            @@jfields_org_allbinary_media_image_ImageScaleUtil_instance = ImageScaleUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

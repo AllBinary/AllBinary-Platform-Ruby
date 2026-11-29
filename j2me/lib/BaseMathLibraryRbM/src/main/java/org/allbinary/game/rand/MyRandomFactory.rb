@@ -31,7 +31,7 @@ class MyRandomFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_rand_MyRandomFactory_instance
     end
     
 
@@ -153,19 +153,19 @@ class MyRandomFactory
 
     def self.instance()
         MyRandomFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_rand_MyRandomFactory_instance) ? @@jfields_org_allbinary_game_rand_MyRandomFactory_instance : nil
     end
 
     def self.instance=(value)
         MyRandomFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_rand_MyRandomFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = MyRandomFactory.new()
+            @@jfields_org_allbinary_game_rand_MyRandomFactory_instance = MyRandomFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

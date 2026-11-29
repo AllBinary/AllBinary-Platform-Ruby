@@ -21,24 +21,24 @@ class ImageSwtUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_ImageSwtUtil_instance
     end
 
     def self.instance()
         ImageSwtUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_ImageSwtUtil_instance) ? @@jfields_org_allbinary_media_image_ImageSwtUtil_instance : nil
     end
 
     def self.instance=(value)
         ImageSwtUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_ImageSwtUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ImageSwtUtil.new()
+            @@jfields_org_allbinary_media_image_ImageSwtUtil_instance = ImageSwtUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

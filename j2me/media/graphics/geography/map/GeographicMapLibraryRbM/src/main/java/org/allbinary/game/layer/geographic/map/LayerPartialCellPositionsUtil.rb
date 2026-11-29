@@ -67,24 +67,24 @@ class LayerPartialCellPositionsUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_geographic_map_LayerPartialCellPositionsUtil_instance
     end
 
     def self.instance()
         LayerPartialCellPositionsUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_geographic_map_LayerPartialCellPositionsUtil_instance) ? @@jfields_org_allbinary_game_layer_geographic_map_LayerPartialCellPositionsUtil_instance : nil
     end
 
     def self.instance=(value)
         LayerPartialCellPositionsUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_geographic_map_LayerPartialCellPositionsUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LayerPartialCellPositionsUtil.new()
+            @@jfields_org_allbinary_game_layer_geographic_map_LayerPartialCellPositionsUtil_instance = LayerPartialCellPositionsUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

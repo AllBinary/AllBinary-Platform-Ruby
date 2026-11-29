@@ -24,7 +24,7 @@ class CanvasDom
     def jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasDom
         @graphicsStrings = ::Org::Allbinary::Graphics::GraphicsStrings.getInstance()
         @graphicItemHashMap = nil unless instance_variable_defined?(:@graphicItemHashMap)
-        @angle = nil unless instance_variable_defined?(:@angle)
+        @angle = 0.0 unless instance_variable_defined?(:@angle)
         @dimension = nil unless instance_variable_defined?(:@dimension)
         @grid = nil unless instance_variable_defined?(:@grid)
     end

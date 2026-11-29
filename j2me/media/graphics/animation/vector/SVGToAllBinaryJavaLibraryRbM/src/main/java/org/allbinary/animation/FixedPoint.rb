@@ -18,7 +18,7 @@ class FixedPoint
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_animation_FixedPoint_instance
     end
     
 
@@ -58,19 +58,19 @@ class FixedPoint
 
     def self.instance()
         FixedPoint.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_animation_FixedPoint_instance) ? @@jfields_org_allbinary_animation_FixedPoint_instance : nil
     end
 
     def self.instance=(value)
         FixedPoint.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_animation_FixedPoint_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = FixedPoint.new()
+            @@jfields_org_allbinary_animation_FixedPoint_instance = FixedPoint.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

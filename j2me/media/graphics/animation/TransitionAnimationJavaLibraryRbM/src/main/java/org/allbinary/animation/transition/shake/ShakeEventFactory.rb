@@ -33,7 +33,7 @@ class ShakeEventFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_animation_transition_shake_ShakeEventFactory_instance
     end
     
 
@@ -42,19 +42,19 @@ class ShakeEventFactory
 
     def self.instance()
         ShakeEventFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_animation_transition_shake_ShakeEventFactory_instance) ? @@jfields_org_allbinary_animation_transition_shake_ShakeEventFactory_instance : nil
     end
 
     def self.instance=(value)
         ShakeEventFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_animation_transition_shake_ShakeEventFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ShakeEventFactory.new()
+            @@jfields_org_allbinary_animation_transition_shake_ShakeEventFactory_instance = ShakeEventFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

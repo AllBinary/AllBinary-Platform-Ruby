@@ -37,7 +37,7 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
     
 
     def self.getInstance()
-        return @@instanceC
+        return @@jfields_org_allbinary_game_layer_RTSLayerSelectedLogHelper_instanceC
     end
     
 
@@ -178,19 +178,19 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
 
     def self.instanceC()
         RTSLayerSelectedLogHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instanceC) ? @@instanceC : nil
+        return defined?(@@jfields_org_allbinary_game_layer_RTSLayerSelectedLogHelper_instanceC) ? @@jfields_org_allbinary_game_layer_RTSLayerSelectedLogHelper_instanceC : nil
     end
 
     def self.instanceC=(value)
         RTSLayerSelectedLogHelper.java_static_fields unless @java_static_fields_started
-        @@instanceC = value
+        @@jfields_org_allbinary_game_layer_RTSLayerSelectedLogHelper_instanceC = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instanceC = RTSLayerSelectedLogHelper.new()
+            @@jfields_org_allbinary_game_layer_RTSLayerSelectedLogHelper_instanceC = RTSLayerSelectedLogHelper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

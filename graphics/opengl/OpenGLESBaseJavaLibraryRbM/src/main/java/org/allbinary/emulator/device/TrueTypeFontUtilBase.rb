@@ -30,13 +30,13 @@ class TrueTypeFontUtilBase
         @size = @pattern.length
         @lastCapIndex = (@pattern.index("Z") || -1)
         @currentFont = ::Javax::Microedition::Lcdui::Font.getDefaultFont()
-        @scale = nil unless instance_variable_defined?(:@scale)
-        @CELLS_PER_ROW = nil unless instance_variable_defined?(:@CELLS_PER_ROW)
-        @fontSize = nil unless instance_variable_defined?(:@fontSize)
-        @baseCharWidth = nil unless instance_variable_defined?(:@baseCharWidth)
-        @cellSize = nil unless instance_variable_defined?(:@cellSize)
-        @textureSize = nil unless instance_variable_defined?(:@textureSize)
-        @actualCellsPerRow = nil unless instance_variable_defined?(:@actualCellsPerRow)
+        @scale = 0 unless instance_variable_defined?(:@scale)
+        @CELLS_PER_ROW = 0 unless instance_variable_defined?(:@CELLS_PER_ROW)
+        @fontSize = 0 unless instance_variable_defined?(:@fontSize)
+        @baseCharWidth = 0 unless instance_variable_defined?(:@baseCharWidth)
+        @cellSize = 0 unless instance_variable_defined?(:@cellSize)
+        @textureSize = 0 unless instance_variable_defined?(:@textureSize)
+        @actualCellsPerRow = 0 unless instance_variable_defined?(:@actualCellsPerRow)
     end
     
 

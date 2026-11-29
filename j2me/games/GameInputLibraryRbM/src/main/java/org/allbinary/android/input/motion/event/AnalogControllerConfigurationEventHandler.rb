@@ -28,7 +28,7 @@ class AnalogControllerConfigurationEventHandler < ::Org::Allbinary::Logic::Util:
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_android_input_motion_event_AnalogControllerConfigurationEventHandler_instance
     end
     
 
@@ -85,19 +85,19 @@ class AnalogControllerConfigurationEventHandler < ::Org::Allbinary::Logic::Util:
 
     def self.instance()
         AnalogControllerConfigurationEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_android_input_motion_event_AnalogControllerConfigurationEventHandler_instance) ? @@jfields_org_allbinary_android_input_motion_event_AnalogControllerConfigurationEventHandler_instance : nil
     end
 
     def self.instance=(value)
         AnalogControllerConfigurationEventHandler.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_android_input_motion_event_AnalogControllerConfigurationEventHandler_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AnalogControllerConfigurationEventHandler.new()
+            @@jfields_org_allbinary_android_input_motion_event_AnalogControllerConfigurationEventHandler_instance = AnalogControllerConfigurationEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

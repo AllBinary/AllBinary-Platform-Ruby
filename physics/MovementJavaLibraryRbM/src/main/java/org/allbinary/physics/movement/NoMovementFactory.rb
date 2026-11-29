@@ -30,7 +30,7 @@ class NoMovementFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_physics_movement_NoMovementFactory_instance
     end
     
 
@@ -40,19 +40,19 @@ class NoMovementFactory
 
     def self.instance()
         NoMovementFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_physics_movement_NoMovementFactory_instance) ? @@jfields_org_allbinary_physics_movement_NoMovementFactory_instance : nil
     end
 
     def self.instance=(value)
         NoMovementFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_physics_movement_NoMovementFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = NoMovementFactory.new()
+            @@jfields_org_allbinary_physics_movement_NoMovementFactory_instance = NoMovementFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

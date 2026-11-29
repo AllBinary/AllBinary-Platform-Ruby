@@ -23,7 +23,7 @@ class InputImageType
 
     def jfields_org_allbinary_input_media_image_InputImageType
         @name = nil unless instance_variable_defined?(:@name)
-        @index = nil unless instance_variable_defined?(:@index)
+        @index = 0 unless instance_variable_defined?(:@index)
     end
     
 

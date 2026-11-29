@@ -23,8 +23,8 @@ class AllBinaryJ2SEImageRotationAnimationFactory < BaseImageAnimationFactory
     attr_accessor :angleIncrementP, :resizeCanvasForRotation
 
     def jfields_org_allbinary_animation_image_AllBinaryJ2SEImageRotationAnimationFactory
-        @angleIncrementP = nil unless instance_variable_defined?(:@angleIncrementP)
-        @resizeCanvasForRotation = nil unless instance_variable_defined?(:@resizeCanvasForRotation)
+        @angleIncrementP = 0 unless instance_variable_defined?(:@angleIncrementP)
+        @resizeCanvasForRotation = false unless instance_variable_defined?(:@resizeCanvasForRotation)
     end
     
 

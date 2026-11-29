@@ -28,7 +28,7 @@ class ResourceUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_resource_ResourceUtil_instance
     end
     
 
@@ -98,12 +98,12 @@ class ResourceUtil
 
     def self.instance()
         ResourceUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_resource_ResourceUtil_instance) ? @@jfields_org_allbinary_data_resource_ResourceUtil_instance : nil
     end
 
     def self.instance=(value)
         ResourceUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_resource_ResourceUtil_instance = value
     end
 
     def self.java_static_fields
@@ -111,7 +111,7 @@ class ResourceUtil
         @java_static_fields_started = true
         begin
             @@classLoader = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
-            @@instance = ResourceUtil.new()
+            @@jfields_org_allbinary_data_resource_ResourceUtil_instance = ResourceUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

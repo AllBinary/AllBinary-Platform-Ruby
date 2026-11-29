@@ -19,7 +19,7 @@ class MathUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_math_MathUtil_instance
     end
     
 
@@ -84,19 +84,19 @@ class MathUtil
 
     def self.instance()
         MathUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_math_MathUtil_instance) ? @@jfields_org_allbinary_logic_math_MathUtil_instance : nil
     end
 
     def self.instance=(value)
         MathUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_math_MathUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = MathUtil.new()
+            @@jfields_org_allbinary_logic_math_MathUtil_instance = MathUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

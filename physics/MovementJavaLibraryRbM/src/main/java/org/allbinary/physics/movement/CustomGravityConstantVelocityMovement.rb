@@ -23,7 +23,7 @@ class CustomGravityConstantVelocityMovement < BasicConstantVelocityMovement
     attr_accessor :customGravity, :gravityUtil
 
     def jfields_org_allbinary_physics_movement_CustomGravityConstantVelocityMovement
-        @customGravity = nil unless instance_variable_defined?(:@customGravity)
+        @customGravity = 0 unless instance_variable_defined?(:@customGravity)
         @gravityUtil = ::Org::Allbinary::Game::Physics::Acceleration::GravityUtil.getInstance()
     end
     

@@ -21,7 +21,7 @@ class CustomMapGeneratorBaseFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_graphics_geography_map_racetrack_CustomMapGeneratorBaseFactory_instance
     end
     
 
@@ -36,19 +36,19 @@ class CustomMapGeneratorBaseFactory
 
     def self.instance()
         CustomMapGeneratorBaseFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_graphics_geography_map_racetrack_CustomMapGeneratorBaseFactory_instance) ? @@jfields_org_allbinary_media_graphics_geography_map_racetrack_CustomMapGeneratorBaseFactory_instance : nil
     end
 
     def self.instance=(value)
         CustomMapGeneratorBaseFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_graphics_geography_map_racetrack_CustomMapGeneratorBaseFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CustomMapGeneratorBaseFactory.new()
+            @@jfields_org_allbinary_media_graphics_geography_map_racetrack_CustomMapGeneratorBaseFactory_instance = CustomMapGeneratorBaseFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

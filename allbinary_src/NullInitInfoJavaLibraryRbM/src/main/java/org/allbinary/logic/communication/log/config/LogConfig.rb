@@ -21,7 +21,7 @@ class LogConfig
     attr_accessor :isEnabled, :name, :description, :path, :fileName
 
     def jfields_org_allbinary_logic_communication_log_config_LogConfig
-        @isEnabled = nil unless instance_variable_defined?(:@isEnabled)
+        @isEnabled = false unless instance_variable_defined?(:@isEnabled)
         @name = nil unless instance_variable_defined?(:@name)
         @description = nil unless instance_variable_defined?(:@description)
         @path = nil unless instance_variable_defined?(:@path)

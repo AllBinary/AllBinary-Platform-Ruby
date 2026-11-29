@@ -26,7 +26,7 @@ class CategoryEntityFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tables_category_CategoryEntityFactory_instance
     end
     
 
@@ -49,19 +49,19 @@ class CategoryEntityFactory
 
     def self.instance()
         CategoryEntityFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tables_category_CategoryEntityFactory_instance) ? @@jfields_org_allbinary_data_tables_category_CategoryEntityFactory_instance : nil
     end
 
     def self.instance=(value)
         CategoryEntityFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tables_category_CategoryEntityFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CategoryEntityFactory.new()
+            @@jfields_org_allbinary_data_tables_category_CategoryEntityFactory_instance = CategoryEntityFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

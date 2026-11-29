@@ -30,7 +30,7 @@ class LockableFeatureFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_system_security_licensing_LockableFeatureFactory_instance
     end
     
 
@@ -40,19 +40,19 @@ class LockableFeatureFactory
 
     def self.instance()
         LockableFeatureFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_system_security_licensing_LockableFeatureFactory_instance) ? @@jfields_org_allbinary_logic_system_security_licensing_LockableFeatureFactory_instance : nil
     end
 
     def self.instance=(value)
         LockableFeatureFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_system_security_licensing_LockableFeatureFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LockableFeatureFactory.new()
+            @@jfields_org_allbinary_logic_system_security_licensing_LockableFeatureFactory_instance = LockableFeatureFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

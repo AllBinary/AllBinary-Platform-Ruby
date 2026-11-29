@@ -23,7 +23,7 @@ class TouchButtonGenericActionResource < TouchButtonResource
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_input_motion_button_TouchButtonGenericActionResource_instance
     end
     
 
@@ -33,19 +33,19 @@ class TouchButtonGenericActionResource < TouchButtonResource
 
     def self.instance()
         TouchButtonGenericActionResource.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_input_motion_button_TouchButtonGenericActionResource_instance) ? @@jfields_org_allbinary_input_motion_button_TouchButtonGenericActionResource_instance : nil
     end
 
     def self.instance=(value)
         TouchButtonGenericActionResource.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_input_motion_button_TouchButtonGenericActionResource_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TouchButtonGenericActionResource.new()
+            @@jfields_org_allbinary_input_motion_button_TouchButtonGenericActionResource_instance = TouchButtonGenericActionResource.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

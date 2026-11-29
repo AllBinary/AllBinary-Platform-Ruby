@@ -35,7 +35,7 @@ class GLUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_opengles_GLUtil_instance
     end
     
 
@@ -103,19 +103,19 @@ class GLUtil
 
     def self.instance()
         GLUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_opengles_GLUtil_instance) ? @@jfields_org_allbinary_opengles_GLUtil_instance : nil
     end
 
     def self.instance=(value)
         GLUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_opengles_GLUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GLUtil.new()
+            @@jfields_org_allbinary_opengles_GLUtil_instance = GLUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

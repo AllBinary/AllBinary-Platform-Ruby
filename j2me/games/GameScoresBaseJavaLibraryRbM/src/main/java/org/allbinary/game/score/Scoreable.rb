@@ -24,7 +24,7 @@ class Scoreable
     attr_accessor :points
 
     def jfields_org_allbinary_game_score_Scoreable
-        @points = nil unless instance_variable_defined?(:@points)
+        @points = 0 unless instance_variable_defined?(:@points)
     end
     
 

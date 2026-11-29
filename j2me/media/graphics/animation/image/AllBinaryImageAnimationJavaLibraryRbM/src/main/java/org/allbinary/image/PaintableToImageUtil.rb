@@ -23,7 +23,7 @@ class PaintableToImageUtil
 
     # throws Exception
     def self.getImage(paintableInterface, width, height)
-        image = GameFeatureImageCacheFactory.getInstance().get(@@instance.class.java_name, width, height)
+        image = GameFeatureImageCacheFactory.getInstance().get(@@jfields_org_allbinary_image_PaintableToImageUtil_instance.class.java_name, width, height)
         graphics = image.getGraphics()
         paintableInterface.paint(graphics)
         return image
@@ -31,19 +31,19 @@ class PaintableToImageUtil
 
     def self.instance()
         PaintableToImageUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_image_PaintableToImageUtil_instance) ? @@jfields_org_allbinary_image_PaintableToImageUtil_instance : nil
     end
 
     def self.instance=(value)
         PaintableToImageUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_image_PaintableToImageUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PaintableToImageUtil.new()
+            @@jfields_org_allbinary_image_PaintableToImageUtil_instance = PaintableToImageUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -220,24 +220,24 @@ class ABKeyEventWrapper
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_ABKeyEventWrapper_instance
     end
 
     def self.instance()
         ABKeyEventWrapper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_ABKeyEventWrapper_instance) ? @@jfields_org_allbinary_game_input_ABKeyEventWrapper_instance : nil
     end
 
     def self.instance=(value)
         ABKeyEventWrapper.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_ABKeyEventWrapper_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ABKeyEventWrapper.new()
+            @@jfields_org_allbinary_game_input_ABKeyEventWrapper_instance = ABKeyEventWrapper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

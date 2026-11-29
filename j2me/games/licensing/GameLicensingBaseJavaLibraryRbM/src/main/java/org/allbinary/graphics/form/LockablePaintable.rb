@@ -24,7 +24,7 @@ class LockablePaintable < ItemPaintable
 
     def jfields_org_allbinary_graphics_form_LockablePaintable
         @animation = ::Org::Allbinary::Animation::FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(::Org::Allbinary::Logic::System::Security::Licensing::LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getInstance(0)
-        @lockedIndex = nil unless instance_variable_defined?(:@lockedIndex)
+        @lockedIndex = 0 unless instance_variable_defined?(:@lockedIndex)
     end
     
 

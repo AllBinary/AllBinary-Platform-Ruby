@@ -25,7 +25,7 @@ class AllBinaryFlickerAndroidImageRotationAnimationFactory
 
     def jfields_org_allbinary_animation_image_AllBinaryFlickerAndroidImageRotationAnimationFactory
         @image = ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
-        @angleIncrement = nil unless instance_variable_defined?(:@angleIncrement)
+        @angleIncrement = 0 unless instance_variable_defined?(:@angleIncrement)
         @animationBehaviorFactory = nil unless instance_variable_defined?(:@animationBehaviorFactory)
     end
     

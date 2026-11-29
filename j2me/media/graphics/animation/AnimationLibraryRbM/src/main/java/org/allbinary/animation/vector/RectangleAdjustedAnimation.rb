@@ -25,10 +25,10 @@ class RectangleAdjustedAnimation < ::Org::Allbinary::Animation::Animation
     attr_accessor :width, :height, :offsetX, :offsetY
 
     def jfields_org_allbinary_animation_vector_RectangleAdjustedAnimation
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
-        @offsetX = nil unless instance_variable_defined?(:@offsetX)
-        @offsetY = nil unless instance_variable_defined?(:@offsetY)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
+        @offsetX = 0 unless instance_variable_defined?(:@offsetX)
+        @offsetY = 0 unless instance_variable_defined?(:@offsetY)
     end
     
 

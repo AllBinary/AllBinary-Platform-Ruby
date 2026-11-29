@@ -24,7 +24,7 @@ class BuildingRTSFormInput < RTSFormInput
     attr_accessor :isUnitProducer, :buildOnPathGameNotificationEvent, :spotTakenGameNotificationEvent, :selectBuildSpotGameNotificationEvent, :roadCollisionGameNotificationEvent, :noMoneyGameNotificationEvent, :buildingCollisionGameNotificationEvent, :structureToCloseCollisionGameNotificationEvent, :buildingGameNotificationEvent, :mapEdgeGameNotificationEvent, :dropCellPositionHistory
 
     def jfields_org_allbinary_game_input_form_BuildingRTSFormInput
-        @isUnitProducer = nil unless instance_variable_defined?(:@isUnitProducer)
+        @isUnitProducer = false unless instance_variable_defined?(:@isUnitProducer)
         @buildOnPathGameNotificationEvent = nil unless instance_variable_defined?(:@buildOnPathGameNotificationEvent)
         @spotTakenGameNotificationEvent = nil unless instance_variable_defined?(:@spotTakenGameNotificationEvent)
         @selectBuildSpotGameNotificationEvent = nil unless instance_variable_defined?(:@selectBuildSpotGameNotificationEvent)

@@ -24,7 +24,7 @@ class PathFindingThreadPool < ThreadPool
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_thread_PathFindingThreadPool_instance
     end
     
 
@@ -56,19 +56,19 @@ class PathFindingThreadPool < ThreadPool
 
     def self.instance()
         PathFindingThreadPool.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_thread_PathFindingThreadPool_instance) ? @@jfields_org_allbinary_thread_PathFindingThreadPool_instance : nil
     end
 
     def self.instance=(value)
         PathFindingThreadPool.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_thread_PathFindingThreadPool_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PathFindingThreadPool.new("PathFinding", 1, 1)
+            @@jfields_org_allbinary_thread_PathFindingThreadPool_instance = PathFindingThreadPool.new("PathFinding", 1, 1)
         rescue StandardError
             @java_static_fields_started = false
             raise

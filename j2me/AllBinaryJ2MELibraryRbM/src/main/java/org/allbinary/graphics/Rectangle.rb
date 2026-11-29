@@ -22,8 +22,8 @@ class Rectangle
 
     def jfields_org_allbinary_graphics_Rectangle
         @point = nil unless instance_variable_defined?(:@point)
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
     end
     
 

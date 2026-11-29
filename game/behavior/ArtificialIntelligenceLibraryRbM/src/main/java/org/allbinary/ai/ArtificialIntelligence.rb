@@ -24,7 +24,7 @@ class ArtificialIntelligence
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_ai_ArtificialIntelligence_instance
     end
     
 
@@ -45,12 +45,12 @@ class ArtificialIntelligence
 
     def self.instance()
         ArtificialIntelligence.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_ai_ArtificialIntelligence_instance) ? @@jfields_org_allbinary_ai_ArtificialIntelligence_instance : nil
     end
 
     def self.instance=(value)
         ArtificialIntelligence.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_ai_ArtificialIntelligence_instance = value
     end
 
     def self.java_static_fields
@@ -58,7 +58,7 @@ class ArtificialIntelligence
         @java_static_fields_started = true
         const_set(:AI_ID, 2)
         begin
-            @@instance = ArtificialIntelligence.new()
+            @@jfields_org_allbinary_ai_ArtificialIntelligence_instance = ArtificialIntelligence.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -25,7 +25,7 @@ class CountedPickedUpLayerInterfaceFactory < PickedUpLayerInterfaceFactory
     attr_accessor :id
 
     def jfields_org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
     end
     
 

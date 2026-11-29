@@ -39,7 +39,7 @@ class BasicHud
         @x = 0 unless instance_variable_defined?(:@x)
         @y = 0 unless instance_variable_defined?(:@y)
         @basicColor = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().BLACK
-        @color = nil unless instance_variable_defined?(:@color)
+        @color = 0 unless instance_variable_defined?(:@color)
         @updateMaxWidth = 0 unless instance_variable_defined?(:@updateMaxWidth)
         @updateMaxHeight = 0 unless instance_variable_defined?(:@updateMaxHeight)
         @offsetY = 0 unless instance_variable_defined?(:@offsetY)

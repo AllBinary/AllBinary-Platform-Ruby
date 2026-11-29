@@ -45,24 +45,24 @@ class RTSGameStrings
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_RTSGameStrings_instance
     end
 
     def self.instance()
         RTSGameStrings.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_RTSGameStrings_instance) ? @@jfields_org_allbinary_game_layer_RTSGameStrings_instance : nil
     end
 
     def self.instance=(value)
         RTSGameStrings.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_RTSGameStrings_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = RTSGameStrings.new()
+            @@jfields_org_allbinary_game_layer_RTSGameStrings_instance = RTSGameStrings.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

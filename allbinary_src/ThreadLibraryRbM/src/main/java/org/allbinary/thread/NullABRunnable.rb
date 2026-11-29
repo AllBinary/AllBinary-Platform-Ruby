@@ -24,7 +24,7 @@ class NullABRunnable < ABRunnable
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_thread_NullABRunnable_instance
     end
     
 
@@ -37,19 +37,19 @@ class NullABRunnable < ABRunnable
 
     def self.instance()
         NullABRunnable.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_thread_NullABRunnable_instance) ? @@jfields_org_allbinary_thread_NullABRunnable_instance : nil
     end
 
     def self.instance=(value)
         NullABRunnable.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_thread_NullABRunnable_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = NullABRunnable.new()
+            @@jfields_org_allbinary_thread_NullABRunnable_instance = NullABRunnable.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

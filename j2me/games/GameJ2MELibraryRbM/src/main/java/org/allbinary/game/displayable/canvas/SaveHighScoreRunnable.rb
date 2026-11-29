@@ -25,7 +25,7 @@ class SaveHighScoreRunnable
 
     def jfields_org_allbinary_game_displayable_canvas_SaveHighScoreRunnable
         @progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
-        @isLast = nil unless instance_variable_defined?(:@isLast)
+        @isLast = false unless instance_variable_defined?(:@isLast)
         @textBox = nil unless instance_variable_defined?(:@textBox)
     end
     

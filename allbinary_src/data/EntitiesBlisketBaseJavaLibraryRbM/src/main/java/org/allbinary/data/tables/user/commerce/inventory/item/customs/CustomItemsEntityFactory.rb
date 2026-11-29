@@ -26,7 +26,7 @@ class CustomItemsEntityFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_customs_CustomItemsEntityFactory_instance
     end
     
 
@@ -49,19 +49,19 @@ class CustomItemsEntityFactory
 
     def self.instance()
         CustomItemsEntityFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tables_user_commerce_inventory_item_customs_CustomItemsEntityFactory_instance) ? @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_customs_CustomItemsEntityFactory_instance : nil
     end
 
     def self.instance=(value)
         CustomItemsEntityFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_customs_CustomItemsEntityFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = CustomItemsEntityFactory.new()
+            @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_customs_CustomItemsEntityFactory_instance = CustomItemsEntityFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

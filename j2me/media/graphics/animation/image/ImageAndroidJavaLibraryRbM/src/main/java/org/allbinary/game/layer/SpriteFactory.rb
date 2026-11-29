@@ -33,7 +33,7 @@ class SpriteFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_SpriteFactory_instance
     end
     
 
@@ -44,19 +44,19 @@ class SpriteFactory
 
     def self.instance()
         SpriteFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_SpriteFactory_instance) ? @@jfields_org_allbinary_game_layer_SpriteFactory_instance : nil
     end
 
     def self.instance=(value)
         SpriteFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_SpriteFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = SpriteFactory.new()
+            @@jfields_org_allbinary_game_layer_SpriteFactory_instance = SpriteFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

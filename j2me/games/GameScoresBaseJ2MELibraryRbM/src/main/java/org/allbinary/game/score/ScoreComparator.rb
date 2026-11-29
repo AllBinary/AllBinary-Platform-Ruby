@@ -27,7 +27,7 @@ class ScoreComparator
 
     def jfields_org_allbinary_game_score_ScoreComparator
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @isHighestBest = nil unless instance_variable_defined?(:@isHighestBest)
+        @isHighestBest = false unless instance_variable_defined?(:@isHighestBest)
     end
     
 

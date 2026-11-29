@@ -27,7 +27,7 @@ class OrderedIntArrayPermutationUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_math_permutations_OrderedIntArrayPermutationUtil_instance
     end
     
 
@@ -102,19 +102,19 @@ class OrderedIntArrayPermutationUtil
 
     def self.instance()
         OrderedIntArrayPermutationUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_math_permutations_OrderedIntArrayPermutationUtil_instance) ? @@jfields_org_allbinary_logic_math_permutations_OrderedIntArrayPermutationUtil_instance : nil
     end
 
     def self.instance=(value)
         OrderedIntArrayPermutationUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_math_permutations_OrderedIntArrayPermutationUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = OrderedIntArrayPermutationUtil.new()
+            @@jfields_org_allbinary_logic_math_permutations_OrderedIntArrayPermutationUtil_instance = OrderedIntArrayPermutationUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

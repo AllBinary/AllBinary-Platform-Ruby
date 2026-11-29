@@ -12,8 +12,8 @@ class FillAnimation < IndexedAnimation
 
     def jfields_org_allbinary_animation_FillAnimation
         @pixelBuffer = nil unless instance_variable_defined?(:@pixelBuffer)
-        @width = nil unless instance_variable_defined?(:@width)
-        @height = nil unless instance_variable_defined?(:@height)
+        @width = 0 unless instance_variable_defined?(:@width)
+        @height = 0 unless instance_variable_defined?(:@height)
     end
     
 

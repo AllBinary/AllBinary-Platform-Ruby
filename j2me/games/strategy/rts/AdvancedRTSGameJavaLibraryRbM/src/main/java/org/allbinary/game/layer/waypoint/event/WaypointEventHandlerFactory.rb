@@ -22,31 +22,31 @@ class WaypointEventHandlerFactory
 
     def self.getInstance(groupInterface)
         groupId = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        return @@eventHandlerArray[groupId]
+        return @@jfields_org_allbinary_game_layer_waypoint_event_WaypointEventHandlerFactory_eventHandlerArray[groupId]
     end
     
 
     def self.removeAll()
-        (@@eventHandlerArray.length - 1).step(0, -(1)) do |index|
-            @@eventHandlerArray[index].removeAllListeners()
+        (@@jfields_org_allbinary_game_layer_waypoint_event_WaypointEventHandlerFactory_eventHandlerArray.length - 1).step(0, -(1)) do |index|
+            @@jfields_org_allbinary_game_layer_waypoint_event_WaypointEventHandlerFactory_eventHandlerArray[index].removeAllListeners()
         end
     end
 
     def self.eventHandlerArray()
         WaypointEventHandlerFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@eventHandlerArray) ? @@eventHandlerArray : nil
+        return defined?(@@jfields_org_allbinary_game_layer_waypoint_event_WaypointEventHandlerFactory_eventHandlerArray) ? @@jfields_org_allbinary_game_layer_waypoint_event_WaypointEventHandlerFactory_eventHandlerArray : nil
     end
 
     def self.eventHandlerArray=(value)
         WaypointEventHandlerFactory.java_static_fields unless @java_static_fields_started
-        @@eventHandlerArray = value
+        @@jfields_org_allbinary_game_layer_waypoint_event_WaypointEventHandlerFactory_eventHandlerArray = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@eventHandlerArray = [WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new()]
+            @@jfields_org_allbinary_game_layer_waypoint_event_WaypointEventHandlerFactory_eventHandlerArray = [WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new(), WaypointEventHandler.new()]
         rescue StandardError
             @java_static_fields_started = false
             raise

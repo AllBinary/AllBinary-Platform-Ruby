@@ -25,7 +25,7 @@ class AngleIncrementInfo
     attr_accessor :angleIncrement, :DOWN_FRAME, :UP_FRAME, :LEFT_FRAME, :RIGHT_FRAME, :frameUtil
 
     def jfields_org_allbinary_math_AngleIncrementInfo
-        @angleIncrement = nil unless instance_variable_defined?(:@angleIncrement)
+        @angleIncrement = 0 unless instance_variable_defined?(:@angleIncrement)
         @DOWN_FRAME = nil unless instance_variable_defined?(:@DOWN_FRAME)
         @UP_FRAME = nil unless instance_variable_defined?(:@UP_FRAME)
         @LEFT_FRAME = nil unless instance_variable_defined?(:@LEFT_FRAME)

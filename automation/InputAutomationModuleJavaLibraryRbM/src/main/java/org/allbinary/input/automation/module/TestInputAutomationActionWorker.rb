@@ -25,7 +25,7 @@ class TestInputAutomationActionWorker < AbstractInputAutomationWorker
 
     def jfields_org_allbinary_input_automation_module_TestInputAutomationActionWorker
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        @sleep = nil unless instance_variable_defined?(:@sleep)
+        @sleep = 0 unless instance_variable_defined?(:@sleep)
     end
     
 

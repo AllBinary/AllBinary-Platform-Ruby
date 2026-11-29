@@ -23,7 +23,7 @@ class TouchButtonUpgradeResource < ::Org::Allbinary::Input::Motion::Button::Touc
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_resource_TouchButtonUpgradeResource_instance
     end
     
 
@@ -33,19 +33,19 @@ class TouchButtonUpgradeResource < ::Org::Allbinary::Input::Motion::Button::Touc
 
     def self.instance()
         TouchButtonUpgradeResource.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_resource_TouchButtonUpgradeResource_instance) ? @@jfields_org_allbinary_game_input_resource_TouchButtonUpgradeResource_instance : nil
     end
 
     def self.instance=(value)
         TouchButtonUpgradeResource.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_resource_TouchButtonUpgradeResource_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TouchButtonUpgradeResource.new()
+            @@jfields_org_allbinary_game_input_resource_TouchButtonUpgradeResource_instance = TouchButtonUpgradeResource.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

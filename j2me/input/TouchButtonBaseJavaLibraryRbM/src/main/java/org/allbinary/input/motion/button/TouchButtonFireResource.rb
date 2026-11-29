@@ -23,7 +23,7 @@ class TouchButtonFireResource < TouchButtonResource
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_input_motion_button_TouchButtonFireResource_instance
     end
     
 
@@ -33,19 +33,19 @@ class TouchButtonFireResource < TouchButtonResource
 
     def self.instance()
         TouchButtonFireResource.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_input_motion_button_TouchButtonFireResource_instance) ? @@jfields_org_allbinary_input_motion_button_TouchButtonFireResource_instance : nil
     end
 
     def self.instance=(value)
         TouchButtonFireResource.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_input_motion_button_TouchButtonFireResource_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = TouchButtonFireResource.new()
+            @@jfields_org_allbinary_input_motion_button_TouchButtonFireResource_instance = TouchButtonFireResource.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

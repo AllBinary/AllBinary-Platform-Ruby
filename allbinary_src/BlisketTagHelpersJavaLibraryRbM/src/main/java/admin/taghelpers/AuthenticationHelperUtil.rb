@@ -30,7 +30,7 @@ class AuthenticationHelperUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_admin_taghelpers_AuthenticationHelperUtil_instance
     end
     
 
@@ -60,19 +60,19 @@ class AuthenticationHelperUtil
 
     def self.instance()
         AuthenticationHelperUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_admin_taghelpers_AuthenticationHelperUtil_instance) ? @@jfields_admin_taghelpers_AuthenticationHelperUtil_instance : nil
     end
 
     def self.instance=(value)
         AuthenticationHelperUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_admin_taghelpers_AuthenticationHelperUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AuthenticationHelperUtil.new()
+            @@jfields_admin_taghelpers_AuthenticationHelperUtil_instance = AuthenticationHelperUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -30,7 +30,7 @@ class XslHelper
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tree_dom_XslHelper_instance
     end
     
 
@@ -140,19 +140,19 @@ class XslHelper
 
     def self.instance()
         XslHelper.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tree_dom_XslHelper_instance) ? @@jfields_org_allbinary_data_tree_dom_XslHelper_instance : nil
     end
 
     def self.instance=(value)
         XslHelper.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tree_dom_XslHelper_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = XslHelper.new()
+            @@jfields_org_allbinary_data_tree_dom_XslHelper_instance = XslHelper.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

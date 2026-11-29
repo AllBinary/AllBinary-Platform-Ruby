@@ -33,7 +33,7 @@ class InventorySearchUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_views_generic_inventory_InventorySearchUtil_instance
     end
     
 
@@ -194,19 +194,19 @@ class InventorySearchUtil
 
     def self.instance()
         InventorySearchUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_views_generic_inventory_InventorySearchUtil_instance) ? @@jfields_views_generic_inventory_InventorySearchUtil_instance : nil
     end
 
     def self.instance=(value)
         InventorySearchUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_views_generic_inventory_InventorySearchUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = InventorySearchUtil.new()
+            @@jfields_views_generic_inventory_InventorySearchUtil_instance = InventorySearchUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

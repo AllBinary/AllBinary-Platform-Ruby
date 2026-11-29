@@ -28,7 +28,7 @@ class PressGameKeyEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_event_PressGameKeyEventHandler_instance
     end
     
 
@@ -85,19 +85,19 @@ class PressGameKeyEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
 
     def self.instance()
         PressGameKeyEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_event_PressGameKeyEventHandler_instance) ? @@jfields_org_allbinary_game_input_event_PressGameKeyEventHandler_instance : nil
     end
 
     def self.instance=(value)
         PressGameKeyEventHandler.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_event_PressGameKeyEventHandler_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PressGameKeyEventHandler.new()
+            @@jfields_org_allbinary_game_input_event_PressGameKeyEventHandler_instance = PressGameKeyEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

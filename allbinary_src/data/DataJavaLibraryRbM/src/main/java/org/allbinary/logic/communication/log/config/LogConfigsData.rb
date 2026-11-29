@@ -30,24 +30,24 @@ class LogConfigsData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_communication_log_config_LogConfigsData_instance
     end
 
     def self.instance()
         LogConfigsData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_communication_log_config_LogConfigsData_instance) ? @@jfields_org_allbinary_logic_communication_log_config_LogConfigsData_instance : nil
     end
 
     def self.instance=(value)
         LogConfigsData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_communication_log_config_LogConfigsData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = LogConfigsData.new()
+            @@jfields_org_allbinary_logic_communication_log_config_LogConfigsData_instance = LogConfigsData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

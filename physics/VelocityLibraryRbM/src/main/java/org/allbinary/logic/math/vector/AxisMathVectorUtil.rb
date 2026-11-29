@@ -30,7 +30,7 @@ class AxisMathVectorUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_math_vector_AxisMathVectorUtil_instance
     end
     
 
@@ -50,19 +50,19 @@ class AxisMathVectorUtil
 
     def self.instance()
         AxisMathVectorUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_math_vector_AxisMathVectorUtil_instance) ? @@jfields_org_allbinary_logic_math_vector_AxisMathVectorUtil_instance : nil
     end
 
     def self.instance=(value)
         AxisMathVectorUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_math_vector_AxisMathVectorUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AxisMathVectorUtil.new()
+            @@jfields_org_allbinary_logic_math_vector_AxisMathVectorUtil_instance = AxisMathVectorUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

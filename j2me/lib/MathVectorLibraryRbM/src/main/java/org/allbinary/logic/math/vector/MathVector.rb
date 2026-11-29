@@ -25,7 +25,7 @@ class MathVector
 
     def jfields_org_allbinary_logic_math_vector_MathVector
         @magnitudeBasicDecimal = nil unless instance_variable_defined?(:@magnitudeBasicDecimal)
-        @direction = nil unless instance_variable_defined?(:@direction)
+        @direction = 0 unless instance_variable_defined?(:@direction)
         @resultBasicDecimal = nil unless instance_variable_defined?(:@resultBasicDecimal)
     end
     

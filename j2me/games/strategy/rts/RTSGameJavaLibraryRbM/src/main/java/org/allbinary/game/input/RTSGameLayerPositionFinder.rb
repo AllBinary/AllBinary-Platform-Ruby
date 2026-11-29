@@ -24,7 +24,7 @@ class RTSGameLayerPositionFinder
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_input_RTSGameLayerPositionFinder_instance
     end
     
 
@@ -39,19 +39,19 @@ class RTSGameLayerPositionFinder
 
     def self.instance()
         RTSGameLayerPositionFinder.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_input_RTSGameLayerPositionFinder_instance) ? @@jfields_org_allbinary_game_input_RTSGameLayerPositionFinder_instance : nil
     end
 
     def self.instance=(value)
         RTSGameLayerPositionFinder.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_input_RTSGameLayerPositionFinder_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = RTSGameLayerPositionFinder.new()
+            @@jfields_org_allbinary_game_input_RTSGameLayerPositionFinder_instance = RTSGameLayerPositionFinder.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -30,7 +30,7 @@ class ImagePersistanceUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_media_image_ImagePersistanceUtil_instance
     end
     
 
@@ -106,19 +106,19 @@ class ImagePersistanceUtil
 
     def self.instance()
         ImagePersistanceUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_image_ImagePersistanceUtil_instance) ? @@jfields_org_allbinary_media_image_ImagePersistanceUtil_instance : nil
     end
 
     def self.instance=(value)
         ImagePersistanceUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_image_ImagePersistanceUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ImagePersistanceUtil.new()
+            @@jfields_org_allbinary_media_image_ImagePersistanceUtil_instance = ImagePersistanceUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

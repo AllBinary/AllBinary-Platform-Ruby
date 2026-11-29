@@ -31,24 +31,24 @@ class GDResources
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_gd_resource_GDResources_instance
     end
 
     def self.instance()
         GDResources.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_gd_resource_GDResources_instance) ? @@jfields_org_allbinary_game_gd_resource_GDResources_instance : nil
     end
 
     def self.instance=(value)
         GDResources.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_gd_resource_GDResources_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GDResources.new()
+            @@jfields_org_allbinary_game_gd_resource_GDResources_instance = GDResources.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -26,7 +26,7 @@ class XmlOptionItemsEntityFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_options_XmlOptionItemsEntityFactory_instance
     end
     
 
@@ -49,19 +49,19 @@ class XmlOptionItemsEntityFactory
 
     def self.instance()
         XmlOptionItemsEntityFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_data_tables_user_commerce_inventory_item_options_XmlOptionItemsEntityFactory_instance) ? @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_options_XmlOptionItemsEntityFactory_instance : nil
     end
 
     def self.instance=(value)
         XmlOptionItemsEntityFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_options_XmlOptionItemsEntityFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = XmlOptionItemsEntityFactory.new()
+            @@jfields_org_allbinary_data_tables_user_commerce_inventory_item_options_XmlOptionItemsEntityFactory_instance = XmlOptionItemsEntityFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

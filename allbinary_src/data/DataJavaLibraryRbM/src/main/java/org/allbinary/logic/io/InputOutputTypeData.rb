@@ -36,7 +36,7 @@ class InputOutputTypeData
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_io_InputOutputTypeData_instance
     end
     
 
@@ -46,19 +46,19 @@ class InputOutputTypeData
 
     def self.instance()
         InputOutputTypeData.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_io_InputOutputTypeData_instance) ? @@jfields_org_allbinary_logic_io_InputOutputTypeData_instance : nil
     end
 
     def self.instance=(value)
         InputOutputTypeData.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_io_InputOutputTypeData_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = InputOutputTypeData.new()
+            @@jfields_org_allbinary_logic_io_InputOutputTypeData_instance = InputOutputTypeData.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

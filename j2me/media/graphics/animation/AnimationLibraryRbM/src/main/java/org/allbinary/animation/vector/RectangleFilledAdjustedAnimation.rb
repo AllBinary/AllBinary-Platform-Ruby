@@ -25,8 +25,8 @@ class RectangleFilledAdjustedAnimation < RectangleFilledAnimation
     attr_accessor :offsetX, :offsetY
 
     def jfields_org_allbinary_animation_vector_RectangleFilledAdjustedAnimation
-        @offsetX = nil unless instance_variable_defined?(:@offsetX)
-        @offsetY = nil unless instance_variable_defined?(:@offsetY)
+        @offsetX = 0 unless instance_variable_defined?(:@offsetX)
+        @offsetY = 0 unless instance_variable_defined?(:@offsetY)
     end
     
 

@@ -24,7 +24,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
 
     def jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer
         @motionGestureRecognizer = nil unless instance_variable_defined?(:@motionGestureRecognizer)
-        @id = nil unless instance_variable_defined?(:@id)
+        @id = 0 unless instance_variable_defined?(:@id)
     end
     
 
@@ -38,7 +38,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
 
     # throws Exception
     def processStartMotionEvent(x, y, deviceId, modifiers)
-        point = @@pointCircularPool.getNextInstance()
+        point = @@jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer_pointCircularPool.getNextInstance()
         point.setX(x)
         point.setY(y)
         @motionGestureRecognizer.processPressedMotionEvent(point, deviceId, modifiers)
@@ -48,7 +48,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
 
     # throws Exception
     def processEndMotionEvent(x, y, deviceId, modifiers)
-        point = @@pointCircularPool.getNextInstance()
+        point = @@jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer_pointCircularPool.getNextInstance()
         point.setX(x)
         point.setY(y)
         @motionGestureRecognizer.processReleasedMotionEvent(point, deviceId, modifiers)
@@ -58,7 +58,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
 
     # throws Exception
     def processDraggedMotionEvent(x, y, deviceId, modifiers)
-        point = @@pointCircularPool.getNextInstance()
+        point = @@jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer_pointCircularPool.getNextInstance()
         point.setX(x)
         point.setY(y)
         @motionGestureRecognizer.processDraggedMotionEvent(point, deviceId, modifiers)
@@ -77,12 +77,12 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
 
     def self.pointCircularPool()
         GestureOnlyMotionRecognizer.java_static_fields unless @java_static_fields_started
-        return defined?(@@pointCircularPool) ? @@pointCircularPool : nil
+        return defined?(@@jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer_pointCircularPool) ? @@jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer_pointCircularPool : nil
     end
 
     def self.pointCircularPool=(value)
         GestureOnlyMotionRecognizer.java_static_fields unless @java_static_fields_started
-        @@pointCircularPool = value
+        @@jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer_pointCircularPool = value
     end
 
     def self.java_static_fields
@@ -90,7 +90,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
         @java_static_fields_started = true
         @@index = 0
         begin
-            @@pointCircularPool = ::Org::Allbinary::Graphics::GPointCircularPool.new(40)
+            @@jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer_pointCircularPool = ::Org::Allbinary::Graphics::GPointCircularPool.new(40)
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -27,7 +27,7 @@ class NewWorkFlowFactory
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_control_workflow_NewWorkFlowFactory_instance
     end
     
 
@@ -97,19 +97,19 @@ class NewWorkFlowFactory
 
     def self.instance()
         NewWorkFlowFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_control_workflow_NewWorkFlowFactory_instance) ? @@jfields_org_allbinary_logic_control_workflow_NewWorkFlowFactory_instance : nil
     end
 
     def self.instance=(value)
         NewWorkFlowFactory.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_control_workflow_NewWorkFlowFactory_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = NewWorkFlowFactory.new()
+            @@jfields_org_allbinary_logic_control_workflow_NewWorkFlowFactory_instance = NewWorkFlowFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

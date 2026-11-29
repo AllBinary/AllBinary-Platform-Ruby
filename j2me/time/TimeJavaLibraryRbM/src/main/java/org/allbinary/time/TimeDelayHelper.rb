@@ -23,7 +23,7 @@ class TimeDelayHelper
     def jfields_org_allbinary_time_TimeDelayHelper
         @startTime = -1
         @elapsedTimeAtPause = (-9223372036854775808)
-        @delay = nil unless instance_variable_defined?(:@delay)
+        @delay = 0 unless instance_variable_defined?(:@delay)
     end
     
 

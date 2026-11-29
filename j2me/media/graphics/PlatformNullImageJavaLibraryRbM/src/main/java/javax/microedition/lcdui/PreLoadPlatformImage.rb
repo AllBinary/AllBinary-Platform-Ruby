@@ -24,24 +24,24 @@ class PreLoadPlatformImage < PlatformImage
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_javax_microedition_lcdui_PreLoadPlatformImage_instance
     end
 
     def self.instance()
         PreLoadPlatformImage.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_javax_microedition_lcdui_PreLoadPlatformImage_instance) ? @@jfields_javax_microedition_lcdui_PreLoadPlatformImage_instance : nil
     end
 
     def self.instance=(value)
         PreLoadPlatformImage.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_javax_microedition_lcdui_PreLoadPlatformImage_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = PreLoadPlatformImage.new()
+            @@jfields_javax_microedition_lcdui_PreLoadPlatformImage_instance = PreLoadPlatformImage.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

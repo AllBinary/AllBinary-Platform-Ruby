@@ -21,12 +21,12 @@ class OpenGLFeatureUtil
     attr_accessor :anyThreed
 
     def jfields_org_allbinary_graphics_opengles_OpenGLFeatureUtil
-        @anyThreed = nil unless instance_variable_defined?(:@anyThreed)
+        @anyThreed = false unless instance_variable_defined?(:@anyThreed)
     end
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_graphics_opengles_OpenGLFeatureUtil_instance
     end
     
 
@@ -45,19 +45,19 @@ class OpenGLFeatureUtil
 
     def self.instance()
         OpenGLFeatureUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_graphics_opengles_OpenGLFeatureUtil_instance) ? @@jfields_org_allbinary_graphics_opengles_OpenGLFeatureUtil_instance : nil
     end
 
     def self.instance=(value)
         OpenGLFeatureUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_graphics_opengles_OpenGLFeatureUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = OpenGLFeatureUtil.new()
+            @@jfields_org_allbinary_graphics_opengles_OpenGLFeatureUtil_instance = OpenGLFeatureUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

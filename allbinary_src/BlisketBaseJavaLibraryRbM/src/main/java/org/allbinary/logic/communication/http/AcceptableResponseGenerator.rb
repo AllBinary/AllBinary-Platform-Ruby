@@ -27,7 +27,7 @@ class AcceptableResponseGenerator
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_communication_http_AcceptableResponseGenerator_instance
     end
     
 
@@ -68,19 +68,19 @@ class AcceptableResponseGenerator
 
     def self.instance()
         AcceptableResponseGenerator.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_communication_http_AcceptableResponseGenerator_instance) ? @@jfields_org_allbinary_logic_communication_http_AcceptableResponseGenerator_instance : nil
     end
 
     def self.instance=(value)
         AcceptableResponseGenerator.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_communication_http_AcceptableResponseGenerator_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AcceptableResponseGenerator.new()
+            @@jfields_org_allbinary_logic_communication_http_AcceptableResponseGenerator_instance = AcceptableResponseGenerator.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

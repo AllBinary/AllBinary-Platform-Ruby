@@ -18,7 +18,7 @@ class ThreadObjectUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_thread_ThreadObjectUtil_instance
     end
     
 
@@ -42,19 +42,19 @@ class ThreadObjectUtil
 
     def self.instance()
         ThreadObjectUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_thread_ThreadObjectUtil_instance) ? @@jfields_org_allbinary_thread_ThreadObjectUtil_instance : nil
     end
 
     def self.instance=(value)
         ThreadObjectUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_thread_ThreadObjectUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = ThreadObjectUtil.new()
+            @@jfields_org_allbinary_thread_ThreadObjectUtil_instance = ThreadObjectUtil.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

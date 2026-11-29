@@ -24,25 +24,25 @@ class AllBinaryMediaManagerShutdown
     def self.shutdown(soundsFactoryInterface)
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        logUtil.putF(commonStrings.START, @@instance, "shutdown")
+        logUtil.putF(commonStrings.START, @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance, "shutdown")
         AllBinaryMediaManager.shutdown(soundsFactoryInterface)
     end
 
     def self.instance()
         AllBinaryMediaManagerShutdown.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance) ? @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance : nil
     end
 
     def self.instance=(value)
         AllBinaryMediaManagerShutdown.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AllBinaryMediaManagerShutdown.new()
+            @@jfields_org_allbinary_media_audio_AllBinaryMediaManagerShutdown_instance = AllBinaryMediaManagerShutdown.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -38,7 +38,7 @@ class InputRobotFactory
 
     # throws Exception
     def self.getInstance()
-        return @@inputRobotFactory
+        return @@jfields_org_allbinary_input_automation_robot_InputRobotFactory_inputRobotFactory
     end
     
 
@@ -157,19 +157,19 @@ class InputRobotFactory
 
     def self.inputRobotFactory()
         InputRobotFactory.java_static_fields unless @java_static_fields_started
-        return defined?(@@inputRobotFactory) ? @@inputRobotFactory : nil
+        return defined?(@@jfields_org_allbinary_input_automation_robot_InputRobotFactory_inputRobotFactory) ? @@jfields_org_allbinary_input_automation_robot_InputRobotFactory_inputRobotFactory : nil
     end
 
     def self.inputRobotFactory=(value)
         InputRobotFactory.java_static_fields unless @java_static_fields_started
-        @@inputRobotFactory = value
+        @@jfields_org_allbinary_input_automation_robot_InputRobotFactory_inputRobotFactory = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@inputRobotFactory = InputRobotFactory.new()
+            @@jfields_org_allbinary_input_automation_robot_InputRobotFactory_inputRobotFactory = InputRobotFactory.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

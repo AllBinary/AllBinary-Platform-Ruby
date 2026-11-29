@@ -51,7 +51,7 @@ class GameNotificationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handl
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_game_layer_hud_event_GameNotificationEventHandler_instance
     end
     
 
@@ -67,19 +67,19 @@ class GameNotificationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handl
 
     def self.instance()
         GameNotificationEventHandler.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_game_layer_hud_event_GameNotificationEventHandler_instance) ? @@jfields_org_allbinary_game_layer_hud_event_GameNotificationEventHandler_instance : nil
     end
 
     def self.instance=(value)
         GameNotificationEventHandler.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_game_layer_hud_event_GameNotificationEventHandler_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = GameNotificationEventHandler.new()
+            @@jfields_org_allbinary_game_layer_hud_event_GameNotificationEventHandler_instance = GameNotificationEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

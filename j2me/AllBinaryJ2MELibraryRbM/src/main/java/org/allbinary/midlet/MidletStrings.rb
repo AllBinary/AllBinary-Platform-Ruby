@@ -30,24 +30,24 @@ class MidletStrings
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_midlet_MidletStrings_instance
     end
 
     def self.instance()
         MidletStrings.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_midlet_MidletStrings_instance) ? @@jfields_org_allbinary_midlet_MidletStrings_instance : nil
     end
 
     def self.instance=(value)
         MidletStrings.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_midlet_MidletStrings_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = MidletStrings.new()
+            @@jfields_org_allbinary_midlet_MidletStrings_instance = MidletStrings.new()
         rescue StandardError
             @java_static_fields_started = false
             raise

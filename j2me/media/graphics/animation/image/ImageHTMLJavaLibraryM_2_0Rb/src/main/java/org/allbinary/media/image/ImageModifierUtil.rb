@@ -29,7 +29,7 @@ class ImageModifierUtil
         def jfields_org_allbinary_media_image_ImageModifierUtil_ImageCopyCallback
             @imageModifierUtil = nil unless instance_variable_defined?(:@imageModifierUtil)
             @imageArray = nil unless instance_variable_defined?(:@imageArray)
-            @index = nil unless instance_variable_defined?(:@index)
+            @index = 0 unless instance_variable_defined?(:@index)
             @image = nil unless instance_variable_defined?(:@image)
             @image3 = nil unless instance_variable_defined?(:@image3)
         end

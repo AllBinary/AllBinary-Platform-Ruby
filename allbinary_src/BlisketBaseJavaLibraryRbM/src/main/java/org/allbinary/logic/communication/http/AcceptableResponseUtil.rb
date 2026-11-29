@@ -32,7 +32,7 @@ class AcceptableResponseUtil
     
 
     def self.getInstance()
-        return @@instance
+        return @@jfields_org_allbinary_logic_communication_http_AcceptableResponseUtil_instance
     end
     
 
@@ -57,19 +57,19 @@ class AcceptableResponseUtil
 
     def self.instance()
         AcceptableResponseUtil.java_static_fields unless @java_static_fields_started
-        return defined?(@@instance) ? @@instance : nil
+        return defined?(@@jfields_org_allbinary_logic_communication_http_AcceptableResponseUtil_instance) ? @@jfields_org_allbinary_logic_communication_http_AcceptableResponseUtil_instance : nil
     end
 
     def self.instance=(value)
         AcceptableResponseUtil.java_static_fields unless @java_static_fields_started
-        @@instance = value
+        @@jfields_org_allbinary_logic_communication_http_AcceptableResponseUtil_instance = value
     end
 
     def self.java_static_fields
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@instance = AcceptableResponseUtil.new()
+            @@jfields_org_allbinary_logic_communication_http_AcceptableResponseUtil_instance = AcceptableResponseUtil.new()
             static_init
         rescue StandardError
             @java_static_fields_started = false

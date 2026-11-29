@@ -26,9 +26,9 @@ class RaceTrackInfo
         @raceTrackFrictionProperties = nil unless instance_variable_defined?(:@raceTrackFrictionProperties)
         @foregroundBasicColor = nil unless instance_variable_defined?(:@foregroundBasicColor)
         @backgroundBasicColor = nil unless instance_variable_defined?(:@backgroundBasicColor)
-        @qualifyTime = nil unless instance_variable_defined?(:@qualifyTime)
-        @worstContinuePosition = nil unless instance_variable_defined?(:@worstContinuePosition)
-        @totalLaps = nil unless instance_variable_defined?(:@totalLaps)
+        @qualifyTime = 0 unless instance_variable_defined?(:@qualifyTime)
+        @worstContinuePosition = 0 unless instance_variable_defined?(:@worstContinuePosition)
+        @totalLaps = 0 unless instance_variable_defined?(:@totalLaps)
     end
     
 
