@@ -107,35 +107,35 @@ class GenericProfileActionJPanel < JPanel
         @genericProfileActionScriptJScrollPane.setViewportView(@blankProfileActionScriptJPanel)
         @ifJLabel.setText("Conditions:")
         @newColorAtJButton.setText("Color Range At")
-        @newColorAtJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @newColorAtJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                newColorAtJButtonActionPerformed(evt)
+                (respond_to?(:newColorAtJButtonActionPerformed, true) ? self : java_outer_self).newColorAtJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @newTimeIntervalJButton.setText("Time Interval")
-        @newTimeIntervalJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @newTimeIntervalJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                newTimeIntervalJButtonActionPerformed(evt)
+                (respond_to?(:newTimeIntervalJButtonActionPerformed, true) ? self : java_outer_self).newTimeIntervalJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @newAlwaysJButton.setText("Always On/Off")
-        @newAlwaysJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @newAlwaysJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                newAlwaysJButtonActionPerformed(evt)
+                (respond_to?(:newAlwaysJButtonActionPerformed, true) ? self : java_outer_self).newAlwaysJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         layout = GroupLayout.new(self)
         self.setLayout(layout)
         layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(@ifJLabel).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@newColorAtJButton).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@newTimeIntervalJButton).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@newAlwaysJButton).addContainerGap(61, 32767)).addComponent(@genericProfileActionScriptJScrollPane, GroupLayout::DEFAULT_SIZE, 440, 32767))

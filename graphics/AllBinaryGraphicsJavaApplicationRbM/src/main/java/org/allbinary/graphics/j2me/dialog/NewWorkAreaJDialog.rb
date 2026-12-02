@@ -52,18 +52,18 @@ class NewWorkAreaJDialog < JDialog
             @nameJTextField = JTextField.new(newName)
             @dimension = dimension
             submitButton = JButton.new("Ok")
-            submitButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+            submitButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
                 include(ActionListener) unless ActionListener.is_a?(Class)
                 
 
                 define_method(:actionPerformed) do |evt|
                     begin
-                        disposeNewDialog()
+                        (respond_to?(:disposeNewDialog, true) ? self : java_outer_self).disposeNewDialog()
                     rescue StandardError => e
                     end
                 end
                 java_overload :actionPerformed, 1
-            end.new())
+            end.new() }.call(self))
             self.setSize(150, 100)
             self.getContentPane().setLayout(GridLayout.new(5, 2))
             self.getContentPane().add(JLabel.new("Please enter"))
@@ -103,15 +103,15 @@ class NewWorkAreaJDialog < JDialog
     
 
     def initComponents()
-        addWindowListener(Class.new(WindowAdapter.is_a?(Class) ? WindowAdapter : Object) do
+        addWindowListener(->(java_outer_self) { Class.new(WindowAdapter.is_a?(Class) ? WindowAdapter : Object) do
             include(WindowAdapter) unless WindowAdapter.is_a?(Class)
             
 
             define_method(:windowClosing) do |evt|
-                closeDialog(evt)
+                (respond_to?(:closeDialog, true) ? self : java_outer_self).closeDialog(evt)
             end
             java_overload :windowClosing, 1
-        end.new())
+        end.new() }.call(self))
         pack()
     end
     java_overload :initComponents, 0

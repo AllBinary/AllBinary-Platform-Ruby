@@ -123,53 +123,53 @@ class CanvasImageJPanel < JPanel
         @heightReductionTextField1 = JTextField.new()
         @writeOverOriginalJCheckBox.setSelected(true)
         @writeOverOriginalJCheckBox.setText("Write Over Original")
-        @writeOverOriginalJCheckBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @writeOverOriginalJCheckBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                writeOverOriginalJCheckBoxActionPerformed(evt)
+                (respond_to?(:writeOverOriginalJCheckBoxActionPerformed, true) ? self : java_outer_self).writeOverOriginalJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         jPanel1Layout = GroupLayout.new(@jPanel1)
         @jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGap(0, 0, 32767))
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGap(0, 196, 32767))
         @generateJButton.setText("Generate")
-        @generateJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateJButtonActionPerformed(evt)
+                (respond_to?(:generateJButtonActionPerformed, true) ? self : java_outer_self).generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel4.setText("Results:")
         @jLabel5.setText("Right:")
         @widthReductionTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
-        @widthReductionTextField.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @widthReductionTextField.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                widthReductionTextFieldActionPerformed(evt)
+                (respond_to?(:widthReductionTextFieldActionPerformed, true) ? self : java_outer_self).widthReductionTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel6.setText("Bottom")
         @heightReductionTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
         @widthReductionTextField1.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
-        @widthReductionTextField1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @widthReductionTextField1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                widthReductionTextField1ActionPerformed(evt)
+                (respond_to?(:widthReductionTextField1ActionPerformed, true) ? self : java_outer_self).widthReductionTextField1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel7.setText("Top")
         @jLabel8.setText("Left:")
         @heightReductionTextField1.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)

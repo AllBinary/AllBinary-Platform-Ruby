@@ -360,27 +360,27 @@ class WorkAreaJPanel < JPanel
     def initComponents()
         @innerJPanel = JPanel.new()
         setLayout(GridLayout.new(1, 1))
-        @innerJPanel.addKeyListener(Class.new(KeyAdapter.is_a?(Class) ? KeyAdapter : Object) do
+        @innerJPanel.addKeyListener(->(java_outer_self) { Class.new(KeyAdapter.is_a?(Class) ? KeyAdapter : Object) do
             include(KeyAdapter) unless KeyAdapter.is_a?(Class)
             
 
             define_method(:keyTyped) do |evt|
-                innerJPanelKeyTyped(evt)
+                (respond_to?(:innerJPanelKeyTyped, true) ? self : java_outer_self).innerJPanelKeyTyped(evt)
             end
             java_overload :keyTyped, 1
             
 
             define_method(:keyPressed) do |evt|
-                innerJPanelKeyPressed(evt)
+                (respond_to?(:innerJPanelKeyPressed, true) ? self : java_outer_self).innerJPanelKeyPressed(evt)
             end
             java_overload :keyPressed, 1
             
 
             define_method(:keyReleased) do |evt|
-                innerJPanelKeyReleased(evt)
+                (respond_to?(:innerJPanelKeyReleased, true) ? self : java_outer_self).innerJPanelKeyReleased(evt)
             end
             java_overload :keyReleased, 1
-        end.new())
+        end.new() }.call(self))
         add(@innerJPanel)
     end
     java_overload :initComponents, 0

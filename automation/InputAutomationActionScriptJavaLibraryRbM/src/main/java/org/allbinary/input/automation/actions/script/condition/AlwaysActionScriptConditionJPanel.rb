@@ -101,15 +101,15 @@ class AlwaysActionScriptConditionJPanel < JPanel
         @alwaysActionJDialog.setMinimumSize(Dimension.new(250, 150))
         @titleJLabel.setText("Always Condition Options")
         @okJButton.setText("OK")
-        @okJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okJButtonActionPerformed(evt)
+                (respond_to?(:okJButtonActionPerformed, true) ? self : java_outer_self).okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel2.setText("On:")
         @alwaysJComboBox.setModel(DefaultComboBoxModel.new(["true", "false"]))
         alwaysActionJDialogLayout = GroupLayout.new(@alwaysActionJDialog.getContentPane())
@@ -118,15 +118,15 @@ class AlwaysActionScriptConditionJPanel < JPanel
         alwaysActionJDialogLayout.setVerticalGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(alwaysActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(@titleJLabel).addGap(20, 20, 20).addGroup(alwaysActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@alwaysJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addComponent(@jLabel2)).addGap(15, 15, 15).addComponent(@okJButton).addContainerGap()))
         setMinimumSize(Dimension.new(100, 0))
         @alwaysActionJButton.setText("Edit")
-        @alwaysActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @alwaysActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                alwaysActionJButtonActionPerformed(evt)
+                (respond_to?(:alwaysActionJButtonActionPerformed, true) ? self : java_outer_self).alwaysActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Always:")
         layout = GroupLayout.new(self)
         self.setLayout(layout)

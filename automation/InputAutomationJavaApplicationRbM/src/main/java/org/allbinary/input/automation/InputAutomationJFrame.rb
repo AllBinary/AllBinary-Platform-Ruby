@@ -162,47 +162,47 @@ class InputAutomationJFrame < JFrame
         setDefaultCloseOperation(WindowConstants::EXIT_ON_CLOSE)
         self.setMinimumSize(Dimension.new(325, 215))
         setResizable(false)
-        addWindowFocusListener(Class.new(WindowFocusListener.is_a?(Class) ? WindowFocusListener : Object) do
+        addWindowFocusListener(->(java_outer_self) { Class.new(WindowFocusListener.is_a?(Class) ? WindowFocusListener : Object) do
             include(WindowFocusListener) unless WindowFocusListener.is_a?(Class)
             
 
             define_method(:windowGainedFocus) do |evt|
-                formWindowGainedFocus(evt)
+                (respond_to?(:formWindowGainedFocus, true) ? self : java_outer_self).formWindowGainedFocus(evt)
             end
             java_overload :windowGainedFocus, 1
             
 
             define_method(:windowLostFocus) do |evt|
-                formWindowLostFocus(evt)
+                (respond_to?(:formWindowLostFocus, true) ? self : java_outer_self).formWindowLostFocus(evt)
             end
             java_overload :windowLostFocus, 1
-        end.new())
-        addFocusListener(Class.new(FocusAdapter.is_a?(Class) ? FocusAdapter : Object) do
+        end.new() }.call(self))
+        addFocusListener(->(java_outer_self) { Class.new(FocusAdapter.is_a?(Class) ? FocusAdapter : Object) do
             include(FocusAdapter) unless FocusAdapter.is_a?(Class)
             
 
             define_method(:focusGained) do |evt|
-                formFocusGained(evt)
+                (respond_to?(:formFocusGained, true) ? self : java_outer_self).formFocusGained(evt)
             end
             java_overload :focusGained, 1
             
 
             define_method(:focusLost) do |evt|
-                formFocusLost(evt)
+                (respond_to?(:formFocusLost, true) ? self : java_outer_self).formFocusLost(evt)
             end
             java_overload :focusLost, 1
-        end.new())
+        end.new() }.call(self))
         @gameRobotJTabbedPane.setMinimumSize(Dimension.new(320, 200))
         @inputAutomationModuleJList.setMinimumSize(Dimension.new(200, 0))
-        @inputAutomationModuleJList.addListSelectionListener(Class.new(ListSelectionListener.is_a?(Class) ? ListSelectionListener : Object) do
+        @inputAutomationModuleJList.addListSelectionListener(->(java_outer_self) { Class.new(ListSelectionListener.is_a?(Class) ? ListSelectionListener : Object) do
             include(ListSelectionListener) unless ListSelectionListener.is_a?(Class)
             
 
             define_method(:valueChanged) do |evt|
-                inputAutomationModuleJListValueChanged(evt)
+                (respond_to?(:inputAutomationModuleJListValueChanged, true) ? self : java_outer_self).inputAutomationModuleJListValueChanged(evt)
             end
             java_overload :valueChanged, 1
-        end.new())
+        end.new() }.call(self))
         @jScrollPane1.setViewportView(@inputAutomationModuleJList)
         inputAutomationModuleJPanelLayout = GroupLayout.new(@inputAutomationModuleJPanel)
         @inputAutomationModuleJPanel.setLayout(inputAutomationModuleJPanelLayout)
@@ -217,107 +217,107 @@ class InputAutomationJFrame < JFrame
         @processingJMenu.setText("Processing")
         @processingJMenu.setToolTipText("Set module processing state")
         @startJMenuItem.setText(@commonStrings.START)
-        @startJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @startJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                startJMenuItemActionPerformed(evt)
+                (respond_to?(:startJMenuItemActionPerformed, true) ? self : java_outer_self).startJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@startJMenuItem)
         @stopJMenuItem.setText("Stop")
-        @stopJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @stopJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                stopJMenuItemActionPerformed(evt)
+                (respond_to?(:stopJMenuItemActionPerformed, true) ? self : java_outer_self).stopJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@stopJMenuItem)
         @mainJMenuBar.add(@processingJMenu)
         @optionsJMenu.setText("Options")
-        @optionsJMenu.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @optionsJMenu.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                optionsJMenuActionPerformed(evt)
+                (respond_to?(:optionsJMenuActionPerformed, true) ? self : java_outer_self).optionsJMenuActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @stopOnFocusJCheckBoxMenuItem.setSelected(true)
         @stopOnFocusJCheckBoxMenuItem.setEnabled(false)
         @stopOnFocusJCheckBoxMenuItem.setLabel("Stop Module On Focus")
-        @stopOnFocusJCheckBoxMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @stopOnFocusJCheckBoxMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
+                (respond_to?(:stopOnFocusJCheckBoxMenuItemActionPerformed, true) ? self : java_outer_self).stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @optionsJMenu.add(@stopOnFocusJCheckBoxMenuItem)
         @mainJMenuBar.add(@optionsJMenu)
         @toolsJMenu.setText("Help")
         @helpJMenuItem.setText("Help")
-        @helpJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @helpJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                helpJMenuItemActionPerformed(evt)
+                (respond_to?(:helpJMenuItemActionPerformed, true) ? self : java_outer_self).helpJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @toolsJMenu.add(@helpJMenuItem)
         @updatesJMenuItem.setText("Updates")
-        @updatesJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @updatesJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                updatesJMenuItemActionPerformed(evt)
+                (respond_to?(:updatesJMenuItemActionPerformed, true) ? self : java_outer_self).updatesJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @toolsJMenu.add(@updatesJMenuItem)
         @subscriptionJMenuItem.setText("Subscription")
-        @subscriptionJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @subscriptionJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                subscriptionJMenuItemActionPerformed(evt)
+                (respond_to?(:subscriptionJMenuItemActionPerformed, true) ? self : java_outer_self).subscriptionJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @toolsJMenu.add(@subscriptionJMenuItem)
         @modulesJMenuItem.setText("Module Manager")
-        @modulesJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @modulesJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                modulesJMenuItemActionPerformed(evt)
+                (respond_to?(:modulesJMenuItemActionPerformed, true) ? self : java_outer_self).modulesJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @toolsJMenu.add(@modulesJMenuItem)
         @aboutJMenuItem.setText("About")
-        @aboutJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @aboutJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                aboutJMenuItemActionPerformed(evt)
+                (respond_to?(:aboutJMenuItemActionPerformed, true) ? self : java_outer_self).aboutJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @toolsJMenu.add(@aboutJMenuItem)
         @mainJMenuBar.add(@toolsJMenu)
         setJMenuBar(@mainJMenuBar)

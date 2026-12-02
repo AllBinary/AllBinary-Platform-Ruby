@@ -108,7 +108,7 @@ class ImageModifierUtil
                     define_method(:onSuccess) do |resource|
                         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                         logUtil.putF((java_outer_self.resourceCallbackStrings.DONE).to_s + image.getName(), self, java_outer_self.resourceCallbackStrings.HANDLE_IMAGE)
-                        copy(imageArray, index, image, image3)
+                        (respond_to?(:copy, true) ? self : java_outer_self).copy(imageArray, index, image, image3)
                     end
                     java_overload :onSuccess, 1
                     

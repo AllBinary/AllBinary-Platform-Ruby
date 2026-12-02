@@ -107,25 +107,25 @@ class RotationImageJPanel < JPanel
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(0, 436, 32767))
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(0, 227, 32767))
         @generateJButton.setText("Generate")
-        @generateJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateJButtonActionPerformed(evt)
+                (respond_to?(:generateJButtonActionPerformed, true) ? self : java_outer_self).generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @totalAngleJComboBox.setModel(DefaultComboBoxModel.new([@commonStrings.UP, @commonStrings.DOWN, "-90", "90"]))
-        @totalAngleJComboBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @totalAngleJComboBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                totalAngleJComboBoxActionPerformed(evt)
+                (respond_to?(:totalAngleJComboBoxActionPerformed, true) ? self : java_outer_self).totalAngleJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel3.setText("Total Angle:")
         @writeOverOriginalJCheckBox.setText("Write Over Original")
         jPanel2Layout = ::Org::Jdesktop::Layout::GroupLayout.new(@jPanel2)

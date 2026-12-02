@@ -82,7 +82,7 @@ class BasicColorFactory
 
     def createInstanceARGB(alphaValue, r, g, b, name)
         _ALPHA_MASK = (0xFF000000 - 0x100000000)
-        return BasicColor.new(alphaValue, ((alphaValue << 24) & _ALPHA_MASK) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        return BasicColor.new(alphaValue, ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & _ALPHA_MASK) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
     end
 
     def self.instance()

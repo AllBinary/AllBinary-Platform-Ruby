@@ -229,49 +229,49 @@ class ResizeImageJPanel < JPanel
         @jLabel1.setText("Percent:")
         @jComboBox1.setModel(DefaultComboBoxModel.new(["Item 1", "Item 2", "Item 3", "Item 4"]))
         @aboveJButton.setText("Process")
-        @aboveJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @aboveJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                aboveJButtonActionPerformed(evt)
+                (respond_to?(:aboveJButtonActionPerformed, true) ? self : java_outer_self).aboveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel2.setText("Width:")
         @jLabel3.setText("Height:")
         @updateJButton.setText("Update")
-        @updateJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @updateJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                updateJButtonActionPerformed(evt)
+                (respond_to?(:updateJButtonActionPerformed, true) ? self : java_outer_self).updateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @floatPercentJTextField.setText("-1.000000")
         @floatPercentJTextField.setMinimumSize(Dimension.new(120, 22))
         @adjustFor16AboveJButton.setText("Adjust for 16 Above")
-        @adjustFor16AboveJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @adjustFor16AboveJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                adjustFor16AboveJButtonActionPerformed(evt)
+                (respond_to?(:adjustFor16AboveJButtonActionPerformed, true) ? self : java_outer_self).adjustFor16AboveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @adjustFor16BelowJButton.setText("Adjust for 16 Below")
-        @adjustFor16BelowJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @adjustFor16BelowJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                adjustFor16BelowJButtonActionPerformed(evt)
+                (respond_to?(:adjustFor16BelowJButtonActionPerformed, true) ? self : java_outer_self).adjustFor16BelowJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         layout = GroupLayout.new(self)
         self.setLayout(layout)
         layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING).addComponent(@jLabel1).addComponent(@jLabel2).addComponent(@jLabel3)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING, false).addComponent(@jComboBox1, 0, GroupLayout::DEFAULT_SIZE, 32767).addComponent(@jTextField1).addComponent(@jTextField2)).addPreferredGap(LayoutStyle::ComponentPlacement.UNRELATED).addGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING).addComponent(@floatPercentJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addComponent(@adjustFor16AboveJButton).addComponent(@adjustFor16BelowJButton)).addContainerGap(GroupLayout::DEFAULT_SIZE, 32767)).addGroup(layout.createSequentialGroup().addComponent(@updateJButton).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@aboveJButton).addGap(0, 250, 32767)))

@@ -146,25 +146,25 @@ class SpriteSplitterImageJPanel < JPanel
         @jLabel8 = JLabel.new()
         @increaseHeightTextField = JTextField.new()
         @writeOverOriginalJCheckBox.setText("Write Over Original")
-        @writeOverOriginalJCheckBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @writeOverOriginalJCheckBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                writeOverOriginalJCheckBoxActionPerformed(evt)
+                (respond_to?(:writeOverOriginalJCheckBoxActionPerformed, true) ? self : java_outer_self).writeOverOriginalJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @widthReductionTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
-        @widthReductionTextField.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @widthReductionTextField.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                widthReductionTextFieldActionPerformed(evt)
+                (respond_to?(:widthReductionTextFieldActionPerformed, true) ? self : java_outer_self).widthReductionTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel5.setText("Less Width:")
         @jLabel4.setText("Results:")
         jPanel1Layout = GroupLayout.new(@jPanel1)
@@ -174,62 +174,62 @@ class SpriteSplitterImageJPanel < JPanel
         @jLabel6.setText("Less Height:")
         @heightReductionTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
         @generateJButton.setText("Generate")
-        @generateJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateJButtonActionPerformed(evt)
+                (respond_to?(:generateJButtonActionPerformed, true) ? self : java_outer_self).generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Row Total:")
         @totalFramesJComboBox.setSelectedIndex(1)
-        @totalFramesJComboBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @totalFramesJComboBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                totalFramesJComboBoxActionPerformed(evt)
+                (respond_to?(:totalFramesJComboBoxActionPerformed, true) ? self : java_outer_self).totalFramesJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel2.setText("Column Total :")
         @totalAnimationsJComboBox.setSelectedIndex(3)
-        @totalAnimationsJComboBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @totalAnimationsJComboBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                totalAnimationsJComboBoxActionPerformed(evt)
+                (respond_to?(:totalAnimationsJComboBoxActionPerformed, true) ? self : java_outer_self).totalAnimationsJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel3.setText("Type:")
-        @spriteTypeJComboBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @spriteTypeJComboBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                spriteTypeJComboBoxActionPerformed(evt)
+                (respond_to?(:spriteTypeJComboBoxActionPerformed, true) ? self : java_outer_self).spriteTypeJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         jPanel2Layout = GroupLayout.new(@jPanel2)
         @jPanel2.setLayout(jPanel2Layout)
         jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(GroupLayout::Alignment.TRAILING, jPanel2Layout.createSequentialGroup().addContainerGap().addComponent(@jLabel1).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@totalFramesJComboBox, GroupLayout::PREFERRED_SIZE, 48, GroupLayout::PREFERRED_SIZE).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@jLabel2).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@totalAnimationsJComboBox, GroupLayout::PREFERRED_SIZE, 39, GroupLayout::PREFERRED_SIZE).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@jLabel3).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@spriteTypeJComboBox, GroupLayout::PREFERRED_SIZE, 172, GroupLayout::PREFERRED_SIZE).addContainerGap(GroupLayout::DEFAULT_SIZE, 32767)))
         jPanel2Layout.setVerticalGroup(jPanel2Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(jPanel2Layout.createSequentialGroup().addContainerGap(GroupLayout::DEFAULT_SIZE, 32767).addGroup(jPanel2Layout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@jLabel1).addComponent(@totalFramesJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addComponent(@jLabel2).addComponent(@totalAnimationsJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addComponent(@jLabel3).addComponent(@spriteTypeJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE))))
         @jLabel7.setText("More Width:")
         @increaseWidthTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
-        @increaseWidthTextField.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @increaseWidthTextField.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                increaseWidthTextFieldActionPerformed(evt)
+                (respond_to?(:increaseWidthTextFieldActionPerformed, true) ? self : java_outer_self).increaseWidthTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel8.setText("More Height:")
         @increaseHeightTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
         layout = GroupLayout.new(self)

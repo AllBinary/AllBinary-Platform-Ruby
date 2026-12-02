@@ -77,60 +77,60 @@ class GenericProfileActionsJPanel < JPanel
         @newProfileActionJDialog.setResizable(false)
         @newProfileActionJLabel.setText("New Action Name")
         @okNewProfileActionJButton.setText("Ok")
-        @okNewProfileActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okNewProfileActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okNewProfileActionJButtonActionPerformed(evt)
+                (respond_to?(:okNewProfileActionJButtonActionPerformed, true) ? self : java_outer_self).okNewProfileActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         newProfileActionJDialogLayout = GroupLayout.new(@newProfileActionJDialog.getContentPane())
         @newProfileActionJDialog.getContentPane().setLayout(newProfileActionJDialogLayout)
         newProfileActionJDialogLayout.setHorizontalGroup(newProfileActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(newProfileActionJDialogLayout.createSequentialGroup().addGroup(newProfileActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(newProfileActionJDialogLayout.createSequentialGroup().addGap(93, 93, 93).addComponent(@okNewProfileActionJButton)).addGroup(newProfileActionJDialogLayout.createSequentialGroup().addGap(75, 75, 75).addComponent(@newProfileActionJLabel)).addGroup(newProfileActionJDialogLayout.createSequentialGroup().addGap(29, 29, 29).addComponent(@newProfileActionJTextField, GroupLayout::PREFERRED_SIZE, 178, GroupLayout::PREFERRED_SIZE))).addContainerGap(34, 32767)))
         newProfileActionJDialogLayout.setVerticalGroup(newProfileActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(GroupLayout::Alignment.TRAILING, newProfileActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(@newProfileActionJLabel).addGap(21, 21, 21).addComponent(@newProfileActionJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED, 20, 32767).addComponent(@okNewProfileActionJButton).addContainerGap()))
         @genericProfileActionsJPanel.setPreferredSize(Dimension.new(10000, 10000))
-        @genericProfileActionsJList.addListSelectionListener(Class.new(ListSelectionListener.is_a?(Class) ? ListSelectionListener : Object) do
+        @genericProfileActionsJList.addListSelectionListener(->(java_outer_self) { Class.new(ListSelectionListener.is_a?(Class) ? ListSelectionListener : Object) do
             include(ListSelectionListener) unless ListSelectionListener.is_a?(Class)
             
 
             define_method(:valueChanged) do |evt|
-                genericProfileActionsJListValueChanged(evt)
+                (respond_to?(:genericProfileActionsJListValueChanged, true) ? self : java_outer_self).genericProfileActionsJListValueChanged(evt)
             end
             java_overload :valueChanged, 1
-        end.new())
+        end.new() }.call(self))
         @genericProfileActionsJScrollPane.setViewportView(@genericProfileActionsJList)
         @newActionJButton.setText("New")
-        @newActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @newActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                newActionJButtonActionPerformed(evt)
+                (respond_to?(:newActionJButtonActionPerformed, true) ? self : java_outer_self).newActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @deleteActionJButton.setText("Delete")
-        @deleteActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @deleteActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                deleteActionJButtonActionPerformed(evt)
+                (respond_to?(:deleteActionJButtonActionPerformed, true) ? self : java_outer_self).deleteActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @saveJButton.setText("Save")
-        @saveJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @saveJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                saveJButtonActionPerformed(evt)
+                (respond_to?(:saveJButtonActionPerformed, true) ? self : java_outer_self).saveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @blankGenericProfileActionJPanel.setMinimumSize(Dimension.new(500, 300))
         blankGenericProfileActionJPanelLayout = GroupLayout.new(@blankGenericProfileActionJPanel)
         @blankGenericProfileActionJPanel.setLayout(blankGenericProfileActionJPanelLayout)

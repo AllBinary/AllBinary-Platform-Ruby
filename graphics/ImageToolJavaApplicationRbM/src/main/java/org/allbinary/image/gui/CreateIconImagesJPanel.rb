@@ -123,15 +123,15 @@ class CreateIconImagesJPanel < JPanel
     def initComponents()
         @aboveJButton = JButton.new()
         @aboveJButton.setText("Process")
-        @aboveJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @aboveJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                aboveJButtonActionPerformed(evt)
+                (respond_to?(:aboveJButtonActionPerformed, true) ? self : java_outer_self).aboveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         layout = GroupLayout.new(self)
         self.setLayout(layout)
         layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(@aboveJButton).addGap(0, 335, 32767)))

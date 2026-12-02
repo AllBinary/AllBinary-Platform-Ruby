@@ -186,15 +186,15 @@ class KeyboardActionScriptInputJPanel < JPanel
         @titleJLabel.setHorizontalAlignment(SwingConstants::CENTER)
         @titleJLabel.setText("Keyboard Input Options")
         @addKeyJLabel.setText("Add Key:")
-        @keyNameJComboBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @keyNameJComboBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                keyNameJComboBoxActionPerformed(evt)
+                (respond_to?(:keyNameJComboBoxActionPerformed, true) ? self : java_outer_self).keyNameJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @timeJTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
         @holdTimeJLabel.setText("Hold Time (ms):")
         @inputTypeJLabel.setText("Input Type:")
@@ -205,101 +205,101 @@ class KeyboardActionScriptInputJPanel < JPanel
         @pressJRadioButton.setText("Press")
         @pressJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @pressJRadioButton.setMargin(Insets.new(0, 0, 0, 0))
-        @pressJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @pressJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                pressJRadioButtonActionPerformed(evt)
+                (respond_to?(:pressJRadioButtonActionPerformed, true) ? self : java_outer_self).pressJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @releaseJRadioButton.setText("Release")
         @releaseJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @releaseJRadioButton.setMargin(Insets.new(0, 0, 0, 0))
-        @releaseJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @releaseJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                releaseJRadioButtonActionPerformed(evt)
+                (respond_to?(:releaseJRadioButtonActionPerformed, true) ? self : java_outer_self).releaseJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @normalJRadioButton.setSelected(true)
         @normalJRadioButton.setText("Normal")
         @normalJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @normalJRadioButton.setMargin(Insets.new(0, 0, 0, 0))
-        @normalJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @normalJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                normalJRadioButtonActionPerformed(evt)
+                (respond_to?(:normalJRadioButtonActionPerformed, true) ? self : java_outer_self).normalJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @simultaneousJRadioButton.setSelected(true)
         @simultaneousJRadioButton.setText("Simultaneous")
         @simultaneousJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @simultaneousJRadioButton.setMargin(Insets.new(0, 0, 0, 0))
-        @simultaneousJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @simultaneousJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                simultaneousJRadioButtonActionPerformed(evt)
+                (respond_to?(:simultaneousJRadioButtonActionPerformed, true) ? self : java_outer_self).simultaneousJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @sequenceJRadioButton.setText("Sequence")
         @sequenceJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @sequenceJRadioButton.setMargin(Insets.new(0, 0, 0, 0))
-        @sequenceJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @sequenceJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                sequenceJRadioButtonActionPerformed(evt)
+                (respond_to?(:sequenceJRadioButtonActionPerformed, true) ? self : java_outer_self).sequenceJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @okJButton.setText("OK")
         @okJButton.setHorizontalTextPosition(SwingConstants::CENTER)
-        @okJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okJButtonActionPerformed(evt)
+                (respond_to?(:okJButtonActionPerformed, true) ? self : java_outer_self).okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jPanel1.add(@okJButton)
-        @keyIntegerJComboBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @keyIntegerJComboBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                keyIntegerJComboBoxActionPerformed(evt)
+                (respond_to?(:keyIntegerJComboBoxActionPerformed, true) ? self : java_outer_self).keyIntegerJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         keyActionJDialogLayout = GroupLayout.new(@keyActionJDialog.getContentPane())
         @keyActionJDialog.getContentPane().setLayout(keyActionJDialogLayout)
         keyActionJDialogLayout.setHorizontalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING, false).addComponent(@addKeyJLabel, GroupLayout::DEFAULT_SIZE, GroupLayout::DEFAULT_SIZE, 32767).addComponent(@inputTypeJLabel, GroupLayout::DEFAULT_SIZE, GroupLayout::DEFAULT_SIZE, 32767)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.TRAILING).addComponent(@inputAutomationTypeJComboBox, 0, 148, 32767).addComponent(@textJTextField, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 148, 32767).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(@keyNameJComboBox, 0, 101, 32767).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@keyIntegerJComboBox, GroupLayout::PREFERRED_SIZE, 41, GroupLayout::PREFERRED_SIZE)))).addComponent(@testJLabel, GroupLayout::PREFERRED_SIZE, 60, GroupLayout::PREFERRED_SIZE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(@normalJRadioButton).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@pressJRadioButton).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@releaseJRadioButton).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED, 48, GroupLayout::PREFERRED_SIZE)).addGroup(GroupLayout::Alignment.TRAILING, keyActionJDialogLayout.createSequentialGroup().addComponent(@holdTimeJLabel).addGap(22, 22, 22).addComponent(@timeJTextField, GroupLayout::DEFAULT_SIZE, 113, 32767)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(@delayBetweenJLabel).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED, 15, 32767).addComponent(@delayJTextField, GroupLayout::PREFERRED_SIZE, 68, GroupLayout::PREFERRED_SIZE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(@simultaneousJRadioButton).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@sequenceJRadioButton))).addContainerGap()).addComponent(@titleJLabel, GroupLayout::Alignment.TRAILING, GroupLayout::DEFAULT_SIZE, 229, 32767).addComponent(@jPanel1, GroupLayout::DEFAULT_SIZE, 229, 32767))
         keyActionJDialogLayout.setVerticalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(@titleJLabel).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@inputTypeJLabel).addComponent(@inputAutomationTypeJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@addKeyJLabel).addComponent(@keyIntegerJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addComponent(@keyNameJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@testJLabel).addComponent(@textJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@pressJRadioButton).addComponent(@normalJRadioButton).addComponent(@releaseJRadioButton)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@holdTimeJLabel).addComponent(@timeJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@delayBetweenJLabel).addComponent(@delayJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@simultaneousJRadioButton).addComponent(@sequenceJRadioButton)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@jPanel1, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addContainerGap()))
         setMinimumSize(Dimension.new(100, 0))
         @keyActionJButton.setText("Edit")
-        @keyActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @keyActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                keyActionJButtonActionPerformed(evt)
+                (respond_to?(:keyActionJButtonActionPerformed, true) ? self : java_outer_self).keyActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Key:")
         layout = GroupLayout.new(self)
         self.setLayout(layout)

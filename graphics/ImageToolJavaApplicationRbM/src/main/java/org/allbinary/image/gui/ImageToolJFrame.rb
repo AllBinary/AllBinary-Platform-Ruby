@@ -136,15 +136,15 @@ class ImageToolJFrame < JFrame
         @greenJLabel.setText("Green:")
         @blueJLabel.setText("Blue:")
         @okJButton.setText("OK")
-        @okJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okJButtonActionPerformed(evt)
+                (respond_to?(:okJButtonActionPerformed, true) ? self : java_outer_self).okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         analysisActionJDialogLayout = ::Org::Jdesktop::Layout::GroupLayout.new(@analysisActionJDialog.getContentPane())
         @analysisActionJDialog.getContentPane().setLayout(analysisActionJDialogLayout)
         analysisActionJDialogLayout.setHorizontalGroup(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(analysisActionJDialogLayout.createSequentialGroup().addContainerGap().add(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(@blueJLabel).add(@greenJLabel).add(@redJLabel).add(@colorRangeJLabel)).add(29, 29, 29).add(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(::Org::Jdesktop::Layout::GroupLayout::TRAILING, @minJLabel, ::Org::Jdesktop::Layout::GroupLayout::DEFAULT_SIZE, 58, 32767).add(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::TRAILING, false).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, @minBlueJTextField).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, @minGreenJTextField).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, @minRedJTextField, ::Org::Jdesktop::Layout::GroupLayout::DEFAULT_SIZE, 42, 32767).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, @okJButton))).addPreferredGap(::Org::Jdesktop::Layout::LayoutStyle::RELATED).add(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::TRAILING).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, analysisActionJDialogLayout.createSequentialGroup().add(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::TRAILING, false).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, @maxRedJTextField).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, analysisActionJDialogLayout.createSequentialGroup().add(1, 1, 1).add(analysisActionJDialogLayout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(@maxBlueJTextField).add(@maxGreenJTextField, ::Org::Jdesktop::Layout::GroupLayout::PREFERRED_SIZE, 43, ::Org::Jdesktop::Layout::GroupLayout::PREFERRED_SIZE)))).addPreferredGap(::Org::Jdesktop::Layout::LayoutStyle::RELATED, 17, 32767)).add(::Org::Jdesktop::Layout::GroupLayout::LEADING, @maxJLabel, ::Org::Jdesktop::Layout::GroupLayout::DEFAULT_SIZE, 61, 32767)).addContainerGap()).add(::Org::Jdesktop::Layout::GroupLayout::TRAILING, analysisActionJDialogLayout.createSequentialGroup().add(@titleJLabel).add(25, 25, 25)))))
@@ -154,146 +154,146 @@ class ImageToolJFrame < JFrame
         @jPanel1.setLayout(GridLayout.new(1, 0))
         getContentPane().add(@jPanel1)
         @fileJMenu.setText("File")
-        @fileJMenu.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @fileJMenu.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                fileJMenuActionPerformed(evt)
+                (respond_to?(:fileJMenuActionPerformed, true) ? self : java_outer_self).fileJMenuActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @openImageJMenuItem.setText("Open")
-        @openImageJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @openImageJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                openImageJMenuItemActionPerformed(evt)
+                (respond_to?(:openImageJMenuItemActionPerformed, true) ? self : java_outer_self).openImageJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @fileJMenu.add(@openImageJMenuItem)
         @mainJMenuBar.add(@fileJMenu)
         @processingJMenu.setText("Processing")
-        @processingJMenu.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @processingJMenu.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                processingJMenuActionPerformed(evt)
+                (respond_to?(:processingJMenuActionPerformed, true) ? self : java_outer_self).processingJMenuActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @analyzeJMenuItem.setText("Image Analyze")
-        @analyzeJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @analyzeJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                analyzeJMenuItemActionPerformed(evt)
+                (respond_to?(:analyzeJMenuItemActionPerformed, true) ? self : java_outer_self).analyzeJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@analyzeJMenuItem)
         @generateMirrorSpriteMenuItem.setText("Mirror Sprite Generator")
-        @generateMirrorSpriteMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateMirrorSpriteMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateMirrorSpriteMenuItemActionPerformed(evt)
+                (respond_to?(:generateMirrorSpriteMenuItemActionPerformed, true) ? self : java_outer_self).generateMirrorSpriteMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@generateMirrorSpriteMenuItem)
         @generateRotationSpriteJMenuItem.setText("Rotation Sprite Generator")
-        @generateRotationSpriteJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateRotationSpriteJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateRotationSpriteJMenuItemActionPerformed(evt)
+                (respond_to?(:generateRotationSpriteJMenuItemActionPerformed, true) ? self : java_outer_self).generateRotationSpriteJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@generateRotationSpriteJMenuItem)
         @generateSpriteSplitterMenuItem.setText("Sprite Splitter Generator")
-        @generateSpriteSplitterMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateSpriteSplitterMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateSpriteSplitterMenuItemActionPerformed(evt)
+                (respond_to?(:generateSpriteSplitterMenuItemActionPerformed, true) ? self : java_outer_self).generateSpriteSplitterMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@generateSpriteSplitterMenuItem)
         @generateRotationMenuItem.setText("Rotate Image Generator")
-        @generateRotationMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateRotationMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateRotationMenuItemActionPerformed(evt)
+                (respond_to?(:generateRotationMenuItemActionPerformed, true) ? self : java_outer_self).generateRotationMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@generateRotationMenuItem)
         @createStripImageJMenuItem.setText("Multi Image Unifier")
-        @createStripImageJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @createStripImageJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                createStripImageJMenuItemActionPerformed(evt)
+                (respond_to?(:createStripImageJMenuItemActionPerformed, true) ? self : java_outer_self).createStripImageJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@createStripImageJMenuItem)
         @mirrorJMenuItem.setText("Mirror Image(s)")
-        @mirrorJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @mirrorJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                mirrorJMenuItemActionPerformed(evt)
+                (respond_to?(:mirrorJMenuItemActionPerformed, true) ? self : java_outer_self).mirrorJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@mirrorJMenuItem)
         @scaleImagesJMenuItem.setText("Scale Image(s)")
-        @scaleImagesJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @scaleImagesJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                scaleImagesJMenuItemActionPerformed(evt)
+                (respond_to?(:scaleImagesJMenuItemActionPerformed, true) ? self : java_outer_self).scaleImagesJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@scaleImagesJMenuItem)
         @canvasImagesJMenuItem.setText("Canvas Image(s)")
-        @canvasImagesJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @canvasImagesJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                canvasImagesJMenuItemActionPerformed(evt)
+                (respond_to?(:canvasImagesJMenuItemActionPerformed, true) ? self : java_outer_self).canvasImagesJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@canvasImagesJMenuItem)
         @createIconImagesJMenuItem.setText("Create Icon Image(s)")
-        @createIconImagesJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @createIconImagesJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                createIconsJMenuItemActionPerformed(evt)
+                (respond_to?(:createIconsJMenuItemActionPerformed, true) ? self : java_outer_self).createIconsJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @processingJMenu.add(@createIconImagesJMenuItem)
         @mainJMenuBar.add(@processingJMenu)
         setJMenuBar(@mainJMenuBar)

@@ -44,20 +44,20 @@ class BasicColorUtil
                 value = @ALPHA
             end
         end
-        value = (red << 16) | value
-        value = (green << 8) | value
+        value = (((((red) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | value
+        value = (((((green) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | value
         value = blue | value
         return value
     end
     
 
     def getARGB(alphaValue, r, g, b)
-        return ((alphaValue << 24) & @ALPHA) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF)
+        return ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & @ALPHA) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF)
     end
     
 
     def get(alphaValue, color)
-        return ((alphaValue << 24) & @ALPHA) + color
+        return ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & @ALPHA) + color
     end
     
 

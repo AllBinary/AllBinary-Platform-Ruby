@@ -79,15 +79,15 @@ class BasicTextJDialog < JDialog
         @textJLabel = JLabel.new()
         setDefaultCloseOperation(WindowConstants::DISPOSE_ON_CLOSE)
         @jButton1.setText("OK")
-        @jButton1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jButton1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jButton1ActionPerformed(evt)
+                (respond_to?(:jButton1ActionPerformed, true) ? self : java_outer_self).jButton1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @textJLabel.setText("No Text Set")
         layout = GroupLayout.new(getContentPane())
         getContentPane().setLayout(layout)

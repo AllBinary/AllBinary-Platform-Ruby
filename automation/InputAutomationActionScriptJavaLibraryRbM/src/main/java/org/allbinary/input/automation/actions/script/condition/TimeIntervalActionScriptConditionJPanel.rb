@@ -104,15 +104,15 @@ class TimeIntervalActionScriptConditionJPanel < JPanel
         @timeIntervalActionJDialog.setMinimumSize(Dimension.new(250, 150))
         @titleJLabel.setText("Time Interval Condition Options")
         @okJButton.setText("OK")
-        @okJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okJButtonActionPerformed(evt)
+                (respond_to?(:okJButtonActionPerformed, true) ? self : java_outer_self).okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel2.setText("Time (ms):")
         timeIntervalActionJDialogLayout = GroupLayout.new(@timeIntervalActionJDialog.getContentPane())
         @timeIntervalActionJDialog.getContentPane().setLayout(timeIntervalActionJDialogLayout)
@@ -120,15 +120,15 @@ class TimeIntervalActionScriptConditionJPanel < JPanel
         timeIntervalActionJDialogLayout.setVerticalGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(timeIntervalActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(@titleJLabel).addGap(20, 20, 20).addGroup(timeIntervalActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@jLabel2).addComponent(@timeIntervalJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addGap(15, 15, 15).addComponent(@okJButton).addContainerGap()))
         setMinimumSize(Dimension.new(100, 0))
         @timeIntervalActionJButton.setText("Edit")
-        @timeIntervalActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @timeIntervalActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                timeIntervalActionJButtonActionPerformed(evt)
+                (respond_to?(:timeIntervalActionJButtonActionPerformed, true) ? self : java_outer_self).timeIntervalActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Time Interval:")
         layout = GroupLayout.new(self)
         self.setLayout(layout)

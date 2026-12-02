@@ -126,15 +126,15 @@ class MirrorSpriteImageJPanel < JPanel
         @imageHeightIsFrameSizeJCheckBox.setSelected(true)
         @imageHeightIsFrameSizeJCheckBox.setText("Image Height Is Frame Size")
         @imageHeightIsFrameSizeJCheckBox.setEnabled(false)
-        @imageHeightIsFrameSizeJCheckBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @imageHeightIsFrameSizeJCheckBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                imageHeightIsFrameSizeJCheckBoxActionPerformed(evt)
+                (respond_to?(:imageHeightIsFrameSizeJCheckBoxActionPerformed, true) ? self : java_outer_self).imageHeightIsFrameSizeJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @horizontalJCheckBox.setSelected(true)
         @horizontalJCheckBox.setText("Horizontal")
         @horizontalJCheckBox.setEnabled(false)
@@ -142,15 +142,15 @@ class MirrorSpriteImageJPanel < JPanel
         @verticleJCheckBox.setEnabled(false)
         @writeOverOriginalJCheckBox.setText("Write Over Original")
         @generateJButton.setText("Generate")
-        @generateJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateJButtonActionPerformed(evt)
+                (respond_to?(:generateJButtonActionPerformed, true) ? self : java_outer_self).generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         jPanel2Layout = ::Org::Jdesktop::Layout::GroupLayout.new(@jPanel2)
         @jPanel2.setLayout(jPanel2Layout)
         jPanel2Layout.setHorizontalGroup(jPanel2Layout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(jPanel2Layout.createSequentialGroup().addContainerGap(::Org::Jdesktop::Layout::GroupLayout::DEFAULT_SIZE, 32767).add(@verticleJCheckBox).addPreferredGap(::Org::Jdesktop::Layout::LayoutStyle::UNRELATED).add(@horizontalJCheckBox).addPreferredGap(::Org::Jdesktop::Layout::LayoutStyle::RELATED).add(@imageHeightIsFrameSizeJCheckBox).addPreferredGap(::Org::Jdesktop::Layout::LayoutStyle::RELATED).add(@writeOverOriginalJCheckBox).addPreferredGap(::Org::Jdesktop::Layout::LayoutStyle::RELATED).add(@generateJButton)))

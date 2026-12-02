@@ -48,7 +48,7 @@ class SavedCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::
     # throws Exception
     def setThread(thread)
     end
-    java_overload :setThread, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setThread, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::JavaThread)) end
     
 
     def isRunning()

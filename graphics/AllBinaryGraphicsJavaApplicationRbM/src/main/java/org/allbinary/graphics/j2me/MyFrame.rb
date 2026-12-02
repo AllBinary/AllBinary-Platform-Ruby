@@ -171,58 +171,58 @@ class MyFrame < JFrame
         @autoSheildMenuItem = JMenuItem.new()
         @autoShrinkJMenuItem = JMenuItem.new()
         @jMenu1 = JMenu.new()
-        addWindowListener(Class.new(WindowAdapter.is_a?(Class) ? WindowAdapter : Object) do
+        addWindowListener(->(java_outer_self) { Class.new(WindowAdapter.is_a?(Class) ? WindowAdapter : Object) do
             include(WindowAdapter) unless WindowAdapter.is_a?(Class)
             
 
             define_method(:windowClosing) do |evt|
-                exitForm(evt)
+                (respond_to?(:exitForm, true) ? self : java_outer_self).exitForm(evt)
             end
             java_overload :windowClosing, 1
-        end.new())
+        end.new() }.call(self))
         @jButton2.setText("New")
-        @jButton2.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jButton2.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jButton2ActionPerformed(evt)
+                (respond_to?(:jButton2ActionPerformed, true) ? self : java_outer_self).jButton2ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jToolBar1.add(@jButton2)
         @saveJButton.setText("Save")
-        @saveJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @saveJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                saveJButtonActionPerformed(evt)
+                (respond_to?(:saveJButtonActionPerformed, true) ? self : java_outer_self).saveJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jToolBar1.add(@saveJButton)
         @jButton1.setText("Export")
-        @jButton1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jButton1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jButton1ActionPerformed(evt)
+                (respond_to?(:jButton1ActionPerformed, true) ? self : java_outer_self).jButton1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jToolBar1.add(@jButton1)
         @openJButton.setText("Open")
-        @openJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @openJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                openJButtonActionPerformed(evt)
+                (respond_to?(:openJButtonActionPerformed, true) ? self : java_outer_self).openJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jToolBar1.add(@openJButton)
         @jButton3.setText("Copy")
         @jToolBar1.add(@jButton3)
@@ -235,40 +235,40 @@ class MyFrame < JFrame
         @animateJButton.setText("AnimateEdit")
         @jToolBar1.add(@animateJButton)
         @playJButton.setText("Play")
-        @playJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @playJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                playJButtonMousePressed(evt)
+                (respond_to?(:playJButtonMousePressed, true) ? self : java_outer_self).playJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @jToolBar1.add(@playJButton)
         @stopJjButton.setText("Stop")
-        @stopJjButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @stopJjButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                stopJjButtonMousePressed(evt)
+                (respond_to?(:stopJjButtonMousePressed, true) ? self : java_outer_self).stopJjButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @jToolBar1.add(@stopJjButton)
         getContentPane().add(@jToolBar1, BorderLayout::NORTH)
         @jPanel1.setLayout(GridLayout.new(1, 0))
         @mainJPanel.setLayout(GridLayout.new(1, 0))
         @jTabbedPane.setMinimumSize(Dimension.new(550, 400))
-        @jTabbedPane.addChangeListener(Class.new(ChangeListener.is_a?(Class) ? ChangeListener : Object) do
+        @jTabbedPane.addChangeListener(->(java_outer_self) { Class.new(ChangeListener.is_a?(Class) ? ChangeListener : Object) do
             include(ChangeListener) unless ChangeListener.is_a?(Class)
             
 
             define_method(:stateChanged) do |evt|
-                jTabbedPaneStateChanged(evt)
+                (respond_to?(:jTabbedPaneStateChanged, true) ? self : java_outer_self).jTabbedPaneStateChanged(evt)
             end
             java_overload :stateChanged, 1
-        end.new())
+        end.new() }.call(self))
         @mainJPanel.add(@jTabbedPane)
         @jPanel1.add(@mainJPanel)
         getContentPane().add(@jPanel1, BorderLayout::CENTER)
@@ -277,120 +277,120 @@ class MyFrame < JFrame
         @statusJPanel.add(MyFrame.statusJLabel)
         getContentPane().add(@statusJPanel, BorderLayout::SOUTH)
         @fileJMenu.setText("File")
-        @fileJMenu.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @fileJMenu.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                fileJMenuActionPerformed(evt)
+                (respond_to?(:fileJMenuActionPerformed, true) ? self : java_outer_self).fileJMenuActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @newJMenuItem.setText("New")
-        @newJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @newJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                newJMenuItemActionPerformed(evt)
+                (respond_to?(:newJMenuItemActionPerformed, true) ? self : java_outer_self).newJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @fileJMenu.add(@newJMenuItem)
         @openJMenuItem.setText("Open")
-        @openJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @openJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                openJMenuItemActionPerformed(evt)
+                (respond_to?(:openJMenuItemActionPerformed, true) ? self : java_outer_self).openJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @fileJMenu.add(@openJMenuItem)
         @saveJMenuItem.setText("Save")
-        @saveJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @saveJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                saveJMenuItemMousePressed(evt)
+                (respond_to?(:saveJMenuItemMousePressed, true) ? self : java_outer_self).saveJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @fileJMenu.add(@saveJMenuItem)
         @saveAsJMenuItem.setText("SaveAs")
         @fileJMenu.add(@saveAsJMenuItem)
         @exportJMenuItem1.setText("Export")
-        @exportJMenuItem1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @exportJMenuItem1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                exportJMenuItem1ActionPerformed(evt)
+                (respond_to?(:exportJMenuItem1ActionPerformed, true) ? self : java_outer_self).exportJMenuItem1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @fileJMenu.add(@exportJMenuItem1)
         @exitJMenuItem.setText("Exit")
-        @exitJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @exitJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                exitJMenuItemActionPerformed(evt)
+                (respond_to?(:exitJMenuItemActionPerformed, true) ? self : java_outer_self).exitJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @fileJMenu.add(@exitJMenuItem)
         @menuJMenuBar.add(@fileJMenu)
         @viewJMenu.setText("View")
         @zoomInJMenuItem.setText("Zoom In")
-        @zoomInJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @zoomInJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                zoomInJMenuItemMousePressed(evt)
+                (respond_to?(:zoomInJMenuItemMousePressed, true) ? self : java_outer_self).zoomInJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @viewJMenu.add(@zoomInJMenuItem)
         @zoomOutJMenuItem.setText("Zoom Out")
-        @zoomOutJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @zoomOutJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                zoomOutJMenuItemMousePressed(evt)
+                (respond_to?(:zoomOutJMenuItemMousePressed, true) ? self : java_outer_self).zoomOutJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @viewJMenu.add(@zoomOutJMenuItem)
         @menuJMenuBar.add(@viewJMenu)
         @objectJMenu.setText("Objects")
         @explodeAllJMenuItem.setText("Explode All")
-        @explodeAllJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @explodeAllJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                explodeAllJMenuItemMousePressed(evt)
+                (respond_to?(:explodeAllJMenuItemMousePressed, true) ? self : java_outer_self).explodeAllJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @objectJMenu.add(@explodeAllJMenuItem)
         @menuJMenuBar.add(@objectJMenu)
         @frameJMenu.setText("Frame")
-        @frameJMenu.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @frameJMenu.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                frameJMenuActionPerformed(evt)
+                (respond_to?(:frameJMenuActionPerformed, true) ? self : java_outer_self).frameJMenuActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @previousFrameJMenuItem.setText("Previous")
         @frameJMenu.add(@previousFrameJMenuItem)
         @nextFrameJMenuItem.setText(::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT)
@@ -406,52 +406,52 @@ class MyFrame < JFrame
         @menuJMenuBar.add(@frameJMenu)
         @generateJMenu.setText("Generate")
         @centerJMenuItem.setText("Center")
-        @centerJMenuItem.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @centerJMenuItem.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                centerJMenuItemActionPerformed(evt)
+                (respond_to?(:centerJMenuItemActionPerformed, true) ? self : java_outer_self).centerJMenuItemActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @generateJMenu.add(@centerJMenuItem)
         @autoDamageJMenuItem.setText("Damage")
         @generateJMenu.add(@autoDamageJMenuItem)
         @autoExplodeJMenuItem.setText("Explode")
-        @autoExplodeJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @autoExplodeJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                autoExplodeJMenuItemMousePressed(evt)
+                (respond_to?(:autoExplodeJMenuItemMousePressed, true) ? self : java_outer_self).autoExplodeJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @generateJMenu.add(@autoExplodeJMenuItem)
         @autoGrowJMenuItem.setText("Grow")
         @generateJMenu.add(@autoGrowJMenuItem)
         @jMenuItem1.setText("Mirror")
-        @jMenuItem1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jMenuItem1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jMenuItem1ActionPerformed(evt)
+                (respond_to?(:jMenuItem1ActionPerformed, true) ? self : java_outer_self).jMenuItem1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @generateJMenu.add(@jMenuItem1)
         @autoRotateGenerationJMenuItem.setText("Rotate")
-        @autoRotateGenerationJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @autoRotateGenerationJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                autoRotateGenerationJMenuItemMousePressed(evt)
+                (respond_to?(:autoRotateGenerationJMenuItemMousePressed, true) ? self : java_outer_self).autoRotateGenerationJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @generateJMenu.add(@autoRotateGenerationJMenuItem)
         @autoSheildMenuItem.setText("Shield")
         @generateJMenu.add(@autoSheildMenuItem)

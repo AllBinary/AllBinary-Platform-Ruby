@@ -53,19 +53,19 @@ class PCClipWavPlayer < BasicPlayer
     
 
     def close()
-        ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
+        ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(->(java_outer_self) { Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
             define_method(:run) do ||
                 begin
-                    close2()
+                    (respond_to?(:close2, true) ? self : java_outer_self).close2()
                 rescue StandardError => e
                     ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
                 end
             end
             java_overload :run, 0
-        end.new())
+        end.new() }.call(self))
     end
     java_overload :close, 0
     
@@ -88,19 +88,19 @@ class PCClipWavPlayer < BasicPlayer
     # throws MediaException
     def start()
         java_monitor.synchronize do
-        ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
+        ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(->(java_outer_self) { Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
             define_method(:run) do ||
                 begin
-                    start2()
+                    (respond_to?(:start2, true) ? self : java_outer_self).start2()
                 rescue StandardError => e
                     ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
                 end
             end
             java_overload :run, 0
-        end.new())
+        end.new() }.call(self))
         end
     end
     java_overload :start, 0
@@ -129,19 +129,19 @@ class PCClipWavPlayer < BasicPlayer
     # throws MediaException
     def stop()
         java_monitor.synchronize do
-        ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
+        ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(->(java_outer_self) { Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
             include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
             
 
             define_method(:run) do ||
                 begin
-                    stop2()
+                    (respond_to?(:stop2, true) ? self : java_outer_self).stop2()
                 rescue StandardError => e
                     ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
                 end
             end
             java_overload :run, 0
-        end.new())
+        end.new() }.call(self))
         end
     end
     java_overload :stop, 0

@@ -183,15 +183,15 @@ class MouseActionScriptInputJPanel < JPanel
         @mouseActionJDialog.setMinimumSize(Dimension.new(275, 185))
         @titleJLabel.setText("Mouse Input Options")
         @okJButton.setText("OK")
-        @okJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okJButtonActionPerformed(evt)
+                (respond_to?(:okJButtonActionPerformed, true) ? self : java_outer_self).okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel2.setText("Buttons:")
         @jLabel3.setText("Move To:")
         @button1JCheckBox.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ONE)
@@ -200,15 +200,15 @@ class MouseActionScriptInputJPanel < JPanel
         @button2JCheckBox.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().TWO)
         @button2JCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @button2JCheckBox.setMargin(Insets.new(0, 0, 0, 0))
-        @button2JCheckBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @button2JCheckBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                button2JCheckBoxActionPerformed(evt)
+                (respond_to?(:button2JCheckBoxActionPerformed, true) ? self : java_outer_self).button2JCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel4.setText("x:")
         @mouseXJTextField.setText(::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().ZERO)
         @jLabel5.setText("y:")
@@ -222,15 +222,15 @@ class MouseActionScriptInputJPanel < JPanel
         mouseActionJDialogLayout.setVerticalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(@titleJLabel).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@inputTypeJLabel).addComponent(@inputAutomationTypeJComboBox, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addComponent(@jLabel2, GroupLayout::PREFERRED_SIZE, 15, GroupLayout::PREFERRED_SIZE).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@button1JCheckBox).addComponent(@button2JCheckBox))).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@jLabel6).addComponent(@mouseDelayJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.BASELINE).addComponent(@jLabel3).addComponent(@jLabel4).addComponent(@jLabel5).addComponent(@mouseYJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE).addComponent(@mouseXJTextField, GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED, GroupLayout::DEFAULT_SIZE, 32767).addComponent(@okJButton).addContainerGap()))
         setMinimumSize(Dimension.new(100, 0))
         @mouseActionJButton.setText("Edit")
-        @mouseActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @mouseActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                mouseActionJButtonActionPerformed(evt)
+                (respond_to?(:mouseActionJButtonActionPerformed, true) ? self : java_outer_self).mouseActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Mouse:")
         layout = GroupLayout.new(self)
         self.setLayout(layout)

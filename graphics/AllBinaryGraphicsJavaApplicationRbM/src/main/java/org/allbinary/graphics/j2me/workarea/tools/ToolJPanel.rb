@@ -79,195 +79,195 @@ class ToolJPanel < JPanel
         self.setLayout(GridLayout.new(17, 1))
         @lineJButton.setFont(Font.new("Dialog", 0, 10))
         @lineJButton.setText(LinesGraphicItem.getStaticName())
-        @lineJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @lineJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mouseClicked) do |evt|
-                lineJButtonMouseClicked(evt)
+                (respond_to?(:lineJButtonMouseClicked, true) ? self : java_outer_self).lineJButtonMouseClicked(evt)
             end
             java_overload :mouseClicked, 1
-        end.new())
+        end.new() }.call(self))
         add(@lineJButton)
         @rectJButton.setFont(Font.new("Dialog", 0, 10))
         @rectJButton.setText("Rect")
-        @rectJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @rectJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mouseClicked) do |evt|
-                rectJButtonMouseClicked(evt)
+                (respond_to?(:rectJButtonMouseClicked, true) ? self : java_outer_self).rectJButtonMouseClicked(evt)
             end
             java_overload :mouseClicked, 1
-        end.new())
+        end.new() }.call(self))
         add(@rectJButton)
         @arcJButton.setFont(Font.new("Dialog", 0, 10))
         @arcJButton.setText("Arc")
-        @arcJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @arcJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                arcJButtonMousePressed(evt)
+                (respond_to?(:arcJButtonMousePressed, true) ? self : java_outer_self).arcJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@arcJButton)
         @stringJButton.setFont(Font.new("Dialog", 0, 10))
         @stringJButton.setText("String")
-        @stringJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @stringJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                stringJButtonMousePressed(evt)
+                (respond_to?(:stringJButtonMousePressed, true) ? self : java_outer_self).stringJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@stringJButton)
         @charJButton.setFont(Font.new("Dialog", 0, 10))
         @charJButton.setText("Char")
-        @charJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @charJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                charJButtonMousePressed(evt)
+                (respond_to?(:charJButtonMousePressed, true) ? self : java_outer_self).charJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@charJButton)
         @roundRectJButton.setFont(Font.new("Dialog", 0, 10))
         @roundRectJButton.setText("Round Rect")
-        @roundRectJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @roundRectJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                roundRectJButtonMousePressed(evt)
+                (respond_to?(:roundRectJButtonMousePressed, true) ? self : java_outer_self).roundRectJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@roundRectJButton)
         @imageJButton.setFont(Font.new("Dialog", 0, 10))
         @imageJButton.setText("Image")
-        @imageJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @imageJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                imageJButtonMousePressed(evt)
+                (respond_to?(:imageJButtonMousePressed, true) ? self : java_outer_self).imageJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@imageJButton)
         @fillArcJButton.setFont(Font.new("Dialog", 0, 10))
         @fillArcJButton.setText("Fill Arc")
-        @fillArcJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @fillArcJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                fillArcJButtonMousePressed(evt)
+                (respond_to?(:fillArcJButtonMousePressed, true) ? self : java_outer_self).fillArcJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@fillArcJButton)
         @fillRectJButton.setFont(Font.new("Dialog", 0, 10))
         @fillRectJButton.setText("Fill Rect")
-        @fillRectJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @fillRectJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                fillRectJButtonMousePressed(evt)
+                (respond_to?(:fillRectJButtonMousePressed, true) ? self : java_outer_self).fillRectJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@fillRectJButton)
         @fillRoundRectJButton.setFont(Font.new("Dialog", 0, 10))
         @fillRoundRectJButton.setText("Fill Rnd Rect")
-        @fillRoundRectJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @fillRoundRectJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                fillRoundRectJButtonMousePressed(evt)
+                (respond_to?(:fillRoundRectJButtonMousePressed, true) ? self : java_outer_self).fillRoundRectJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@fillRoundRectJButton)
         @dottedLineJButton.setFont(Font.new("Dialog", 0, 10))
         @dottedLineJButton.setText("Dot Line")
-        @dottedLineJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @dottedLineJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                dottedLineJButtonMousePressed(evt)
+                (respond_to?(:dottedLineJButtonMousePressed, true) ? self : java_outer_self).dottedLineJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@dottedLineJButton)
         @dottedRectButton.setFont(Font.new("Dialog", 0, 10))
         @dottedRectButton.setText("Dot Rect")
-        @dottedRectButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @dottedRectButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                dottedRectButtonMousePressed(evt)
+                (respond_to?(:dottedRectButtonMousePressed, true) ? self : java_outer_self).dottedRectButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@dottedRectButton)
         @dottedArcJButton.setFont(Font.new("Dialog", 0, 10))
         @dottedArcJButton.setText("Dot Arc")
-        @dottedArcJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @dottedArcJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                dottedArcJButtonMousePressed(evt)
+                (respond_to?(:dottedArcJButtonMousePressed, true) ? self : java_outer_self).dottedArcJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@dottedArcJButton)
         @dottedFillRectJButton.setFont(Font.new("Dialog", 0, 10))
         @dottedFillRectJButton.setText("Dot Fill Rect")
-        @dottedFillRectJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @dottedFillRectJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                dottedFillRectJButtonMousePressed(evt)
+                (respond_to?(:dottedFillRectJButtonMousePressed, true) ? self : java_outer_self).dottedFillRectJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@dottedFillRectJButton)
         @dottedFillArcJButton.setFont(Font.new("Dialog", 0, 10))
         @dottedFillArcJButton.setText("Dot Fill Arc")
-        @dottedFillArcJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @dottedFillArcJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                dottedFillArcJButtonMousePressed(evt)
+                (respond_to?(:dottedFillArcJButtonMousePressed, true) ? self : java_outer_self).dottedFillArcJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@dottedFillArcJButton)
         @dottedFillRountRectJButton.setFont(Font.new("Dialog", 0, 10))
         @dottedFillRountRectJButton.setText("Dot Fill Rnd Rect")
-        @dottedFillRountRectJButton.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @dottedFillRountRectJButton.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                dottedFillRountRectJButtonMousePressed(evt)
+                (respond_to?(:dottedFillRountRectJButtonMousePressed, true) ? self : java_outer_self).dottedFillRountRectJButtonMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         add(@dottedFillRountRectJButton)
         @colorJPanel.setLayout(GridLayout.new(1, 1))
         @colorJPanel.add(@colorJList)

@@ -69,15 +69,15 @@ class FileJDialog < JDialog
     def initComponents()
         @jFileChooser1 = JFileChooser.new()
         setDefaultCloseOperation(WindowConstants::DISPOSE_ON_CLOSE)
-        @jFileChooser1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jFileChooser1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jFileChooser1ActionPerformed(evt)
+                (respond_to?(:jFileChooser1ActionPerformed, true) ? self : java_outer_self).jFileChooser1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         layout = ::Org::Jdesktop::Layout::GroupLayout.new(getContentPane())
         getContentPane().setLayout(layout)
         layout.setHorizontalGroup(layout.createParallelGroup(::Org::Jdesktop::Layout::GroupLayout::LEADING).add(::Org::Jdesktop::Layout::GroupLayout::TRAILING, layout.createSequentialGroup().addContainerGap(::Org::Jdesktop::Layout::GroupLayout::DEFAULT_SIZE, 32767).add(@jFileChooser1, ::Org::Jdesktop::Layout::GroupLayout::PREFERRED_SIZE, ::Org::Jdesktop::Layout::GroupLayout::DEFAULT_SIZE, ::Org::Jdesktop::Layout::GroupLayout::PREFERRED_SIZE).addContainerGap()))

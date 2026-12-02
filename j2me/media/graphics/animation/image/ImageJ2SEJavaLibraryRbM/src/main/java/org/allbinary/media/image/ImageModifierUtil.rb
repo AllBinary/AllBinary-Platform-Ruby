@@ -64,7 +64,7 @@ class ImageModifierUtil
                 gx = colorModel.getGreen(dataElements)
                 bx = colorModel.getBlue(dataElements)
                 if rx != 0 || gx != 0 || bx != 0
-                    newBufferedImage.setRGB(index, index2, (ax << 24) | (r << 16) | (g << 8) | (b))
+                    newBufferedImage.setRGB(index, index2, (((((ax) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (b))
                 end
             end
         end
@@ -96,7 +96,7 @@ class ImageModifierUtil
                 rx = (rx * r).to_i
                 gx = (gx * g).to_i
                 bx = (bx * b).to_i
-                newBufferedImage.setRGB(index, index2, (ax << 24) | (rx << 16) | (gx << 8) | (bx))
+                newBufferedImage.setRGB(index, index2, (((((ax) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((rx) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((gx) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (bx))
             end
         end
     end

@@ -107,15 +107,15 @@ class GenericModuleConfigurationJPanel < JPanel
         @newProfileJDialog.setMinimumSize(Dimension.new(250, 150))
         @newProfileJDialog.setResizable(false)
         @okNewProfileJButton.setText("Ok")
-        @okNewProfileJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okNewProfileJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okNewProfileJButtonActionPerformed(evt)
+                (respond_to?(:okNewProfileJButtonActionPerformed, true) ? self : java_outer_self).okNewProfileJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @newProfileNameJLabel.setText("New Profile Name")
         newProfileJDialogLayout = GroupLayout.new(@newProfileJDialog.getContentPane())
         @newProfileJDialog.getContentPane().setLayout(newProfileJDialogLayout)
@@ -128,93 +128,93 @@ class GenericModuleConfigurationJPanel < JPanel
         @genericJTabbedPane.setMinimumSize(Dimension.new(800, 600))
         @genericProfilesJPanel.setMinimumSize(Dimension.new(400, 300))
         @genericProfilesJPanel.setPreferredSize(Dimension.new(0, 0))
-        @genericProfilesJList.addListSelectionListener(Class.new(ListSelectionListener.is_a?(Class) ? ListSelectionListener : Object) do
+        @genericProfilesJList.addListSelectionListener(->(java_outer_self) { Class.new(ListSelectionListener.is_a?(Class) ? ListSelectionListener : Object) do
             include(ListSelectionListener) unless ListSelectionListener.is_a?(Class)
             
 
             define_method(:valueChanged) do |evt|
-                genericProfilesJListValueChanged(evt)
+                (respond_to?(:genericProfilesJListValueChanged, true) ? self : java_outer_self).genericProfilesJListValueChanged(evt)
             end
             java_overload :valueChanged, 1
-        end.new())
+        end.new() }.call(self))
         @genericProfilesJScrollPane.setViewportView(@genericProfilesJList)
         @newProfileJButton.setText("New")
         @newProfileJButton.setToolTipText("Creates a new profile")
-        @newProfileJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @newProfileJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                newProfileJButtonActionPerformed(evt)
+                (respond_to?(:newProfileJButtonActionPerformed, true) ? self : java_outer_self).newProfileJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @deleteProfileJButton.setText("Delete")
         @deleteProfileJButton.setToolTipText("Deletes the selected profile")
-        @deleteProfileJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @deleteProfileJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                deleteProfileJButtonActionPerformed(evt)
+                (respond_to?(:deleteProfileJButtonActionPerformed, true) ? self : java_outer_self).deleteProfileJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jPanel1.setPreferredSize(Dimension.new(1000, 100))
         @screenCaptureJRadioButton.setText("Screen Captures")
         @screenCaptureJRadioButton.setToolTipText("Records the screen into memory for logical processing")
         @screenCaptureJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @screenCaptureJRadioButton.setMargin(Insets.new(0, 0, 0, 0))
-        @screenCaptureJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @screenCaptureJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                screenCaptureJRadioButtonActionPerformed(evt)
+                (respond_to?(:screenCaptureJRadioButtonActionPerformed, true) ? self : java_outer_self).screenCaptureJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Profile Options")
         @jLabel2.setText("Process From:")
         @savedCaptureJRadioButton.setText("Saved Images")
         @savedCaptureJRadioButton.setToolTipText("Loads images from files for logical processing.  Usually for debugging your profile actions")
         @savedCaptureJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @savedCaptureJRadioButton.setMargin(Insets.new(0, 0, 0, 0))
-        @savedCaptureJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @savedCaptureJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                savedCaptureJRadioButtonActionPerformed(evt)
+                (respond_to?(:savedCaptureJRadioButtonActionPerformed, true) ? self : java_outer_self).savedCaptureJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @captureMotionAnalysisJCheckBox.setText("Motion Analysis")
         @captureMotionAnalysisJCheckBox.setToolTipText("Uses image comparison and contraints to locate moving objects")
         @captureMotionAnalysisJCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @captureMotionAnalysisJCheckBox.setMargin(Insets.new(0, 0, 0, 0))
-        @captureMotionAnalysisJCheckBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @captureMotionAnalysisJCheckBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                captureMotionAnalysisJCheckBoxActionPerformed(evt)
+                (respond_to?(:captureMotionAnalysisJCheckBoxActionPerformed, true) ? self : java_outer_self).captureMotionAnalysisJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @captureComparisonJCheckBox.setText("Comparison")
         @captureComparisonJCheckBox.setToolTipText("Compares the last two input images for multi image logic")
         @captureComparisonJCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @captureComparisonJCheckBox.setMargin(Insets.new(0, 0, 0, 0))
-        @captureComparisonJCheckBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @captureComparisonJCheckBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                captureComparisonJCheckBoxActionPerformed(evt)
+                (respond_to?(:captureComparisonJCheckBoxActionPerformed, true) ? self : java_outer_self).captureComparisonJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel3.setText("Image Processing:")
         @jLabel3.setToolTipText("Turns on/off various extended image processing")
         jPanel1Layout = GroupLayout.new(@jPanel1)

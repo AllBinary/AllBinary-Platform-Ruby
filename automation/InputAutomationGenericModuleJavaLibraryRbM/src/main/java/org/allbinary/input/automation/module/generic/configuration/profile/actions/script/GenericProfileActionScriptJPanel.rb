@@ -91,21 +91,21 @@ class GenericProfileActionScriptJPanel < JPanel
         @actionScriptJTree = JTree.new()
         setLayout(GridLayout.new(1, 0))
         @actionScriptJTree.setPreferredSize(Dimension.new(500, 500))
-        @actionScriptJTree.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @actionScriptJTree.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mouseClicked) do |evt|
-                actionScriptJTreeMouseClicked(evt)
+                (respond_to?(:actionScriptJTreeMouseClicked, true) ? self : java_outer_self).actionScriptJTreeMouseClicked(evt)
             end
             java_overload :mouseClicked, 1
             
 
             define_method(:mouseReleased) do |evt|
-                actionScriptJTreeMouseReleased(evt)
+                (respond_to?(:actionScriptJTreeMouseReleased, true) ? self : java_outer_self).actionScriptJTreeMouseReleased(evt)
             end
             java_overload :mouseReleased, 1
-        end.new())
+        end.new() }.call(self))
         @jScrollPane1.setViewportView(@actionScriptJTree)
         add(@jScrollPane1)
     end

@@ -68,15 +68,15 @@ class WorkAreaJTreeJPanel < JPanel
 
     def updateTree()
         @workAreaJTree = JTree.new(@rootTreeNode)
-        @workAreaJTree.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @workAreaJTree.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                workAreaJTreeMousePressed(evt)
+                (respond_to?(:workAreaJTreeMousePressed, true) ? self : java_outer_self).workAreaJTreeMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @workAreaPropertiesJPanel.removeAll()
         @workAreaPropertiesJPanel.add(@workAreaJTree)
     end
@@ -246,7 +246,7 @@ class WorkAreaJTreeJPanel < JPanel
         @rotateJMenuItem = JMenuItem.new()
         @itemJScrollPane1 = JScrollPane.new()
         @workAreaPropertiesJPanel = JPanel.new()
-        @itemJPopupMenu.addPopupMenuListener(Class.new(PopupMenuListener.is_a?(Class) ? PopupMenuListener : Object) do
+        @itemJPopupMenu.addPopupMenuListener(->(java_outer_self) { Class.new(PopupMenuListener.is_a?(Class) ? PopupMenuListener : Object) do
             include(PopupMenuListener) unless PopupMenuListener.is_a?(Class)
             
 
@@ -256,59 +256,59 @@ class WorkAreaJTreeJPanel < JPanel
             
 
             define_method(:popupMenuWillBecomeInvisible) do |evt|
-                itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
+                (respond_to?(:itemJPopupMenuPopupMenuWillBecomeInvisible, true) ? self : java_outer_self).itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
             end
             java_overload :popupMenuWillBecomeInvisible, 1
             
 
             define_method(:popupMenuWillBecomeVisible) do |evt|
-                itemJPopupMenuPopupMenuWillBecomeVisible(evt)
+                (respond_to?(:itemJPopupMenuPopupMenuWillBecomeVisible, true) ? self : java_outer_self).itemJPopupMenuPopupMenuWillBecomeVisible(evt)
             end
             java_overload :popupMenuWillBecomeVisible, 1
-        end.new())
+        end.new() }.call(self))
         @deleteJMenuItem.setText("Delete")
-        @deleteJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @deleteJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                deleteJMenuItemMousePressed(evt)
+                (respond_to?(:deleteJMenuItemMousePressed, true) ? self : java_outer_self).deleteJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @itemJPopupMenu.add(@deleteJMenuItem)
         @copyJMenuItem.setText("Copy")
-        @copyJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @copyJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                copyJMenuItemMousePressed(evt)
+                (respond_to?(:copyJMenuItemMousePressed, true) ? self : java_outer_self).copyJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @itemJPopupMenu.add(@copyJMenuItem)
         @rotateJMenuItem.setText("Rotate 45*")
-        @rotateJMenuItem.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @rotateJMenuItem.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                rotateJMenuItemMousePressed(evt)
+                (respond_to?(:rotateJMenuItemMousePressed, true) ? self : java_outer_self).rotateJMenuItemMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @itemJPopupMenu.add(@rotateJMenuItem)
         setLayout(GridLayout.new(1, 1))
-        @workAreaPropertiesJPanel.addMouseListener(Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
+        @workAreaPropertiesJPanel.addMouseListener(->(java_outer_self) { Class.new(MouseAdapter.is_a?(Class) ? MouseAdapter : Object) do
             include(MouseAdapter) unless MouseAdapter.is_a?(Class)
             
 
             define_method(:mousePressed) do |evt|
-                workAreaPropertiesJPanelMousePressed(evt)
+                (respond_to?(:workAreaPropertiesJPanelMousePressed, true) ? self : java_outer_self).workAreaPropertiesJPanelMousePressed(evt)
             end
             java_overload :mousePressed, 1
-        end.new())
+        end.new() }.call(self))
         @workAreaPropertiesJPanel.setLayout(GridLayout.new(1, 0))
         @itemJScrollPane1.setViewportView(@workAreaPropertiesJPanel)
         add(@itemJScrollPane1)

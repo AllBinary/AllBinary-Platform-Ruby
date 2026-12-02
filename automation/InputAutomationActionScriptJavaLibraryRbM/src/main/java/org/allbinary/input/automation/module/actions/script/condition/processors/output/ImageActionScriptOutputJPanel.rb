@@ -143,30 +143,30 @@ class ImageActionScriptOutputJPanel < JPanel
         @capturedImageActionJDialog.setMinimumSize(Dimension.new(250, 250))
         @titleJLabel.setText("Image Output Options")
         @okJButton.setText("OK")
-        @okJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @okJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                okJButtonActionPerformed(evt)
+                (respond_to?(:okJButtonActionPerformed, true) ? self : java_outer_self).okJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @saveJCheckBox.setText("Save To File")
         @saveJCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @saveJCheckBox.setMargin(Insets.new(0, 0, 0, 0))
         @displayJCheckBox.setText("Display")
         @displayJCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
         @displayJCheckBox.setMargin(Insets.new(0, 0, 0, 0))
-        @displayJCheckBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @displayJCheckBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                displayJCheckBoxActionPerformed(evt)
+                (respond_to?(:displayJCheckBoxActionPerformed, true) ? self : java_outer_self).displayJCheckBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @itemTypesJList.setModel(Class.new(AbstractListModel.is_a?(Class) ? AbstractListModel : Object) do
             include(AbstractListModel) unless AbstractListModel.is_a?(Class)
             @strings = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
@@ -190,15 +190,15 @@ class ImageActionScriptOutputJPanel < JPanel
         capturedImageActionJDialogLayout.setVerticalGroup(capturedImageActionJDialogLayout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(capturedImageActionJDialogLayout.createSequentialGroup().addComponent(@titleJLabel).addGap(5, 5, 5).addComponent(@jScrollPane1, GroupLayout::DEFAULT_SIZE, 105, 32767).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@saveJCheckBox).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addComponent(@displayJCheckBox).addGap(9, 9, 9).addComponent(@okJButton).addContainerGap()))
         setMinimumSize(Dimension.new(100, 0))
         @capturedImageActionJButton.setText("Edit")
-        @capturedImageActionJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @capturedImageActionJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                capturedImageActionJButtonActionPerformed(evt)
+                (respond_to?(:capturedImageActionJButtonActionPerformed, true) ? self : java_outer_self).capturedImageActionJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Capture Image:")
         layout = GroupLayout.new(self)
         self.setLayout(layout)

@@ -47,7 +47,7 @@ class NotificationUtil
         context = ::Org::Allbinary::DataPackage::Resource::ResourceUtil.getInstance().getContext()
         intent = CommandUriAction.getInstance().getIntent(command)
         integer = ::Org::Allbinary::DataPackage::Resource::ResourceUtil.getInstance().getResourceId(resource)
-        _FLAG_IMMUTABLE = 1 << 26
+        _FLAG_IMMUTABLE = ((((1) << ((26) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
         _SDK_VERSION = ::Org::Allbinary::Android::AndroidInfoFactory.getInstance().getVersion()
         pendingIntent = ::Android::App::PendingIntent.getActivity(context, 0, intent, (_SDK_VERSION > 22 ? _FLAG_IMMUTABLE : 0))
         if @notificationBuilder == nil

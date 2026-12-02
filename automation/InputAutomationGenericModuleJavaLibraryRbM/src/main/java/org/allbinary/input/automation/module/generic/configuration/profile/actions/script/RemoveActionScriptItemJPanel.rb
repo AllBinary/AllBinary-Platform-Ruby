@@ -47,15 +47,15 @@ class RemoveActionScriptItemJPanel < Panel
         @removeJButton = JButton.new()
         setLayout(GridLayout.new())
         @removeJButton.setText("Remove")
-        @removeJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @removeJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                removeJButtonActionPerformed(evt)
+                (respond_to?(:removeJButtonActionPerformed, true) ? self : java_outer_self).removeJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         add(@removeJButton)
     end
     java_overload :initComponents, 0

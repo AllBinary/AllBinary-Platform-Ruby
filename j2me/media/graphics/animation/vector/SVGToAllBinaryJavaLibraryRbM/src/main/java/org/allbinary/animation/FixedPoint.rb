@@ -9,7 +9,7 @@ class FixedPoint
     attr_accessor :ONE
 
     def jfields_org_allbinary_animation_FixedPoint
-        @ONE = 1 << 16
+        @ONE = ((((1) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
     end
 
     def initialize

@@ -132,25 +132,25 @@ class MirrorImageJPanel < JPanel
         @verticleJCheckBox.setText("Verticle")
         @verticleJCheckBox.setEnabled(false)
         @generateJButton.setText("Generate")
-        @generateJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateJButtonActionPerformed(evt)
+                (respond_to?(:generateJButtonActionPerformed, true) ? self : java_outer_self).generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @renameJRadioButton.setText("Save As filename_mirror")
-        @renameJRadioButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @renameJRadioButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                renameJRadioButtonActionPerformed(evt)
+                (respond_to?(:renameJRadioButtonActionPerformed, true) ? self : java_outer_self).renameJRadioButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @writeOverOriginalJRadioButton.setText("Write Over Original")
         jPanel2Layout = ::Org::Jdesktop::Layout::GroupLayout.new(@jPanel2)
         @jPanel2.setLayout(jPanel2Layout)

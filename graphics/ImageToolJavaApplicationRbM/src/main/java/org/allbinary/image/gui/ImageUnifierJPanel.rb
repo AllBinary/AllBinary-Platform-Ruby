@@ -224,137 +224,137 @@ class ImageUnifierJPanel < JPanel
         @imageJList.setMinimumSize(Dimension.new(50, 0))
         @jScrollPane1.setViewportView(@imageJList)
         @jButton1.setText("Save")
-        @jButton1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jButton1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jButton1ActionPerformed(evt)
+                (respond_to?(:jButton1ActionPerformed, true) ? self : java_outer_self).jButton1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @upJButton.setText("Up")
-        @upJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @upJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                upJButtonActionPerformed(evt)
+                (respond_to?(:upJButtonActionPerformed, true) ? self : java_outer_self).upJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @downJButton.setText("Down")
-        @downJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @downJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                downJButtonActionPerformed(evt)
+                (respond_to?(:downJButtonActionPerformed, true) ? self : java_outer_self).downJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @fudgeItJButton.setText("Fudge It!")
-        @fudgeItJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @fudgeItJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                fudgeItJButtonActionPerformed(evt)
+                (respond_to?(:fudgeItJButtonActionPerformed, true) ? self : java_outer_self).fudgeItJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel2.setText("Columns:")
         @columnsJTextField.setText(commonPhoneStrings.TWO)
-        @columnsJTextField.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @columnsJTextField.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                columnsJTextFieldActionPerformed(evt)
+                (respond_to?(:columnsJTextFieldActionPerformed, true) ? self : java_outer_self).columnsJTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
-        @columnsJTextField.addPropertyChangeListener(Class.new(PropertyChangeListener.is_a?(Class) ? PropertyChangeListener : Object) do
+        end.new() }.call(self))
+        @columnsJTextField.addPropertyChangeListener(->(java_outer_self) { Class.new(PropertyChangeListener.is_a?(Class) ? PropertyChangeListener : Object) do
             include(PropertyChangeListener) unless PropertyChangeListener.is_a?(Class)
             
 
             define_method(:propertyChange) do |evt|
-                columnsJTextFieldPropertyChange(evt)
+                (respond_to?(:columnsJTextFieldPropertyChange, true) ? self : java_outer_self).columnsJTextFieldPropertyChange(evt)
             end
             java_overload :propertyChange, 1
-        end.new())
-        @columnsJTextField.addKeyListener(Class.new(KeyAdapter.is_a?(Class) ? KeyAdapter : Object) do
+        end.new() }.call(self))
+        @columnsJTextField.addKeyListener(->(java_outer_self) { Class.new(KeyAdapter.is_a?(Class) ? KeyAdapter : Object) do
             include(KeyAdapter) unless KeyAdapter.is_a?(Class)
             
 
             define_method(:keyPressed) do |evt|
-                columnsJTextFieldKeyPressed(evt)
+                (respond_to?(:columnsJTextFieldKeyPressed, true) ? self : java_outer_self).columnsJTextFieldKeyPressed(evt)
             end
             java_overload :keyPressed, 1
             
 
             define_method(:keyTyped) do |evt|
-                columnsJTextFieldKeyTyped(evt)
+                (respond_to?(:columnsJTextFieldKeyTyped, true) ? self : java_outer_self).columnsJTextFieldKeyTyped(evt)
             end
             java_overload :keyTyped, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel1.setText("Rows:")
         @rowsJTextField.setText(commonPhoneStrings.TWO)
-        @rowsJTextField.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @rowsJTextField.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                rowsJTextFieldActionPerformed(evt)
+                (respond_to?(:rowsJTextFieldActionPerformed, true) ? self : java_outer_self).rowsJTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel3.setText("Cell Width:")
         @cellWidthJTextField.setText("200")
-        @cellWidthJTextField.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @cellWidthJTextField.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                cellWidthJTextFieldActionPerformed(evt)
+                (respond_to?(:cellWidthJTextFieldActionPerformed, true) ? self : java_outer_self).cellWidthJTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel4.setText("Cell Height:")
         @cellHeightJTextField.setText("150")
-        @cellHeightJTextField.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @cellHeightJTextField.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                cellHeightJTextFieldActionPerformed(evt)
+                (respond_to?(:cellHeightJTextFieldActionPerformed, true) ? self : java_outer_self).cellHeightJTextFieldActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel5.setText("Cell Ratio:")
         @cellRatioJTextField.setEditable(false)
         @jLabel6.setText("Avg Image Ratio:")
         @avgRatioJTextField.setEditable(false)
         @jButton2.setText(@commonStrings.UPDATE)
-        @jButton2.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jButton2.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jButton2ActionPerformed(evt)
+                (respond_to?(:jButton2ActionPerformed, true) ? self : java_outer_self).jButton2ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jButtonOrder.setText("Order")
-        @jButtonOrder.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jButtonOrder.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jButtonOrderActionPerformed(evt)
+                (respond_to?(:jButtonOrderActionPerformed, true) ? self : java_outer_self).jButtonOrderActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         jPanel1Layout = GroupLayout.new(@jPanel1)
         @jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(GroupLayout::Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout::Alignment.TRAILING).addComponent(@jButton1, GroupLayout::DEFAULT_SIZE, 151, 32767).addGroup(jPanel1Layout.createSequentialGroup().addComponent(@upJButton, GroupLayout::PREFERRED_SIZE, 71, GroupLayout::PREFERRED_SIZE).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED, 10, 32767).addComponent(@downJButton, GroupLayout::PREFERRED_SIZE, 70, GroupLayout::PREFERRED_SIZE)).addComponent(@fudgeItJButton, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addGroup(GroupLayout::Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(@jLabel3).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED, 99, GroupLayout::PREFERRED_SIZE)).addGroup(GroupLayout::Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(@jLabel4).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED, 96, GroupLayout::PREFERRED_SIZE)).addComponent(@avgRatioJTextField, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addComponent(@jLabel6, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addComponent(@cellRatioJTextField, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addComponent(@jLabel5, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addComponent(@cellHeightJTextField, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addComponent(@cellWidthJTextField, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addComponent(@jButton2, GroupLayout::Alignment.LEADING, GroupLayout::DEFAULT_SIZE, 151, 32767).addGroup(GroupLayout::Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addComponent(@jLabel2).addComponent(@jLabel1)).addPreferredGap(LayoutStyle::ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addComponent(@rowsJTextField, GroupLayout::DEFAULT_SIZE, 103, 32767).addGroup(jPanel1Layout.createSequentialGroup().addComponent(@columnsJTextField, GroupLayout::DEFAULT_SIZE, 102, 32767).addGap(1, 1, 1)))).addComponent(@jButtonOrder, GroupLayout::DEFAULT_SIZE, 151, 32767)).addContainerGap()))

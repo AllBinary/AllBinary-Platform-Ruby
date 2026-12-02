@@ -128,25 +128,25 @@ class RotationSpriteImageJPanel < JPanel
         @totalFramesJComboBox.setModel(DefaultComboBoxModel.new([::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().FOUR, ::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().NINE, "18", "20", "36"]))
         @jLabel1.setText("Total Frames:")
         @generateJButton.setText("Generate")
-        @generateJButton.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @generateJButton.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                generateJButtonActionPerformed(evt)
+                (respond_to?(:generateJButtonActionPerformed, true) ? self : java_outer_self).generateJButtonActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @totalAngleJComboBox.setModel(DefaultComboBoxModel.new(["360", "90"]))
-        @totalAngleJComboBox.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @totalAngleJComboBox.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                totalAngleJComboBoxActionPerformed(evt)
+                (respond_to?(:totalAngleJComboBoxActionPerformed, true) ? self : java_outer_self).totalAngleJComboBoxActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         @jLabel3.setText("Total Angle:")
         @writeOverOriginalJCheckBox.setText("Write Over Original")
         jPanel2Layout = ::Org::Jdesktop::Layout::GroupLayout.new(@jPanel2)

@@ -68,15 +68,15 @@ class RotateJDialog < JDialog
         @totalRotationJTextField.setText("360")
         @jLabel2.setText("Total Angular Rotation:")
         @jButton1.setText("OK")
-        @jButton1.addActionListener(Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
+        @jButton1.addActionListener(->(java_outer_self) { Class.new(ActionListener.is_a?(Class) ? ActionListener : Object) do
             include(ActionListener) unless ActionListener.is_a?(Class)
             
 
             define_method(:actionPerformed) do |evt|
-                jButton1ActionPerformed(evt)
+                (respond_to?(:jButton1ActionPerformed, true) ? self : java_outer_self).jButton1ActionPerformed(evt)
             end
             java_overload :actionPerformed, 1
-        end.new())
+        end.new() }.call(self))
         jPanel1Layout = GroupLayout.new(@jPanel1)
         @jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addGap(62, 62, 62).addComponent(@jButton1).addContainerGap(62, 32767)))

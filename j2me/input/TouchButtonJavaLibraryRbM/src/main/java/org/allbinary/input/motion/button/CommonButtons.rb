@@ -50,7 +50,7 @@ class CommonButtons
         end
         @STANDARD_BUTTON_SIZE = commonButtonSize
         @NORMAL_BUTTON = ::Org::Allbinary::Graphics::Rectangle.new(::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO, @STANDARD_BUTTON_SIZE, @STANDARD_BUTTON_SIZE)
-        @LARGE_BUTTON = ::Org::Allbinary::Graphics::Rectangle.new(::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO, @STANDARD_BUTTON_SIZE << 1, @STANDARD_BUTTON_SIZE << 1)
+        @LARGE_BUTTON = ::Org::Allbinary::Graphics::Rectangle.new(::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO, ((((@STANDARD_BUTTON_SIZE) << ((1) & 31)) + 0x80000000) % 0x100000000 - 0x80000000), ((((@STANDARD_BUTTON_SIZE) << ((1) & 31)) + 0x80000000) % 0x100000000 - 0x80000000))
     end
 
     def self.instance()
