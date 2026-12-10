@@ -15,6 +15,7 @@
 # package org.allbinary.image.gui
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/Raster"
 require "org/allbinary/media/image/ImageProcessorInputCompositeInterface"
@@ -160,8 +161,8 @@ class ResizeImageJPanel < JPanel
                     bufferedImage = nil
                     (0...size).each do |index|
                         bufferedImage = bufferedImageArray[0]
-                        @jTextField1.setText((bufferedImage.getWidth() / 16 * 16).to_s)
-                        @jTextField2.setText((bufferedImage.getHeight() / 16 * 16).to_s)
+                        @jTextField1.setText(((bufferedImage.getWidth()).java_div(16) * 16).to_s)
+                        @jTextField2.setText(((bufferedImage.getHeight()).java_div(16) * 16).to_s)
                     end
                     java_outer_self.getParent().repaint()
                 rescue StandardError => e
@@ -188,8 +189,8 @@ class ResizeImageJPanel < JPanel
                     bufferedImage = nil
                     (0...size).each do |index|
                         bufferedImage = bufferedImageArray[0]
-                        @jTextField1.setText((((bufferedImage.getWidth() / 16) + 1) * 16).to_s)
-                        @jTextField2.setText((((bufferedImage.getHeight() / 16) + 1) * 16).to_s)
+                        @jTextField1.setText(((((bufferedImage.getWidth()).java_div(16)) + 1) * 16).to_s)
+                        @jTextField2.setText(((((bufferedImage.getHeight()).java_div(16)) + 1) * 16).to_s)
                     end
                     java_outer_self.getParent().repaint()
                 rescue StandardError => e

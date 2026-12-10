@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer
 
@@ -76,13 +77,13 @@ class LayerPlacer
         if layerPlacementType == LayerPlacementTypeFactory.getInstance().MAP
             width = layerPlacementInterface.getWidth()
             height = layerPlacementInterface.getHeight()
-            x = ((@dimension.getX() - width) / 2)
-            y = ((@dimension.getY() - height) / 2)
+            x = (((@dimension.getX() - width)).java_div(2))
+            y = (((@dimension.getY() - height)).java_div(2))
             return pointFactory.createXY(x, y)
         elsif layerPlacementType == LayerPlacementTypeFactory.getInstance().UP
             width = layerPlacementInterface.getWidth()
             height = layerPlacementInterface.getHeight()
-            x = ((@dimension.getX() - width) / 2)
+            x = (((@dimension.getX() - width)).java_div(2))
             y = -height
             return pointFactory.createXY(x, y)
         else

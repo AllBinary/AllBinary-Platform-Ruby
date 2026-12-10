@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer.building
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/AdvancedRTSGameLayer"
 require "org/allbinary/animation/RotationAnimationInterfaceCompositeInterface"
 require "org/allbinary/game/tracking/TrackingEventListenerInterface"
@@ -150,7 +151,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def getDowngradeCost()
         downgradeCost = ::Org::Allbinary::Game::Layer::RTSLayerUtil.getInstance().getCostExponential(((((self.getLevel() - 1) * self.getBuildingLevelCost())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
         @logUtil.putF("Cost: " + (downgradeCost).to_s, self, "getDowngradeCost")
-        return downgradeCost * 9 / 10
+        return (downgradeCost * 9).java_div(10)
     end
     java_overload :getDowngradeCost, 0
     

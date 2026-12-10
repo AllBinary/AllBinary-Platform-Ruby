@@ -15,6 +15,7 @@
 # package org.allbinary.animation.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/ImageSegmentAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -58,7 +59,7 @@ class RightToLeftImageAnimation < ImageSegmentAnimation
     
 
     def update()
-        @startWidth = self.getDrawWidth() * self.getFrame() / self.getSize()
+        @startWidth = (self.getDrawWidth() * self.getFrame()).java_div(self.getSize())
         @currentWidth = self.getDrawWidth() - @startWidth
     end
     java_overload :update, 0

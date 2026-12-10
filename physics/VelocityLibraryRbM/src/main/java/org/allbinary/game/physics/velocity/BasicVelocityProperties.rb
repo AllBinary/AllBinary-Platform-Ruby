@@ -15,6 +15,7 @@
 # package org.allbinary.game.physics.velocity
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/physics/velocity/BasicVelocityInterface"
 
 module ::Org; module Allbinary; module Game; module Physics; module Velocity
@@ -126,9 +127,9 @@ class BasicVelocityProperties
     
 
     def setVelocityi(magnitude, angle, otherAngle)
-        xVector = (@axisMathVectorUtil.calculateX(magnitude, angle) / @velocityXBasicDecimal.getScaledFactorValue())
-        yVector = (@axisMathVectorUtil.calculateY(magnitude, angle) / @velocityYBasicDecimal.getScaledFactorValue())
-        zVector = (@axisMathVectorUtil.calculateZ(magnitude, otherAngle) / @velocityZBasicDecimal.getScaledFactorValue())
+        xVector = ((@axisMathVectorUtil.calculateX(magnitude, angle)).java_div(@velocityXBasicDecimal.getScaledFactorValue()))
+        yVector = ((@axisMathVectorUtil.calculateY(magnitude, angle)).java_div(@velocityYBasicDecimal.getScaledFactorValue()))
+        zVector = ((@axisMathVectorUtil.calculateZ(magnitude, otherAngle)).java_div(@velocityZBasicDecimal.getScaledFactorValue()))
         @velocityXBasicDecimal.setlong(xVector)
         @velocityYBasicDecimal.setlong(yVector)
         @velocityZBasicDecimal.setlong(zVector)
@@ -137,9 +138,9 @@ class BasicVelocityProperties
     
 
     def addVelocityi(magnitude, angle, otherAngle)
-        xVector = (@axisMathVectorUtil.calculateX(magnitude, angle) / @velocityXBasicDecimal.getScaledFactorValue())
-        yVector = (@axisMathVectorUtil.calculateY(magnitude, angle) / @velocityYBasicDecimal.getScaledFactorValue())
-        zVector = (@axisMathVectorUtil.calculateZ(magnitude, otherAngle) / @velocityZBasicDecimal.getScaledFactorValue())
+        xVector = ((@axisMathVectorUtil.calculateX(magnitude, angle)).java_div(@velocityXBasicDecimal.getScaledFactorValue()))
+        yVector = ((@axisMathVectorUtil.calculateY(magnitude, angle)).java_div(@velocityYBasicDecimal.getScaledFactorValue()))
+        zVector = ((@axisMathVectorUtil.calculateZ(magnitude, otherAngle)).java_div(@velocityZBasicDecimal.getScaledFactorValue()))
         @velocityXBasicDecimal.addlong(xVector)
         @velocityYBasicDecimal.addlong(yVector)
         @velocityZBasicDecimal.addlong(zVector)

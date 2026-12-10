@@ -15,6 +15,7 @@
 # package org.allbinary.canvas
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/BaseGameStatistics"
 
 module ::Org; module Allbinary; module Canvas
@@ -67,11 +68,11 @@ class AndroidGameStatistics < BaseGameStatistics
             @ANDROID_STRING_ARRAY[index] = stringArray[index]
         end
         totalTime = self.getTimeDelayHelper().getElapsed(@gameTickTimeDelayHelper.startTime)
-        totalTime = (totalTime / 10000)
+        totalTime = ((totalTime).java_div(10000))
         @ANDROID_STRING_ARRAY[10] = @TOTAL_ONDRAWS
         @ANDROID_STRING_ARRAY[11] = (@totalOnDraws).to_s
         @ANDROID_STRING_ARRAY[12] = @ONDRAWS_RATE
-        @ANDROID_STRING_ARRAY[13] = (@totalOnDraws / totalTime).to_s
+        @ANDROID_STRING_ARRAY[13] = ((@totalOnDraws).java_div(totalTime)).to_s
         return @ANDROID_STRING_ARRAY
     end
     java_overload :toStringArray, 0
@@ -79,7 +80,7 @@ class AndroidGameStatistics < BaseGameStatistics
 
     def toString()
         totalTime = self.getTimeDelayHelper().getElapsed(@gameTickTimeDelayHelper.startTime)
-        totalTime = (totalTime / 1000)
+        totalTime = ((totalTime).java_div(1000))
         if totalTime > 0
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append(AndroidGameStatistics.superclass.java_super_method(:toStringAt, 1).bind(self).call(totalTime))
@@ -87,7 +88,7 @@ class AndroidGameStatistics < BaseGameStatistics
                 stringBuffer.append(@TOTAL_ONDRAWS)
                 stringBuffer.append((@totalOnDraws).to_s)
                 stringBuffer.append(@ONDRAWS_RATE)
-                drawsOverTime = (@totalOnDraws / totalTime).to_s
+                drawsOverTime = ((@totalOnDraws).java_div(totalTime)).to_s
                 stringBuffer.append(drawsOverTime)
             end
             return stringBuffer.to_s

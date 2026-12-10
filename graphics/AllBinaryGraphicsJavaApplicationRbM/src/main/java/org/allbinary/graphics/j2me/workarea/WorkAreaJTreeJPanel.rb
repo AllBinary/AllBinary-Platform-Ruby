@@ -85,7 +85,7 @@ class WorkAreaJTreeJPanel < JPanel
 
     def getNode_j1_1(treePathArray)
         basicArrayList = ::Org::Allbinary::Util::BasicArrayListD.new()
-        if treePathArray != nil
+        if !(treePathArray).equal?(nil)
             (0...treePathArray.length).each do |index|
                 basicArrayList.add(self.getNode(treePathArray[index]))
             end
@@ -97,7 +97,7 @@ class WorkAreaJTreeJPanel < JPanel
     def getNode_j1_2(treePath)
         if treePath != nil
             obj = treePath.getPath()
-            if obj != nil
+            if !(obj).equal?(nil)
                 node = obj[obj.length - 1]
                 return node
             end

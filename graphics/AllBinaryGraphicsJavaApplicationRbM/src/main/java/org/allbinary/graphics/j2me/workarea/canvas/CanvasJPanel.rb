@@ -16,6 +16,7 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Dimension"
 # require "java/awt/Graphics"
@@ -170,10 +171,10 @@ class CanvasJPanel < JPanel
 
     def setGrid_j2(xSize, ySize)
         begin
-            if xSize >= getCanvasDimension().getWidth() / 2 || xSize < 1
+            if xSize >= (getCanvasDimension().getWidth()).java_div(2) || xSize < 1
                 raise ::Org::Allbinary::Graphics::J2me::GraphicsException.new("X Size Error: " + (xSize).to_s + " WorkArea X: " + (getCanvasDimension().getWidth()).to_s, self, "setGrid")
             end
-            if ySize >= getCanvasDimension().getHeight() / 2 || ySize < 1
+            if ySize >= (getCanvasDimension().getHeight()).java_div(2) || ySize < 1
                 raise ::Org::Allbinary::Graphics::J2me::GraphicsException.new("Y Size Error" + (ySize).to_s + " WorkArea Y: " + (getCanvasDimension().getHeight()).to_s, self, "setGrid")
             end
             @grid.grid = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(xSize, ySize)
@@ -193,8 +194,8 @@ class CanvasJPanel < JPanel
 
     # throws Exception
     def setDefaultGrid()
-        xPixelsPerWorkAreaPixel = self.getWidth() / self.getCanvasDimension().getWidth()
-        yPixelsPerWorkAreaPixel = self.getHeight() / self.getCanvasDimension().getHeight()
+        xPixelsPerWorkAreaPixel = (self.getWidth()).java_div(self.getCanvasDimension().getWidth())
+        yPixelsPerWorkAreaPixel = (self.getHeight()).java_div(self.getCanvasDimension().getHeight())
         self.setGrid(1, 1)
         @grid.isChanged = true
     end
@@ -340,7 +341,7 @@ class CanvasJPanel < JPanel
     
 
     def getXPixelsPerWorkAreaPixel()
-        x = self.getGrid().grid.getX() * (self.getWidth() - 10) / self.getCanvasDimension().getWidth()
+        x = (self.getGrid().grid.getX() * (self.getWidth() - 10)).java_div(self.getCanvasDimension().getWidth())
         if self.getGrid().getZoom() == 1
             return 1
         else
@@ -351,7 +352,7 @@ class CanvasJPanel < JPanel
     
 
     def getYPixelsPerWorkAreaPixel()
-        y = self.getGrid().grid.getY() * (self.getHeight() - 10) / self.getCanvasDimension().getHeight()
+        y = (self.getGrid().grid.getY() * (self.getHeight() - 10)).java_div(self.getCanvasDimension().getHeight())
         if self.getGrid().getZoom() == 1
             return 1
         else
@@ -380,8 +381,8 @@ class CanvasJPanel < JPanel
     
 
     def drawGrid(graphics)
-        xAdjust = (self.getWidth() % self.getXPixelsPerWorkAreaPixel()) / 2
-        yAdjust = (self.getHeight() % self.getYPixelsPerWorkAreaPixel()) / 2
+        xAdjust = (((self.getWidth()).remainder(self.getXPixelsPerWorkAreaPixel()))).java_div(2)
+        yAdjust = (((self.getHeight()).remainder(self.getYPixelsPerWorkAreaPixel()))).java_div(2)
         xLeft = xAdjust
         yUpper = yAdjust
         xRight = self.getWidth() - xAdjust
@@ -526,10 +527,10 @@ class CanvasJPanel < JPanel
     def logMouseEvent(mouseEvent)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(::Org::Allbinary::MathPackage::PositionStrings.getInstance().X_LABEL)
-        stringBuffer.appendint(((mouseEvent.getX() / self.getXPixelsPerWorkAreaPixel()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint((((mouseEvent.getX()).java_div(self.getXPixelsPerWorkAreaPixel())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
         stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
         stringBuffer.append(::Org::Allbinary::MathPackage::PositionStrings.getInstance().Y_LABEL)
-        stringBuffer.appendint(((mouseEvent.getY() / self.getYPixelsPerWorkAreaPixel()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint((((mouseEvent.getY()).java_div(self.getYPixelsPerWorkAreaPixel())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
         return stringBuffer.to_s
     end
     java_overload :logMouseEvent, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end

@@ -16,6 +16,7 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "playn/core/Callback"
 
 module ::Org; module Allbinary; module Media; module Image

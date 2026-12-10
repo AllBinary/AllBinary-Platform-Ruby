@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -313,7 +314,7 @@ class FileUtil
         stringBuffer.append(file.getPath())
         stringBuffer.append(" Total: ")
         stringBuffer.appendint(size)
-        portion = size / total + 1
+        portion = (size).java_div(total) + 1
         start = portion * current
         end_ = start + portion
         if end_ > size

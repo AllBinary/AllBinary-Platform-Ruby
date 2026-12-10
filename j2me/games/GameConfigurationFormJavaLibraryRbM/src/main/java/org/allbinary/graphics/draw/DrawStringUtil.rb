@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.draw
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Draw
 
@@ -53,9 +54,9 @@ class DrawStringUtil
                 width = graphics.getFont().stringWidth(string)
                 minTotalLines = 1
                 if width > maxWidth
-                    minTotalLines = (width / maxWidth) + 1
+                    minTotalLines = ((width).java_div(maxWidth)) + 1
                 end
-                linePortion = string.length / minTotalLines
+                linePortion = (string.length).java_div(minTotalLines)
                 offset = 0
                 currentLength = linePortion
                 size = string.length

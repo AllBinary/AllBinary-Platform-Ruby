@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -125,7 +126,7 @@ class SVGAsJSONSimpleLoader
         cy = self.readInt(circle, @KEY_CY)
         radius = self.readInt(circle, @KEY_R)
         (0..@CIRCLE_SEGMENTS).each do |index|
-            angle = (Math::PI * 2.0 * index) / @CIRCLE_SEGMENTS
+            angle = ((Math::PI * 2.0 * index)).java_div(@CIRCLE_SEGMENTS)
             x = (((cx + (Math.cos(angle) * radius)).round).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
             y = (((cy + (Math.sin(angle) * radius)).round).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
             self.addPoint(pointVector, x, y)

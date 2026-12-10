@@ -88,7 +88,7 @@ class Replace
                 begin_ = (replace.index(keys[0], index) || -1)
                 if begin_ != -1
                     foundTotal += 1
-                    if foundTotal % 100 == 0
+                    if (foundTotal).remainder(100) == 0
                         puts(@FOUND_KEY + (foundTotal).to_s)
                     end
                     nextKey = keys[0]

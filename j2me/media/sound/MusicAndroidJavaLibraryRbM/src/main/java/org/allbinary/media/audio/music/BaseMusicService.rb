@@ -3,6 +3,7 @@
 # package org.allbinary.media.audio.music
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "android/app/Service"
 require "org/allbinary/thread/ARunnable"
 

@@ -115,7 +115,7 @@ class RecordStoreHighScores < HighScores
             while recordEnum.hasNextElement()
                 id = recordEnum.nextRecordId()
                 recordAsBytes = @tsUtil.getRecord(recordStore, id)
-                if recordAsBytes != nil
+                if !(recordAsBytes).equal?(nil)
                     byteArrayInputStream = ::Java::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::Java::Io::DataInputStream.new(byteArrayInputStream)
                     name = inputStream.readUTF()
@@ -160,7 +160,7 @@ class RecordStoreHighScores < HighScores
             while recordEnum.hasNextElement()
                 id = recordEnum.nextRecordId()
                 recordAsBytes = @tsUtil.getRecord(recordStore, id)
-                if recordAsBytes != nil
+                if !(recordAsBytes).equal?(nil)
                     byteArrayInputStream = ::Java::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::Java::Io::DataInputStream.new(byteArrayInputStream)
                     begin

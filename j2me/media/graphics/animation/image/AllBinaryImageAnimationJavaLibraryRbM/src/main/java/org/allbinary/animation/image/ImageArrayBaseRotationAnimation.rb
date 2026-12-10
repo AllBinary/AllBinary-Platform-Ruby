@@ -15,6 +15,7 @@
 # package org.allbinary.animation.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -33,7 +34,7 @@ class ImageArrayBaseRotationAnimation < ::Org::Allbinary::Animation::RotationAni
     
 
     def initialize(originalImageArray, angleInfo, animationBehavior)
-        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance(360 / angleInfo.getAngleIncrementInfo().getAngleIncrement()), animationBehavior)
+        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance((360).java_div(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
         jfields_org_allbinary_animation_image_ImageArrayBaseRotationAnimation
         @originalImageArray = originalImageArray
         self.setImageArray(@imageModifierUtil.getImageArray(originalImageArray))

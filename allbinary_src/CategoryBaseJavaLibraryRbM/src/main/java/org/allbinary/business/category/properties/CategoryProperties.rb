@@ -90,7 +90,7 @@ class CategoryProperties
         pathStringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         list = ::Org::Allbinary::Util::BasicArrayListD.new()
         nextParentCategoryInterface = categoryHierarchyInterface.getParent()
-        if self != nextParentCategoryInterface.getProperties()
+        if !(self).equal?(nextParentCategoryInterface.getProperties())
             depthIndex = 0
             while nextParentCategoryInterface != nil
                 if nextParentCategoryInterface.getProperties().isRealRoot()

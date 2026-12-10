@@ -15,6 +15,7 @@
 # package org.allbinary.animation.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/AnimationInterfaceFactoryInterface"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -33,7 +34,7 @@ class PooledImageArrayRotationAnimationFactory
     # throws Exception
     def self.createFactory(image, animationBehaviorFactory)
         totalAngle = ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        angleIncrement = (totalAngle / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity())
+        angleIncrement = ((totalAngle).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()))
         return PooledImageArrayRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), -image.getWidth() >> 2, -image.getHeight() >> 2, angleIncrement, animationBehaviorFactory)
     end
     
@@ -41,7 +42,7 @@ class PooledImageArrayRotationAnimationFactory
     # throws Exception
     def self.createDXY(image, dx, dy, animationBehaviorFactory)
         totalAngle = ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        angleIncrement = (totalAngle / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity())
+        angleIncrement = ((totalAngle).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()))
         return PooledImageArrayRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), dx, dy, angleIncrement, animationBehaviorFactory)
     end
     

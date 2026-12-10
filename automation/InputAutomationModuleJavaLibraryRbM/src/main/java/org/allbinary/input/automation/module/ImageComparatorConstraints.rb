@@ -111,7 +111,7 @@ class ImageComparatorConstraints
     
 
     def isFrameAllowed(frame)
-        remainder = ((frame + 1) % @doImageComparisonEveryNthFrame)
+        remainder = (((frame + 1)).remainder(@doImageComparisonEveryNthFrame))
         @logUtil.putF(" Frame: " + (frame).to_s + " remainder: " + (remainder).to_s + " this.doImageComparisonEveryNthFrame: " + (@doImageComparisonEveryNthFrame).to_s, self, "isCollisionWithAvoidRectangles")
         if remainder == 0
             return true

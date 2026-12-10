@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.building
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Building
 
@@ -35,7 +36,7 @@ class BuildingPropertiesFactory
     
 
     def getEfficiencyPerLevel(buildingLayer)
-        return 10000 / buildingLayer.getMaxLevel() + 10000 % buildingLayer.getMaxLevel()
+        return (10000).java_div(buildingLayer.getMaxLevel()) + (10000).remainder(buildingLayer.getMaxLevel())
     end
     
 

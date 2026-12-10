@@ -15,6 +15,7 @@
 # package org.allbinary.animation.caption
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 
 module ::Org; module Allbinary; module Animation; module Caption
@@ -47,7 +48,7 @@ class CaptionIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimation
         @dy = dy
         @time = time
         @END_EVENT = ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject.new(self)
-        timePerFrame = @time / self.getSize()
+        timePerFrame = (@time).java_div(self.getSize())
         @timeDelayHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(timePerFrame)
         @player = player
         @player.start()

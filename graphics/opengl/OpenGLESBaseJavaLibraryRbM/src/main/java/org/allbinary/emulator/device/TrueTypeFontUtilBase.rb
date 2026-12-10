@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.emulator.device
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Emulator; module Device
 
@@ -57,7 +58,7 @@ class TrueTypeFontUtilBase
         @baseCharWidth = @fontSize + (6 * @scale)
         @cellSize = @fontSize + (6 * @scale)
         @textureSize = self.getAsTextureSize(@CELLS_PER_ROW * @cellSize)
-        @actualCellsPerRow = @textureSize / @cellSize
+        @actualCellsPerRow = (@textureSize).java_div(@cellSize)
     end
     
 

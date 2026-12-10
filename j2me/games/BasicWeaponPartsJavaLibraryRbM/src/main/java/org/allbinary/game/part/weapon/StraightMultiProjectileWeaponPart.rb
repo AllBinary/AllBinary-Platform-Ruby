@@ -15,6 +15,7 @@
 # package org.allbinary.game.part.weapon
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/part/weapon/BasicWeaponPart"
 
 module ::Org; module Allbinary; module Game; module Part; module Weapon
@@ -45,7 +46,7 @@ class StraightMultiProjectileWeaponPart < BasicWeaponPart
     # throws Exception
     def processScore(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface)
         sourceLayerInterface = self.getOwnerLayerInterface()
-        reducedWidth = (sourceLayerInterface.getWidth() * 8 / 10)
+        reducedWidth = ((sourceLayerInterface.getWidth() * 8).java_div(10))
         halfWidth = (reducedWidth >> 1)
         x = @relativeRelationship.getX()
         y = @relativeRelationship.getY()
@@ -54,13 +55,13 @@ class StraightMultiProjectileWeaponPart < BasicWeaponPart
         cosine = 0
         beamY = 0
         weaponLayer = nil
-        increment = reducedWidth / (@total - 1)
+        increment = (reducedWidth).java_div((@total - 1))
         next_ = -halfWidth
         (0...@total).each do |index|
             sine = (((next_ * @noDecimalTrigTable.sin(angle))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            beamX = (((sine / @noDecimalTrigTable.SCALE)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            beamX = ((((sine).java_div(@noDecimalTrigTable.SCALE))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
             cosine = (((next_ * @noDecimalTrigTable.cos(angle))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            beamY = -(((cosine / @noDecimalTrigTable.SCALE)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            beamY = -((((cosine).java_div(@noDecimalTrigTable.SCALE))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
             weaponLayer = @weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, angle, otherAngle, weaponProperties, scoreableInterface)
             allbinaryLayerManager.append(weaponLayer)
             next_ += increment

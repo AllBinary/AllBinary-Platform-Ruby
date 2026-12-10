@@ -15,6 +15,7 @@
 # package org.allbinary.animation.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/BaseImageAnimationFactory"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -30,7 +31,7 @@ class AllBinaryArrayImageRotationAnimationFactory < BaseImageAnimationFactory
 
     # throws Exception
     def self.createFactory(image, dx, dy)
-        arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity(), ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance())
+        arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), (::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()), ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance())
         arrayImageRotationAnimationFactory.initDXY(dx, dy)
         return arrayImageRotationAnimationFactory
     end

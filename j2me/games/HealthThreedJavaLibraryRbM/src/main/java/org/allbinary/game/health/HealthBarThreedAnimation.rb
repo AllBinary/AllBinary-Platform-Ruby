@@ -15,6 +15,7 @@
 # package org.allbinary.game.health
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/health/HealthBarAnimation"
 
 module ::Org; module Allbinary; module Game; module Health
@@ -60,8 +61,8 @@ class HealthBarThreedAnimation < HealthBarAnimation
         segsW = 1
         row = 0
         col = 0
-        w = (width / segsW).to_f
-        h = (height / segsH).to_f
+        w = ((width).java_div(segsW)).to_f
+        h = ((height).java_div(segsH)).to_f
         width5 = (width).to_f / 2.0
         height5 = (height).to_f / 2.0
         index = 0

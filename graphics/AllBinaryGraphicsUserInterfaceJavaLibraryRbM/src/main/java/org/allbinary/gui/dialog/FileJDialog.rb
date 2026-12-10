@@ -94,7 +94,7 @@ class FileJDialog < JDialog
             self.setVisible(false)
         end
         if evt.getActionCommand() == self.getJFileChooser1().APPROVE_SELECTION
-            if files != nil && files.length > 0
+            if !(files).equal?(nil) && files.length > 0
                 @finishedListenerInterface.onFiles(files)
             end
         end

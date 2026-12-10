@@ -15,6 +15,7 @@
 # package org.allbinary.game.ag.layer.hud.basic.health
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 require "org/allbinary/game/health/HealthListenerInterface"
 require "org/allbinary/graphics/paint/PaintableInterface"
@@ -46,7 +47,7 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @animationInterface = animationInterface
         @healthInterface = healthInterface
         @healthInterface.addListener(self)
-        @healthScale = (@healthInterface.getMaxHealth() / 6) + 1
+        @healthScale = ((@healthInterface.getMaxHealth()).java_div(6)) + 1
         self.onHealthChange()
         @updateMaxWidth = healthInterface.getMaxHealth() * 16
         @updateMaxHeight = 16
@@ -56,7 +57,7 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     
 
     def update()
-        if @xArray != nil
+        if !(@xArray).equal?(nil)
             (0...@xArray.length).each do |index|
                 @xArray[index] = self.getX() + (index * 16)
             end
@@ -73,13 +74,13 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     
 
     def onHealthChange()
-        @max = (@healthInterface.getHealth() / @healthScale)
+        @max = ((@healthInterface.getHealth()).java_div(@healthScale))
         @timeDelayHelper = ::Org::Allbinary::TimePackage::NoTimeDelayHelper::SINGLETON
         if @max <= 1 && @healthInterface.isAlive()
             @max = 1
-            if @healthScale - @healthInterface.getHealth() > (@healthScale * 2) / 3
+            if @healthScale - @healthInterface.getHealth() > ((@healthScale * 2)).java_div(3)
                 @timeDelayHelper = @slowBeatTimeDelayHelper
-            elsif @healthScale - @healthInterface.getHealth() > @healthScale / 3
+            elsif @healthScale - @healthInterface.getHealth() > (@healthScale).java_div(3)
                 @timeDelayHelper = @mediumBeatTimeDelayHelper
             else
                 @timeDelayHelper = @fastBeatTimeDelayHelper

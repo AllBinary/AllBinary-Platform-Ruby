@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Rectangle"
 
@@ -27,8 +28,8 @@ class PointHelper
     
 
     def self.getCenterPoint(rectangle)
-        x = rectangle.getX() + rectangle.getWidth() / @@jfields_org_allbinary_input_automation_PointHelper_two
-        y = rectangle.getY() + rectangle.getHeight() / @@jfields_org_allbinary_input_automation_PointHelper_two
+        x = rectangle.getX() + (rectangle.getWidth()).java_div(@@jfields_org_allbinary_input_automation_PointHelper_two)
+        y = rectangle.getY() + (rectangle.getHeight()).java_div(@@jfields_org_allbinary_input_automation_PointHelper_two)
         return PointFactory.getInstance((x).to_i, (y).to_i)
     end
 

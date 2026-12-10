@@ -15,6 +15,7 @@
 # package org.allbinary.game.input
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/PlayerGameInput"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -89,7 +90,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             self.move(0, diffY)
         elsif anchor == ::Javax::Microedition::Lcdui::Graphics::VCENTER
             @logUtil.putF("Center", self, "scrollY")
-            diffY = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight()) / 2
+            diffY = ((terrainTiledLayer.getHeight() - displayInfo.getLastHeight())).java_div(2)
             self.move(0, diffY)
         else
             raise StandardError.new("No Such Anchor Supported")

@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/geom/AffineTransform"
 # require "java/awt/image/BufferedImage"

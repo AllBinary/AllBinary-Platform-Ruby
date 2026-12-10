@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/Layer"
 require "org/allbinary/layer/LayerInterface"
 
@@ -170,7 +171,7 @@ class AllBinaryLayer < Layer
     
 
     def getHalfDepth()
-        return ((self.getDepth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) / 2
+        return (((self.getDepth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).java_div(2)
     end
     java_overload :getHalfDepth, 0
     

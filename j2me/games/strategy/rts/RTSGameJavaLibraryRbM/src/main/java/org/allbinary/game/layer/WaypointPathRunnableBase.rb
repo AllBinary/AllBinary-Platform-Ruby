@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thread/PriorityRunnable"
 require "org/allbinary/thread/RunnableInterface"
 
@@ -68,7 +69,7 @@ class WaypointPathRunnableBase
         targetLayer = @targetPathFindingLayer
         if targetLayer != nil
             distance = @layerDistanceUtil.getDistance(targetLayer, pathFindingLayer)
-            distanceCategory = distance / 70
+            distanceCategory = (distance).java_div(70)
             @priorityP = distanceCategory
         end
     end

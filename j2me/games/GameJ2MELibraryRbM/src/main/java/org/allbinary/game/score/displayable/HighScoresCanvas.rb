@@ -114,7 +114,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
 
     def setHighScoresArray(highScoresArray)
         begin
-            if highScoresArray != nil
+            if !(highScoresArray).equal?(nil)
                 @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).appendint(highScoresArray.length).to_s, self, "setHighScoresArray")
             else
                 @logUtil.putF(@commonStrings.START, self, "setHighScoresArray")

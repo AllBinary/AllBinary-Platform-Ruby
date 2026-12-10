@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic.time
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ag; module Layer; module Hud; module Basic; module TimePackage
 
@@ -57,7 +58,7 @@ class HudTimer
         if currentTime < 0
             currentTime = 0
         end
-        @hundredthTime = currentTime / 100
+        @hundredthTime = (currentTime).java_div(100)
         if @hundredthTime >= @maxTime
             if @startTime > 0
                 @hundrethsString = @MAX

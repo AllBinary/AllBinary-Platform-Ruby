@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -1151,7 +1152,7 @@ class NoDecimalTrigTable
         ratio = (_MAX_VALUE - 1)
         if dy != 0
             dxl = (dx)
-            ratio = @SCALE * dxl / dy
+            ratio = (@SCALE * dxl).java_div(dy)
             if dx <= 0 && dy < 0
                 ratio = @mathUtil.abslong(ratio)
             end

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsProperty"
@@ -53,7 +54,7 @@ class BasicArrayListUtil
     def reverse(list)
         lastMinusOneIndex = list.size() - 2
         temp = nil
-        size = lastMinusOneIndex / 2
+        size = (lastMinusOneIndex).java_div(2)
         secondSwapIndex = 0
         (0..size).each do |index|
             secondSwapIndex = lastMinusOneIndex - index

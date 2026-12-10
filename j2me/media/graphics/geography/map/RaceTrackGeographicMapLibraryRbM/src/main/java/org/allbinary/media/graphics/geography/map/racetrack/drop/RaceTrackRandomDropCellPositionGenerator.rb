@@ -15,6 +15,7 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack; module Drop
@@ -48,8 +49,8 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
     def update(allBinaryGameLayerManager, geographicMapInterface)
         RaceTrackRandomDropCellPositionGenerator.superclass.java_super_method(:update, 2).bind(self).call(allBinaryGameLayerManager, geographicMapInterface)
         tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        @cellWidth = tiledLayer.getCellWidth() / @cellsPerRowOrColumn
-        @cellHeight = tiledLayer.getCellHeight() / @cellsPerRowOrColumn
+        @cellWidth = (tiledLayer.getCellWidth()).java_div(@cellsPerRowOrColumn)
+        @cellHeight = (tiledLayer.getCellHeight()).java_div(@cellsPerRowOrColumn)
     end
     java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     

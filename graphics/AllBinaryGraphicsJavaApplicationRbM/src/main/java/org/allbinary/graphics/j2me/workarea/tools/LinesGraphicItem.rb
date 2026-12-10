@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Graphics2D"
 # require "java/awt/BasicStroke"
@@ -287,7 +288,7 @@ class LinesGraphicItem
             end
             (1...size).each do |index|
                 secondPoint = tempPointVector.get(index)
-                graphics.drawLine((firstPoint.getX() * x) - (x / 4), (firstPoint.getY() * y) - (y / 4), (secondPoint.getX() * x) - (x / 4), (secondPoint.getY() * y) - (y / 4))
+                graphics.drawLine((firstPoint.getX() * x) - ((x).java_div(4)), (firstPoint.getY() * y) - ((y).java_div(4)), (secondPoint.getX() * x) - ((x).java_div(4)), (secondPoint.getY() * y) - ((y).java_div(4)))
                 firstPoint = secondPoint
             end
         rescue StandardError => e
@@ -338,7 +339,7 @@ class LinesGraphicItem
         begin
             mousePoint = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
             if (mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK
-                point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
+                point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY((mousePoint.getX()).java_div(x), (mousePoint.getY()).java_div(y))
                 ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Line Point Added: " + point.to_s)
                 self.addPoint(point)
             elsif (mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK
@@ -381,7 +382,7 @@ class LinesGraphicItem
     def mouseMoved(mouseEvent, x, y)
         begin
             mousePoint = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
-            point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
+            point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY((mousePoint.getX()).java_div(x), (mousePoint.getY()).java_div(y))
             @currentMousePoint = point
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "mouseMoved", e)

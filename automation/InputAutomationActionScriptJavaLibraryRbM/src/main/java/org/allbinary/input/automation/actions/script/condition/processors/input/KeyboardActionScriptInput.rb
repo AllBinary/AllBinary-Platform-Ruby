@@ -149,7 +149,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     
 
     def setKeyArray(keyArray)
-        if keyArray != nil
+        if !(keyArray).equal?(nil)
             @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START + keyArray.length, self, "setKeyArray")
         end
         @keyArray = keyArray

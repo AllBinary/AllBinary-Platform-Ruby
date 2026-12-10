@@ -75,7 +75,7 @@ class MediaUtil
     def self.getImageBufferPropertyHashMap(bufferedImage)
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         propertyStringArray = bufferedImage.getPropertyNames()
-        if propertyStringArray != nil
+        if !(propertyStringArray).equal?(nil)
             (0...propertyStringArray.length).each do |index|
                 propertyObject = bufferedImage.getProperty(propertyStringArray[index])
                 hashMap.put(propertyStringArray[index], propertyObject.to_s)

@@ -2,6 +2,7 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.displayable
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Displayable
 

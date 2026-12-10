@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.business.installer
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Installer
 
@@ -49,7 +50,7 @@ class InitializeCloud
                 stringBuffer.append(path.toFileSystemString())
                 stringBuffer.append(" BasicArrayList: ")
                 stringBuffer.appendint(size)
-                portion = size / total + 1
+                portion = (size).java_div(total) + 1
                 start = portion * current
                 end_ = start + portion
                 if end_ > size

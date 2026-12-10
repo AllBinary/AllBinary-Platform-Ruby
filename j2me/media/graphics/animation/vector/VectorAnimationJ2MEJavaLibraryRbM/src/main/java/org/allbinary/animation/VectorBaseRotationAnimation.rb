@@ -15,6 +15,7 @@
 # package org.allbinary.animation
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 require "org/allbinary/animation/VectorAnimationInterface"
 
@@ -30,7 +31,7 @@ class VectorBaseRotationAnimation < RotationAnimation
     
 
     def initialize(angleInfo, currentPoints, basicColor, animationBehavior)
-        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance(360 / angleInfo.getAngleIncrementInfo().getAngleIncrement()), animationBehavior)
+        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance((360).java_div(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
         jfields_org_allbinary_animation_VectorBaseRotationAnimation
         self.setPoints(currentPoints)
         self.setBasicColorP(basicColor)

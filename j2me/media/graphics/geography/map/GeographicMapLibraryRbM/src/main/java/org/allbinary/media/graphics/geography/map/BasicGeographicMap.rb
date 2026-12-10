@@ -16,6 +16,7 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/GeographicMapInterface"
 require "org/allbinary/media/graphics/geography/map/SimpleGeographicMap"
 
@@ -143,8 +144,8 @@ class BasicGeographicMap < SimpleGeographicMap
     # throws Exception
     def getCellPositionAtXY(x, y)
         allBinaryTiledLayer = self.getAllBinaryTiledLayer()
-        i_column = @mathUtil.abs(x / allBinaryTiledLayer.getCellHeight())
-        i_row = @mathUtil.abs(y / allBinaryTiledLayer.getCellWidth())
+        i_column = @mathUtil.abs((x).java_div(allBinaryTiledLayer.getCellHeight()))
+        i_row = @mathUtil.abs((y).java_div(allBinaryTiledLayer.getCellWidth()))
         return @geographicMapCellPositionFactory.getAt(i_column, i_row)
     end
     java_overload :getCellPositionAtXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
@@ -152,8 +153,8 @@ class BasicGeographicMap < SimpleGeographicMap
 
     def getCellPositionAtXYNoThrow(x, y)
         allBinaryTiledLayer = self.getAllBinaryTiledLayer()
-        i_column = @mathUtil.abs(x / allBinaryTiledLayer.getCellHeight())
-        i_row = @mathUtil.abs(y / allBinaryTiledLayer.getCellWidth())
+        i_column = @mathUtil.abs((x).java_div(allBinaryTiledLayer.getCellHeight()))
+        i_row = @mathUtil.abs((y).java_div(allBinaryTiledLayer.getCellWidth()))
         if allBinaryTiledLayer.getColumns() > i_column && allBinaryTiledLayer.getRows() > i_row
             begin
                 return @geographicMapCellPositionFactory.getAt(i_column, i_row)
@@ -185,10 +186,10 @@ class BasicGeographicMap < SimpleGeographicMap
     def getCellPositionAtNoThrow(x, y, x2, y2, geographicMapCellPositionList)
         geographicMapCellPositionList.clear()
         allBinaryTiledLayer = self.getAllBinaryTiledLayer()
-        i_columnMin = @mathUtil.abs(x / allBinaryTiledLayer.getCellHeight())
-        i_rowMin = @mathUtil.abs(y / allBinaryTiledLayer.getCellWidth())
-        i_columnMax = @mathUtil.abs(x2 / allBinaryTiledLayer.getCellHeight()) + 1
-        i_rowMax = @mathUtil.abs(y2 / allBinaryTiledLayer.getCellWidth()) + 1
+        i_columnMin = @mathUtil.abs((x).java_div(allBinaryTiledLayer.getCellHeight()))
+        i_rowMin = @mathUtil.abs((y).java_div(allBinaryTiledLayer.getCellWidth()))
+        i_columnMax = @mathUtil.abs((x2).java_div(allBinaryTiledLayer.getCellHeight())) + 1
+        i_rowMax = @mathUtil.abs((y2).java_div(allBinaryTiledLayer.getCellWidth())) + 1
         (i_columnMin...i_columnMax).each do |columnIndex|
             (i_rowMin...i_rowMax).each do |rowIndex|
                 if allBinaryTiledLayer.getColumns() > columnIndex && allBinaryTiledLayer.getRows() > rowIndex
@@ -206,8 +207,8 @@ class BasicGeographicMap < SimpleGeographicMap
         hasChanged = false
         size = cellPositionArray.length
         size2 = cellPositionArray[0].length
-        xPortion = layer.getXP() / (size - 1)
-        yPortion = layer.getYP() / (size - 1)
+        xPortion = (layer.getXP()).java_div((size - 1))
+        yPortion = (layer.getYP()).java_div((size - 1))
         (0...size).each do |index|
             (0...size2).each do |index2|
                 x = xPortion * index

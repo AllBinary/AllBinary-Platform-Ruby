@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.rand
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -47,8 +48,8 @@ class MyRandomFactory
     
 
     def getNextInt(range)
-        div = (2147483647 / range) + 1
-        return (((@rand.nextInt() / div)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        div = ((2147483647).java_div(range)) + 1
+        return ((((@rand.nextInt()).java_div(div))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
     end
     
 

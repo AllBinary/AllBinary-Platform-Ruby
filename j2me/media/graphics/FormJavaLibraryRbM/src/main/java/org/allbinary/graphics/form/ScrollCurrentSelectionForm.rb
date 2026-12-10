@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.form
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/form/ScrollSelectionForm"
 
@@ -109,9 +110,9 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
             end
             totalHeight += item2.getMinimumHeight() + @border
         end
-        @dx = ((@rectangle.getWidth() - @maxWidth) / 2)
+        @dx = (((@rectangle.getWidth() - @maxWidth)).java_div(2))
         if self.size() > 0
-            @dy = @y + ((@rectangle.getHeight() - totalHeight) / 2)
+            @dy = @y + (((@rectangle.getHeight() - totalHeight)).java_div(2))
             if @moveForSmallScreen
                 maxTitleHeight = 175
                 if @dy < maxTitleHeight

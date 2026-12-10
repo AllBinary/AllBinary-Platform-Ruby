@@ -46,7 +46,7 @@ class Waypoint < WaypointBase
         geographicMapCompositeInterface = allBinaryGameLayerManager
         geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        if @paths != @basicArrayListUtil.NULL_ARRAY_OF_ARRAY
+        if !(@paths).equal?(@basicArrayListUtil.NULL_ARRAY_OF_ARRAY)
             raise RuntimeError.new()
         end
         @endList = @ownerLayer.getEndGeographicMapCellPositionList()

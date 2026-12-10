@@ -15,6 +15,7 @@
 # package org.allbinary.game.health
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/Paintable"
 require "org/allbinary/game/health/HealthListenerInterface"
 
@@ -43,7 +44,7 @@ class HealthBar < ::Org::Allbinary::Graphics::Paint::Paintable
     
 
     def onHealthChange()
-        @animationInterface.onHealthChange(@healthInterface.getHealth() * @allbinaryLayer.getWidth() / @healthInterface.getMaxHealth())
+        @animationInterface.onHealthChange((@healthInterface.getHealth() * @allbinaryLayer.getWidth()).java_div(@healthInterface.getMaxHealth()))
     end
     java_overload :onHealthChange, 0
     

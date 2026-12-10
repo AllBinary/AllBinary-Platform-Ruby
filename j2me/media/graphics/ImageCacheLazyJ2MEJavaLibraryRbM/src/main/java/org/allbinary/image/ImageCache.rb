@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/Processor"
 require "org/allbinary/image/ImageCacheBase"
 
@@ -49,7 +50,7 @@ class ImageCache < ImageCacheBase
             if size == 0
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-            elsif @java_enclosing_instance.totalLoaded > size / 12
+            elsif @java_enclosing_instance.totalLoaded > (size).java_div(12)
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
                 @java_enclosing_instance.endProcessor = NotHTMLEndProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
@@ -181,7 +182,7 @@ class ImageCache < ImageCacheBase
             if @loadNowList.isEmpty() && (!(isHTML) || @firstTime)
                 progressCanvas.endFromInitialLazyLoadingComplete()
             else
-                if @totalLoaded % 10 == 0
+                if (@totalLoaded).remainder(10) == 0
                     progressCanvas.addNormalPortion(1, @LOAD_IMAGE_FOR_ANIMATION)
                 end
             end

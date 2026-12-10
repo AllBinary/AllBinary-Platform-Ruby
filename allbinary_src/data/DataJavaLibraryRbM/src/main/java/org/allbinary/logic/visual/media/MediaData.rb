@@ -53,7 +53,7 @@ class MediaData
     
 
     def isConvertableTo(mediaData)
-        if self == MediaDataFactory.getInstance().GIF && mediaData == MediaDataFactory.getInstance().JPG
+        if (self).equal?(MediaDataFactory.getInstance().GIF) && mediaData == MediaDataFactory.getInstance().JPG
             return true
         end
         return false

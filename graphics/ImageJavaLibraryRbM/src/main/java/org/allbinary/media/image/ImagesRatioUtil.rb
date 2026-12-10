@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Graphics2D"
 # require "java/awt/image/BufferedImage"
@@ -75,10 +76,10 @@ class ImagesRatioUtil
         newWidth = bufferedImage.getWidth()
         if ratio > imageRatio
             newWidth = (((bufferedImage.getHeight()).to_f * ratio)).to_i
-            point.x = (newWidth - bufferedImage.getWidth()) / 2
+            point.x = ((newWidth - bufferedImage.getWidth())).java_div(2)
         else
             newHeight = (((bufferedImage.getWidth()).to_f / ratio)).to_i
-            point.y = (newHeight - bufferedImage.getHeight()) / 2
+            point.y = ((newHeight - bufferedImage.getHeight())).java_div(2)
         end
         commonLabels = ::Org::Allbinary::StringPackage::CommonLabels.getInstance()
         @logUtil.putF((commonLabels.WIDTH_LABEL + bufferedImage.getWidth()).to_s + " newWidth: " + (newWidth).to_s + (commonLabels.HEIGHT_LABEL).to_s + (bufferedImage.getHeight()).to_s + " newHeight: " + (newHeight).to_s + " needed ratio: " + (((newWidth).to_f / (newHeight).to_f)).to_s, self, "fudge")

@@ -15,6 +15,7 @@
 # package org.allbinary.game.ag.ai.scroller
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/tracking/TrackingEventListenerInterface"
 require "org/allbinary/game/ag/ai/scroller/BasePatrolAI"
 
@@ -85,7 +86,7 @@ class PacePatrolAI < BasePatrolAI
             absXDistance = (xDistance).abs
             absYDistance = (yDistance).abs
             if absYDistance <= 100
-                if absXDistance < getFiringDistance() / 2
+                if absXDistance < (getFiringDistance()).java_div(2)
                     directionCompositeInterface = self.getOwnerLayerInterface()
                     if xDistance < 0 && directionCompositeInterface.getDirection() == directionFactory.RIGHT
                         direction = directionFactory.RIGHT

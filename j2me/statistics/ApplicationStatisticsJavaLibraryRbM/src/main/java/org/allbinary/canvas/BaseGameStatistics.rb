@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.canvas
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Canvas
 
@@ -71,7 +72,7 @@ class BaseGameStatistics
     def getRefreshRate()
         elapsed = @timeDelayHelper.getElapsed(@gameTickTimeDelayHelper.startTime)
         if elapsed > 1
-            time = ((((@totalRefreshes / (elapsed >> @DEFAULT_SCALE_FACTOR))).to_i + 32768) % 65536 - 32768)
+            time = (((((@totalRefreshes).java_div((elapsed >> @DEFAULT_SCALE_FACTOR)))).to_i + 32768) % 65536 - 32768)
             return time
         else
             return 0
@@ -88,12 +89,12 @@ class BaseGameStatistics
         totalTime = @timeDelayHelper.getElapsed(@gameTickTimeDelayHelper.startTime)
         totalTime = (totalTime >> @DEFAULT_SCALE_FACTOR)
         if totalTime > 0 && @updateDelayHelper.isTime(@gameTickTimeDelayHelper.startTime)
-            framesPerSec = (@totalFrames / totalTime)
+            framesPerSec = ((@totalFrames).java_div(totalTime))
             if framesPerSec < 10
                 @CHAR_ARRAY[1][0] = @SPACE_CHAR
                 @CHAR_ARRAY[1][1] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec]
             elsif framesPerSec < 100
-                tens = framesPerSec / 10
+                tens = (framesPerSec).java_div(10)
                 removeTens = tens * 10
                 @CHAR_ARRAY[1][0] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[tens]
                 @CHAR_ARRAY[1][1] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec - removeTens]
@@ -101,14 +102,14 @@ class BaseGameStatistics
                 @CHAR_ARRAY[1][0] = @PLUS_CHAR
                 @CHAR_ARRAY[1][1] = @PLUS_CHAR
             end
-            refreshesPerSec = (@totalRefreshes / totalTime)
+            refreshesPerSec = ((@totalRefreshes).java_div(totalTime))
             if refreshesPerSec < 10
                 @CHAR_ARRAY[3][0] = @X_CHAR
                 @CHAR_ARRAY[3][1] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec]
             elsif refreshesPerSec < 100
-                tens = refreshesPerSec / 10
+                tens = (refreshesPerSec).java_div(10)
                 removeTens = tens * 10
-                @CHAR_ARRAY[3][0] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec / 10]
+                @CHAR_ARRAY[3][0] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[(refreshesPerSec).java_div(10)]
                 @CHAR_ARRAY[3][1] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec - removeTens]
             else
                 @CHAR_ARRAY[3][0] = @PLUS_CHAR
@@ -121,13 +122,13 @@ class BaseGameStatistics
 
     def toStringArray()
         totalTime = @timeDelayHelper.getElapsed(@gameTickTimeDelayHelper.startTime)
-        totalTime = (totalTime / 10000)
+        totalTime = ((totalTime).java_div(10000))
         if totalTime > 0
             @STRING_ARRAY[1] = (totalTime).to_s
             @STRING_ARRAY[3] = (@totalFrames).to_s
-            @STRING_ARRAY[5] = (@totalFrames / totalTime).to_s
+            @STRING_ARRAY[5] = ((@totalFrames).java_div(totalTime)).to_s
             @STRING_ARRAY[7] = (@totalRefreshes).to_s
-            @STRING_ARRAY[9] = (@totalRefreshes / totalTime).to_s
+            @STRING_ARRAY[9] = ((@totalRefreshes).java_div(totalTime)).to_s
         else
             string = @EMPTY_STRING
             @STRING_ARRAY[1] = string
@@ -147,12 +148,12 @@ class BaseGameStatistics
         stringBuffer.append(@STRING_ARRAY[2])
         stringBuffer.appendlong(@totalFrames)
         stringBuffer.append(@STRING_ARRAY[4])
-        stringBuffer.appendlong(@totalFrames / totalTime)
+        stringBuffer.appendlong((@totalFrames).java_div(totalTime))
         if @totalRefreshes > 0
             stringBuffer.append(@STRING_ARRAY[6])
             stringBuffer.appendlong(@totalRefreshes)
             stringBuffer.append(@STRING_ARRAY[8])
-            stringBuffer.appendlong(@totalRefreshes / totalTime)
+            stringBuffer.appendlong((@totalRefreshes).java_div(totalTime))
             stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
         end
         return stringBuffer.to_s
@@ -161,7 +162,7 @@ class BaseGameStatistics
 
     def toString()
         totalTime = @timeDelayHelper.getElapsed(@gameTickTimeDelayHelper.startTime)
-        totalTime = (totalTime / 1000)
+        totalTime = ((totalTime).java_div(1000))
         if totalTime > 0
             return self.toStringAt(totalTime)
         else

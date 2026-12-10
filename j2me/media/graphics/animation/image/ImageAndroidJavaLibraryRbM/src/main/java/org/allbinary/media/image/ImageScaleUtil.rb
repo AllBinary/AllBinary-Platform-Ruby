@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 

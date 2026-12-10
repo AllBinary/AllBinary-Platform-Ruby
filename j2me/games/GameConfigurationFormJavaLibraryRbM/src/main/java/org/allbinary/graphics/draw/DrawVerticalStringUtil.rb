@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.draw
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Draw
 
@@ -49,7 +50,7 @@ class DrawVerticalStringUtil
             @charHeight += 2
             if ::Org::Allbinary::AndroidUtil.isAndroid()
             else
-                @offsetY = 2 + (@charHeight * 2 / 3)
+                @offsetY = 2 + ((@charHeight * 2).java_div(3))
             end
         end
         size = string.length
@@ -58,7 +59,7 @@ class DrawVerticalStringUtil
         (size - 1).step(0, -(1)) do |index|
             aChar = string[index]
             if openGLFeatureUtil.isAnyThreed()
-                offsetXArray[index] = font.charWidth(aChar) / 2
+                offsetXArray[index] = (font.charWidth(aChar)).java_div(2)
             end
         end
         @offsetXArray = offsetXArray
@@ -93,9 +94,9 @@ class DrawVerticalStringUtil
                 width = graphics.getFont().stringWidth(string)
                 minTotalLines = 1
                 if width > maxWidth
-                    minTotalLines = (width / maxWidth) + 1
+                    minTotalLines = ((width).java_div(maxWidth)) + 1
                 end
-                linePortion = string.length / minTotalLines
+                linePortion = (string.length).java_div(minTotalLines)
                 offset = 0
                 currentLength = linePortion
                 size = string.length

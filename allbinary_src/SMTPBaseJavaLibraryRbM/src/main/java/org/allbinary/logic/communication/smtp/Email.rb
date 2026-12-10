@@ -168,25 +168,25 @@ class Email
             hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             hashMap.put(EmailData::SERVER, @properties.get(SMTP_HOST))
             addresses = @msg.getFrom()
-            if addresses != nil
+            if !(addresses).equal?(nil)
                 (0...addresses.length).each do |index|
                     hashMap.put(EmailData::FROM, addresses[index].to_s)
                 end
             end
             addresses = @msg.getRecipients(Message::RecipientType.TO)
-            if addresses != nil
+            if !(addresses).equal?(nil)
                 (0...addresses.length).each do |index|
                     hashMap.put(EmailData::TO, addresses[index].to_s)
                 end
             end
             addresses = @msg.getRecipients(Message::RecipientType.CC)
-            if addresses != nil
+            if !(addresses).equal?(nil)
                 (0...addresses.length).each do |index|
                     hashMap.put(EmailData::CC, addresses[index].to_s)
                 end
             end
             addresses = @msg.getRecipients(Message::RecipientType.BCC)
-            if addresses != nil
+            if !(addresses).equal?(nil)
                 (0...addresses.length).each do |index|
                     hashMap.put(EmailData::BCC, addresses[index].to_s)
                 end

@@ -87,7 +87,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
                 if bounds.bottom - bounds.top > biggestHeight
                     biggestHeight = bounds.bottom - bounds.top
                 end
-                x = (index % @CELLS_PER_ROW) * cellSize
+                x = ((index).remainder(@CELLS_PER_ROW)) * cellSize
                 x += (cellSize >> 1)
                 x -= (@_characterWidth[index] >> 1)
                 y = 0

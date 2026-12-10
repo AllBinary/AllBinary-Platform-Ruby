@@ -15,6 +15,7 @@
 # package org.allbinary.image.opengles
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/nio/ByteBuffer"
 # require "java/nio/ByteOrder"
 # require "java/nio/FloatBuffer"
@@ -48,12 +49,12 @@ class OpenGLESGL10Image < OpenGLESImage
             @regionRectangleFloatArray[4] = @regionRectangleFloatArray[1]
             @regionRectangleFloatArray[9] = @regionRectangleFloatArray[3]
             @regionRectangleFloatArray[10] = @regionRectangleFloatArray[7]
-            @regionTextureRectangleFloatArray[0] = x_src / imageWidth
-            @regionTextureRectangleFloatArray[1] = (y_src + height) / imageHeight
-            @regionTextureRectangleFloatArray[2] = (x_src + width) / imageWidth
+            @regionTextureRectangleFloatArray[0] = (x_src).java_div(imageWidth)
+            @regionTextureRectangleFloatArray[1] = ((y_src + height)).java_div(imageHeight)
+            @regionTextureRectangleFloatArray[2] = ((x_src + width)).java_div(imageWidth)
             @regionTextureRectangleFloatArray[3] = @regionTextureRectangleFloatArray[1]
             @regionTextureRectangleFloatArray[4] = @regionTextureRectangleFloatArray[0]
-            @regionTextureRectangleFloatArray[5] = y_src / imageHeight
+            @regionTextureRectangleFloatArray[5] = (y_src).java_div(imageHeight)
             @regionTextureRectangleFloatArray[6] = @regionTextureRectangleFloatArray[2]
             @regionTextureRectangleFloatArray[7] = @regionTextureRectangleFloatArray[5]
             u_center = (@regionTextureRectangleFloatArray[0] + @regionTextureRectangleFloatArray[2]) / 2.0

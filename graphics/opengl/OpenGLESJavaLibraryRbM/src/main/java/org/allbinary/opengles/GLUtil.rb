@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.opengles
 
+require "java/lang/JavaArithmetic"
 # require "java/nio/Buffer"
 # require "java/nio/ByteBuffer"
 # require "java/nio/ByteOrder"

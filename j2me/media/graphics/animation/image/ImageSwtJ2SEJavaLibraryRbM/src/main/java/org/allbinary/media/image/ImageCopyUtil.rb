@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -151,7 +152,7 @@ class ImageCopyUtil
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
-                if originalImage.getHeight() % 2 != 0
+                if (originalImage.getHeight()).remainder(2) != 0
                     openGLESImageProperties.scaleX2 += 1.0 / (openGLWidth).to_f
                     openGLESImageProperties.scaleY2 += 1.0 / (openGLHeight).to_f
                 end
@@ -167,8 +168,8 @@ class ImageCopyUtil
                 if image.getName().startsWith(@INFORMATION)
                     openGLESImage.openGLESImageTranslate = ::Org::Allbinary::Image::Opengles::OpenGLESDeviceImageTranslate.new()
                     openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4 / openGLESImageProperties.scaleX
-                    openGLESDeviceImageTranslate.translateY = displayInfoSingleton.getLastHeight() / 4 / openGLESImageProperties.scaleY
+                    openGLESDeviceImageTranslate.translateX = (displayInfoSingleton.getLastWidth() / 1.4).java_div(openGLESImageProperties.scaleX)
+                    openGLESDeviceImageTranslate.translateY = ((displayInfoSingleton.getLastHeight()).java_div(4)).java_div(openGLESImageProperties.scaleY)
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25
                 else
@@ -177,7 +178,7 @@ class ImageCopyUtil
                     if image.getName().startsWith(@LEADERBOARD)
                         openGLESImage.openGLESImageTranslate = ::Org::Allbinary::Image::Opengles::OpenGLESDeviceImageTranslate.new()
                         openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                        openGLESDeviceImageTranslate.translateX = -displayInfoSingleton.getLastWidth() / 40 / openGLESImageProperties.scaleX
+                        openGLESDeviceImageTranslate.translateX = ((-displayInfoSingleton.getLastWidth()).java_div(40)).java_div(openGLESImageProperties.scaleX)
                     end
                     if image.getName().startsWith(@LEADERBOARD)
                     else
@@ -233,8 +234,8 @@ class ImageCopyUtil
         if image.isMutable()
             originalImageData = (originalImage.getImage()).getImageData()
             mutableImage2 = image
-            halfWidthDelta = (newWidth - originalImage.getWidth()) / 2
-            halfHeightDelta = (newHeight - originalImage.getHeight()) / 2
+            halfWidthDelta = ((newWidth - originalImage.getWidth())).java_div(2)
+            halfHeightDelta = ((newHeight - originalImage.getHeight())).java_div(2)
             originalPixelArray = (Array.new(originalImage.getWidth() * originalImage.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
             newPixelArray = (Array.new(image.getWidth() * image.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
             width = originalImage.getWidth()
@@ -252,8 +253,8 @@ class ImageCopyUtil
         else
             originalImmutableImage = image
             originalImageData = (originalImage.getImage()).getImageData()
-            halfWidthDelta = (newWidth - originalImage.getWidth()) / 2
-            halfHeightDelta = (newHeight - originalImage.getHeight()) / 2
+            halfWidthDelta = ((newWidth - originalImage.getWidth())).java_div(2)
+            halfHeightDelta = ((newHeight - originalImage.getHeight())).java_div(2)
             originalPixelArray = (Array.new(originalImage.getWidth() * originalImage.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
             newPixelArray = (Array.new(image.getWidth() * image.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
             width = originalImage.getWidth()

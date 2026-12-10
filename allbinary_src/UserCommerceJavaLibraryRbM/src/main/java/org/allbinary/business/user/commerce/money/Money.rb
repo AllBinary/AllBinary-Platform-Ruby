@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money
 
@@ -123,7 +124,7 @@ class Money
     def convertUnitsTo(currency)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         if (currency <=> @DEFAULT_CURRENCY) == 0
-            dollar = @units.to_i / 100
+            dollar = (@units.to_i).java_div(100)
             cents = @units.to_i - (dollar * 100)
             stringBuffer.append(dollar.to_s)
             stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP)

@@ -2,6 +2,7 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -52,14 +53,14 @@ class PolygonRasterizer
         (minY..maxY).each do |scanY|
             intersectCount = 0
             (0...numPoints).each do |i|
-                next_ = (i + 1) % numPoints
+                next_ = ((i + 1)).remainder(numPoints)
                 x1 = x[i]
                 y1 = y[i]
                 x2 = x[next_]
                 y2 = y[next_]
                 if (y1 < scanY && y2 >= scanY) || (y2 < scanY && y1 >= scanY)
                     if y2 != y1
-                        interX = x1 + (scanY - y1) * (x2 - x1) / (y2 - y1)
+                        interX = x1 + ((scanY - y1) * (x2 - x1)).java_div((y2 - y1))
                         scanlineX[((intersectCount += 1) - 1)] = interX
                     end
                 end

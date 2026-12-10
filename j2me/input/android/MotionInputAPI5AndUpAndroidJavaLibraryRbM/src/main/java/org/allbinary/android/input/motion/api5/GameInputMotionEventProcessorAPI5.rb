@@ -15,6 +15,7 @@
 # package org.allbinary.android.input.motion.api5
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion; module Api5
@@ -78,8 +79,8 @@ class GameInputMotionEventProcessorAPI5 < ::Org::Allbinary::Android::Input::Moti
                     pointerId = motionEvent.getPointerId(pointerIndex)
                     if self.isValid(pointerId)
                         scalableListener = @displayInfo.getScalableListener()
-                        x = ((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                        y = ((((motionEvent.getY(pointerIndex) - @displayInfo.getTop()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        x = (((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        y = (((((motionEvent.getY(pointerIndex) - @displayInfo.getTop())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
                         @motionRecognizerArray[pointerId].processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     end
                 end
@@ -88,8 +89,8 @@ class GameInputMotionEventProcessorAPI5 < ::Org::Allbinary::Android::Input::Moti
                     pointerId = motionEvent.getPointerId(pointerIndex)
                     if self.isValid(pointerId)
                         scalableListener = @displayInfo.getScalableListener()
-                        x = ((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                        y = ((((motionEvent.getY(pointerIndex) - @displayInfo.getTop()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        x = (((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        y = (((((motionEvent.getY(pointerIndex) - @displayInfo.getTop())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
                         @motionRecognizerArray[pointerId].processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     end
                 end
@@ -98,8 +99,8 @@ class GameInputMotionEventProcessorAPI5 < ::Org::Allbinary::Android::Input::Moti
                     pointerId = motionEvent.getPointerId(pointerIndex)
                     if self.isValid(pointerId)
                         scalableListener = @displayInfo.getScalableListener()
-                        x = ((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                        y = ((((motionEvent.getY(pointerIndex) - @displayInfo.getTop()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        x = (((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        y = (((((motionEvent.getY(pointerIndex) - @displayInfo.getTop())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
                         @motionRecognizerArray[pointerId].processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     end
                 end

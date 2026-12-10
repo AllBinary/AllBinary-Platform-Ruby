@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -73,7 +74,7 @@ class ImageSwtRotationUtil
         angle = 0
         size = bufferedImageArray.length
         (0...size).each do |index|
-            angle = (totalAngle / size) * index
+            angle = ((totalAngle).java_div(size)) * index
             bufferedImageArray[index] = self.getRotatedImage(bufferedImage, angle)
         end
         return bufferedImageArray
@@ -87,8 +88,8 @@ class ImageSwtRotationUtil
         if size < columns
             columns = size
         end
-        rows = (size / columns)
-        if size % columns != 0
+        rows = ((size).java_div(columns))
+        if (size).remainder(columns) != 0
             rows += 1
         end
         firstBufferedImage = bufferedImageArray[0]
@@ -101,7 +102,7 @@ class ImageSwtRotationUtil
         rowIndex = 0
         nextBufferedImage = nil
         (0...size).each do |index|
-            if index / 9 != 0 && index % 9 == 0
+            if (index).java_div(9) != 0 && (index).remainder(9) == 0
                 rowIndex += 1
                 columnIndex = 0
             end

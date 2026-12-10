@@ -15,6 +15,7 @@
 # package org.allbinary.game.part.weapon
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/part/weapon/BasicWeaponPart"
 
 module ::Org; module Allbinary; module Game; module Part; module Weapon
@@ -39,7 +40,7 @@ class ArcedMultiBeamWeaponPart < BasicWeaponPart
 
     # throws Exception
     def processScore(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface)
-        increment = (((((@total - 1) / @TOTAL_ANGLE)).to_i + 32768) % 65536 - 32768)
+        increment = ((((((@total - 1)).java_div(@TOTAL_ANGLE))).to_i + 32768) % 65536 - 32768)
         minAngle = ((((angle - ((increment * @total) >> 1))).to_i + 32768) % 65536 - 32768)
         next_ = 0
         weaponLayer = nil

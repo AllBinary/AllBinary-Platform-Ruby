@@ -67,7 +67,7 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
         if height > width
             textureSize = height
         end
-        while (textureSize % 4) != 0
+        while ((textureSize).remainder(4)) != 0
             textureSize += 1
         end
         width = textureSize

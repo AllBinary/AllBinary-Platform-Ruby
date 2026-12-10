@@ -15,6 +15,7 @@
 # package org.allbinary.animation.vector
 
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation; module Vector
 
@@ -57,12 +58,12 @@ class VectorCenterGenerator
         if getHeight() > max
             max = self.getHeight()
         end
-        middle = max / 2
+        middle = (max).java_div(2)
         commonLabels = ::Org::Allbinary::StringPackage::CommonLabels.getInstance()
         s = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(commonLabels.WIDTH_LABEL).appendint(getWidth()).append(commonLabels.HEIGHT_LABEL).appendint(getHeight()).append(" max: ").appendint(max).append(" middle: ").appendint(middle).to_s
         @logUtil.putF(s, self, @commonStrings.GET_INSTANCE)
-        currentMiddleX = @minX + self.getWidth() / 2
-        currentMiddleY = @minY + self.getHeight() / 2
+        currentMiddleX = @minX + (self.getWidth()).java_div(2)
+        currentMiddleY = @minY + (self.getHeight()).java_div(2)
         @dx = middle - currentMiddleX
         @dy = middle - currentMiddleY
     end

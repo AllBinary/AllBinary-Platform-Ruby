@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/Image"
 # require "java/awt/image/BufferedImage"
@@ -52,7 +53,7 @@ class ImageJ2SERotationUtil
     
 
     def drawRotatedImageRadians(bufferedImage, newBufferedImage, g, radians)
-        g.rotate(radians, newBufferedImage.getWidth(nil) / 2, newBufferedImage.getHeight(nil) / 2)
+        g.rotate(radians, (newBufferedImage.getWidth(nil)).java_div(2), (newBufferedImage.getHeight(nil)).java_div(2))
         g.drawImage(bufferedImage, 0, 0, bufferedImage.getWidth(nil), bufferedImage.getHeight(nil), nil)
         g.dispose()
         return newBufferedImage
@@ -92,8 +93,8 @@ class ImageJ2SERotationUtil
         if size < columns
             columns = size
         end
-        rows = (size / columns)
-        if size % columns != 0
+        rows = ((size).java_div(columns))
+        if (size).remainder(columns) != 0
             rows += 1
         end
         firstBufferedImage = bufferedImageArray[0]
@@ -103,7 +104,7 @@ class ImageJ2SERotationUtil
         rowIndex = 0
         nextBufferedImage = nil
         (0...size).each do |index|
-            if index / 9 != 0 && index % 9 == 0
+            if (index).java_div(9) != 0 && (index).remainder(9) == 0
                 rowIndex += 1
                 columnIndex = 0
             end

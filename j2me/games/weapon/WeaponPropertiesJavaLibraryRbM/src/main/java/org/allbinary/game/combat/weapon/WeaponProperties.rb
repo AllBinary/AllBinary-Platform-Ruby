@@ -15,6 +15,7 @@
 # package org.allbinary.game.combat.weapon
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/weapon/SimpleWeaponProperties"
 
 module ::Org; module Allbinary; module Game; module Combat; module Weapon
@@ -48,8 +49,8 @@ class WeaponProperties < SimpleWeaponProperties
         if dissipation != @ZERO
             unscaledDamage = @speed.getUnscaled() * damage
             scaledDissipation = dissipation * @speed.getScaledFactorValue()
-            value = (unscaledDamage / scaledDissipation)
-            self.setRange((value * 9) / 10)
+            value = ((unscaledDamage).java_div(scaledDissipation))
+            self.setRange(((value * 9)).java_div(10))
         end
     end
     
@@ -91,7 +92,7 @@ class WeaponProperties < SimpleWeaponProperties
     
 
     def getDamageI(range)
-        return self.getDamage() - ((self.getDissipation() * range) / @speed.getScaled())
+        return self.getDamage() - (((self.getDissipation() * range)).java_div(@speed.getScaled()))
     end
     java_overload :getDamageI, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     

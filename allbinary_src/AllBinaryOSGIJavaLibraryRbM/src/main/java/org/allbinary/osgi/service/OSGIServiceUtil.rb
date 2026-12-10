@@ -38,7 +38,7 @@ class OSGIServiceUtil
     # throws Exception
     def getServicesObjectVector(bundleContext, serviceReferences)
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
-        if serviceReferences != nil
+        if !(serviceReferences).equal?(nil)
             size = serviceReferences.length
             @logUtil.putF("Service References: " + (size).to_s, self, "getServicesObjectVector")
             (0...size).each do |index|

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -45,8 +46,8 @@ class VectorRotationGenerator
     def getInstanceFrames(width, height, points, frames)
         begin
             totalAngle = @angleFactory.TOTAL_ANGLE
-            angleIncrement = totalAngle / frames
-            pointsBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new(totalAngle / angleIncrement)
+            angleIncrement = (totalAngle).java_div(frames)
+            pointsBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new((totalAngle).java_div(angleIncrement))
             pointBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new(points.length)
             pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
             size = points.length

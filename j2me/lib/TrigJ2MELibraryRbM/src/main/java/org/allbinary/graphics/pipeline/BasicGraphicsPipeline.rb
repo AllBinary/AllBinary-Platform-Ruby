@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.pipeline
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Pipeline
 
@@ -85,7 +86,7 @@ class BasicGraphicsPipeline
                 y = secondPoint.getY() * sin
                 secondX = (secondPoint.getX() * cos) - y
                 secondY = (secondPoint.getX() * sin) + (secondPoint.getY() * cos)
-                point = pointFactory.createXY(secondX / 10000, secondY / 10000)
+                point = pointFactory.createXY((secondX).java_div(10000), (secondY).java_div(10000))
                 newBasicArrayList.add(point)
             else
                 newBasicArrayList.add(secondPoint)

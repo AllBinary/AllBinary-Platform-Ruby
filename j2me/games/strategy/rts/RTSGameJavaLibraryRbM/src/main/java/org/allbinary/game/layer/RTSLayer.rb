@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer"
 require "org/allbinary/game/input/GameInputInterface"
 require "org/allbinary/game/input/GameKeyEventSourceInterface"
@@ -275,7 +276,7 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
             @verticleBuildAnimationInterface.nextFrame()
             @hackVerticleBuild += 1
         end
-        @percentCompleteP = 100 * @hackVerticleBuild / @BUILD_VALUE
+        @percentCompleteP = (100 * @hackVerticleBuild).java_div(@BUILD_VALUE)
         self.getHudPaintable().updateInfo()
     end
     java_overload :build, 0

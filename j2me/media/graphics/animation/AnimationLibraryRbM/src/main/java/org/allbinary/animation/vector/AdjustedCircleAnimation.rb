@@ -15,6 +15,7 @@
 # package org.allbinary.animation.vector
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/vector/CircleAnimation"
 
 module ::Org; module Allbinary; module Animation; module Vector
@@ -57,7 +58,7 @@ class AdjustedCircleAnimation < CircleAnimation
 
     def init(innerWidth)
         if ::Org::Allbinary::AndroidUtil.isAndroid()
-            widthPortion = (((innerWidth / 3) * 10) / 7)
+            widthPortion = (((((innerWidth).java_div(3)) * 10)).java_div(7))
             @xAdjustment = -(@width >> 1) - widthPortion
             @yAdjustment = @xAdjustment
         else

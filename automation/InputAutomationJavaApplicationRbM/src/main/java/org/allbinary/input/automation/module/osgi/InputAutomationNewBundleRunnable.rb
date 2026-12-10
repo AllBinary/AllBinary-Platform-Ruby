@@ -132,7 +132,7 @@ class InputAutomationNewBundleRunnable
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         bundleContext = ::Bundle::Input::Automation::InputAutomationBundleActivator.getBundleContext()
         bundleArray = bundleContext.getBundles()
-        if bundleArray != nil
+        if !(bundleArray).equal?(nil)
             @logUtil.putF("bundleArray: " + (bundleArray.length).to_s, self, "getInputAutomationModuleServices")
             (0...bundleArray.length).each do |index|
                 bundle = bundleArray[index]

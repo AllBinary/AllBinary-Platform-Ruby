@@ -73,7 +73,7 @@ class SimpleFileUtil
             @streamUtil.close(inputStream)
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
         end
-        if byteArray == nil
+        if (byteArray).equal?(nil)
             return stringList
         end
         size = byteArray.length

@@ -15,6 +15,7 @@
 # package org.allbinary.media.graphics.geography.map
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
@@ -221,7 +222,7 @@ class GeographicMapCellHistory
     # throws Exception
     def isPortionVisited(basicDecimal)
         size = self.getSize()
-        numberRequired = (((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) / ((basicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        numberRequired = ((((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000))).java_div(((basicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
         numberNotVisited = self.getSize() - 1 - @totalVisited
         if size - numberNotVisited > numberRequired
             return true

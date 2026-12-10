@@ -15,6 +15,7 @@
 # package org.allbinary.animation.special
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/special/SpecialAnimation"
 
 module ::Org; module Allbinary; module Animation; module Special
@@ -149,7 +150,7 @@ class TitleAnimation < SpecialAnimation
     def paintXY(graphics, ax, ay)
         x = 0
         if @widthP != (-2147483648)
-            x = ((@displayInfoSingleton.getLastWidth() - @widthP) / 2)
+            x = (((@displayInfoSingleton.getLastWidth() - @widthP)).java_div(2))
         end
         deltaX = 0
         deltaY = 0

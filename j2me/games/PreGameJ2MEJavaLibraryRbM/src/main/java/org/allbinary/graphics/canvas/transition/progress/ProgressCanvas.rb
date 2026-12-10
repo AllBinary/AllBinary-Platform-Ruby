@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.canvas.transition.progress
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/RunnableCanvas"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/PaintableInterface"

@@ -15,6 +15,7 @@
 # package org.allbinary.animation.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/BaseImageAnimationFactory"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -38,7 +39,7 @@ class VectorToImageArrayRotationAnimationFactory < BaseImageAnimationFactory
     # throws Exception
     def init()
         angleFactory = ::Org::Allbinary::MathPackage::AngleFactory.getInstance()
-        @angleIncrement = angleFactory.TOTAL_ANGLE / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()
+        @angleIncrement = (angleFactory.TOTAL_ANGLE).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity())
         @imageArray = ::Org::Allbinary::Media::Image::ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), ((angleFactory.TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
     end
     java_overload :init, 0

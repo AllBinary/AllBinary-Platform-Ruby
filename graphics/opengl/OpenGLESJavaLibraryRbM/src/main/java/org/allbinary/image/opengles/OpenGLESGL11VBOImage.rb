@@ -15,6 +15,7 @@
 # package org.allbinary.image.opengles
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/nio/ByteBuffer"
 # require "java/nio/ByteOrder"
 # require "java/nio/FloatBuffer"

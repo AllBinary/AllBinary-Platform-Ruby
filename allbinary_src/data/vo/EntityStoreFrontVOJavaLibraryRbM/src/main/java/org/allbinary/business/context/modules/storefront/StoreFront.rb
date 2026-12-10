@@ -16,6 +16,7 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/business/context/modules/storefront/StoreFrontInterface"
 
@@ -857,12 +858,12 @@ class StoreFront
                     raise StandardError.new("Unable to create store view directory: " + toDirectoryAbPath.to_s)
                 end
             end
-            viewTotal = (total * 85) / 100
-            installTotal = (total * 93) / 100
+            viewTotal = ((total * 85)).java_div(100)
+            installTotal = ((total * 93)).java_div(100)
             if current < viewTotal
                 file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
                 if file.isDirectory()
-                    halfViewTotal = viewTotal / 2
+                    halfViewTotal = (viewTotal).java_div(2)
                     if current < halfViewTotal
                         self.installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
                     elsif current < viewTotal

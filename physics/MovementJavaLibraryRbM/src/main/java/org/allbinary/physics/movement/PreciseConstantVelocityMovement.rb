@@ -3,6 +3,7 @@
 # package org.allbinary.physics.movement
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/physics/movement/BasicConstantVelocityMovement"
 
 module ::Org; module Allbinary; module Physics; module Movement
@@ -36,7 +37,7 @@ class PreciseConstantVelocityMovement < BasicConstantVelocityMovement
         @accumulatedX = (((@accumulatedX + velocityProperties.getVelocityXBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
         @accumulatedY = (((@accumulatedY + velocityProperties.getVelocityYBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
         @accumulatedZ = (((@accumulatedZ + velocityProperties.getVelocityZBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        layer.moveDXYZ(@accumulatedX / @factorValue, @accumulatedY / @factorValue, @accumulatedZ / @factorValue)
+        layer.moveDXYZ((@accumulatedX).java_div(@factorValue), (@accumulatedY).java_div(@factorValue), (@accumulatedZ).java_div(@factorValue))
         if mathUtil.abs(@accumulatedX) > @factorValue
             @accumulatedX = 0
         end

@@ -78,7 +78,7 @@ class AbeClassLoader < ::Java::Lang::ClassLoader
                     logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " + name + "\nwith: " + loadedWith, self, @LOAD_CLASS))
                 end
                 classBytes = self.loadClassBytesFromFile(name)
-                if classBytes == nil
+                if (classBytes).equal?(nil)
                     raise NameError.new("My Bytes not loaded for: " + name + "\nwith: " + "loadClassBytes")
                 end
                 myClass = defineClass(name, classBytes, 0, classBytes.length)
@@ -167,7 +167,7 @@ class AbeClassLoader < ::Java::Lang::ClassLoader
                 end
                 loadedWith = "loadClassBytes"
                 classBytes = self.loadClassBytesFromFile(name)
-                if classBytes == nil
+                if (classBytes).equal?(nil)
                     raise NameError.new("Bytes not loaded for: " + name)
                 end
                 myClass = defineClass(name, classBytes, 0, classBytes.length)

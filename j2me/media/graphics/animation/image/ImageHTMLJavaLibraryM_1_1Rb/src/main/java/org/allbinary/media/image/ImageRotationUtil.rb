@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -34,7 +35,7 @@ class ImageRotationUtil
             htmlImage = image
             canvasImage = htmlImage.getImage()
             canvasSurface = htmlImage.getCanvasSurface(canvasImage)
-            canvasSurface.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
+            canvasSurface.translate((originalImage.getWidth()).java_div(2), (originalImage.getHeight()).java_div(2))
             image2 = self.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
             self.drawImage(originalImage, image, canvasSurface)
             return image2
@@ -46,9 +47,9 @@ class ImageRotationUtil
 
     def rotateImageCanvasSurfaceClear(originalImage, image, canvasSurface, totalAngle)
         if image.isMutable()
-            canvasSurface.translate(-originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
+            canvasSurface.translate((-originalImage.getWidth()).java_div(2), (-originalImage.getHeight()).java_div(2))
             canvasSurface.clear()
-            canvasSurface.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
+            canvasSurface.translate((originalImage.getWidth()).java_div(2), (originalImage.getHeight()).java_div(2))
             return self.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
         else
             return nil
@@ -75,7 +76,7 @@ class ImageRotationUtil
             originalHTMLImage = originalImage
             originalPlayNImage = originalHTMLImage.getImage()
         end
-        canvasSurface.drawImage(originalPlayNImage, -originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
+        canvasSurface.drawImage(originalPlayNImage, (-originalImage.getWidth()).java_div(2), (-originalImage.getHeight()).java_div(2))
     end
     
 

@@ -15,6 +15,7 @@
 # package org.allbinary.image.gui
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "javax/swing/DefaultListModel"
 # require "javax/swing/ImageIcon"

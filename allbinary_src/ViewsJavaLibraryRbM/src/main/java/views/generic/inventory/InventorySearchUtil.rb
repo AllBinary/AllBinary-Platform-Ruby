@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package views.generic.inventory
 
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Generic; module Inventory
 
@@ -118,7 +119,7 @@ class InventorySearchUtil
                             itemNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketData::ITEMTOTALINBASKET, @commonPhoneStrings.ONE))
                             inventoryNode.appendChild(itemNode.cloneNode(true))
                         end
-                        currentPage = ((numberOfResults + 1) / pageLength) - 1
+                        currentPage = (((numberOfResults + 1)).java_div(pageLength)) - 1
                         numberOfResultsOnCurrentPage += 1
                         if lastPage < currentPage
                             if currentPage >= startPage && currentPage <= endPage

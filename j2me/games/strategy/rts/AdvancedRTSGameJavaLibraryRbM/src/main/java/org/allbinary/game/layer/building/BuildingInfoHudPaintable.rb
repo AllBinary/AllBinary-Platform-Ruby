@@ -16,6 +16,7 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ag/layer/hud/basic/NumberStringHud"
 require "org/allbinary/game/layer/SelectionHudPaintable"
 
@@ -141,7 +142,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         self.setName(buildingLayer.getName())
         self.setAnimationInterface(buildingLayer.getVerticleBuildAnimationInterface())
         @productivityHud.set(buildingLayer.getProductivity())
-        @efficiencyHud.set(buildingLayer.getEfficiency() / 100)
+        @efficiencyHud.set((buildingLayer.getEfficiency()).java_div(100))
         @currentHealth = buildingLayer.getHealthInterface().getHealth()
         @healthHud.set(@currentHealth)
         @myFontProcessor = @updateMyFontProcessor

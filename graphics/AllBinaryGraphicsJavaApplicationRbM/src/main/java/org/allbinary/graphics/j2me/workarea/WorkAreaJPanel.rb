@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Component"
 # require "java/awt/Dimension"
 # require "java/awt/GridBagLayout"
@@ -266,7 +267,7 @@ class WorkAreaJPanel < JPanel
 
     # throws Exception
     def autoRotate(increments, totalAngle)
-        incrementAngle = (totalAngle / increments)
+        incrementAngle = ((totalAngle).java_div(increments))
         (1...increments).each do |index|
             canvasJPanel = self.getCurrentFrame()
             newCanvasJPanel = canvasJPanel.duplicate()

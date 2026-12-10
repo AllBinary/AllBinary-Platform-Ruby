@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/SpriteFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -38,7 +39,7 @@ class SpriteFactory
     
 
     def createSprite(image, frameWidth, frameHeight)
-        return ::Javax::Microedition::Lcdui::Game::Sprite.new(image, frameWidth, frameHeight, image.getWidth() / frameWidth, image.getHeight() / frameHeight)
+        return ::Javax::Microedition::Lcdui::Game::Sprite.new(image, frameWidth, frameHeight, (image.getWidth()).java_div(frameWidth), (image.getHeight()).java_div(frameHeight))
     end
     java_overload :createSprite, 3
 

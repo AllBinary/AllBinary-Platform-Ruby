@@ -15,6 +15,7 @@
 # package org.allbinary.game.displayable.canvas
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/Paintable"
 
@@ -60,7 +61,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @drawStringUtil.updateMeasurement(graphics, @label)
         _BORDER = 0
         if ::Org::Allbinary::J2MEUtil.isHTML() || isOpenGL
-            _BORDER = ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font) / 2
+            _BORDER = (::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)).java_div(2)
         elsif ::Org::Allbinary::AndroidUtil.isAndroid() || ::Org::Allbinary::J2MEUtil.isJ2SE() || ::Org::Allbinary::Game::Layer::SWTUtil.isSWT
             _BORDER = ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)
         else

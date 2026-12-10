@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -44,9 +45,9 @@ class ImageRotationUtil
             htmlImage = image
             canvasImage = htmlImage.getImage()
             canvasSurface = htmlImage.getCanvasSurface(canvasImage)
-            canvasSurface.translate(originalPlayNImage.width() / 2, originalPlayNImage.height() / 2)
+            canvasSurface.translate((originalPlayNImage.width()).java_div(2), (originalPlayNImage.height()).java_div(2))
             canvasSurface.rotate((((rotationInDegrees) * Math::PI / 180)).to_f)
-            canvasSurface.drawImage(originalPlayNImage, -originalPlayNImage.width() / 2, -originalPlayNImage.height() / 2)
+            canvasSurface.drawImage(originalPlayNImage, (-originalPlayNImage.width()).java_div(2), (-originalPlayNImage.height()).java_div(2))
             return image
         else
             raise StandardError.new("Not Mutable")

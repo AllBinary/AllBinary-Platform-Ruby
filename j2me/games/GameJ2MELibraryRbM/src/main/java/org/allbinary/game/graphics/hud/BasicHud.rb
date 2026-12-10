@@ -15,6 +15,7 @@
 # package org.allbinary.game.graphics.hud
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
 module ::Org; module Allbinary; module Game; module Graphics; module Hud
@@ -106,11 +107,11 @@ class BasicHud
             y = @bufferZoneY
             anchor = ::Javax::Microedition::Lcdui::Graphics::TOP & ::Javax::Microedition::Lcdui::Graphics::RIGHT
         elsif basicHudFactory.TOPCENTER == self.getLocation()
-            x = ((width - maxWidth) / 2)
+            x = (((width - maxWidth)).java_div(2))
             y = @bufferZoneY
             anchor = ::Javax::Microedition::Lcdui::Graphics::TOP & ::Javax::Microedition::Lcdui::Graphics::HCENTER
         elsif basicHudFactory.BOTTOMCENTER == self.getLocation()
-            x = ((width - maxWidth) / 2)
+            x = (((width - maxWidth)).java_div(2))
             y = height - maxHeight - @bufferZone
             anchor = ::Javax::Microedition::Lcdui::Graphics::BOTTOM & ::Javax::Microedition::Lcdui::Graphics::HCENTER
         elsif basicHudFactory.ABSOLUTE == self.getLocation()

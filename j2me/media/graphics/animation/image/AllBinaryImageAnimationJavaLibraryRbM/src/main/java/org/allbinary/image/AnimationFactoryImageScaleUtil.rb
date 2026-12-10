@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
 

@@ -16,6 +16,7 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/WaypointBehaviorBase"
 require "org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface"
 
@@ -62,7 +63,7 @@ class UnitWaypointBehavior < ::Org::Allbinary::Game::Layer::WaypointBehaviorBase
     
 
     def initRange(weaponRange)
-        @longWeaponRange = weaponRange / 2
+        @longWeaponRange = (weaponRange).java_div(2)
     end
     java_overload :initRange, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     

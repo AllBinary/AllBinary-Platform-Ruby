@@ -15,6 +15,7 @@
 # package org.allbinary.game.behavior.topview.placement
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor"
 
 module ::Org; module Allbinary; module Game; module Behavior; module Topview; module Placement
@@ -45,7 +46,7 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
                 else
                     self.visit2(mapArray, mapData, index, index2)
                 end
-                if index % 7 == 0
+                if (index).remainder(7) == 0
                     if mapArray[index][index2] == 19
                         randomInt = @randomFactory.getAbsoluteNextIntAllowZero(3)
                         if randomInt == 0
@@ -66,7 +67,7 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
                         end
                     end
                 end
-                if index2 % 7 == 0
+                if (index2).remainder(7) == 0
                     if mapArray[index][index2] == 34
                         randomInt = @randomFactory.getAbsoluteNextIntAllowZero(4)
                         if randomInt == 0
@@ -105,8 +106,8 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
                             end
                         end
                     end
-                    x = index - (countX / 2)
-                    y = index2 - (countY / 2)
+                    x = index - ((countX).java_div(2))
+                    y = index2 - ((countY).java_div(2))
                     if x >= 0 && y >= 0 && x < mapData.length && y < mapData[0].length
                     end
                 end

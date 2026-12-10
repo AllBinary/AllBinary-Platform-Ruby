@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.dhtml.style.color
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Color
@@ -81,23 +82,23 @@ class ColorsView
         end
         whiteNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, "FFFFFF")
         node.appendChild(whiteNode)
-        (@MAX / 2...@MAX).step(@delta) do |blueIndex|
-            (0...@MAX / 2).step(@delta) do |greenIndex|
-                (0...@MAX / 2).step(@delta) do |redIndex|
+        ((@MAX).java_div(2)...@MAX).step(@delta) do |blueIndex|
+            (0...(@MAX).java_div(2)).step(@delta) do |greenIndex|
+                (0...(@MAX).java_div(2)).step(@delta) do |redIndex|
                     node.appendChild(self.getColorNode(document, redIndex, greenIndex, blueIndex))
                 end
             end
         end
-        (@MAX / 2...@MAX).step(@delta) do |redIndex|
-            (0...@MAX / 2).step(@delta) do |greenIndex|
-                (0...@MAX / 2).step(@delta) do |blueIndex|
+        ((@MAX).java_div(2)...@MAX).step(@delta) do |redIndex|
+            (0...(@MAX).java_div(2)).step(@delta) do |greenIndex|
+                (0...(@MAX).java_div(2)).step(@delta) do |blueIndex|
                     node.appendChild(self.getColorNode(document, redIndex, greenIndex, blueIndex))
                 end
             end
         end
-        (@MAX / 2...@MAX).step(@delta) do |greenIndex|
-            (0...@MAX / 2).step(@delta) do |redIndex|
-                (0...@MAX / 2).step(@delta) do |blueIndex|
+        ((@MAX).java_div(2)...@MAX).step(@delta) do |greenIndex|
+            (0...(@MAX).java_div(2)).step(@delta) do |redIndex|
+                (0...(@MAX).java_div(2)).step(@delta) do |blueIndex|
                     node.appendChild(self.getColorNode(document, redIndex, greenIndex, blueIndex))
                 end
             end

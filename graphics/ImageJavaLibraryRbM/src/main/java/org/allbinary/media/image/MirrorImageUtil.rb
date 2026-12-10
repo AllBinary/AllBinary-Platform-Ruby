@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/geom/AffineTransform"
 # require "java/awt/image/AffineTransformOp"
@@ -67,7 +68,7 @@ class MirrorImageUtil
         height = bufferedImage.getHeight()
         cellHeight = height
         cellWidth = height
-        numberOfFramesPerOrientation = width / cellWidth
+        numberOfFramesPerOrientation = (width).java_div(cellWidth)
         numberOfFrames = numberOfFramesPerOrientation
         if verticle
             numberOfFrames *= 2

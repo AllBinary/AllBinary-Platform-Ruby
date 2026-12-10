@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.image.sprite
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image; module Sprite
 
@@ -53,10 +54,10 @@ class AnimationFactorySpriteScaleUtil
                 if @openGLESImageExclusionUtil.isCustomScaling(image)
                     width2 = @j2seMath.round(((scaleWidth)).to_f - 0.5)
                     height2 = @j2seMath.round(((scaleHeight)).to_f - 0.5)
-                    multiplesOf16Width = width2 / 16
+                    multiplesOf16Width = (width2).java_div(16)
                     by16Width = multiplesOf16Width * 16
                     scaleX = ((by16Width).to_f) / (width).to_f
-                    multiplesOf16Height = height2 / 16
+                    multiplesOf16Height = (height2).java_div(16)
                     by16Height = multiplesOf16Height * 16
                     scaleY = ((by16Height).to_f) / (height).to_f
                     if scaleWidth < width

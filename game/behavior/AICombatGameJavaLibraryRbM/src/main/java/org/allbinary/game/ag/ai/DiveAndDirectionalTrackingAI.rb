@@ -96,7 +96,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
         ownerLayerInterface = self.getOwnerLayerInterface()
         groupArray = layerInterface.getGroupInterface()
         ownerGroupArray = ownerLayerInterface.getGroupInterface()
-        if groupArray == ownerGroupArray
+        if (groupArray).equal?(ownerGroupArray)
             return
         end
         x = @lastTrackingLayerInterface.getXP()

@@ -103,11 +103,11 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFilesFileFilter(fileFilter)
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
             size = files.length
@@ -133,11 +133,11 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFiles()
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
             (0...files.length).each do |index|
@@ -162,11 +162,11 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFiles()
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
             (0...files.length).each do |index|
@@ -193,11 +193,11 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFiles()
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
             (0...files.length).each do |index|

@@ -15,6 +15,7 @@
 # package org.allbinary.game.displayable.canvas
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/displayable/MyCanvas"
 require "org/allbinary/graphics/displayable/event/DisplayChangeEventListener"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
@@ -132,7 +133,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
 
     def createRectangle(size)
         height = size * @fontHeight
-        startY = (@displayInfo.getLastHeight() * 2 / 3) - height
+        startY = ((@displayInfo.getLastHeight() * 2).java_div(3)) - height
         pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
         rectangle = ::Org::Allbinary::Graphics::Rectangle.new(pointFactory.createXY(30, startY), @displayInfo.getLastWidth() - 30, startY)
         return rectangle

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
 
@@ -33,7 +34,7 @@ class PrimitiveLongUtil
 
     def self.createPowerOfTen(powerOfTen)
         primitiveLongUtil = PrimitiveLongUtil.new(powerOfTen, ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT)
-        if powerOfTen % 10 != 0
+        if (powerOfTen).remainder(10) != 0
             logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, primitiveLongUtil, commonStrings.CONSTRUCTOR, StandardError.new("Max must be power of 10"))
@@ -64,7 +65,7 @@ class PrimitiveLongUtil
         div = @powerOfTen
         lastValue = 0
         while div >= 1
-            digit = (value - lastValue) / div
+            digit = ((value - lastValue)).java_div(div)
             if digit >= 0 && digit < 10
                 if digit == 0 && index == 0
                 else
@@ -72,7 +73,7 @@ class PrimitiveLongUtil
                 end
                 lastValue += digit * div
             end
-            div = div / 10
+            div = (div).java_div(10)
         end
         self.setCurrentTotalDigits(index)
         return @charArray

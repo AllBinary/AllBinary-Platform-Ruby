@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.analysis
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/image/BufferedImage"
 

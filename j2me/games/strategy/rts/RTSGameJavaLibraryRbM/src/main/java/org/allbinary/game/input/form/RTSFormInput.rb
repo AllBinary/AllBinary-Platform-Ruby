@@ -41,7 +41,7 @@ class RTSFormInput
         end
         @groupInterfaceArray = groupInterfaceArray
         @hashtable.put(::Org::Allbinary::Direction::DirectionFactory.getInstance().NAME, ::Org::Allbinary::Direction::DirectionFactory.getInstance().DOWN)
-        if groupInterfaceArray != nil
+        if !(groupInterfaceArray).equal?(nil)
             @hashtable.put(@groupCommonFactory.ID, groupInterfaceArray)
         end
     end

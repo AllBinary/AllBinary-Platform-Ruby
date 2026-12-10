@@ -41,7 +41,7 @@ class InterfaceUtil
     
 
     def self.getClass(interfaceName, interfaces)
-        if interfaceName != nil && interfaces != nil && interfaces.length > 0
+        if interfaceName != nil && !(interfaces).equal?(nil) && interfaces.length > 0
             (0...interfaces.length).each do |index|
                 if interfaces[index].getName().indexOf(interfaceName) >= 0
                     return interfaces[index]

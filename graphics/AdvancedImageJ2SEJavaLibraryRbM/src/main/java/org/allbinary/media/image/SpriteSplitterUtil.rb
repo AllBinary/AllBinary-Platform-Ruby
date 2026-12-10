@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -52,8 +53,8 @@ class SpriteSplitterUtil
             bufferedImage = bufferedImageArray[index]
             @logUtil.putF(spriteType, self, @commonStrings.RUN)
             if spriteType == @HORIZONTAL_SPRITE
-                cellHeight = bufferedImage.getHeight() / totalAnimations
-                cellWidth = bufferedImage.getWidth() / totalFrames
+                cellHeight = (bufferedImage.getHeight()).java_div(totalAnimations)
+                cellWidth = (bufferedImage.getWidth()).java_div(totalFrames)
                 columns = totalFrames
                 rows = totalAnimations
                 generatedBufferedImageArray = Array.new(rows) { Array.new(columns, nil) }
@@ -94,8 +95,8 @@ class SpriteSplitterUtil
             elsif spriteType == @HORIZONTAL_ANIMATIONS
             elsif spriteType == @DIRECTIONAL_ANIMATIONS
                 totalFrames2 = 4
-                cellHeight = bufferedImage.getHeight() / totalFrames2
-                cellWidth = bufferedImage.getWidth() / totalAnimations
+                cellHeight = (bufferedImage.getHeight()).java_div(totalFrames2)
+                cellWidth = (bufferedImage.getWidth()).java_div(totalAnimations)
                 columns = totalAnimations
                 rows = totalFrames2
                 generatedBufferedImageArray = Array.new(rows) { Array.new(columns, nil) }

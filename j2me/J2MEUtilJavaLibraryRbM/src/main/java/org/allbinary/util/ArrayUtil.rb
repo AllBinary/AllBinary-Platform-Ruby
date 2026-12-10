@@ -2,6 +2,7 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 
@@ -95,7 +96,7 @@ class ArrayUtil
     def reverse(intArray)
         length = intArray.length - 1
         temp = 0
-        size = length / 2
+        size = (length).java_div(2)
         (0..size).each do |index|
             temp = intArray[index]
             intArray[index] = intArray[length - index]
@@ -109,7 +110,7 @@ class ArrayUtil
         temp = 0
         index = 0
         rowIndex = 0
-        (0..length / 2).each do |y|
+        (0..(length).java_div(2)).each do |y|
             (0...width).each do |x|
                 rowIndex = ((length - y) * width)
                 index = x + (y * width)

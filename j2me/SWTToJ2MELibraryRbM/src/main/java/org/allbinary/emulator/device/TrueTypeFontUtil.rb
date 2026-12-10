@@ -16,6 +16,7 @@
 
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/emulator/device/TrueTypeFontUtilBase"
 
 module ::Org; module Allbinary; module Emulator; module Device
@@ -124,7 +125,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
             if bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight
                 biggestHeight = bounds.getMaxY() - bounds.getPoint().getX()
             end
-            x = (index % @CELLS_PER_ROW) * cellSize
+            x = ((index).remainder(@CELLS_PER_ROW)) * cellSize
             x += (cellSize >> 1)
             x -= (@_characterWidth[index] >> 1)
             y = -cellSize >> 1
@@ -163,7 +164,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         (0...@size).each do |index|
             @characterArray[0] = @pattern.charAt(index)
             if @characterArray[0] == " "
-                @_characterWidth[index] = (fontSize / 4)
+                @_characterWidth[index] = ((fontSize).java_div(4))
             else
                 shortPatternIndex = @shortPattern.indexOf(@characterArray[0])
                 w = ((@widthFloatArray[shortPatternIndex] / 75.0)).to_i + 19

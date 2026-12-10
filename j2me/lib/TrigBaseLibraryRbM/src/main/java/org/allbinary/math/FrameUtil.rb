@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -33,7 +34,7 @@ class FrameUtil
     
 
     def getFrameForAngle(angle, angleIncrement)
-        return self.adjustAngleToFrameAngle(angle) / angleIncrement
+        return (self.adjustAngleToFrameAngle(angle)).java_div(angleIncrement)
     end
     
 

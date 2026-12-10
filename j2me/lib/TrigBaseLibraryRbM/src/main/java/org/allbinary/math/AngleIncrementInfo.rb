@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsProperty"
 # require "jsinterop/annotations/JsMethod"
@@ -39,10 +40,10 @@ class AngleIncrementInfo
         @angleIncrement = angleIncrement
         angleFactory = AngleFactory.getInstance()
         smallIntegerSingletonFactory = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance()
-        @DOWN_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.DOWN.getValue() / @angleIncrement)
+        @DOWN_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.DOWN.getValue()).java_div(@angleIncrement))
         @UP_FRAME = smallIntegerSingletonFactory.getAt(((angleFactory.UP.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-        @LEFT_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.LEFT.getValue() / @angleIncrement)
-        @RIGHT_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.RIGHT.getValue() / @angleIncrement)
+        @LEFT_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.LEFT.getValue()).java_div(@angleIncrement))
+        @RIGHT_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.RIGHT.getValue()).java_div(@angleIncrement))
     end
     
 

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.displayable
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Displayable
 
@@ -124,8 +125,8 @@ class DisplayInfoSingleton
         @logUtil.putF(stringMaker.append(@FULL_WIDTH).appendint(aFullWidth).append(@FULL_HEIGHT).appendint(aFullHeight).append(self.to_s).to_s, self, @SET_LAST_SIZE_METHOD_NAME)
         operatingSystemInterface = ::Org::Allbinary::Logic::System::Os::OperatingSystemFactory.getInstance().getOperatingSystemInstance()
         if operatingSystemInterface.isOverScan()
-            aLastWidth = aLastWidth * operatingSystemInterface.getOverScanXPercent() / 100
-            aLastHeight = aLastHeight * operatingSystemInterface.getOverScanYPercent() / 100
+            aLastWidth = (aLastWidth * operatingSystemInterface.getOverScanXPercent()).java_div(100)
+            aLastHeight = (aLastHeight * operatingSystemInterface.getOverScanYPercent()).java_div(100)
         end
         if operatingSystemInterface.isScalable()
             if self.isPortraitWH(aLastWidth, aLastHeight)
@@ -236,8 +237,8 @@ class DisplayInfoSingleton
                 @logUtil.putF(stringMaker.append(@UPDATE_FROM_ORIENTATION_CHANGE).to_s, self, @commonStrings.UPDATE)
                 operatingSystemInterface = ::Org::Allbinary::Logic::System::Os::OperatingSystemFactory.getInstance().getOperatingSystemInstance()
                 if operatingSystemInterface.isOverScan()
-                    aLastWidth = aLastWidth * operatingSystemInterface.getOverScanXPercent() / 100
-                    aLastHeight = aLastHeight * operatingSystemInterface.getOverScanYPercent() / 100
+                    aLastWidth = (aLastWidth * operatingSystemInterface.getOverScanXPercent()).java_div(100)
+                    aLastHeight = (aLastHeight * operatingSystemInterface.getOverScanYPercent()).java_div(100)
                 end
                 if operatingSystemInterface.isScalable()
                     if self.isPortraitWH(aLastWidth, aLastHeight)

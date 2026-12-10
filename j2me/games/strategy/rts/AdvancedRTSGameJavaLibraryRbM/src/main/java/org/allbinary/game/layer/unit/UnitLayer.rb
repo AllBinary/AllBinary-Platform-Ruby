@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer.unit
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/AdvancedRTSGameLayer"
 require "org/allbinary/game/layer/building/event/BuildingEventListenerInterface"
 require "org/allbinary/game/tracking/TrackingEventListenerInterface"
@@ -139,7 +140,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             geographicMapCompositeInterface = @allBinaryGameLayerManagerP
             geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-            totalCells = (sensorRange / tiledLayer.getCellHeight()) / 2
+            totalCells = (((sensorRange).java_div(tiledLayer.getCellHeight()))).java_div(2)
             geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
             column = currentGeographicMapCellPosition.getColumn()
             row = currentGeographicMapCellPosition.getRow()

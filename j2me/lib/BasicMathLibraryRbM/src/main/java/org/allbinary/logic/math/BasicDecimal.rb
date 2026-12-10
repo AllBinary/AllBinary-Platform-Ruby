@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
 
@@ -113,19 +114,19 @@ class BasicDecimal
     
 
     def divideint(value)
-        @units = @units / value
+        @units = (@units).java_div(value)
         self.updateScaled()
     end
     
 
     def dividelong(value)
-        @units = @units / value
+        @units = (@units).java_div(value)
         self.updateScaled()
     end
     
 
     def divide(bigDecimal)
-        @units = @units / bigDecimal.getUnscaled()
+        @units = (@units).java_div(bigDecimal.getUnscaled())
         self.updateScaled()
     end
     
@@ -136,7 +137,7 @@ class BasicDecimal
     
 
     def updateScaled()
-        @scaled = (@units / @factorValue)
+        @scaled = ((@units).java_div(@factorValue))
     end
     
 

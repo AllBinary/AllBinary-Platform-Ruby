@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/audio/BasicPlayer"
 
 module ::Org; module Allbinary; module Media; module Audio

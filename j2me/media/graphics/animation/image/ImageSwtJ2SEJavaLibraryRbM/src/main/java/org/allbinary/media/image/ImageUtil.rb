@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -60,8 +61,8 @@ class ImageUtil
         (0...size).each do |index|
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.getImageData()
-            newWidth = (((imageData.width * percent / 100)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            newHeight = (((imageData.height * percent / 100)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            newWidth = ((((imageData.width * percent).java_div(100))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            newHeight = ((((imageData.height * percent).java_div(100))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
             scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         end
         return scaledBufferedImageArray

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.color
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"

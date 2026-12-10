@@ -26,7 +26,7 @@ class ParamsUtil
     
 
     def self.viewParams(params)
-        if params != nil
+        if !(params).equal?(nil)
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             (0...params.length).each do |index|
                 stringBuffer.append(" ")

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.search
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
 module ::Org; module Allbinary; module Media; module Image; module Search

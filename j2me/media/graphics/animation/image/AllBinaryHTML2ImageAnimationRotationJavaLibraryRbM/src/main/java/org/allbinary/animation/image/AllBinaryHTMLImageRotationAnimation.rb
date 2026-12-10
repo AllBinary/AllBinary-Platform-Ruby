@@ -15,6 +15,7 @@
 # package org.allbinary.animation.image
 
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/ImageBaseRotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -52,7 +53,7 @@ class AllBinaryHTMLImageRotationAnimation < ImageBaseRotationAnimation
         playN = ::Playn::Core::PlayN.getInstance()
         htmlGraphics = playN.graphics()
         canvas = htmlGraphics.get(canvasImage)
-        canvas.translate(@originalImage.getWidth() / 2, @originalImage.getHeight() / 2)
+        canvas.translate((@originalImage.getWidth()).java_div(2), (@originalImage.getHeight()).java_div(2))
         return canvas
     end
     java_overload :getCanvasSurface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) end

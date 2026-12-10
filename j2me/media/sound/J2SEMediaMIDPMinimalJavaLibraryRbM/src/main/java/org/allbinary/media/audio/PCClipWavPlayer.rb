@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/sound/sampled/LineListener"
 require "org/allbinary/media/audio/BasicPlayer"
 
@@ -191,7 +192,7 @@ class PCClipWavPlayer < BasicPlayer
     
 
     def getDuration()
-        return @clip.getMicrosecondLength() / 1000
+        return (@clip.getMicrosecondLength()).java_div(1000)
     end
     java_overload :getDuration, 0
     

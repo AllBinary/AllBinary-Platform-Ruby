@@ -2,6 +2,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
@@ -26,7 +27,7 @@ class MathUtil
     def getTotalDigits(digits)
         total = 0
         while digits > 0
-            digits = digits / 10
+            digits = (digits).java_div(10)
             total += 1
         end
         return total
@@ -38,10 +39,10 @@ class MathUtil
             return value
         end
         accumulated = value >> 1
-        result = (accumulated + (value / accumulated)) >> 1
+        result = (accumulated + ((value).java_div(accumulated))) >> 1
         loop do
             accumulated = result
-            result = (accumulated + (value / accumulated)) >> 1
+            result = (accumulated + ((value).java_div(accumulated))) >> 1
             break unless accumulated > result
         end
         return accumulated

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.sql
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 require "java/lang/JavaString"
 # require "java/sql/ResultSet"
 # require "java/sql/ResultSetMetaData"
@@ -210,7 +211,7 @@ class AbSqlTableUtil
             backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(path, tableName + @EXTENSION)
             bufferedLineReader = ::Org::Allbinary::Logic::Io::BufferedLineReader.new(backupFile)
             size = bufferedLineReader.getSize()
-            section = size / portion.getTotal().to_i + 1
+            section = (size).java_div(portion.getTotal().to_i) + 1
             start = section * current
             end_ = start + section
             if end_ > size

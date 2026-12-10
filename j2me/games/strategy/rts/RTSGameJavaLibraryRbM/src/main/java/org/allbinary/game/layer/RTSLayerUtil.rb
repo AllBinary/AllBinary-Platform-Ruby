@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer
 
@@ -23,7 +24,7 @@ class RTSLayerUtil
     def jfields_org_allbinary_game_layer_RTSLayerUtil
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @groupCommonFactory = ::Org::Allbinary::Game::Identification::GroupCommonFactory.getInstance()
-        @MAX_RELOAD_TIME = ((2147483647).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) / 100000
+        @MAX_RELOAD_TIME = (((2147483647).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).java_div(100000)
     end
 
     def initialize
@@ -43,7 +44,7 @@ class RTSLayerUtil
         elsif lastLevel < currentLevel
             reloadTime = reloadTime - 50
         end
-        newWeaponProperties = ::Org::Allbinary::Game::Combat::Weapon::WeaponProperties.new(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation())
+        newWeaponProperties = ::Org::Allbinary::Game::Combat::Weapon::WeaponProperties.new(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), (weaponProperties.getDamage()).java_div(lastLevel) * currentLevel, weaponProperties.getDissipation())
         return newWeaponProperties
     end
     
@@ -77,12 +78,12 @@ class RTSLayerUtil
     
 
     def getCostExponential(cost)
-        return ((cost * cost * cost) / (cost * 1000))
+        return (((cost * cost * cost)).java_div((cost * 1000)))
     end
     
 
     def getWeaponPropertiesCost(weaponProperties)
-        cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((@MAX_RELOAD_TIME / weaponProperties.getReloadTime()) >> 1))
+        cost = (weaponProperties.getDamage() + weaponProperties.getRange() + (((@MAX_RELOAD_TIME).java_div(weaponProperties.getReloadTime())) >> 1))
         cost = self.getCostExponential(cost)
         return cost
     end
@@ -118,7 +119,7 @@ class RTSLayerUtil
             currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties)
             downgradeCost += (currentWeaponCost - downgradeWeaponCost)
         end
-        downgradeCost = downgradeCost * 9 / 10
+        downgradeCost = (downgradeCost * 9).java_div(10)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Total Cost: ").appendint(downgradeCost).to_s, self, "getDowngradeCost")
         return downgradeCost
     end

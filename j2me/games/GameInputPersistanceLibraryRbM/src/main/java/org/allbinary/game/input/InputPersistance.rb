@@ -59,7 +59,7 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
                 stringBuffer.delete(0, stringBuffer.length())
                 @logUtil.putF(stringBuffer.append(@persistanceStrings.LOADING_ID).appendint(id).to_s, self, @persistanceStrings.LOAD_ALL)
                 recordAsBytes = @tsUtil.getRecord(recordStore, id)
-                if recordAsBytes != nil
+                if !(recordAsBytes).equal?(nil)
                     byteArrayInputStream = ::Java::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::Java::Io::DataInputStream.new(byteArrayInputStream)
                     hashtable = stdUtil.createHashtable()

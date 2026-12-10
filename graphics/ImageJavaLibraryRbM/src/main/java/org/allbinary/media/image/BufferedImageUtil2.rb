@@ -2,6 +2,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/image/BufferedImage"
 
@@ -31,8 +32,8 @@ class BufferedImageUtil2
         if bufferedImageArray.length < columns
             columns = bufferedImageArray.length
         end
-        rows = (bufferedImageArray.length / columns)
-        if bufferedImageArray.length % columns != 0
+        rows = ((bufferedImageArray.length).java_div(columns))
+        if (bufferedImageArray.length).remainder(columns) != 0
             rows += 1
         end
         bufferedImage = @imageUtil.create(bufferedImageArray[0].getWidth(nil) * columns, bufferedImageArray[0].getHeight(nil) * rows)
@@ -40,7 +41,7 @@ class BufferedImageUtil2
         columnIndex = 0
         rowIndex = 0
         (0...bufferedImageArray.length).each do |index|
-            if index / max != 0 && index % max == 0
+            if (index).java_div(max) != 0 && (index).remainder(max) == 0
                 rowIndex += 1
                 columnIndex = 0
             end

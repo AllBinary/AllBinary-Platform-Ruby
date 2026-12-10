@@ -35,7 +35,7 @@ class StupidTimer
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(_WAITING_FOR).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(visitorInterface)).to_s, self, @commonStrings.VISIT)
         index = 0
         while self.visitBool(visitorInterface)
-            if index % 10 == 0
+            if (index).remainder(10) == 0
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(_WAITING_FOR).appendint(index).to_s, self, @commonStrings.VISIT)
             end
             index += 1

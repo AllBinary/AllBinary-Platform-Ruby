@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -47,8 +48,8 @@ class ImageJ2MEScaleUtil
         originalData = (Array.new(image.getWidth() * image.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         image.getRGB(originalData, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight())
         scaledData = (Array.new(width * height, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-        heightRatioFactor = (8 * sourceHeight) / height
-        widthRatioFactor = (8 * sourceWidth) / width
+        heightRatioFactor = ((8 * sourceHeight)).java_div(height)
+        widthRatioFactor = ((8 * sourceWidth)).java_div(width)
         scaledIndex = scaledData.length - 1
         dx = 0
         dy = 0

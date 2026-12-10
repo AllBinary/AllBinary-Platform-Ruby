@@ -29,7 +29,7 @@ class NoHardwareComponent
     
 
     def compareTo(componentInterface)
-        if self == componentInterface
+        if (self).equal?(componentInterface)
             return true
         end
         return false
