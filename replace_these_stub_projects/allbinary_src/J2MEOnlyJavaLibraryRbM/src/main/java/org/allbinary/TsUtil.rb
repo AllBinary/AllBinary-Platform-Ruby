@@ -95,7 +95,7 @@ class TsUtil
     
 
     def gc()
-        GC.start
+        GC.start(full_mark: false, immediate_sweep: false)
     end
 
     def self.instance()

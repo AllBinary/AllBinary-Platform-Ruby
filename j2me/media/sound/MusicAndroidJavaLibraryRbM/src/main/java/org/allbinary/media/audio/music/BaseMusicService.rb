@@ -153,7 +153,7 @@ class BaseMusicService < ::Android::App::Service
             raise RuntimeError.new("Started service without intent")
         end
         if @songId != -1
-            GC.start
+            GC.start(full_mark: false, immediate_sweep: false)
             if @player != ::Org::Allbinary::Android::NullAndroidCanvas::NULL_MEDIA_PLAYER && @player.isPlaying()
                 player = @player
                 @logUtil.putF(@ALREADY_PLAYING, self, @commonStateStrings.ON_START_COMMAND)

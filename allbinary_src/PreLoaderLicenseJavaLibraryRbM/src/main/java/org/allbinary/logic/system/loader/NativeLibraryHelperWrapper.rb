@@ -55,8 +55,8 @@ class NativeLibraryHelperWrapper
     def unload()
         @anyType = nil
         @loader = nil
-        GC.start
-        GC.start
+        GC.start(full_mark: false, immediate_sweep: false)
+        GC.start(full_mark: false, immediate_sweep: false)
     end
     
 
