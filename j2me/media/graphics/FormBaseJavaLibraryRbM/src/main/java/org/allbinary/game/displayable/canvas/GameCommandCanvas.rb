@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/displayable/MyCanvas"
@@ -75,7 +76,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def updateMeasurement(graphics)
         begin
             font = graphics.getFont()
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).append(@canvasStrings.FD_WIDTH).appendint(((::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@canvasStrings.FD_HEIGHT).appendint(((font.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @canvasStrings.UPDATE_MEASUREMENT)
+            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).append(@canvasStrings.FD_WIDTH).appendint(((::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@canvasStrings.FD_HEIGHT).appendint(((font.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s, self, @canvasStrings.UPDATE_MEASUREMENT)
             @fontHeight = font.getHeight()
             rectangle = self.createRectangle(@menuForm.size())
             @menuForm.init(rectangle, ::Org::Allbinary::Graphics::Form::FormTypeFactory.getInstance().VERTICAL_CENTER_FORM)
@@ -132,7 +133,7 @@ class GameCommandCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     
 
     def createRectangle(size)
-        height = size * @fontHeight
+        height = ((((size * @fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         startY = ((@displayInfo.getLastHeight() * 2).java_div(3)) - height
         pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
         rectangle = ::Org::Allbinary::Graphics::Rectangle.new(pointFactory.createXY(30, startY), @displayInfo.getLastWidth() - 30, startY)

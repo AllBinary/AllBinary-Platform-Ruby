@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
 require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
@@ -34,12 +35,12 @@ class FrameUtil
     
 
     def getFrameForAngle(angle, angleIncrement)
-        return (self.adjustAngleToFrameAngle(angle)).java_div(angleIncrement)
+        return (self.adjustAngleToFrameAngle(angle)).java_idiv(angleIncrement)
     end
     
 
     def getFrameAngle(frame, angleIncrement)
-        frameAngle = angleIncrement * frame - 90
+        frameAngle = ((((angleIncrement * frame - 90) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return self.adjustAngleToFrameAngle(frameAngle)
     end
     
@@ -47,15 +48,15 @@ class FrameUtil
     def adjustAngleToFrameAngle(currentAngle)
         angleFactory = AngleFactory.getInstance()
         if currentAngle > 359
-            currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE)
+            currentAngle = (((((currentAngle - angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             while currentAngle > 359
-                currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE)
+                currentAngle = (((((currentAngle - angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             end
         end
         if currentAngle < 0
-            currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
+            currentAngle = (((((currentAngle + angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             while currentAngle < 0
-                currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
+                currentAngle = (((((currentAngle + angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             end
         end
         return currentAngle

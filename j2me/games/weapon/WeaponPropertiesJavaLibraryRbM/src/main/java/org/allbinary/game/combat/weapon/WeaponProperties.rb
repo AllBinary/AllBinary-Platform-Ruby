@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.combat.weapon
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/weapon/SimpleWeaponProperties"
@@ -50,7 +51,7 @@ class WeaponProperties < SimpleWeaponProperties
             unscaledDamage = @speed.getUnscaled() * damage
             scaledDissipation = dissipation * @speed.getScaledFactorValue()
             value = ((unscaledDamage).java_div(scaledDissipation))
-            self.setRange(((value * 9)).java_div(10))
+            self.setRange(((((((((jw = (value * 9)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(10))
         end
     end
     
@@ -101,11 +102,11 @@ class WeaponProperties < SimpleWeaponProperties
         index = 0
         stringArray = Array.new(3, nil)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringArray[((index += 1) - 1)] = stringBuffer.append(DAMAGE).appendint(((self.getDamage()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s
+        stringArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = stringBuffer.append(DAMAGE).appendint(((self.getDamage()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s
         stringBuffer.delete(0, stringBuffer.length())
-        stringArray[((index += 1) - 1)] = stringBuffer.append(RANGE).appendint(((self.getRange()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s
+        stringArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = stringBuffer.append(RANGE).appendint(((self.getRange()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s
         stringBuffer.delete(0, stringBuffer.length())
-        stringArray[((index += 1) - 1)] = stringBuffer.append(RELOAD).appendlong(self.getReloadTime()).to_s
+        stringArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = stringBuffer.append(RELOAD).appendlong(self.getReloadTime()).to_s
         return stringArray
     end
     java_overload :toStringArray, 0
@@ -113,9 +114,9 @@ class WeaponProperties < SimpleWeaponProperties
 
     def toString()
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringBuffer.append(DAMAGE).appendint(((self.getDamage()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.append(DAMAGE).appendint(((self.getDamage()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
-        stringBuffer.append(RANGE).appendint(((self.getRange()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.append(RANGE).appendint(((self.getRange()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
         stringBuffer.append(RELOAD).appendlong(self.getReloadTime())
         return stringBuffer.to_s

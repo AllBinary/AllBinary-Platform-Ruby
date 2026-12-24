@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.scroller
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "org/allbinary/game/tracking/TrackingEventListenerInterface"
@@ -76,7 +77,8 @@ class PacePatrolAI < BasePatrolAI
         lastTrackingLayerInterface = nil
         directionCompositeInterface = nil
         size = @trackingList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             lastTrackingEvent = @trackingList.get(0)
             lastTrackingLayerInterface = lastTrackingEvent.getLayerInterface()
             x = lastTrackingLayerInterface.getXP()
@@ -95,6 +97,7 @@ class PacePatrolAI < BasePatrolAI
                     end
                 end
             end
+            index += 1
         end
         return direction
     end

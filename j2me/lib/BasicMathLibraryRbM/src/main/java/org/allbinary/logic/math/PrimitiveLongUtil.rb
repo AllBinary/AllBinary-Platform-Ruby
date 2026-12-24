@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/Object"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
@@ -47,7 +48,7 @@ class PrimitiveLongUtil
         jfields_org_allbinary_logic_math_PrimitiveLongUtil
         @maxDigits = MathUtil.getInstance().getTotalDigits(powerOfTen)
         @powerOfTen = powerOfTen
-        @maxValue = (powerOfTen * 10) - 1
+        @maxValue = (((((powerOfTen * 10) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @charArray = (Array.new(@maxDigits, "\0")).tap { |java_array| java_array.instance_variable_set(:@java_component, :C) }
     end
     
@@ -65,13 +66,13 @@ class PrimitiveLongUtil
         div = @powerOfTen
         lastValue = 0
         while div >= 1
-            digit = ((value - lastValue)).java_div(div)
+            digit = ((((((value - lastValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_idiv(div)
             if digit >= 0 && digit < 10
                 if digit == 0 && index == 0
                 else
-                    @charArray[((index += 1) - 1)] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit]
+                    @charArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit]
                 end
-                lastValue += digit * div
+                lastValue = ((((lastValue + digit * div) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             div = (div).java_div(10)
         end

@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
@@ -95,16 +96,16 @@ class VectorBaseRotationAnimation < RotationAnimation
             point = nil
             currentPointsFrame = @currentPoints[@circularIndexUtil.getIndex()]
             size = currentPointsFrame.length
-            index = size - 2
-            while (index -= 1) >= 0
+            index = ((((size - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 nextPoint = currentPointsFrame[index]
                 point = currentPointsFrame[index + 1]
                 nextPointX = nextPoint[0]
                 nextPointY = nextPoint[1]
                 if nextPointX != 1000
-                    graphics.drawLine(point[0] + x, point[1] + y, nextPointX + x, nextPointY + y)
+                    graphics.drawLine(((((point[0] + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((point[1] + y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((nextPointX + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((nextPointY + y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 else
-                    index -= 1
+                    index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             end
         rescue StandardError => e

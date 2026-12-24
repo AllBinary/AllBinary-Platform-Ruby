@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/Object"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
@@ -60,55 +61,55 @@ class BasicDecimal
     
 
     def addint(value)
-        @units = @units + value
+        @units = ((jw = (@units + value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def addlong(value)
-        @units = @units + value
+        @units = ((jw = (@units + value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def add(bigDecimal)
-        @units = @units + bigDecimal.getUnscaled()
+        @units = ((jw = (@units + bigDecimal.getUnscaled())) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def subtractint(value)
-        @units = @units - value
+        @units = ((jw = (@units - value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def subtractlong(value)
-        @units = @units - value
+        @units = ((jw = (@units - value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def subtract(bigDecimal)
-        @units = @units - bigDecimal.getUnscaled()
+        @units = ((jw = (@units - bigDecimal.getUnscaled())) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def multiplyint(value)
-        @units = @units * value
+        @units = ((jw = (@units * value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def multiplylong(value)
-        @units = @units * value
+        @units = ((jw = (@units * value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
 
     def multiply(bigDecimal)
-        @units = @units * bigDecimal.getUnscaled()
+        @units = ((jw = (@units * bigDecimal.getUnscaled())) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         self.updateScaled()
     end
     
@@ -137,7 +138,7 @@ class BasicDecimal
     
 
     def updateScaled()
-        @scaled = ((@units).java_div(@factorValue))
+        @scaled = ((((((@units).java_div(@factorValue))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 

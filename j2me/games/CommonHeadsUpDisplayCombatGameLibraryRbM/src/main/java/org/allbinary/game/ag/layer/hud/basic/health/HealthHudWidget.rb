@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic.health
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
@@ -58,8 +59,10 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
 
     def update()
         if !(@xArray).equal?(nil)
-            (0...@xArray.length).each do |index|
-                @xArray[index] = self.getX() + (index * 16)
+            index = 0
+            while index < @xArray.length
+                @xArray[index] = self.getX() + (((((index * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                index += 1
             end
         end
     end
@@ -78,7 +81,7 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @timeDelayHelper = ::Org::Allbinary::TimePackage::NoTimeDelayHelper::SINGLETON
         if @max <= 1 && @healthInterface.isAlive()
             @max = 1
-            if @healthScale - @healthInterface.getHealth() > ((@healthScale * 2)).java_div(3)
+            if @healthScale - @healthInterface.getHealth() > ((((((@healthScale * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_div(3)
                 @timeDelayHelper = @slowBeatTimeDelayHelper
             elsif @healthScale - @healthInterface.getHealth() > (@healthScale).java_div(3)
                 @timeDelayHelper = @mediumBeatTimeDelayHelper
@@ -92,10 +95,12 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
 
     def paint(graphics)
         @myFontProcessor.process(graphics)
-        (0...@max).each do |index|
+        index = 0
+        while index < @max
             if @timeDelayHelper.isTime(@gameTickTimeDelayHelper.startTime)
                 @animationInterface.paintXY(graphics, @xArray[index], self.getY())
             end
+            index += 1
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

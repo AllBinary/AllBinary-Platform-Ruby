@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
@@ -131,10 +132,12 @@ class BasicGeographicMap < SimpleGeographicMap
 
     # throws Exception
     def isOfFourDirections(oldGeographicMapCellPosition, newGeographicMapCellPosition)
-        (0...4).each do |index|
+        index = 0
+        while index < 4
             if newGeographicMapCellPosition == self.getCellPositionNoThrow(index, oldGeographicMapCellPosition)
                 return true
             end
+            index += 1
         end
         return false
     end
@@ -190,12 +193,16 @@ class BasicGeographicMap < SimpleGeographicMap
         i_rowMin = @mathUtil.abs((y).java_div(allBinaryTiledLayer.getCellWidth()))
         i_columnMax = @mathUtil.abs((x2).java_div(allBinaryTiledLayer.getCellHeight())) + 1
         i_rowMax = @mathUtil.abs((y2).java_div(allBinaryTiledLayer.getCellWidth())) + 1
-        (i_columnMin...i_columnMax).each do |columnIndex|
-            (i_rowMin...i_rowMax).each do |rowIndex|
+        columnIndex = i_columnMin
+        while columnIndex < i_columnMax
+            rowIndex = i_rowMin
+            while rowIndex < i_rowMax
                 if allBinaryTiledLayer.getColumns() > columnIndex && allBinaryTiledLayer.getRows() > rowIndex
                     geographicMapCellPositionList.add(@geographicMapCellPositionFactory.getAt(columnIndex, rowIndex))
                 end
+                rowIndex += 1
             end
+            columnIndex += 1
         end
         return geographicMapCellPositionList
     end
@@ -207,17 +214,21 @@ class BasicGeographicMap < SimpleGeographicMap
         hasChanged = false
         size = cellPositionArray.length
         size2 = cellPositionArray[0].length
-        xPortion = (layer.getXP()).java_div((size - 1))
-        yPortion = (layer.getYP()).java_div((size - 1))
-        (0...size).each do |index|
-            (0...size2).each do |index2|
-                x = xPortion * index
-                y = yPortion * index
+        xPortion = (layer.getXP()).java_div((((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        yPortion = (layer.getYP()).java_div((((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        index = 0
+        while index < size
+            index2 = 0
+            while index2 < size2
+                x = ((((xPortion * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                y = ((((yPortion * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 cellPositionArray[index][index2] = self.getCellPositionAtXY(x, y)
                 if currentCellPositionArray[index][index2] != cellPositionArray[index][index2]
                     hasChanged = true
                 end
+                index2 += 1
             end
+            index += 1
         end
         return hasChanged
     end

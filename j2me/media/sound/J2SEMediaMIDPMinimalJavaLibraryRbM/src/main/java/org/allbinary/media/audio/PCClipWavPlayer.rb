@@ -176,17 +176,17 @@ class PCClipWavPlayer < BasicPlayer
 
     def getVolume()
         masterGainFloatControl = @clip.getControl(::Javax::Sound::Sampled::FloatControl::Type.MASTER_GAIN)
-        return (((10.0) ** (masterGainFloatControl.getValue() / 20.0))).to_f
+        return ((10.0) ** (masterGainFloatControl.getValue() / 20.0))
     end
     java_overload :getVolume, 0
     
 
     def setVolumeF(volume)
         if volume < 0.0 || volume > 1.0
-            raise ArgumentError.new("Volume: " + (volume).to_s)
+            raise ArgumentError.new("Volume: " + (volume).java_float_text)
         end
         masterGainFloatControl = @clip.getControl(::Javax::Sound::Sampled::FloatControl::Type.MASTER_GAIN)
-        masterGainFloatControl.setValue(20.0 * (Math.log10(volume)).to_f)
+        masterGainFloatControl.setValue(20.0 * Math.log10(volume))
     end
     java_overload :setVolumeF, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
@@ -200,9 +200,11 @@ class PCClipWavPlayer < BasicPlayer
     def update(event)
         if event.getType().equals(::Javax::Sound::Sampled::LineEvent::Type.STOP)
             size = @listenersList.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 listener = @listenersList.get(size)
                 listener.playerUpdate(self, ::Javax::Microedition::Media::PlayerListener::END_OF_MEDIA, nil)
+                index += 1
             end
         end
     end

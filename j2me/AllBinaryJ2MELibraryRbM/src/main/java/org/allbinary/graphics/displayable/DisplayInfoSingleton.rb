@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.displayable
 
+require "java/lang/Object"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Displayable
@@ -71,10 +72,12 @@ class DisplayInfoSingleton
     def initialize()
         jfields_org_allbinary_graphics_displayable_DisplayInfoSingleton
         size = @last.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @last[index] = 0
             @lastHalf[index] = 0
             @full[index] = 0
+            index += 1
         end
         if ::Org::Allbinary::AndroidUtil.isAndroid()
             @scaleLargestTo = 640.0
@@ -135,8 +138,8 @@ class DisplayInfoSingleton
                     @ratio = (aLastHeight).to_f / @scaleLargestTo
                     stringMaker.delete(0, stringMaker.length())
                     @logUtil.putF(stringMaker.append(@ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(@displayRatio).to_s, self, @SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = (((aLastWidth).to_f * @displayRatio)).to_i
-                    aLastHeight = (((aLastHeight).to_f * @displayRatio)).to_i
+                    aLastWidth = (((aLastWidth).to_f * @displayRatio)).java_d2i
+                    aLastHeight = (((aLastHeight).to_f * @displayRatio)).java_d2i
                     @scalableListener.scale(@ratio)
                 else
                     @ratio = 1.0
@@ -148,8 +151,8 @@ class DisplayInfoSingleton
                     @ratio = (aLastWidth).to_f / @scaleLargestTo
                     stringMaker.delete(0, stringMaker.length())
                     @logUtil.putF(stringMaker.append(@ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(@displayRatio).to_s, self, @SET_LAST_SIZE_METHOD_NAME)
-                    aLastWidth = (((aLastWidth).to_f * @displayRatio)).to_i
-                    aLastHeight = (((aLastHeight).to_f * @displayRatio)).to_i
+                    aLastWidth = (((aLastWidth).to_f * @displayRatio)).java_d2i
+                    aLastHeight = (((aLastHeight).to_f * @displayRatio)).java_d2i
                     @scalableListener.scale(@ratio)
                 else
                     @ratio = 1.0
@@ -159,16 +162,16 @@ class DisplayInfoSingleton
         end
         stringMaker.delete(0, stringMaker.length())
         @logUtil.putF(stringMaker.append(@LAST_WIDTH).appendint(aLastWidth).append(@LAST_HEIGHT).appendint(aLastHeight).to_s, self, @SET_LAST_SIZE_METHOD_NAME)
-        @xOffset = aFullWidth - aLastWidth
-        @yOffset = aFullHeight - aLastHeight
+        @xOffset = ((((aFullWidth - aLastWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @yOffset = ((((aFullHeight - aLastHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @left = @scalableListener.getLeft(@xOffset)
         @top = @scalableListener.getTop(@yOffset)
         @full[@WIDTH] = aFullWidth
         @full[@HEIGHT] = aFullHeight
         @last[@WIDTH] = aLastWidth
-        @lastHalf[@WIDTH] = (@last[@WIDTH] >> 1)
+        @lastHalf[@WIDTH] = ((@last[@WIDTH]) >> ((1) & 31))
         @last[@HEIGHT] = aLastHeight
-        @lastHalf[@HEIGHT] = (@last[@HEIGHT] >> 1)
+        @lastHalf[@HEIGHT] = ((@last[@HEIGHT]) >> ((1) & 31))
         ::Org::Allbinary::Graphics::Threed::SWTJOGLProcessor.getInstance().setCustom(aLastWidth, aLastHeight, @ratio)
         self.add(@SET_LAST_SIZE_METHOD_NAME)
     end
@@ -247,8 +250,8 @@ class DisplayInfoSingleton
                             @ratio = (aLastHeight).to_f / @scaleLargestTo
                             stringMaker.delete(0, stringMaker.length())
                             @logUtil.putF(stringMaker.append(@ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(@displayRatio).to_s, self, @commonStrings.UPDATE)
-                            aLastWidth = (((aLastWidth).to_f * @displayRatio)).to_i
-                            aLastHeight = (((aLastHeight).to_f * @displayRatio)).to_i
+                            aLastWidth = (((aLastWidth).to_f * @displayRatio)).java_d2i
+                            aLastHeight = (((aLastHeight).to_f * @displayRatio)).java_d2i
                             @scalableListener.scale(@ratio)
                         else
                             @ratio = 1.0
@@ -260,8 +263,8 @@ class DisplayInfoSingleton
                             @ratio = (aLastWidth).to_f / @scaleLargestTo
                             stringMaker.delete(0, stringMaker.length())
                             @logUtil.putF(stringMaker.append(@ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(@displayRatio).to_s, self, @commonStrings.UPDATE)
-                            aLastWidth = (((aLastWidth).to_f * @displayRatio)).to_i
-                            aLastHeight = (((aLastHeight).to_f * @displayRatio)).to_i
+                            aLastWidth = (((aLastWidth).to_f * @displayRatio)).java_d2i
+                            aLastHeight = (((aLastHeight).to_f * @displayRatio)).java_d2i
                             @scalableListener.scale(@ratio)
                         else
                             @ratio = 1.0
@@ -271,16 +274,16 @@ class DisplayInfoSingleton
                 end
                 stringMaker.delete(0, stringMaker.length())
                 @logUtil.putF(stringMaker.append(@UPDATE_FROM_ORIENTATION_CHANGE).append(@LAST_WIDTH).appendint(aLastWidth).append(@LAST_HEIGHT).appendint(aLastHeight).to_s, self, @commonStrings.UPDATE)
-                @xOffset = aFullWidth - aLastWidth
-                @yOffset = aFullHeight - aLastHeight
+                @xOffset = ((((aFullWidth - aLastWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                @yOffset = ((((aFullHeight - aLastHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 @left = @scalableListener.getLeft(@xOffset)
                 @top = @scalableListener.getTop(@yOffset)
                 @full[@WIDTH] = aFullWidth
                 @full[@HEIGHT] = aFullHeight
                 @last[@WIDTH] = aLastWidth
-                @lastHalf[@WIDTH] = (@last[@WIDTH] >> 1)
+                @lastHalf[@WIDTH] = ((@last[@WIDTH]) >> ((1) & 31))
                 @last[@HEIGHT] = aLastHeight
-                @lastHalf[@HEIGHT] = (@last[@HEIGHT] >> 1)
+                @lastHalf[@HEIGHT] = ((@last[@HEIGHT]) >> ((1) & 31))
                 ::Org::Allbinary::Graphics::Threed::SWTJOGLProcessor.getInstance().setCustom(aLastWidth, aLastHeight, @ratio)
                 self.add(@commonStrings.UPDATE)
             end
@@ -378,9 +381,9 @@ class DisplayInfoSingleton
 
     def setCustom(width, height)
         @last[@CUSTOM_WIDTH] = width
-        @lastHalf[@CUSTOM_WIDTH] = (@last[@CUSTOM_WIDTH] >> 1)
+        @lastHalf[@CUSTOM_WIDTH] = ((@last[@CUSTOM_WIDTH]) >> ((1) & 31))
         @last[@CUSTOM_HEIGHT] = height
-        @lastHalf[@CUSTOM_HEIGHT] = (@last[@CUSTOM_HEIGHT] >> 1)
+        @lastHalf[@CUSTOM_HEIGHT] = ((@last[@CUSTOM_HEIGHT]) >> ((1) & 31))
     end
     
 

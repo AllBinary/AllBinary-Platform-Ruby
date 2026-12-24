@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.building
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
@@ -94,7 +95,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
             productivityHud = BuildingNumberHud.new("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true)
             efficiencyHud = BuildingNumberHud.new("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false)
             healthHud = BuildingNumberHud.new(@HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true)
-            maxHealthHud = BuildingNumberHud.new("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, @HEALTH.length + 1, false)
+            maxHealthHud = BuildingNumberHud.new("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, ((((@HEALTH.length + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), false)
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)

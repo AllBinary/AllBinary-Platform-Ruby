@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -168,8 +169,8 @@ class ImageCopyUtil
                 if image.getName().startsWith(@INFORMATION)
                     openGLESImage.openGLESImageTranslate = ::Org::Allbinary::Image::Opengles::OpenGLESDeviceImageTranslate.new()
                     openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                    openGLESDeviceImageTranslate.translateX = (displayInfoSingleton.getLastWidth() / 1.4).java_div(openGLESImageProperties.scaleX)
-                    openGLESDeviceImageTranslate.translateY = ((displayInfoSingleton.getLastHeight()).java_div(4)).java_div(openGLESImageProperties.scaleY)
+                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4 / openGLESImageProperties.scaleX
+                    openGLESDeviceImageTranslate.translateY = (displayInfoSingleton.getLastHeight()).java_div(4) / openGLESImageProperties.scaleY
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25
                 else
@@ -178,7 +179,7 @@ class ImageCopyUtil
                     if image.getName().startsWith(@LEADERBOARD)
                         openGLESImage.openGLESImageTranslate = ::Org::Allbinary::Image::Opengles::OpenGLESDeviceImageTranslate.new()
                         openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                        openGLESDeviceImageTranslate.translateX = ((-displayInfoSingleton.getLastWidth()).java_div(40)).java_div(openGLESImageProperties.scaleX)
+                        openGLESDeviceImageTranslate.translateX = (-displayInfoSingleton.getLastWidth()).java_div(40) / openGLESImageProperties.scaleX
                     end
                     if image.getName().startsWith(@LEADERBOARD)
                     else
@@ -220,8 +221,8 @@ class ImageCopyUtil
             @logUtil.putF(@NO_COPY, self, @commonStrings.CONSTRUCTOR)
             return originalImage
         end
-        newWidth = (((originalImage.getWidth() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        newHeight = (((originalImage.getHeight() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        newWidth = (((originalImage.getWidth() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        newHeight = (((originalImage.getHeight() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         if resize
             if newWidth < newHeight
                 newWidth = newHeight
@@ -240,13 +241,19 @@ class ImageCopyUtil
             newPixelArray = (Array.new(image.getWidth() * image.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
             width = originalImage.getWidth()
             height = originalImage.getHeight()
-            (0...height).each do |i|
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
+            i = 0
+            while i < height
+                originalImageData.getPixels(0, i, width, originalPixelArray, (((((i * width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                i += 1
             end
-            (halfWidthDelta...width).each do |index|
-                (halfHeightDelta...height).each do |index2|
+            index = halfWidthDelta
+            while index < width
+                index2 = halfHeightDelta
+                while index2 < height
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
+                    index2 += 1
                 end
+                index += 1
             end
             (mutableImage2.getImage()).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
             return image
@@ -259,13 +266,19 @@ class ImageCopyUtil
             newPixelArray = (Array.new(image.getWidth() * image.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
             width = originalImage.getWidth()
             height = originalImage.getHeight()
-            (0...height).each do |i|
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
+            i = 0
+            while i < height
+                originalImageData.getPixels(0, i, width, originalPixelArray, (((((i * width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+                i += 1
             end
-            (halfWidthDelta...width).each do |index|
-                (halfHeightDelta...height).each do |index2|
+            index = halfWidthDelta
+            while index < width
+                index2 = halfHeightDelta
+                while index2 < height
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
+                    index2 += 1
                 end
+                index += 1
             end
             (originalImmutableImage.getImage()).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
             return image

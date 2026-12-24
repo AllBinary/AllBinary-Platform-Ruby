@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration.persistance
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/configuration/persistance/BasicPersitance"
 
 module ::Org; module Allbinary; module Game; module Configuration; module Persistance
@@ -63,11 +65,13 @@ class KeyValuePersistance < BasicPersitance
                     byteArrayInputStream = ::Java::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::Java::Io::DataInputStream.new(byteArrayInputStream)
                     hashtable = ::Org::Allbinary::Util::ABHashtable.new()
-                    (0...size).each do |index|
+                    index = 0
+                    while index < size
                         name = inputStream.readUTF()
                         inputStream.readUTF()
                         value = inputStream.readUTF()
                         hashtable.put(name, value)
+                        index += 1
                     end
                     @valueList.add(hashtable)
                     @idList.add(smallIntegerSingletonFactory.getAt(id))
@@ -98,12 +102,14 @@ class KeyValuePersistance < BasicPersitance
             objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(hashtable)
             anyType = nil
             size = objectArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 outputStream.writeUTF(objectArray[index])
                 outputStream.writeUTF(commonSeps.EQUALS)
                 anyType = objectArray[index]
                 value = hashtable.get(anyType)
                 outputStream.writeUTF(value)
+                index += 1
             end
             tsUtil = ::Org::Allbinary::TsUtil.getInstance()
             savedGameBytes = tsUtil.getByteArray(byteArrayOutputStream.to_s)

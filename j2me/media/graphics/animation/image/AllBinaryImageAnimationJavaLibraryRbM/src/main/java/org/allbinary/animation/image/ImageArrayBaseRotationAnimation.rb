@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
@@ -116,12 +117,16 @@ class ImageArrayBaseRotationAnimation < ::Org::Allbinary::Animation::RotationAni
     def close()
         disposalUtil = ::Org::Allbinary::DisposalUtil.getInstance()
         size2 = @imageArray.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             disposalUtil.disposeImage(@imageArray[index])
+            index += 1
         end
         size = @originalImageArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             disposalUtil.disposeImage(@originalImageArray[index])
+            index += 1
         end
         disposalUtil.disposeImage(@currentImage)
     end
@@ -132,12 +137,16 @@ class ImageArrayBaseRotationAnimation < ::Org::Allbinary::Animation::RotationAni
     def finalize()
         disposalUtil = ::Org::Allbinary::DisposalUtil.getInstance()
         size2 = @imageArray.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             disposalUtil.disposeImage(@imageArray[index])
+            index += 1
         end
         size = @originalImageArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             disposalUtil.disposeImage(@originalImageArray[index])
+            index += 1
         end
         disposalUtil.disposeImage(@currentImage)
     end

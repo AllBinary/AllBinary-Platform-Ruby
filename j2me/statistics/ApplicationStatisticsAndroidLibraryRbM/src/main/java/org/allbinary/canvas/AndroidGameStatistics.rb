@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/BaseGameStatistics"
@@ -36,8 +37,10 @@ class AndroidGameStatistics < BaseGameStatistics
         super()
         jfields_org_allbinary_canvas_AndroidGameStatistics
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
-        (0...@ANDROID_STRING_ARRAY.length).each do |index|
+        index = 0
+        while index < @ANDROID_STRING_ARRAY.length
             @ANDROID_STRING_ARRAY[index] = stringUtil.EMPTY_STRING
+            index += 1
         end
     end
     
@@ -57,15 +60,17 @@ class AndroidGameStatistics < BaseGameStatistics
     
 
     def nextOnDraw()
-        @totalOnDraws += 1
+        @totalOnDraws = ((jw = (@totalOnDraws + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     java_overload :nextOnDraw, 0
     
 
     def toStringArray()
         stringArray = AndroidGameStatistics.superclass.java_super_method(:toStringArray, 0).bind(self).call()
-        (0...stringArray.length).each do |index|
+        index = 0
+        while index < stringArray.length
             @ANDROID_STRING_ARRAY[index] = stringArray[index]
+            index += 1
         end
         totalTime = self.getTimeDelayHelper().getElapsed(@gameTickTimeDelayHelper.startTime)
         totalTime = ((totalTime).java_div(10000))

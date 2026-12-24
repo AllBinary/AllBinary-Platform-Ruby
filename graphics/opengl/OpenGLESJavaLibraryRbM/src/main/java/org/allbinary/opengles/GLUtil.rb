@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaArithmetic"
 # require "java/nio/Buffer"
 # require "java/nio/ByteBuffer"
@@ -41,7 +42,7 @@ class GLUtil
     
 
     def makeFloatBuffer3(p_a, p_b, p_c)
-        b = ByteBuffer.allocateDirect(3 * @BYTES_PER_FLOAT)
+        b = ByteBuffer.allocateDirect(((((3 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         b.order(ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
         buffer.put(p_a)
@@ -53,7 +54,7 @@ class GLUtil
     
 
     def makeFloatBuffer4(p_a, p_b, p_c, p_d)
-        b = ByteBuffer.allocateDirect(4 * @BYTES_PER_FLOAT)
+        b = ByteBuffer.allocateDirect(((((4 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         b.order(ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
         buffer.put(p_a)
@@ -72,7 +73,7 @@ class GLUtil
         unsigned = 0
         v = 0.0
         while byteBuffer.hasRemaining()
-            unsigned = (((byteBuffer.get()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })) & 0xFF
+            unsigned = (((byteBuffer.get()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })) & 0xFF
             v = ((unsigned).to_f) / 255.0
             buffer.put(v)
         end
@@ -90,7 +91,8 @@ class GLUtil
         angleRad = ((angleDegrees) * Math::PI / 180)
         cosA = Math.cos(angleRad)
         sinA = Math.sin(angleRad)
-        (0...uvs.length).step(2) do |i|
+        i = 0
+        while i < uvs.length
             u = uvs[i]
             v = uvs[i + 1]
             du = u - pivotU
@@ -99,6 +101,7 @@ class GLUtil
             rv = (du * sinA + dv * cosA) + pivotV
             uvs[i] = ru
             uvs[i + 1] = rv
+            i = ((((i + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 

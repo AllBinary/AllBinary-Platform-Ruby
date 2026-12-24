@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic.time
 
+require "java/lang/Object"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ag; module Layer; module Hud; module Basic; module TimePackage
@@ -54,7 +55,7 @@ class HudTimer
 
     def update()
         lastLowerTime = @hundredthTime
-        currentTime = ((@modifier + @gameTickTimeDelayHelper.startTime) - @startTime)
+        currentTime = (((jw = ((@modifier + @gameTickTimeDelayHelper.startTime) - @startTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
         if currentTime < 0
             currentTime = 0
         end
@@ -64,19 +65,19 @@ class HudTimer
                 @hundrethsString = @MAX
             end
         elsif lastLowerTime != @hundredthTime
-            @hundrethsString = @primitiveLongUtil.getCharArray(@hundredthTime)
+            @hundrethsString = @primitiveLongUtil.getCharArray(((((@hundredthTime) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             @totalDigits = @primitiveLongUtil.getCurrentTotalDigits()
         end
     end
     
 
     def reduce(value)
-        @modifier -= value
+        @modifier = ((jw = (@modifier - value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     
 
     def add(value)
-        @modifier += value
+        @modifier = ((jw = (@modifier + value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     
 

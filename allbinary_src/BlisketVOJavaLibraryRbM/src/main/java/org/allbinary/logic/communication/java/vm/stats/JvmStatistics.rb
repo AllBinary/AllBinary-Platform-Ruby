@@ -14,6 +14,7 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.java.vm.stats
 
+require "java/lang/Object"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Java; module Vm; module Stats

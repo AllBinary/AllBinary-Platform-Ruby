@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.loader
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Constructor"
 # require "java/lang/reflect/Method"
 
@@ -61,7 +63,7 @@ class NativeLibraryHelperWrapper
     
 
     def toString()
-        return "Library: " + (self.getLibraryName()).to_s
+        return "Library: " + (self.getLibraryName()).java_text
     end
     alias_method :to_s, :toString
     
