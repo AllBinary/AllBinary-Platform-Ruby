@@ -65,7 +65,7 @@ class XmlDocumentHelper
         transformerFactory = ::Org::Allbinary::DataPackage::Tree::Dom::XslHelper.getInstance().newTransformerFactory()
         begin
             transformerFactory.setAttribute(@INDENT_NUMBER, indent)
-        rescue ArgumentError => e
+        rescue ::Java::Lang::JavaIllegalArgumentCatch => e
         end
         transformer = transformerFactory.newTransformer()
         transformer.setOutputProperty(OutputKeys::ENCODING, ::Org::Allbinary::Logic::Java::Characters::CharacterSetData.getInstance().UTF_8)

@@ -14,7 +14,7 @@ class Objects
 
     def self.requireNonNull_j1(value)
         if value == nil
-            raise NoMethodError.new()
+            raise ::Java::Lang::NullPointerException.new()
         else
             return value
         end
@@ -23,7 +23,7 @@ class Objects
 
     def self.requireNonNull_j2(value, message)
         if value == nil
-            raise NoMethodError.new(message)
+            raise ::Java::Lang::NullPointerException.new(message)
         else
             return value
         end
