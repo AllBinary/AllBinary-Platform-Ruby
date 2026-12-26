@@ -16,6 +16,7 @@
 
 module ::Java; module Lang; autoload :JavaNative, "java/lang/JavaNative"; end; end
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log

@@ -3,6 +3,7 @@
 # package java.util
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Java; module Util

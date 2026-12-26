@@ -156,7 +156,7 @@ class InventoryItemView < ::Views::Business::Context::Modules::Storefront::HttpS
     def setRequestHashMap(requestHashMap)
         @requestHashMap = requestHashMap
     end
-    java_overload :setRequestHashMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
+    java_overload :setRequestHashMap, 1, -> { [::Java::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Util::HashMap)) end
     
 
     def getRequestHashMap()
