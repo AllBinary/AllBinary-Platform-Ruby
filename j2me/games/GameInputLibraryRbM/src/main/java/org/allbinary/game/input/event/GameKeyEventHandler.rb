@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Game; module Input; module Event
 
 class GameKeyEventHandler
-    attr_accessor :logUtil, :commonStrings, :pressGameKeyEventHandler, :upGameKeyEventHandler, :downGameKeyEventHandler
+    attr_accessor :lockObject, :logUtil, :commonStrings, :pressGameKeyEventHandler, :upGameKeyEventHandler, :downGameKeyEventHandler
 
     def jfields_org_allbinary_game_input_event_GameKeyEventHandler
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @pressGameKeyEventHandler = PressGameKeyEventHandler.getInstance()
@@ -42,10 +43,10 @@ class GameKeyEventHandler
     
 
     def removeAllListeners()
-        java_monitor.synchronize do
-        @pressGameKeyEventHandler.removeAllListeners()
-        @upGameKeyEventHandler.removeAllListeners()
-        @downGameKeyEventHandler.removeAllListeners()
+        (@lockObject).java_monitor.synchronize do
+            @pressGameKeyEventHandler.removeAllListeners()
+            @upGameKeyEventHandler.removeAllListeners()
+            @downGameKeyEventHandler.removeAllListeners()
         end
     end
     
@@ -107,6 +108,7 @@ end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :EventListenerInterface, "org/allbinary/logic/util/event/EventListenerInterface" unless const_defined?(:EventListenerInterface, false); end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :DownGameKeyEventHandler, "org/allbinary/game/input/event/DownGameKeyEventHandler" unless const_defined?(:DownGameKeyEventHandler, false)
 autoload :PressGameKeyEventHandler, "org/allbinary/game/input/event/PressGameKeyEventHandler" unless const_defined?(:PressGameKeyEventHandler, false)
 autoload :UpGameKeyEventHandler, "org/allbinary/game/input/event/UpGameKeyEventHandler" unless const_defined?(:UpGameKeyEventHandler, false)

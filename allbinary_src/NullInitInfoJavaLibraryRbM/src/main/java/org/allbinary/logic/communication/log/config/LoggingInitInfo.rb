@@ -29,44 +29,44 @@ class LoggingInitInfo
 
     # throws Exception
     def self.write()
-        java_monitor.synchronize do
-        begin
-            @@hasRead = false
-        rescue StandardError => e
-            raise e
-        end
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                @@hasRead = false
+            rescue StandardError => e
+                raise e
+            end
         end
     end
     
 
     # throws Exception
     def self.read()
-        java_monitor.synchronize do
-        begin
-        rescue StandardError => e
-            raise e
-        end
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+            rescue StandardError => e
+                raise e
+            end
         end
     end
     
 
     def self.setHasRead(value)
-        java_monitor.synchronize do
-        @@hasRead = value
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@hasRead = value
         end
     end
     
 
     # throws Exception
     def self.updateIfNeeded()
-        java_monitor.synchronize do
-        if !(@@hasRead)
-            LoggingInitInfo.read()
-            @@hasRead = true
-            if @@logConfigInfoList == nil
-                raise StandardError.new("Read Failed")
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            if !(@@hasRead)
+                LoggingInitInfo.read()
+                @@hasRead = true
+                if @@logConfigInfoList == nil
+                    raise StandardError.new("Read Failed")
+                end
             end
-        end
         end
     end
     
@@ -81,8 +81,8 @@ class LoggingInitInfo
     
 
     def self.set(logConfigInfoList)
-        java_monitor.synchronize do
-        @@logConfigInfoList = logConfigInfoList
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@logConfigInfoList = logConfigInfoList
         end
     end
     
@@ -153,6 +153,7 @@ class LoggingInitInfo
         @@logConfigInfoList = nil
         @@hasRead = false
         begin
+            const_set(:CLASS_LOCK_OBJECT, Object.new)
         rescue StandardError
             @java_static_fields_started = false
             raise
@@ -160,7 +161,7 @@ class LoggingInitInfo
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             LoggingInitInfo.java_static_fields
             return LoggingInitInfo.const_get(name, false) if LoggingInitInfo.const_defined?(name, false)
             return nil

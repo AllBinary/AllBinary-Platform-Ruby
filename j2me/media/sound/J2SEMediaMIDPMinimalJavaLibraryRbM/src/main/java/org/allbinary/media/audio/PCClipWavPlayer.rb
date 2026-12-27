@@ -40,11 +40,11 @@ class PCClipWavPlayer < BasicPlayer
     
 
     def getMediaTime()
-        java_monitor.synchronize do
-        position = @clip.getMicrosecondPosition()
-        duration = @clip.getMicrosecondLength()
-        offset = (self.getLoopCount() < 0 && duration > 0 ? (position).java_rem(duration) : position)
-        return ((offset).to_f * (@rate).to_f / (NORMAL_RATE).to_f).java_round
+        (@lockObject).java_monitor.synchronize do
+            position = @clip.getMicrosecondPosition()
+            duration = @clip.getMicrosecondLength()
+            offset = (self.getLoopCount() < 0 && duration > 0 ? (position).java_rem(duration) : position)
+            return ((offset).to_f * (@rate).to_f / (NORMAL_RATE).to_f).java_round
         end
     end
     java_overload :getMediaTime, 0
@@ -52,13 +52,13 @@ class PCClipWavPlayer < BasicPlayer
 
     # throws MediaException
     def setMediaTime(micros)
-        java_monitor.synchronize do
-        position = (0).java_max((((micros).to_f * (NORMAL_RATE).to_f / (@rate).to_f).java_round).java_min(@clip.getMicrosecondLength()))
-        @clip.setMicrosecondPosition(position)
-        if !(@clip.isRunning())
-            @nextStartMicros = position
-        end
-        return self.getMediaTime()
+        (@lockObject).java_monitor.synchronize do
+            position = (0).java_max((((micros).to_f * (NORMAL_RATE).to_f / (@rate).to_f).java_round).java_min(@clip.getMicrosecondLength()))
+            @clip.setMicrosecondPosition(position)
+            if !(@clip.isRunning())
+                @nextStartMicros = position
+            end
+            return self.getMediaTime()
         end
     end
     java_overload :setMediaTime, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
@@ -69,7 +69,7 @@ class PCClipWavPlayer < BasicPlayer
         jfields_org_allbinary_media_audio_PCClipWavPlayer
         begin
             audio = ::Javax::Sound::Sampled::AudioSystem.getAudioInputStream(inputStream)
-            java_twr_p_N67667 = nil
+            java_twr_p_N67703 = nil
             begin
             @sourceFormat = audio.getFormat()
             bytes = ::Java::Io::ByteArrayOutputStream.new()
@@ -80,10 +80,10 @@ class PCClipWavPlayer < BasicPlayer
             end
             @samples = bytes.toByteArray()
             @clip = self.open(NORMAL_RATE)
-            rescue ::Exception => java_twr_t_N67667; java_twr_p_N67667 = java_twr_t_N67667; raise
+            rescue ::Exception => java_twr_t_N67703; java_twr_p_N67703 = java_twr_t_N67703; raise
             ensure
                 unless audio.nil?
-                    if java_twr_p_N67667.nil? then audio.close() else begin; audio.close(); rescue ::Exception => java_twr_s_N67667; java_twr_p_N67667.addSuppressed(java_twr_s_N67667); end end
+                    if java_twr_p_N67703.nil? then audio.close() else begin; audio.close(); rescue ::Exception => java_twr_s_N67703; java_twr_p_N67703.addSuppressed(java_twr_s_N67703); end end
                 end
             end
         rescue StandardError => failure
@@ -101,7 +101,7 @@ class PCClipWavPlayer < BasicPlayer
         opened = ::Javax::Sound::Sampled::AudioSystem.getClip()
         begin
             stream = (newRate == NORMAL_RATE && output == @sourceFormat ? raw : ::Javax::Sound::Sampled::AudioSystem.getAudioInputStream(output, raw))
-            java_twr_p_N68757 = nil
+            java_twr_p_N68793 = nil
             begin
             opened.open(stream)
             if Boolean.getBoolean("allbinary.test.mute")
@@ -112,10 +112,10 @@ class PCClipWavPlayer < BasicPlayer
             end
             opened.addLineListener(self)
             return opened
-            rescue ::Exception => java_twr_t_N68757; java_twr_p_N68757 = java_twr_t_N68757; raise
+            rescue ::Exception => java_twr_t_N68793; java_twr_p_N68793 = java_twr_t_N68793; raise
             ensure
                 unless stream.nil?
-                    if java_twr_p_N68757.nil? then stream.close() else begin; stream.close(); rescue ::Exception => java_twr_s_N68757; java_twr_p_N68757.addSuppressed(java_twr_s_N68757); end end
+                    if java_twr_p_N68793.nil? then stream.close() else begin; stream.close(); rescue ::Exception => java_twr_s_N68793; java_twr_p_N68793.addSuppressed(java_twr_s_N68793); end end
                 end
             end
         rescue StandardError => failure
@@ -127,8 +127,8 @@ class PCClipWavPlayer < BasicPlayer
     
 
     def getRate()
-        java_monitor.synchronize do
-        return @rate
+        (@lockObject).java_monitor.synchronize do
+            return @rate
         end
     end
     java_overload :getRate, 0
@@ -147,46 +147,46 @@ class PCClipWavPlayer < BasicPlayer
     
 
     def setRate(requested)
-        java_monitor.synchronize do
-        next_ = [self.getMaxRate(), [self.getMinRate(), requested].max].min
-        if next_ == @rate || !(@clip.isOpen())
-            return @rate
-        end
-        begin
-            replacement = self.open(next_)
-            previous = @clip
-            volume = self.getVolume()
-            active = previous.isRunning()
-            position = self.getMediaTime()
-            previous.removeLineListener(self)
-            previous.stop()
-            @clip = replacement
-            @rate = next_
-            previous.close()
-            self.setVolumeF((1.0).java_min(volume))
-            self.setMediaTime(position)
-            if active
-                @nextStartMicros = 0
-                replacement.loop(self.clipRepeatCount())
-                replacement.start()
+        (@lockObject).java_monitor.synchronize do
+            next_ = [self.getMaxRate(), [self.getMinRate(), requested].max].min
+            if next_ == @rate || !(@clip.isOpen())
+                return @rate
             end
-        rescue StandardError => failure
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, failure)
-        end
-        return @rate
+            begin
+                replacement = self.open(next_)
+                previous = @clip
+                volume = self.getVolume()
+                active = previous.isRunning()
+                position = self.getMediaTime()
+                previous.removeLineListener(self)
+                previous.stop()
+                @clip = replacement
+                @rate = next_
+                previous.close()
+                self.setVolumeF((1.0).java_min(volume))
+                self.setMediaTime(position)
+                if active
+                    @nextStartMicros = 0
+                    replacement.loop(self.clipRepeatCount())
+                    replacement.start()
+                end
+            rescue StandardError => failure
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, failure)
+            end
+            return @rate
         end
     end
     java_overload :setRate, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def close()
-        java_monitor.synchronize do
-        @request = ((jw = (@request + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
-        @clip.removeLineListener(self)
-        @clip.stop()
-        @clip.close()
-        @samples = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_BYTE_ARRAY
-        self.setState(::Javax::Microedition::Media::Player::CLOSED)
+        (@lockObject).java_monitor.synchronize do
+            @request = ((jw = (@request + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+            @clip.removeLineListener(self)
+            @clip.stop()
+            @clip.close()
+            @samples = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_BYTE_ARRAY
+            self.setState(::Javax::Microedition::Media::Player::CLOSED)
         end
     end
     java_overload :close, 0
@@ -200,22 +200,22 @@ class PCClipWavPlayer < BasicPlayer
 
     # throws MediaException
     def start()
-        java_monitor.synchronize do
-        self.setState(::Javax::Microedition::Media::Player::STARTED)
-        token = (@request = ((jw = (@request + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
-        ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(->(java_outer_self) { Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
-            include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
-            
+        (@lockObject).java_monitor.synchronize do
+            self.setState(::Javax::Microedition::Media::Player::STARTED)
+            token = (@request = ((jw = (@request + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
+            ::Org::Allbinary::ThreadPackage::MusicThreadPool.getInstance().runTask(->(java_outer_self) { Class.new(::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class) ? ::Org::Allbinary::ThreadPackage::ARunnable : Object) do
+                include(::Org::Allbinary::ThreadPackage::ARunnable) unless ::Org::Allbinary::ThreadPackage::ARunnable.is_a?(Class)
+                
 
-            define_method(:run) do ||
-                begin
-                    java_outer_self.start2(token)
-                rescue StandardError => e
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
+                define_method(:run) do ||
+                    begin
+                        java_outer_self.start2(token)
+                    rescue StandardError => e
+                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
+                    end
                 end
-            end
-            java_overload :run, 0
-        end.new() }.call(self))
+                java_overload :run, 0
+            end.new() }.call(self))
         end
     end
     java_overload :start, 0
@@ -230,15 +230,15 @@ class PCClipWavPlayer < BasicPlayer
 
     # throws Exception
     def start2(token)
-        java_monitor.synchronize do
-        if token != @request || self.getState() == ::Javax::Microedition::Media::Player::CLOSED
-            return
-        end
-        @clip.setMicrosecondPosition(@nextStartMicros)
-        @nextStartMicros = 0
-        @clip.loop(self.clipRepeatCount())
-        @clip.start()
-        PCClipWavPlayer.superclass.java_super_method(:start, 0).bind(self).call()
+        (@lockObject).java_monitor.synchronize do
+            if token != @request || self.getState() == ::Javax::Microedition::Media::Player::CLOSED
+                return
+            end
+            @clip.setMicrosecondPosition(@nextStartMicros)
+            @nextStartMicros = 0
+            @clip.loop(self.clipRepeatCount())
+            @clip.start()
+            PCClipWavPlayer.superclass.java_super_method(:start, 0).bind(self).call()
         end
     end
     java_overload :start2, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
@@ -246,10 +246,10 @@ class PCClipWavPlayer < BasicPlayer
 
     # throws MediaException
     def stop()
-        java_monitor.synchronize do
-        @request = ((jw = (@request + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
-        @clip.stop()
-        PCClipWavPlayer.superclass.java_super_method(:stop, 0).bind(self).call()
+        (@lockObject).java_monitor.synchronize do
+            @request = ((jw = (@request + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+            @clip.stop()
+            PCClipWavPlayer.superclass.java_super_method(:stop, 0).bind(self).call()
         end
     end
     java_overload :stop, 0
@@ -307,23 +307,23 @@ class PCClipWavPlayer < BasicPlayer
     
 
     def update(event)
-        java_monitor.synchronize do
-        if event.getLine() != @clip || self.getState() == ::Javax::Microedition::Media::Player::CLOSED
-            return
-        end
-        if event.getType().equals(::Javax::Sound::Sampled::LineEvent::Type.STOP)
-            if @clip.isRunning() || @clip.getFramePosition() < @clip.getFrameLength()
+        (@lockObject).java_monitor.synchronize do
+            if event.getLine() != @clip || self.getState() == ::Javax::Microedition::Media::Player::CLOSED
                 return
             end
-            self.setState(::Javax::Microedition::Media::Player::PREFETCHED)
-            size = @listenersList.size()
-            index = 0
-            while index < size
-                listener = @listenersList.get(index)
-                listener.playerUpdate(self, ::Javax::Microedition::Media::PlayerListener::END_OF_MEDIA, nil)
-                index += 1
+            if event.getType().equals(::Javax::Sound::Sampled::LineEvent::Type.STOP)
+                if @clip.isRunning() || @clip.getFramePosition() < @clip.getFrameLength()
+                    return
+                end
+                self.setState(::Javax::Microedition::Media::Player::PREFETCHED)
+                size = @listenersList.size()
+                index = 0
+                while index < size
+                    listener = @listenersList.get(index)
+                    listener.playerUpdate(self, ::Javax::Microedition::Media::PlayerListener::END_OF_MEDIA, nil)
+                    index += 1
+                end
             end
-        end
         end
     end
     java_overload :update, 1, -> { [::Javax::Sound::Sampled::LineEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Sound::Sampled::LineEvent)) end

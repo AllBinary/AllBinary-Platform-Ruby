@@ -22,9 +22,10 @@ require "org/allbinary/logic/communication/sql/AbSqlBasic"
 module ::Org; module Allbinary; module Logic; module Communication; module Sql
 
 class AbSqlTable < AbSqlBasic
-    attr_accessor :logUtil, :tableName, :METHOD_CREATED_TABLE, :METHOD_DROP_TABLE, :TABLE_CREATION_SUCCESS, :DROPPED_SUCCESS
+    attr_accessor :lockObject, :logUtil, :tableName, :METHOD_CREATED_TABLE, :METHOD_DROP_TABLE, :TABLE_CREATION_SUCCESS, :DROPPED_SUCCESS
 
     def jfields_org_allbinary_logic_communication_sql_AbSqlTable
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @tableName = nil unless instance_variable_defined?(:@tableName)
         @METHOD_CREATED_TABLE = "createTable()"
@@ -53,39 +54,39 @@ class AbSqlTable < AbSqlBasic
     
 
     def createTable(data)
-        java_monitor.synchronize do
-        begin
-            self.executeSQLStatement(data)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@TABLE_CREATION_SUCCESS).java_text + (@tableName).java_text + " with statement: " + (data).java_text, self, @METHOD_CREATED_TABLE)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                self.executeSQLStatement(data)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF((@TABLE_CREATION_SUCCESS).java_text + (@tableName).java_text + " with statement: " + (data).java_text, self, @METHOD_CREATED_TABLE)
+                end
+                return (@tableName).java_text + (@sqlStrings.CREATE_RETURN).java_text
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put("Table Creation Failed: " + (@tableName).java_text + " with statement: " + (data).java_text, self, @METHOD_CREATED_TABLE, e)
+                end
+                return "Failed to Create " + (@tableName).java_text + " table."
             end
-            return (@tableName).java_text + (@sqlStrings.CREATE_RETURN).java_text
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put("Table Creation Failed: " + (@tableName).java_text + " with statement: " + (data).java_text, self, @METHOD_CREATED_TABLE, e)
-            end
-            return "Failed to Create " + (@tableName).java_text + " table."
-        end
         end
     end
     java_overload :createTable, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def dropTable()
-        java_monitor.synchronize do
-        sqlStatement = (@sqlStrings.DROP_TABLE).java_text + (@tableName).java_text
-        begin
-            self.executeSQLStatement(sqlStatement)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DROP_TABLE)
+        (@lockObject).java_monitor.synchronize do
+            sqlStatement = (@sqlStrings.DROP_TABLE).java_text + (@tableName).java_text
+            begin
+                self.executeSQLStatement(sqlStatement)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DROP_TABLE)
+                end
+                return (@tableName).java_text + (@DROPPED_SUCCESS).java_text
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DROP_TABLE, e)
+                end
+                return "Failed to Drop " + (@tableName).java_text + " table."
             end
-            return (@tableName).java_text + (@DROPPED_SUCCESS).java_text
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DROP_TABLE, e)
-            end
-            return "Failed to Drop " + (@tableName).java_text + " table."
-        end
         end
     end
     java_overload :dropTable, 0

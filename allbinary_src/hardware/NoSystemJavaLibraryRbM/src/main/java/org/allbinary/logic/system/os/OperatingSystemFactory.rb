@@ -20,9 +20,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module System; module Os
 
 class OperatingSystemFactory
-    attr_accessor :logUtil, :genericOperatingSystem
+    attr_accessor :lockObject, :logUtil, :genericOperatingSystem
 
     def jfields_org_allbinary_logic_system_os_OperatingSystemFactory
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @genericOperatingSystem = NoOperatingSystem::NO_OPERATING_SYSTEM
     end
@@ -39,16 +40,16 @@ class OperatingSystemFactory
     
 
     def getOperatingSystemInstance()
-        java_monitor.synchronize do
-        commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        begin
-            osString = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OperatingSystem Info: ").append(@genericOperatingSystem.to_s).to_s
-            puts((osString).java_text)
-            @logUtil.putF(osString, self, commonStrings.GET_INSTANCE)
-        rescue StandardError => e
-            @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-        end
-        return @genericOperatingSystem
+        (@lockObject).java_monitor.synchronize do
+            commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
+            begin
+                osString = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OperatingSystem Info: ").append(@genericOperatingSystem.to_s).to_s
+                puts((osString).java_text)
+                @logUtil.putF(osString, self, commonStrings.GET_INSTANCE)
+            rescue StandardError => e
+                @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+            end
+            return @genericOperatingSystem
         end
     end
 

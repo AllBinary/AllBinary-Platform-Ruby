@@ -38,48 +38,48 @@ class ImmediateCommandFormInputProcessor < CommandFormInputProcessor
     
 
     def onPressGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        begin
-            ImmediateCommandFormInputProcessor.superclass.java_super_method(:onPressGameKeyEvent, 1).bind(self).call(gameKeyEvent)
-            if @timeHelper.isTimeTNT()
-                self.processInputList()
-                @gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+        (@lockObject).java_monitor.synchronize do
+            begin
+                ImmediateCommandFormInputProcessor.superclass.java_super_method(:onPressGameKeyEvent, 1).bind(self).call(gameKeyEvent)
+                if @timeHelper.isTimeTNT()
+                    self.processInputList()
+                    @gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+                end
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ON_PRESS_GAME_KEY, e)
             end
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ON_PRESS_GAME_KEY, e)
-        end
         end
     end
     java_overload :onPressGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onDownGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        begin
-            ImmediateCommandFormInputProcessor.superclass.java_super_method(:onDownGameKeyEvent, 1).bind(self).call(gameKeyEvent)
-            if @timeHelper.isTimeTNT()
-                self.processInputList()
-                @gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+        (@lockObject).java_monitor.synchronize do
+            begin
+                ImmediateCommandFormInputProcessor.superclass.java_super_method(:onDownGameKeyEvent, 1).bind(self).call(gameKeyEvent)
+                if @timeHelper.isTimeTNT()
+                    self.processInputList()
+                    @gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+                end
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ON_DOWN_GAME_KEY, e)
             end
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ON_DOWN_GAME_KEY, e)
-        end
         end
     end
     java_overload :onDownGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onUpGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        begin
-            ImmediateCommandFormInputProcessor.superclass.java_super_method(:onUpGameKeyEvent, 1).bind(self).call(gameKeyEvent)
-            if @timeHelper.isTimeTNT()
-                self.processInputList()
-                @gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+        (@lockObject).java_monitor.synchronize do
+            begin
+                ImmediateCommandFormInputProcessor.superclass.java_super_method(:onUpGameKeyEvent, 1).bind(self).call(gameKeyEvent)
+                if @timeHelper.isTimeTNT()
+                    self.processInputList()
+                    @gameCommandCanvas.repaintBehavior.onChangeRepaint(self.getCanvas())
+                end
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ON_UP_GAME_KEY, e)
             end
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.ON_UP_GAME_KEY, e)
-        end
         end
     end
     java_overload :onUpGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end

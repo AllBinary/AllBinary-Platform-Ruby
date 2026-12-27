@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module DataPackage; module Tree; module Category
 
 class CategoryPrivateTree
-    attr_accessor :logUtil, :categoryFactoryInterface
+    attr_accessor :lockObject, :logUtil, :categoryFactoryInterface
 
     def jfields_org_allbinary_data_tree_category_CategoryPrivateTree
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @categoryFactoryInterface = nil unless instance_variable_defined?(:@categoryFactoryInterface)
     end
@@ -41,35 +42,35 @@ class CategoryPrivateTree
 
     # throws Exception
     def save(categoryInterface)
-        java_monitor.synchronize do
-        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-            @logUtil.putF("Saving Category File: " + (categoryInterface.getFilePath()).java_text, self, "save()")
-        end
-        document = ::Org::Allbinary::Business::Category::CategoryComponent.new(categoryInterface).toXmlDoc()
-        cryptFileWriter = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileWriter.new(::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Category::CategoryData.getInstance().ENCRYPTED_EXTENSION)
-        cryptFileWriter.write(categoryInterface.getFilePath(), document)
-        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-            @logUtil.putF("end", self, "save()")
-        end
+        (@lockObject).java_monitor.synchronize do
+            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                @logUtil.putF("Saving Category File: " + (categoryInterface.getFilePath()).java_text, self, "save()")
+            end
+            document = ::Org::Allbinary::Business::Category::CategoryComponent.new(categoryInterface).toXmlDoc()
+            cryptFileWriter = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileWriter.new(::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Category::CategoryData.getInstance().ENCRYPTED_EXTENSION)
+            cryptFileWriter.write(categoryInterface.getFilePath(), document)
+            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                @logUtil.putF("end", self, "save()")
+            end
         end
     end
     
 
     # throws Exception
     def delete(categoryInterface)
-        java_monitor.synchronize do
-        if categoryInterface.isLeaf()
-            categoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
-            if categoryFile.delete()
+        (@lockObject).java_monitor.synchronize do
+            if categoryInterface.isLeaf()
+                categoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
+                if categoryFile.delete()
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                        @logUtil.putF("Removed: " + (categoryInterface.getFilePath()).java_text, self, "delete(CategoryInterface)")
+                    end
+                end
+            else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF("Removed: " + (categoryInterface.getFilePath()).java_text, self, "delete(CategoryInterface)")
+                    @logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
                 end
             end
-        else
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
-            end
-        end
         end
     end
 end
@@ -85,6 +86,7 @@ module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "
 module ::Org; module W3c; module Dom; autoload :Document, "org/w3c/dom/Document" unless const_defined?(:Document, false); end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 end; end; end; end; end
 

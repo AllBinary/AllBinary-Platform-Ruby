@@ -26,9 +26,10 @@ module ::Org; module Allbinary; module Media; module Audio
 class PlayerComposite
     include ::Javax::Microedition::Media::Controllable
     include ::Javax::Microedition::Media::Player
-    attr_accessor :logUtil, :commonStrings, :player, :timeElapsedHelper, :gameTickTimeDelayHelper
+    attr_accessor :lockObject, :logUtil, :commonStrings, :player, :timeElapsedHelper, :gameTickTimeDelayHelper
 
     def jfields_org_allbinary_media_audio_PlayerComposite
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @player = nil unless instance_variable_defined?(:@player)
@@ -45,8 +46,8 @@ class PlayerComposite
     
 
     def addPlayerListener(playerListener)
-        java_monitor.synchronize do
-        @player.addPlayerListener(playerListener)
+        (@lockObject).java_monitor.synchronize do
+            @player.addPlayerListener(playerListener)
         end
     end
     java_overload :addPlayerListener, 1
@@ -96,8 +97,8 @@ class PlayerComposite
 
     # throws MediaException
     def setTimeBase(timeBase)
-        java_monitor.synchronize do
-        (@player).setTimeBase(timeBase)
+        (@lockObject).java_monitor.synchronize do
+            (@player).setTimeBase(timeBase)
         end
     end
     java_overload :setTimeBase, 1

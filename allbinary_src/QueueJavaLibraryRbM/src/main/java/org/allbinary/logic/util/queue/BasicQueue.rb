@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module Util; module QueuePackage
 
 class BasicQueue
-    attr_accessor :queueVector
+    attr_accessor :lockObject, :queueVector
 
     def jfields_org_allbinary_logic_util_queue_BasicQueue
+        @lockObject = Object.new
         @queueVector = ::Org::Allbinary::Util::BasicArrayListD.new()
     end
     
@@ -35,25 +36,25 @@ class BasicQueue
 
     # throws Exception
     def offer(anyType)
-        java_monitor.synchronize do
-        @queueVector.add(anyType)
-        return true
+        (@lockObject).java_monitor.synchronize do
+            @queueVector.add(anyType)
+            return true
         end
     end
     
 
     def remove(anyType)
-        java_monitor.synchronize do
-        @queueVector.remove(anyType)
+        (@lockObject).java_monitor.synchronize do
+            @queueVector.remove(anyType)
         end
     end
     
 
     def removeLast()
-        java_monitor.synchronize do
-        anyType = @queueVector.get(((((@queueVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-        @queueVector.remove(anyType)
-        return anyType
+        (@lockObject).java_monitor.synchronize do
+            anyType = @queueVector.get(((((@queueVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            @queueVector.remove(anyType)
+            return anyType
         end
     end
 end

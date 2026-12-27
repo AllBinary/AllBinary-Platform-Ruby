@@ -24,9 +24,10 @@ module ::Org; module Allbinary; module DataPackage; module Generator
 
 class UniqueIdGenerator
     include IdGeneratorInterface
-    attr_accessor :logUtil, :newFile, :id
+    attr_accessor :lockObject, :logUtil, :newFile, :id
 
     def jfields_org_allbinary_data_generator_UniqueIdGenerator
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @newFile = nil unless instance_variable_defined?(:@newFile)
         @id = 0
@@ -55,8 +56,8 @@ class UniqueIdGenerator
 
     # throws Exception
     def setFile(filePathName, name)
-        java_monitor.synchronize do
-        @newFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(filePathName)
+        (@lockObject).java_monitor.synchronize do
+            @newFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(filePathName)
         end
     end
     java_overload :setFile, 2
@@ -64,28 +65,28 @@ class UniqueIdGenerator
 
     # throws IOException
     def getNext()
-        java_monitor.synchronize do
-        idData = nil
-        idOutData = nil
-        begin
-            idFile = ::Org::Allbinary::Logic::Io::AbFileInputStream.createFromAbFile(@newFile)
-            idData = ::Org::Allbinary::Logic::Io::AbDataInputStream.new(idFile)
-            @id = idData.readLong()
-            idOutFile = ::Org::Allbinary::Logic::Io::AbFileOutputStream.createFromAbFile(@newFile)
-            idOutData = ::Org::Allbinary::Logic::Io::AbDataOutputStream.new(idOutFile)
-            idOutData.writeLong(((jw = (@id + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
-            idLong = @id
-            return idLong.to_s
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().IDLOGGING)
-                commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                @logUtil.put(commonStrings.EXCEPTION, self, "getNext", e)
+        (@lockObject).java_monitor.synchronize do
+            idData = nil
+            idOutData = nil
+            begin
+                idFile = ::Org::Allbinary::Logic::Io::AbFileInputStream.createFromAbFile(@newFile)
+                idData = ::Org::Allbinary::Logic::Io::AbDataInputStream.new(idFile)
+                @id = idData.readLong()
+                idOutFile = ::Org::Allbinary::Logic::Io::AbFileOutputStream.createFromAbFile(@newFile)
+                idOutData = ::Org::Allbinary::Logic::Io::AbDataOutputStream.new(idOutFile)
+                idOutData.writeLong(((jw = (@id + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
+                idLong = @id
+                return idLong.to_s
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().IDLOGGING)
+                    commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
+                    @logUtil.put(commonStrings.EXCEPTION, self, "getNext", e)
+                end
+                return "Error"
+            ensure
+                ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(idData)
+                ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(idOutData)
             end
-            return "Error"
-        ensure
-            ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(idData)
-            ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(idOutData)
-        end
         end
     end
     java_overload :getNext, 0

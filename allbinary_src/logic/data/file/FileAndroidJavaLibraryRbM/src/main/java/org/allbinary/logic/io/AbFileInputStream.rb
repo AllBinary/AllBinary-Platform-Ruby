@@ -24,9 +24,10 @@ require "java/io/InputStream"
 module ::Org; module Allbinary; module Logic; module Io
 
 class AbFileInputStream < ::Java::Io::InputStream
-    attr_accessor :fileInputStream
+    attr_accessor :lockObject, :fileInputStream
 
     def jfields_org_allbinary_logic_io_AbFileInputStream
+        @lockObject = Object.new
         @fileInputStream = nil unless instance_variable_defined?(:@fileInputStream)
     end
     
@@ -52,8 +53,8 @@ class AbFileInputStream < ::Java::Io::InputStream
 
     # throws IOException
     def reset()
-        java_monitor.synchronize do
-        @fileInputStream.reset()
+        (@lockObject).java_monitor.synchronize do
+            @fileInputStream.reset()
         end
     end
     java_overload :reset, 0

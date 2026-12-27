@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Game; module Part; module Weapon
 
 class BasicWeaponPartCircularPool
-    attr_accessor :basicWeaponPart
+    attr_accessor :lockObject, :basicWeaponPart
 
     def jfields_org_allbinary_game_part_weapon_BasicWeaponPartCircularPool
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @basicWeaponPart = BasicWeaponPart::NULL_BASIC_WEAPON_PART
     end
 
@@ -40,9 +41,9 @@ class BasicWeaponPartCircularPool
 
     # throws Exception
     def getInstance(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-        java_monitor.synchronize do
-        @basicWeaponPart.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-        return @basicWeaponPart
+        (@lockObject).java_monitor.synchronize do
+            @basicWeaponPart.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+            return @basicWeaponPart
         end
     end
 
@@ -71,6 +72,7 @@ module ::Org; module Allbinary; module Game; module Combat; module Weapon; autol
 module ::Org; module Allbinary; module Game; module Score; autoload :ScoreableInterface, "org/allbinary/game/score/ScoreableInterface" unless const_defined?(:ScoreableInterface, false); end; end; end; end
 module ::Org; module Allbinary; module Graphics; autoload :RelativeRelationship, "org/allbinary/graphics/RelativeRelationship" unless const_defined?(:RelativeRelationship, false); end; end; end
 module ::Org; module Allbinary; module Layer; autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :BasicWeaponPart, "org/allbinary/game/part/weapon/BasicWeaponPart" unless const_defined?(:BasicWeaponPart, false)
 autoload :BasicWeaponPartFactoryInterface, "org/allbinary/game/part/weapon/BasicWeaponPartFactoryInterface" unless const_defined?(:BasicWeaponPartFactoryInterface, false)
 

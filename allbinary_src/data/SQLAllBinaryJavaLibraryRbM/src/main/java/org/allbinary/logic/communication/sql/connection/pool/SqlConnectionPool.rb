@@ -24,9 +24,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module Communication; module Sql; module Connection; module Pool
 
 class SqlConnectionPool
-    attr_accessor :logUtil, :stdUtil, :connectionHashMap, :FIRST_NEW_CONNECTION_CREATED, :FIRST, :NEW_CONNECTION_FOR, :CREATED, :NUMBER_OF_SQL_CONNECTIONS_FOR, :NUMBER_OF_SQL_CONNECTION_VECTORS, :IS, :CONNECTION_ALLREADY_CLOSED, :METHOD_GET, :METHOD_ADD
+    attr_accessor :lockObject, :logUtil, :stdUtil, :connectionHashMap, :FIRST_NEW_CONNECTION_CREATED, :FIRST, :NEW_CONNECTION_FOR, :CREATED, :NUMBER_OF_SQL_CONNECTIONS_FOR, :NUMBER_OF_SQL_CONNECTION_VECTORS, :IS, :CONNECTION_ALLREADY_CLOSED, :METHOD_GET, :METHOD_ADD
 
     def jfields_org_allbinary_logic_communication_sql_connection_pool_SqlConnectionPool
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @stdUtil = ::Org::Allbinary::Logic::StdUtil.getInstance()
         @connectionHashMap = nil
@@ -55,97 +56,97 @@ class SqlConnectionPool
 
     # throws SQLException
     def get(url)
-        java_monitor.synchronize do
-        if @connectionHashMap == nil
-            @connectionHashMap = @stdUtil.createHashMap()
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-                @logUtil.putF((@FIRST_NEW_CONNECTION_CREATED).java_text + (url).java_text, self, @METHOD_GET)
-            end
-            return DriverManager.getConnection(url)
-        else
-            connectionVector = @connectionHashMap.get(url)
-            if connectionVector == nil
-                connectionVector = ::Org::Allbinary::Util::BasicArrayListD.new()
+        (@lockObject).java_monitor.synchronize do
+            if @connectionHashMap == nil
+                @connectionHashMap = @stdUtil.createHashMap()
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-                    stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                    stringBuffer.append(@FIRST)
-                    stringBuffer.append(@NEW_CONNECTION_FOR)
-                    stringBuffer.append(url)
-                    stringBuffer.append(@CREATED)
-                    @logUtil.putF(stringBuffer.to_s, self, @METHOD_GET)
-                end
-                return DriverManager.getConnection(url)
-            elsif connectionVector.size() == 0
-                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-                    @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@NEW_CONNECTION_FOR).append(url).append(@CREATED).to_s, self, @METHOD_GET)
+                    @logUtil.putF((@FIRST_NEW_CONNECTION_CREATED).java_text + (url).java_text, self, @METHOD_GET)
                 end
                 return DriverManager.getConnection(url)
             else
-                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                size = connectionVector.size()
-                i = 0
-                while i < size
-                    sqlConnection = connectionVector.get(i)
-                    if !(sqlConnection.isClosed())
-                        connectionVector.remove(sqlConnection)
-                        @connectionHashMap.put(url, connectionVector)
-                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-                            stringBuffer.delete(0, stringBuffer.length())
-                            stringBuffer.append(@NUMBER_OF_SQL_CONNECTIONS_FOR)
-                            stringBuffer.append(url)
-                            stringBuffer.append(@IS)
-                            stringBuffer.appendint(connectionVector.size())
-                            @logUtil.putF((@NUMBER_OF_SQL_CONNECTION_VECTORS).java_text + (@connectionHashMap.size()).to_s, self, @METHOD_GET)
-                            @logUtil.putF(stringBuffer.to_s, self, @METHOD_GET)
-                        end
-                        return sqlConnection
+                connectionVector = @connectionHashMap.get(url)
+                if connectionVector == nil
+                    connectionVector = ::Org::Allbinary::Util::BasicArrayListD.new()
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
+                        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                        stringBuffer.append(@FIRST)
+                        stringBuffer.append(@NEW_CONNECTION_FOR)
+                        stringBuffer.append(url)
+                        stringBuffer.append(@CREATED)
+                        @logUtil.putF(stringBuffer.to_s, self, @METHOD_GET)
                     end
-                    i += 1
+                    return DriverManager.getConnection(url)
+                elsif connectionVector.size() == 0
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
+                        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@NEW_CONNECTION_FOR).append(url).append(@CREATED).to_s, self, @METHOD_GET)
+                    end
+                    return DriverManager.getConnection(url)
+                else
+                    stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                    size = connectionVector.size()
+                    i = 0
+                    while i < size
+                        sqlConnection = connectionVector.get(i)
+                        if !(sqlConnection.isClosed())
+                            connectionVector.remove(sqlConnection)
+                            @connectionHashMap.put(url, connectionVector)
+                            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
+                                stringBuffer.delete(0, stringBuffer.length())
+                                stringBuffer.append(@NUMBER_OF_SQL_CONNECTIONS_FOR)
+                                stringBuffer.append(url)
+                                stringBuffer.append(@IS)
+                                stringBuffer.appendint(connectionVector.size())
+                                @logUtil.putF((@NUMBER_OF_SQL_CONNECTION_VECTORS).java_text + (@connectionHashMap.size()).to_s, self, @METHOD_GET)
+                                @logUtil.putF(stringBuffer.to_s, self, @METHOD_GET)
+                            end
+                            return sqlConnection
+                        end
+                        i += 1
+                    end
                 end
             end
-        end
-        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            stringBuffer.append(@NEW_CONNECTION_FOR)
-            stringBuffer.append(url)
-            stringBuffer.append(@CREATED)
-            @logUtil.putF(stringBuffer.to_s, self, @METHOD_GET)
-        end
-        return DriverManager.getConnection(url)
+            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
+                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                stringBuffer.append(@NEW_CONNECTION_FOR)
+                stringBuffer.append(url)
+                stringBuffer.append(@CREATED)
+                @logUtil.putF(stringBuffer.to_s, self, @METHOD_GET)
+            end
+            return DriverManager.getConnection(url)
         end
     end
     
 
     # throws SQLException
     def add(url, sqlConnection)
-        java_monitor.synchronize do
-        if !(sqlConnection.isClosed())
-            connectionVector = nil
-            if @connectionHashMap == nil
-                @connectionHashMap = @stdUtil.createHashMap()
-                connectionVector = ::Org::Allbinary::Util::BasicArrayListD.new()
-                connectionVector.add(sqlConnection)
-            else
-                connectionVector = @connectionHashMap.get(url)
-                if connectionVector == nil
+        (@lockObject).java_monitor.synchronize do
+            if !(sqlConnection.isClosed())
+                connectionVector = nil
+                if @connectionHashMap == nil
+                    @connectionHashMap = @stdUtil.createHashMap()
                     connectionVector = ::Org::Allbinary::Util::BasicArrayListD.new()
+                    connectionVector.add(sqlConnection)
+                else
+                    connectionVector = @connectionHashMap.get(url)
+                    if connectionVector == nil
+                        connectionVector = ::Org::Allbinary::Util::BasicArrayListD.new()
+                    end
+                    connectionVector.add(sqlConnection)
+                    @connectionHashMap.put(url, connectionVector)
                 end
-                connectionVector.add(sqlConnection)
-                @connectionHashMap.put(url, connectionVector)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
+                    stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                    stringBuffer.append(@NUMBER_OF_SQL_CONNECTIONS_FOR)
+                    stringBuffer.append(url)
+                    stringBuffer.append(@IS)
+                    stringBuffer.appendint(connectionVector.size())
+                    @logUtil.putF((@NUMBER_OF_SQL_CONNECTION_VECTORS).java_text + (@connectionHashMap.size()).to_s, self, @METHOD_ADD)
+                    @logUtil.putF(stringBuffer.to_s, self, @METHOD_ADD)
+                end
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                stringBuffer.append(@NUMBER_OF_SQL_CONNECTIONS_FOR)
-                stringBuffer.append(url)
-                stringBuffer.append(@IS)
-                stringBuffer.appendint(connectionVector.size())
-                @logUtil.putF((@NUMBER_OF_SQL_CONNECTION_VECTORS).java_text + (@connectionHashMap.size()).to_s, self, @METHOD_ADD)
-                @logUtil.putF(stringBuffer.to_s, self, @METHOD_ADD)
+                @logUtil.putF(@CONNECTION_ALLREADY_CLOSED, self, @METHOD_ADD)
             end
-        end
-        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-            @logUtil.putF(@CONNECTION_ALLREADY_CLOSED, self, @METHOD_ADD)
-        end
         end
     end
 

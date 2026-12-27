@@ -26,9 +26,10 @@ module ::Org; module Allbinary; module Media; module Audio
 class BasicPlayer
     include ::Javax::Microedition::Media::Player
     include Controllable2
-    attr_accessor :commonStrings, :listenersList, :stateP, :loopCountP
+    attr_accessor :lockObject, :commonStrings, :listenersList, :stateP, :loopCountP
 
     def jfields_org_allbinary_media_audio_BasicPlayer
+        @lockObject = Object.new
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @listenersList = ::Org::Allbinary::Util::BasicArrayListD.new()
         @stateP = 0 unless instance_variable_defined?(:@stateP)
@@ -67,10 +68,10 @@ class BasicPlayer
     
 
     def addPlayerListener(playerListener)
-        java_monitor.synchronize do
-        if !(@listenersList.contains(playerListener))
-            @listenersList.add(playerListener)
-        end
+        (@lockObject).java_monitor.synchronize do
+            if !(@listenersList.contains(playerListener))
+                @listenersList.add(playerListener)
+            end
         end
     end
     java_overload :addPlayerListener, 1
@@ -89,8 +90,8 @@ class BasicPlayer
     
 
     def setState(state)
-        java_monitor.synchronize do
-        @stateP = state
+        (@lockObject).java_monitor.synchronize do
+            @stateP = state
         end
     end
     java_overload :setState, 1
@@ -126,8 +127,8 @@ class BasicPlayer
     
 
     def setLoopCount(count)
-        java_monitor.synchronize do
-        @loopCountP = count
+        (@lockObject).java_monitor.synchronize do
+            @loopCountP = count
         end
     end
     java_overload :setLoopCount, 1
@@ -141,8 +142,8 @@ class BasicPlayer
 
     # throws MediaException
     def setMediaTime(now)
-        java_monitor.synchronize do
-        return 0
+        (@lockObject).java_monitor.synchronize do
+            return 0
         end
     end
     java_overload :setMediaTime, 1
@@ -150,8 +151,8 @@ class BasicPlayer
 
     # throws MediaException
     def start()
-        java_monitor.synchronize do
-        self.setState(::Javax::Microedition::Media::Player::STARTED)
+        (@lockObject).java_monitor.synchronize do
+            self.setState(::Javax::Microedition::Media::Player::STARTED)
         end
     end
     java_overload :start, 0
@@ -159,8 +160,8 @@ class BasicPlayer
 
     # throws MediaException
     def stop()
-        java_monitor.synchronize do
-        self.setState(::Javax::Microedition::Media::Player::PREFETCHED)
+        (@lockObject).java_monitor.synchronize do
+            self.setState(::Javax::Microedition::Media::Player::PREFETCHED)
         end
     end
     java_overload :stop, 0

@@ -30,8 +30,8 @@ class AnimationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     
 
     def self.getInstance()
-        java_monitor.synchronize do
-        return @@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return @@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler
         end
     end
 
@@ -49,6 +49,7 @@ class AnimationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@jfields_org_allbinary_animation_AnimationEventHandler_eventHandler = AnimationEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
@@ -57,7 +58,7 @@ class AnimationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             AnimationEventHandler.java_static_fields
             return AnimationEventHandler.const_get(name, false) if AnimationEventHandler.const_defined?(name, false)
             return nil
@@ -65,6 +66,8 @@ class AnimationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         super
     end
 end
+
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     AnimationEventHandler.java_static_fields

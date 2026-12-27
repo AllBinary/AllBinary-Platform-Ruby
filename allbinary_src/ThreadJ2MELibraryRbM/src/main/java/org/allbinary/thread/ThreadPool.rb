@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module ThreadPackage
 
 class ThreadPool
-    attr_accessor :logUtil, :commonStrings, :NULL_RUNNABLE, :threadPoolStrings, :threadObjectUtil, :poolName, :priority, :isAlive, :taskQueue, :threadID, :numThreads, :runningTask
+    attr_accessor :lockObject, :logUtil, :commonStrings, :NULL_RUNNABLE, :threadPoolStrings, :threadObjectUtil, :poolName, :priority, :isAlive, :taskQueue, :threadID, :numThreads, :runningTask
 
     def jfields_org_allbinary_thread_ThreadPool
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @NULL_RUNNABLE = NullRunnable.getInstance()
@@ -70,7 +71,7 @@ class ThreadPool
     
 
     def runTaskWithPriority(task)
-        (self).java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
             if !(@isAlive)
                 self.init()
             end
@@ -93,20 +94,20 @@ class ThreadPool
                     index = @taskQueue.indexOf(lowerPriorityRunnable)
                     @taskQueue.addAt(index, task)
                 end
-                self.notify()
+                @lockObject.notify()
             end
         end
     end
     
 
     def runTask(task)
-        (self).java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
             if !(@isAlive)
                 self.init()
             end
             if task != nil
                 @taskQueue.add(task)
-                self.notify()
+                @lockObject.notify()
             end
         end
     end
@@ -114,12 +115,12 @@ class ThreadPool
 
     # throws InterruptedException
     def getTask()
-        (self).java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
             while @taskQueue.size() == 0
                 if !(@isAlive)
                     return @NULL_RUNNABLE
                 end
-                self.wait()
+                @lockObject.wait()
             end
             runnable = @taskQueue.removeAt(0)
             return runnable
@@ -128,7 +129,7 @@ class ThreadPool
     
 
     def clear()
-        (self).java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
             if @isAlive
                 @taskQueue.clear()
             end
@@ -137,7 +138,7 @@ class ThreadPool
     
 
     def close()
-        (self).java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
             if @isAlive
                 @isAlive = false
                 @taskQueue.clear()
@@ -147,10 +148,10 @@ class ThreadPool
     
 
     def join()
-        (self).java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
             @isAlive = false
             @taskQueue.clear()
-            self.notifyAll()
+            @lockObject.notifyAll()
         end
     end
     

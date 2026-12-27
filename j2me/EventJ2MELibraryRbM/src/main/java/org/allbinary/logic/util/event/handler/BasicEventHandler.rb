@@ -27,9 +27,10 @@ module ::Org; module Allbinary; module Logic; module Util; module Event; module 
 
 class BasicEventHandler
     include BasicEventHandlerInterface
-    attr_accessor :logUtil, :commonStrings, :eventStrings, :eventListenerInterfaceList
+    attr_accessor :lockObject, :logUtil, :commonStrings, :eventStrings, :eventListenerInterfaceList
 
     def jfields_org_allbinary_logic_util_event_handler_BasicEventHandler
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @eventStrings = ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance()

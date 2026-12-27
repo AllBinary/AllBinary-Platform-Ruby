@@ -58,9 +58,9 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
     
 
     def removeListener(eventListenerInterface)
-        java_monitor.synchronize do
-        @list.remove(eventListenerInterface)
-        DownKeyEventHandlerBase.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
+        (@lockObject).java_monitor.synchronize do
+            @list.remove(eventListenerInterface)
+            DownKeyEventHandlerBase.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
         end
     end
     java_overload :removeListener, 1, -> { [::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end

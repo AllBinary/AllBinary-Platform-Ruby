@@ -32,138 +32,138 @@ class FileLog
     
 
     def self.createLogFile()
-        java_monitor.synchronize do
-        begin
-            @@logFile = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, @@jfields_org_allbinary_log_FileLog_fileName)
-            if !(@@firstTime)
-                @@fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFile))
-            else
-                @@firstTime = false
-                raFile = RandomAccessFile.new(@@logFile, "rw")
-                raFile.seek(raFile.length())
-                @@fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(raFile.getFD()))
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                @@logFile = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, @@jfields_org_allbinary_log_FileLog_fileName)
+                if !(@@firstTime)
+                    @@fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFile))
+                else
+                    @@firstTime = false
+                    raFile = RandomAccessFile.new(@@logFile, "rw")
+                    raFile.seek(raFile.length())
+                    @@fileOut = BufferedWriter.new(::Java::Io::FileWriter.new(raFile.getFD()))
+                end
+                canWrite = @@logFile.canWrite()
+                return canWrite
+            rescue StandardError => e
+                puts("Error Creating Log: " + (e).java_text)
+                return false
             end
-            canWrite = @@logFile.canWrite()
-            return canWrite
-        rescue StandardError => e
-            puts("Error Creating Log: " + (e).java_text)
-            return false
-        end
         end
     end
     
 
     def self.createLogFileBackup()
-        java_monitor.synchronize do
-        begin
-            stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            @@logFileBak = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, stringMaker.append(@@jfields_org_allbinary_log_FileLog_backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
-            while @@logFileBak.isFile()
-                @@backupIndex = ((((@@backupIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                stringMaker.delete(0, stringMaker.length())
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
                 @@logFileBak = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, stringMaker.append(@@jfields_org_allbinary_log_FileLog_backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
+                while @@logFileBak.isFile()
+                    @@backupIndex = ((((@@backupIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    stringMaker.delete(0, stringMaker.length())
+                    @@logFileBak = ::Java::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, stringMaker.append(@@jfields_org_allbinary_log_FileLog_backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
+                end
+                line = ""
+                tmpOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFileBak))
+                tmpIn = ::Java::Io::BufferedReader.new(FileReader.new(@@logFile))
+                while tmpIn.ready()
+                    line = tmpIn.readLine()
+                    tmpOut.write(line, 0, line.length)
+                    tmpOut.newLine()
+                end
+                tmpOut.flush()
+                tmpOut.close()
+                tmpIn.close()
+                @@logFile.delete()
+                return true
+            rescue StandardError => e
+                puts("Error Creating Backup: " + (e).java_text)
+                return false
             end
-            line = ""
-            tmpOut = BufferedWriter.new(::Java::Io::FileWriter.new(@@logFileBak))
-            tmpIn = ::Java::Io::BufferedReader.new(FileReader.new(@@logFile))
-            while tmpIn.ready()
-                line = tmpIn.readLine()
-                tmpOut.write(line, 0, line.length)
-                tmpOut.newLine()
-            end
-            tmpOut.flush()
-            tmpOut.close()
-            tmpIn.close()
-            @@logFile.delete()
-            return true
-        rescue StandardError => e
-            puts("Error Creating Backup: " + (e).java_text)
-            return false
-        end
         end
     end
     
 
     def self.put_j3_1(specialMessage, anyType, functionName)
-        java_monitor.synchronize do
-        return FileLog.put(specialMessage, anyType, functionName, nil)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return FileLog.put(specialMessage, anyType, functionName, nil)
         end
     end
     
 
     def self.put_j4_1(specialMessage, anyType, functionName, exception)
-        java_monitor.synchronize do
-        begin
-            if @@firstTime == true
-                FileLog.createLogFileBackup()
-                if FileLog.createLogFile() == false
-                    return String.new("Log File Creation Error")
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                if @@firstTime == true
+                    FileLog.createLogFileBackup()
+                    if FileLog.createLogFile() == false
+                        return String.new("Log File Creation Error")
+                    end
                 end
-            end
-            length = @@logFile.length()
-            if length > @@jfields_org_allbinary_log_FileLog_logLength
-                if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
-                    return String.new("Couldn't Create a Backup file")
+                length = @@logFile.length()
+                if length > @@jfields_org_allbinary_log_FileLog_logLength
+                    if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
+                        return String.new("Couldn't Create a Backup file")
+                    end
                 end
+                className = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                if functionName == nil
+                    functionName = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                end
+                if specialMessage == nil
+                    specialMessage = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                end
+                if anyType.class.java_name != nil
+                    className = JavaSemanticsText.new_string(anyType.class.java_name)
+                end
+                message = ::Org::Allbinary::Logic::Communication::Log::LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+                @@fileOut.write(message, 0, message.length)
+                @@fileOut.newLine()
+                @@fileOut.flush()
+                return JavaSemanticsText.new_string((ORG_ALLBINARY).java_text + (message).java_text)
+            rescue StandardError => e
+                return JavaSemanticsText.new_string("Error: " + (e).java_text)
             end
-            className = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
-            if functionName == nil
-                functionName = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
-            end
-            if specialMessage == nil
-                specialMessage = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
-            end
-            if anyType.class.java_name != nil
-                className = JavaSemanticsText.new_string(anyType.class.java_name)
-            end
-            message = ::Org::Allbinary::Logic::Communication::Log::LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-            @@fileOut.write(message, 0, message.length)
-            @@fileOut.newLine()
-            @@fileOut.flush()
-            return JavaSemanticsText.new_string((ORG_ALLBINARY).java_text + (message).java_text)
-        rescue StandardError => e
-            return JavaSemanticsText.new_string("Error: " + (e).java_text)
-        end
         end
     end
     
 
     def self.put_j3_2(specialMessage, className, functionName)
-        java_monitor.synchronize do
-        return FileLog.put(specialMessage, className, functionName, nil)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return FileLog.put(specialMessage, className, functionName, nil)
         end
     end
     
 
     def self.put_j4_2(specialMessage, className, functionName, exception)
-        java_monitor.synchronize do
-        begin
-            if @@firstTime == true
-                FileLog.createLogFileBackup()
-                if FileLog.createLogFile() == false
-                    return String.new("Log File Creation Error")
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                if @@firstTime == true
+                    FileLog.createLogFileBackup()
+                    if FileLog.createLogFile() == false
+                        return String.new("Log File Creation Error")
+                    end
                 end
-            end
-            length = @@logFile.length()
-            if length > @@jfields_org_allbinary_log_FileLog_logLength
-                if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
-                    return String.new("Couldn't Create a Backup file")
+                length = @@logFile.length()
+                if length > @@jfields_org_allbinary_log_FileLog_logLength
+                    if !(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false
+                        return String.new("Couldn't Create a Backup file")
+                    end
                 end
+                if functionName == nil
+                    functionName = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                end
+                if specialMessage == nil
+                    specialMessage = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                end
+                message = ::Org::Allbinary::Logic::Communication::Log::LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
+                @@fileOut.write(message, 0, message.length)
+                @@fileOut.newLine()
+                @@fileOut.flush()
+                return JavaSemanticsText.new_string((ORG_ALLBINARY).java_text + (message).java_text)
+            rescue StandardError => e
+                return JavaSemanticsText.new_string("Error: " + (e).java_text)
             end
-            if functionName == nil
-                functionName = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
-            end
-            if specialMessage == nil
-                specialMessage = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
-            end
-            message = ::Org::Allbinary::Logic::Communication::Log::LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-            @@fileOut.write(message, 0, message.length)
-            @@fileOut.newLine()
-            @@fileOut.flush()
-            return JavaSemanticsText.new_string((ORG_ALLBINARY).java_text + (message).java_text)
-        rescue StandardError => e
-            return JavaSemanticsText.new_string("Error: " + (e).java_text)
-        end
         end
     end
 
@@ -306,6 +306,7 @@ class FileLog
         const_set(:ORG_ALLBINARY, "org.allbinary: ")
         @@firstTime = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, Object.new)
             @@jfields_org_allbinary_log_FileLog_stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
             @@jfields_org_allbinary_log_FileLog_extension = String.new("dat")
             @@jfields_org_allbinary_log_FileLog_fileName = JavaSemanticsText.new_string("log." + (@@jfields_org_allbinary_log_FileLog_extension).java_text)
@@ -321,7 +322,7 @@ class FileLog
     end
 
     def self.const_missing(name)
-        if [:ORG_ALLBINARY].include?(name)
+        if [:CLASS_LOCK_OBJECT, :ORG_ALLBINARY].include?(name)
             FileLog.java_static_fields
             return FileLog.const_get(name, false) if FileLog.const_defined?(name, false)
             return nil

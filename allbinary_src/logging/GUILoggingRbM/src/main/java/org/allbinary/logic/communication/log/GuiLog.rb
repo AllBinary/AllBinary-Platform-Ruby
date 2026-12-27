@@ -27,9 +27,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
 class GuiLog
-    attr_accessor :logFormatUtil, :commonStrings
+    attr_accessor :lockObject, :logFormatUtil, :commonStrings
 
     def jfields_org_allbinary_logic_communication_log_GuiLog
+        @lockObject = Object.new
         @logFormatUtil = LogFormatUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
     end
@@ -46,69 +47,69 @@ class GuiLog
     
 
     def showDialog(msg)
-        java_monitor.synchronize do
-        error = JDialog.new()
-        size = ((((msg.length * 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        x = size
-        if x > 550
-            x = 550
-        end
-        error.getContentPane().setLayout(GridLayout.new(1, 1))
-        if size > 255
-            y = 550
-            error.setSize(x, y)
-            error.getContentPane().add(JScrollPane.new(JTextArea.new(msg)))
-        elsif size > 0
-            y = 50
-            error.setSize(x, y)
-            error.getContentPane().add(JScrollPane.new(JLabel.new(msg)))
-        end
-        error.show()
+        (@lockObject).java_monitor.synchronize do
+            error = JDialog.new()
+            size = ((((msg.length * 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            x = size
+            if x > 550
+                x = 550
+            end
+            error.getContentPane().setLayout(GridLayout.new(1, 1))
+            if size > 255
+                y = 550
+                error.setSize(x, y)
+                error.getContentPane().add(JScrollPane.new(JTextArea.new(msg)))
+            elsif size > 0
+                y = 50
+                error.setSize(x, y)
+                error.getContentPane().add(JScrollPane.new(JLabel.new(msg)))
+            end
+            error.show()
         end
     end
     
 
     def put_j3_1(specialMessage, anyType, functionName)
-        java_monitor.synchronize do
-        return self.put(specialMessage, anyType, functionName, nil)
+        (@lockObject).java_monitor.synchronize do
+            return self.put(specialMessage, anyType, functionName, nil)
         end
     end
     
 
     def put_j4_1(specialMessage, anyType, functionName, exception)
-        java_monitor.synchronize do
-        begin
-            data = @logFormatUtil.get(specialMessage, anyType.class.java_name, functionName, exception)
-            self.showDialog(data)
-            puts((data).java_text)
-            return data
-        rescue StandardError => e
-            PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "put", e)
-            return "Logging Error"
-        end
+        (@lockObject).java_monitor.synchronize do
+            begin
+                data = @logFormatUtil.get(specialMessage, anyType.class.java_name, functionName, exception)
+                self.showDialog(data)
+                puts((data).java_text)
+                return data
+            rescue StandardError => e
+                PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "put", e)
+                return "Logging Error"
+            end
         end
     end
     java_overload_classes(:put_j4_1) { [nil, nil, nil, ::Exception] }
     
 
     def put_j3_2(specialMessage, className, functionName)
-        java_monitor.synchronize do
-        return self.put(specialMessage, className, functionName, nil)
+        (@lockObject).java_monitor.synchronize do
+            return self.put(specialMessage, className, functionName, nil)
         end
     end
     
 
     def put_j4_2(specialMessage, className, functionName, exception)
-        java_monitor.synchronize do
-        begin
-            data = @logFormatUtil.get(specialMessage, className, functionName, exception)
-            self.showDialog(data)
-            puts((data).java_text)
-            return data
-        rescue StandardError => e
-            PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "put", e)
-            return "Logging Error"
-        end
+        (@lockObject).java_monitor.synchronize do
+            begin
+                data = @logFormatUtil.get(specialMessage, className, functionName, exception)
+                self.showDialog(data)
+                puts((data).java_text)
+                return data
+            rescue StandardError => e
+                PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "put", e)
+                return "Logging Error"
+            end
         end
     end
     java_overload_classes(:put_j4_2) { [nil, nil, nil, ::Exception] }

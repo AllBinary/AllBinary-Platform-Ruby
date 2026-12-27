@@ -43,51 +43,51 @@ class CategoryModifierTree < CategoryPrivateTree
     
 
     def insert(parentCategoryInterface, newChildCategoryInterface)
-        java_monitor.synchronize do
-        begin
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-                @logUtil.putF("Inserting", self, "insert()")
-            end
-            if parentCategoryInterface.isValid()
-                parentCategoryInterface.addChild(newChildCategoryInterface)
-                directoryToBeCreatedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((newChildCategoryInterface.getRootFilePath().to_s).java_text + (newChildCategoryInterface.getPath().to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-                @directory.create(directoryToBeCreatedAbPath)
+        (@lockObject).java_monitor.synchronize do
+            begin
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-                    @logUtil.putF("Saving", self, "insert()")
+                    @logUtil.putF("Inserting", self, "insert()")
                 end
-                self.save(parentCategoryInterface)
-                self.save(newChildCategoryInterface)
-            else
-                raise StandardError.new("Will Not Add Null Category")
+                if parentCategoryInterface.isValid()
+                    parentCategoryInterface.addChild(newChildCategoryInterface)
+                    directoryToBeCreatedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((newChildCategoryInterface.getRootFilePath().to_s).java_text + (newChildCategoryInterface.getPath().to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+                    @directory.create(directoryToBeCreatedAbPath)
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
+                        @logUtil.putF("Saving", self, "insert()")
+                    end
+                    self.save(parentCategoryInterface)
+                    self.save(newChildCategoryInterface)
+                else
+                    raise StandardError.new("Will Not Add Null Category")
+                end
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, "insert", e)
+                end
             end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, "insert", e)
-            end
-        end
         end
     end
     java_overload :insert, 2, -> { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
     
 
     def delete(parentCategoryInterface, existingChildCategoryInterface)
-        java_monitor.synchronize do
-        begin
-            if parentCategoryInterface.isValid()
-                parentCategoryInterface.addChild(existingChildCategoryInterface)
-                directoryToBeDeletedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((existingChildCategoryInterface.getRootFilePath().to_s).java_text + (existingChildCategoryInterface.getPath().to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-                self.delete(existingChildCategoryInterface)
-                parentCategoryInterface.removeChild(existingChildCategoryInterface)
-                self.save(parentCategoryInterface)
-                @directory.remove(directoryToBeDeletedAbPath)
-            else
-                raise StandardError.new("Will Not Add Null Category")
+        (@lockObject).java_monitor.synchronize do
+            begin
+                if parentCategoryInterface.isValid()
+                    parentCategoryInterface.addChild(existingChildCategoryInterface)
+                    directoryToBeDeletedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((existingChildCategoryInterface.getRootFilePath().to_s).java_text + (existingChildCategoryInterface.getPath().to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+                    self.delete(existingChildCategoryInterface)
+                    parentCategoryInterface.removeChild(existingChildCategoryInterface)
+                    self.save(parentCategoryInterface)
+                    @directory.remove(directoryToBeDeletedAbPath)
+                else
+                    raise StandardError.new("Will Not Add Null Category")
+                end
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.delete, e)
+                end
             end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.delete, e)
-            end
-        end
         end
     end
     java_overload :delete, 2, -> { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end

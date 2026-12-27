@@ -29,9 +29,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Business; module Init
 
 class InitSql
-    attr_accessor :stringUtil, :commonSeps, :sqlTypeStrings, :sqlStrings, :stdUtil, :INSERT, :UPDATE, :databaseConnectionInfoInterface, :userid, :password, :tableName, :conn, :useridAndPassword, :SUCCESS_SQL_STATEMENT, :FAILED_SQL_STATEMENT, :INIT_SQL, :commonStrings, :EQUAL_QUOTE, :METHOD_GET_ROW, :METHOD_UPDATE_WHERE, :ROW_VALUE_LABEL, :NO_RESULTS_IN_RESULT_SET, :INSERT_END
+    attr_accessor :lockObject, :stringUtil, :commonSeps, :sqlTypeStrings, :sqlStrings, :stdUtil, :INSERT, :UPDATE, :databaseConnectionInfoInterface, :userid, :password, :tableName, :conn, :useridAndPassword, :SUCCESS_SQL_STATEMENT, :FAILED_SQL_STATEMENT, :INIT_SQL, :commonStrings, :EQUAL_QUOTE, :METHOD_GET_ROW, :METHOD_UPDATE_WHERE, :ROW_VALUE_LABEL, :NO_RESULTS_IN_RESULT_SET, :INSERT_END
 
     def jfields_org_allbinary_business_init_InitSql
+        @lockObject = Object.new
         @stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         @commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
         @sqlTypeStrings = ::Org::Allbinary::Logic::Communication::Sql::SqlTypeStrings.getInstance()
@@ -163,47 +164,47 @@ class InitSql
     
 
     def updateWhere(key, value, updatedKeyValuePairs)
-        java_monitor.synchronize do
-        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringBuffer.append(@sqlStrings.UPDATE)
-        stringBuffer.append(@tableName)
-        stringBuffer.append(@sqlStrings.SET)
-        begin
-            columnArray = updatedKeyValuePairs.keySet().toArray()
-            size = columnArray.length
-            i = 0
-            while i < size
-                columnName = columnArray[i].to_s
-                stringBuffer.append(@commonSeps.SPACE)
-                stringBuffer.append(columnName)
-                stringBuffer.append(@EQUAL_QUOTE)
-                columnValue = updatedKeyValuePairs.get(columnName)
-                if columnValue == nil
-                    columnValue = @stringUtil.EMPTY_STRING
-                else
+        (@lockObject).java_monitor.synchronize do
+            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            stringBuffer.append(@sqlStrings.UPDATE)
+            stringBuffer.append(@tableName)
+            stringBuffer.append(@sqlStrings.SET)
+            begin
+                columnArray = updatedKeyValuePairs.keySet().toArray()
+                size = columnArray.length
+                i = 0
+                while i < size
+                    columnName = columnArray[i].to_s
+                    stringBuffer.append(@commonSeps.SPACE)
+                    stringBuffer.append(columnName)
+                    stringBuffer.append(@EQUAL_QUOTE)
+                    columnValue = updatedKeyValuePairs.get(columnName)
+                    if columnValue == nil
+                        columnValue = @stringUtil.EMPTY_STRING
+                    else
+                    end
+                    stringBuffer.append(self.getValue(columnValue))
+                    stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
+                    if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        stringBuffer.append(@commonSeps.COMMA)
+                    end
+                    i += 1
                 end
-                stringBuffer.append(self.getValue(columnValue))
+                stringBuffer.append(@sqlStrings.WHERE)
+                stringBuffer.append(key)
+                stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
+                stringBuffer.append(self.getValue(value))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                    stringBuffer.append(@commonSeps.COMMA)
+                sqlStatement = stringBuffer.to_s
+                self.executeSQLStatement(sqlStatement)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, @INIT_SQL, @METHOD_UPDATE_WHERE)
                 end
-                i += 1
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, @INIT_SQL, @METHOD_UPDATE_WHERE, e)
+                end
             end
-            stringBuffer.append(@sqlStrings.WHERE)
-            stringBuffer.append(key)
-            stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
-            stringBuffer.append(self.getValue(value))
-            stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-            sqlStatement = stringBuffer.to_s
-            self.executeSQLStatement(sqlStatement)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, @INIT_SQL, @METHOD_UPDATE_WHERE)
-            end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, @INIT_SQL, @METHOD_UPDATE_WHERE, e)
-            end
-        end
         end
     end
     
@@ -239,12 +240,12 @@ class InitSql
     
 
     def getValue(value)
-        java_monitor.synchronize do
-        if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(value)
-            return @stringUtil.EMPTY_STRING
-        else
-            return value
-        end
+        (@lockObject).java_monitor.synchronize do
+            if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(value)
+                return @stringUtil.EMPTY_STRING
+            else
+                return value
+            end
         end
     end
     

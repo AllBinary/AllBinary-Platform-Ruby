@@ -81,11 +81,11 @@ class DemoGameMidlet < GameMidlet
 
     # throws Exception
     def setDemo()
-        java_monitor.synchronize do
-        @logUtil.putF(@commonStrings.START, self, "setDemo")
-        progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
-        progressCanvas.start()
-        ::Org::Allbinary::ThreadPackage::PrimaryThreadPool.getInstance().runTask(DemoRunnable.new(self))
+        (@lockObject).java_monitor.synchronize do
+            @logUtil.putF(@commonStrings.START, self, "setDemo")
+            progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
+            progressCanvas.start()
+            ::Org::Allbinary::ThreadPackage::PrimaryThreadPool.getInstance().runTask(DemoRunnable.new(self))
         end
     end
     java_overload :setDemo, 0
@@ -93,15 +93,15 @@ class DemoGameMidlet < GameMidlet
 
     # throws Exception
     def createGame()
-        java_monitor.synchronize do
-        _CREATE_GAME = "createGame"
-        @logUtil.putF(@commonStrings.START, self, _CREATE_GAME)
-        progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
-        progressCanvas.start()
-        hashtable = self.getStartStateHashtable()
-        self.setStartStateHashtable(::Org::Allbinary::Logic::StdUtil.getInstance().NULL_TABLE)
-        ::Org::Allbinary::ThreadPackage::PrimaryThreadPool.getInstance().runTask(CreateGameRunnable.new(self, hashtable))
-        @logUtil.putF(@commonStrings.END_, self, _CREATE_GAME)
+        (@lockObject).java_monitor.synchronize do
+            _CREATE_GAME = "createGame"
+            @logUtil.putF(@commonStrings.START, self, _CREATE_GAME)
+            progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
+            progressCanvas.start()
+            hashtable = self.getStartStateHashtable()
+            self.setStartStateHashtable(::Org::Allbinary::Logic::StdUtil.getInstance().NULL_TABLE)
+            ::Org::Allbinary::ThreadPackage::PrimaryThreadPool.getInstance().runTask(CreateGameRunnable.new(self, hashtable))
+            @logUtil.putF(@commonStrings.END_, self, _CREATE_GAME)
         end
     end
     java_overload :createGame, 0

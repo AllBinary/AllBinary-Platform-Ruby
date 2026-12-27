@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module System; module Os
 
 class OperatingSystemFactory
-    attr_accessor :logUtil, :genericOperatingSystem, :hasDetected
+    attr_accessor :lockObject, :logUtil, :genericOperatingSystem, :hasDetected
 
     def jfields_org_allbinary_logic_system_os_OperatingSystemFactory
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @genericOperatingSystem = NoOperatingSystem::NO_OPERATING_SYSTEM
         @hasDetected = false
@@ -41,30 +42,30 @@ class OperatingSystemFactory
     
 
     def getOperatingSystemInstance()
-        java_monitor.synchronize do
-        commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        begin
-            systemProperties = SystemProperties.getInstance()
-            osName = systemProperties.getName()
-            if !(@hasDetected)
-                @hasDetected = true
-                if osName.indexOf(OperatingSystems.getInstance().ANDROID) >= 0
-                    @logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
-                    @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Android::AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                    @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Operating System Info: ").append(@genericOperatingSystem.to_s).to_s, self, commonStrings.GET_INSTANCE)
-                elsif osName.indexOf(OperatingSystems.getInstance().HARMONY) >= 0
-                    @logUtil.putF("Found a Harmony OS", self, commonStrings.GET_INSTANCE)
-                    @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Android::AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                    @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Operating System Info: ").append(@genericOperatingSystem.to_s).to_s, self, commonStrings.GET_INSTANCE)
-                else
-                    raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OS Not Supported: ").append(osName).to_s)
+        (@lockObject).java_monitor.synchronize do
+            commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
+            begin
+                systemProperties = SystemProperties.getInstance()
+                osName = systemProperties.getName()
+                if !(@hasDetected)
+                    @hasDetected = true
+                    if osName.indexOf(OperatingSystems.getInstance().ANDROID) >= 0
+                        @logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
+                        @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Android::AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Operating System Info: ").append(@genericOperatingSystem.to_s).to_s, self, commonStrings.GET_INSTANCE)
+                    elsif osName.indexOf(OperatingSystems.getInstance().HARMONY) >= 0
+                        @logUtil.putF("Found a Harmony OS", self, commonStrings.GET_INSTANCE)
+                        @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Android::AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Operating System Info: ").append(@genericOperatingSystem.to_s).to_s, self, commonStrings.GET_INSTANCE)
+                    else
+                        raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OS Not Supported: ").append(osName).to_s)
+                    end
                 end
+            rescue StandardError => e
+                @genericOperatingSystem = NoOperatingSystem::NO_OPERATING_SYSTEM
+                @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
             end
-        rescue StandardError => e
-            @genericOperatingSystem = NoOperatingSystem::NO_OPERATING_SYSTEM
-            @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-        end
-        return @genericOperatingSystem
+            return @genericOperatingSystem
         end
     end
 

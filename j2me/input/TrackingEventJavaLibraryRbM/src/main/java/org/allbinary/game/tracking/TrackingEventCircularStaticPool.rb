@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Game; module Tracking
 
 class TrackingEventCircularStaticPool
-    attr_accessor :EVENT_POOL
+    attr_accessor :lockObject, :EVENT_POOL
 
     def jfields_org_allbinary_game_tracking_TrackingEventCircularStaticPool
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @EVENT_POOL = ::Org::Allbinary::Logic::Util::Event::AllBinaryEventCircularPool.new(20)
     end
 
@@ -44,10 +45,10 @@ class TrackingEventCircularStaticPool
 
     # throws Exception
     def getNextInstance(layerInterface)
-        java_monitor.synchronize do
-        trackingEvent = @EVENT_POOL.getNextInstance()
-        trackingEvent.setLayerInterfaceForCircularStaticPool(layerInterface)
-        return trackingEvent
+        (@lockObject).java_monitor.synchronize do
+            trackingEvent = @EVENT_POOL.getNextInstance()
+            trackingEvent.setLayerInterfaceForCircularStaticPool(layerInterface)
+            return trackingEvent
         end
     end
 
@@ -84,6 +85,7 @@ end
 
 module ::Org; module Allbinary; module Layer; autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false); end; end; end
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :AllBinaryEventCircularPool, "org/allbinary/logic/util/event/AllBinaryEventCircularPool" unless const_defined?(:AllBinaryEventCircularPool, false); end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :TrackingEvent, "org/allbinary/game/tracking/TrackingEvent" unless const_defined?(:TrackingEvent, false)
 autoload :TrackingEventFactory, "org/allbinary/game/tracking/TrackingEventFactory" unless const_defined?(:TrackingEventFactory, false)
 

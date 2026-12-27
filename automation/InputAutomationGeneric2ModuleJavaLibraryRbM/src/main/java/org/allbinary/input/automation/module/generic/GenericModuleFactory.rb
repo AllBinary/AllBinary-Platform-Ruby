@@ -22,19 +22,25 @@ require "org/allbinary/input/automation/module/AbstractInputAutomationFactory"
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic
 
 class GenericModuleFactory < ::Org::Allbinary::Input::Automation::ModulePackage::AbstractInputAutomationFactory
+    attr_accessor :lockObject
+
+    def jfields_org_allbinary_input_automation_module_generic_GenericModuleFactory
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
+    end
     
 
     def initialize()
         super(NAME, ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::GenericModuleConfigurationJPanel.new())
+        jfields_org_allbinary_input_automation_module_generic_GenericModuleFactory
     end
     
 
     # throws Exception
     def getInstance()
-        java_monitor.synchronize do
-        genericProfile = (self.getConfigurationJPanel()).getSelectedGenericProfile()
-        inputAutomationActionInterface = GenericInputAutomationAction.new()
-        return GenericInputAutomationWorker.new(inputAutomationActionInterface, genericProfile, ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Constraints::NoMotionRectangleConstraints.new(), ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Constraints::NoImageComparatorConstraints.new())
+        (@lockObject).java_monitor.synchronize do
+            genericProfile = (self.getConfigurationJPanel()).getSelectedGenericProfile()
+            inputAutomationActionInterface = GenericInputAutomationAction.new()
+            return GenericInputAutomationWorker.new(inputAutomationActionInterface, genericProfile, ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Constraints::NoMotionRectangleConstraints.new(), ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Constraints::NoImageComparatorConstraints.new())
         end
     end
     java_overload :getInstance, 0
@@ -67,6 +73,7 @@ module ::Org; module Allbinary; module Input; module Automation; module ModulePa
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic; module Constraints; autoload :NoImageComparatorConstraints, "org/allbinary/input/automation/module/generic/constraints/NoImageComparatorConstraints" unless const_defined?(:NoImageComparatorConstraints, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic; module Constraints; autoload :NoMotionRectangleConstraints, "org/allbinary/input/automation/module/generic/constraints/NoMotionRectangleConstraints" unless const_defined?(:NoMotionRectangleConstraints, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module ThreadPackage; autoload :RunnableInterface, "org/allbinary/thread/RunnableInterface" unless const_defined?(:RunnableInterface, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :GenericInputAutomationAction, "org/allbinary/input/automation/module/generic/GenericInputAutomationAction" unless const_defined?(:GenericInputAutomationAction, false)
 autoload :GenericInputAutomationWorker, "org/allbinary/input/automation/module/generic/GenericInputAutomationWorker" unless const_defined?(:GenericInputAutomationWorker, false)
 

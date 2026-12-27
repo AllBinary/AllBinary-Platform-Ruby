@@ -23,9 +23,10 @@ module ::Org; module Allbinary; module Input; module Automation; module ModulePa
 
 class AbstractInputAutomationWorker
     include ::Org::Allbinary::ThreadPackage::RunnableInterface
-    attr_accessor :logUtil, :commonStrings, :index, :running, :inputAutomationActionInterface, :captureWorkerInterface, :imageComparisonWorker, :motionRectanglesWorker, :captureThread
+    attr_accessor :lockObject, :logUtil, :commonStrings, :index, :running, :inputAutomationActionInterface, :captureWorkerInterface, :imageComparisonWorker, :motionRectanglesWorker, :captureThread
 
     def jfields_org_allbinary_input_automation_module_AbstractInputAutomationWorker
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @index = 0 unless instance_variable_defined?(:@index)
@@ -50,27 +51,27 @@ class AbstractInputAutomationWorker
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @running
+        (@lockObject).java_monitor.synchronize do
+            return @running
         end
     end
     java_overload :isRunning, 0
     
 
     def setRunning(running)
-        java_monitor.synchronize do
-        @running = running
+        (@lockObject).java_monitor.synchronize do
+            @running = running
         end
     end
     java_overload :setRunning, 1
     
 
     def isAnyDataWorkerRunning()
-        java_monitor.synchronize do
-        if @captureThread != nil && (@captureThread.isAlive() || self.getCaptureWorker().isRunning() || self.getMotionRectanglesWorker().isRunning() || self.getImageComparisonWorker().isRunning())
-            return true
-        end
-        return false
+        (@lockObject).java_monitor.synchronize do
+            if @captureThread != nil && (@captureThread.isAlive() || self.getCaptureWorker().isRunning() || self.getMotionRectanglesWorker().isRunning() || self.getImageComparisonWorker().isRunning())
+                return true
+            end
+            return false
         end
     end
     java_overload :isAnyDataWorkerRunning, 0
@@ -78,12 +79,12 @@ class AbstractInputAutomationWorker
 
     # throws Exception
     def startDataWorkers()
-        java_monitor.synchronize do
-        if !(isAnyDataWorkerRunning())
-            @captureThread = ::Java::Lang::JavaThread.new(self.getCaptureWorker())
-            @logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + (@captureThread.getState().to_s).java_text, self, "startCaptureWorkers")
-            @captureThread.start()
-        end
+        (@lockObject).java_monitor.synchronize do
+            if !(isAnyDataWorkerRunning())
+                @captureThread = ::Java::Lang::JavaThread.new(self.getCaptureWorker())
+                @logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + (@captureThread.getState().to_s).java_text, self, "startCaptureWorkers")
+                @captureThread.start()
+            end
         end
     end
     java_overload :startDataWorkers, 0
@@ -91,11 +92,11 @@ class AbstractInputAutomationWorker
 
     # throws Exception
     def waitForDataWorkers()
-        java_monitor.synchronize do
-        while isAnyDataWorkerRunning()
-            @logUtil.putF("Waiting", self, @commonStrings.RUN)
-            sleep((250) / 1000.0)
-        end
+        (@lockObject).java_monitor.synchronize do
+            while isAnyDataWorkerRunning()
+                @logUtil.putF("Waiting", self, @commonStrings.RUN)
+                sleep((250) / 1000.0)
+            end
         end
     end
     java_overload :waitForDataWorkers, 0
@@ -190,6 +191,7 @@ module ::Org; module Allbinary; module Media; module Image; module Comparison; a
 module ::Org; module Allbinary; module Media; module Image; module Comparison; module Motion; autoload :MotionRectanglesWorker, "org/allbinary/media/image/comparison/motion/MotionRectanglesWorker" unless const_defined?(:MotionRectanglesWorker, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonLabels, "org/allbinary/string/CommonLabels" unless const_defined?(:CommonLabels, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module TimePackage; autoload :TimeDelayHelper, "org/allbinary/time/TimeDelayHelper" unless const_defined?(:TimeDelayHelper, false); end; end; end
 autoload :InputAutomationActionInterface, "org/allbinary/input/automation/module/InputAutomationActionInterface" unless const_defined?(:InputAutomationActionInterface, false)
 require "java/lang/Thread"

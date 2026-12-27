@@ -23,9 +23,10 @@ module ::Org; module Allbinary; module Globals
 
 #implements
 class AppUrlGlobals < UrlGlobalsInterface
-    attr_accessor :path
+    attr_accessor :lockObject, :path
 
     def jfields_org_allbinary_globals_AppUrlGlobals
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @path = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
 
@@ -48,11 +49,11 @@ class AppUrlGlobals < UrlGlobalsInterface
     
 
     def setWebappPath(path)
-        java_monitor.synchronize do
-        @path = path
-        if !(@path.end_with?("\\") || @path.end_with?("/"))
-            @path = (@path).java_text + "\\"
-        end
+        (@lockObject).java_monitor.synchronize do
+            @path = path
+            if !(@path.end_with?("\\") || @path.end_with?("/"))
+                @path = (@path).java_text + "\\"
+            end
         end
     end
     java_overload :setWebappPath, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
@@ -92,6 +93,7 @@ class AppUrlGlobals < UrlGlobalsInterface
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     AppUrlGlobals.java_static_fields

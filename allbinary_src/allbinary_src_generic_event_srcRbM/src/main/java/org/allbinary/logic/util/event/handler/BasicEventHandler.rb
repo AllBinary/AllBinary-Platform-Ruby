@@ -23,9 +23,10 @@ module ::Org; module Allbinary; module Logic; module Util; module Event; module 
 
 class BasicEventHandler
     include BasicEventHandlerInterface
-    attr_accessor :logUtil, :eventListenerInterfaceList
+    attr_accessor :lockObject, :logUtil, :eventListenerInterfaceList
 
     def jfields_org_allbinary_logic_util_event_handler_BasicEventHandler
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @eventListenerInterfaceList = nil unless instance_variable_defined?(:@eventListenerInterfaceList)
     end
@@ -62,8 +63,8 @@ class BasicEventHandler
     
 
     def removeAllListeners()
-        java_monitor.synchronize do
-        @eventListenerInterfaceList = ::Org::Allbinary::Util::BasicArrayListD.new()
+        (@lockObject).java_monitor.synchronize do
+            @eventListenerInterfaceList = ::Org::Allbinary::Util::BasicArrayListD.new()
         end
     end
     java_overload :removeAllListeners, 0
@@ -78,10 +79,10 @@ class BasicEventHandler
     
 
     def addListenerInterface(eventListenerInterface)
-        java_monitor.synchronize do
-        if !(@eventListenerInterfaceList.contains(eventListenerInterface))
-            @eventListenerInterfaceList.add(eventListenerInterface)
-        end
+        (@lockObject).java_monitor.synchronize do
+            if !(@eventListenerInterfaceList.contains(eventListenerInterface))
+                @eventListenerInterfaceList.add(eventListenerInterface)
+            end
         end
     end
     java_overload :addListenerInterface, 1
@@ -94,8 +95,8 @@ class BasicEventHandler
     
 
     def removeListener(eventListenerInterface)
-        java_monitor.synchronize do
-        @eventListenerInterfaceList.remove(eventListenerInterface)
+        (@lockObject).java_monitor.synchronize do
+            @eventListenerInterfaceList.remove(eventListenerInterface)
         end
     end
     java_overload :removeListener, 1
@@ -103,19 +104,19 @@ class BasicEventHandler
 
     # throws Exception
     def fireEvent(eventObject)
-        java_monitor.synchronize do
-        index = 0
-        eventListenerInterface = nil
-        while index < @eventListenerInterfaceList.size()
-            begin
-                eventListenerInterface = @eventListenerInterfaceList.objectArray[index]
-                self.process(eventObject, eventListenerInterface)
-            rescue StandardError => e
-                commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                @logUtil.put(commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+        (@lockObject).java_monitor.synchronize do
+            index = 0
+            eventListenerInterface = nil
+            while index < @eventListenerInterfaceList.size()
+                begin
+                    eventListenerInterface = @eventListenerInterfaceList.objectArray[index]
+                    self.process(eventObject, eventListenerInterface)
+                rescue StandardError => e
+                    commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
+                    @logUtil.put(commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+                end
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
-            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        end
         end
     end
     java_overload :fireEvent, 1

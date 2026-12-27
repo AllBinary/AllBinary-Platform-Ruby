@@ -32,21 +32,21 @@ class UserRoleB < UserRole
 
     # throws Exception
     def self.getRole(role)
-        java_monitor.synchronize do
-        UserRoleFactory.getInstance()
-        if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(role))
-            roleVector = UserRoleB.getAll()
-            size = roleVector.size()
-            index = 0
-            while index < size
-                userRole = roleVector.get(index)
-                if (role <=> userRole.to_s) == 0
-                    return userRole
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            UserRoleFactory.getInstance()
+            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(role))
+                roleVector = UserRoleB.getAll()
+                size = roleVector.size()
+                index = 0
+                while index < size
+                    userRole = roleVector.get(index)
+                    if (role <=> userRole.to_s) == 0
+                        return userRole
+                    end
+                    index += 1
                 end
-                index += 1
             end
-        end
-        raise StandardError.new("Unable to get role - Unknown Role = " + (role).java_text)
+            raise StandardError.new("Unable to get role - Unknown Role = " + (role).java_text)
         end
     end
     
@@ -70,6 +70,7 @@ class UserRoleB < UserRole
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@roleVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         rescue StandardError
             @java_static_fields_started = false
@@ -78,7 +79,7 @@ class UserRoleB < UserRole
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             UserRoleB.java_static_fields
             return UserRoleB.const_get(name, false) if UserRoleB.const_defined?(name, false)
             return nil
@@ -92,6 +93,7 @@ module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/all
 module ::Org; module Allbinary; module Business; module User; autoload :UserFactoryInterface, "org/allbinary/business/user/UserFactoryInterface" unless const_defined?(:UserFactoryInterface, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; autoload :StdUtil, "org/allbinary/logic/StdUtil" unless const_defined?(:StdUtil, false); end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringValidationUtil, "org/allbinary/logic/string/StringValidationUtil" unless const_defined?(:StringValidationUtil, false); end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :BasicUserRole, "org/allbinary/business/user/role/BasicUserRole" unless const_defined?(:BasicUserRole, false)
 autoload :UserRoleFactory, "org/allbinary/business/user/role/UserRoleFactory" unless const_defined?(:UserRoleFactory, false)
 

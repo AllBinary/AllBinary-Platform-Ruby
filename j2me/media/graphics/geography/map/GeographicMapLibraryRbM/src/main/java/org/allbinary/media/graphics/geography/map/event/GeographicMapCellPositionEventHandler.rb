@@ -80,31 +80,31 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
 
     # throws Exception
     def fireRemoveEvent(eventObject)
-        java_monitor.synchronize do
-        list = @eventListenerInterfaceList
-        index = @list.size()
-        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
-            begin
-                miniMapLayer = @list.get(index)
-                miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)
-            rescue StandardError => e
-                @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+        (@lockObject).java_monitor.synchronize do
+            list = @eventListenerInterfaceList
+            index = @list.size()
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
+                begin
+                    miniMapLayer = @list.get(index)
+                    miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)
+                rescue StandardError => e
+                    @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+                end
             end
-        end
-        eventListenerInterface = nil
-        geographicMapCellPositionEventListenerInterface = nil
-        size = list.size()
-        index = 0
-        while index < size
-            begin
-                eventListenerInterface = list.get(index)
-                geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
-                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(eventObject)
-            rescue StandardError => e
-                @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+            eventListenerInterface = nil
+            geographicMapCellPositionEventListenerInterface = nil
+            size = list.size()
+            index = 0
+            while index < size
+                begin
+                    eventListenerInterface = list.get(index)
+                    geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
+                    geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(eventObject)
+                rescue StandardError => e
+                    @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+                end
+                index += 1
             end
-            index += 1
-        end
         end
     end
     java_overload :fireRemoveEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end

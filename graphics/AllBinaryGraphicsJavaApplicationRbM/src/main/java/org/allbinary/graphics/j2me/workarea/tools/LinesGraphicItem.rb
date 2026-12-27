@@ -31,9 +31,10 @@ module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; m
 
 class LinesGraphicItem
     include GraphicItemInterface
-    attr_accessor :logUtil, :commonStrings, :gameInputStrings, :treeNode, :pointTreeNodeVector, :currentMousePoint, :fulcrumPoint, :active, :theta, :color, :points
+    attr_accessor :lockObject, :logUtil, :commonStrings, :gameInputStrings, :treeNode, :pointTreeNodeVector, :currentMousePoint, :fulcrumPoint, :active, :theta, :color, :points
 
     def jfields_org_allbinary_graphics_j2me_workarea_tools_LinesGraphicItem
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @gameInputStrings = ::Org::Allbinary::Game::Input::GameInputStrings.getInstance()
@@ -168,27 +169,27 @@ class LinesGraphicItem
 
     # throws Exception
     def addPoint_j1_1(pointNodes)
-        java_monitor.synchronize do
-        list = ::Org::Allbinary::Dom::DomHelper.getInstance().getWithoutTextNodes(pointNodes)
-        xNode = ::Org::Allbinary::Dom::DomHelper.getInstance().searchNodeList(::Org::Allbinary::MathPackage::PositionStrings.getInstance().X, list)
-        xTextNode = xNode.getFirstChild()
-        xInteger = xTextNode.getNodeValue()
-        yNode = ::Org::Allbinary::Dom::DomHelper.getInstance().searchNodeList(::Org::Allbinary::MathPackage::PositionStrings.getInstance().Y, list)
-        yTextNode = yNode.getFirstChild()
-        yInteger = yTextNode.getNodeValue()
-        point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(xInteger.to_i, yInteger.to_i)
-        self.addPoint(point)
+        (@lockObject).java_monitor.synchronize do
+            list = ::Org::Allbinary::Dom::DomHelper.getInstance().getWithoutTextNodes(pointNodes)
+            xNode = ::Org::Allbinary::Dom::DomHelper.getInstance().searchNodeList(::Org::Allbinary::MathPackage::PositionStrings.getInstance().X, list)
+            xTextNode = xNode.getFirstChild()
+            xInteger = xTextNode.getNodeValue()
+            yNode = ::Org::Allbinary::Dom::DomHelper.getInstance().searchNodeList(::Org::Allbinary::MathPackage::PositionStrings.getInstance().Y, list)
+            yTextNode = yNode.getFirstChild()
+            yInteger = yTextNode.getNodeValue()
+            point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(xInteger.to_i, yInteger.to_i)
+            self.addPoint(point)
         end
     end
     java_overload_classes(:addPoint_j1_1) { [::Org::W3c::Dom::NodeList] }
     
 
     def addPoint_j1_2(point)
-        java_monitor.synchronize do
-        @points.getPoints().add(point)
-        @logUtil.putF(point.to_s, self, "addPoint")
-        @pointTreeNodeVector.add(DefaultMutableTreeNode.new(point.to_s))
-        @treeNode.add(@pointTreeNodeVector.get(((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        (@lockObject).java_monitor.synchronize do
+            @points.getPoints().add(point)
+            @logUtil.putF(point.to_s, self, "addPoint")
+            @pointTreeNodeVector.add(DefaultMutableTreeNode.new(point.to_s))
+            @treeNode.add(@pointTreeNodeVector.get(((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         end
     end
     java_overload_classes(:addPoint_j1_2) { [::Org::Allbinary::Graphics::GPoint] }
@@ -218,18 +219,18 @@ class LinesGraphicItem
     
 
     def removePoint()
-        java_monitor.synchronize do
-        point = nil
-        if @points.getSize() > 0
-            lastPoint = @points.getSize() - 1
-            point = @points.getPoints().removeAt(lastPoint)
-            index = ((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-            if index > 0
-                @treeNode.remove(@pointTreeNodeVector.get(index))
-                @pointTreeNodeVector.remove(index)
+        (@lockObject).java_monitor.synchronize do
+            point = nil
+            if @points.getSize() > 0
+                lastPoint = @points.getSize() - 1
+                point = @points.getPoints().removeAt(lastPoint)
+                index = ((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                if index > 0
+                    @treeNode.remove(@pointTreeNodeVector.get(index))
+                    @pointTreeNodeVector.remove(index)
+                end
             end
-        end
-        return point
+            return point
         end
     end
     java_overload :removePoint, 0
@@ -499,6 +500,7 @@ module ::Org; module Allbinary; module Logic; autoload :StdUtil, "org/allbinary/
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module MathPackage; autoload :PositionStrings, "org/allbinary/math/PositionStrings" unless const_defined?(:PositionStrings, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module W3c; module Dom; autoload :Node, "org/w3c/dom/Node" unless const_defined?(:Node, false); end; end; end
 module ::Org; module W3c; module Dom; autoload :NodeList, "org/w3c/dom/NodeList" unless const_defined?(:NodeList, false); end; end; end

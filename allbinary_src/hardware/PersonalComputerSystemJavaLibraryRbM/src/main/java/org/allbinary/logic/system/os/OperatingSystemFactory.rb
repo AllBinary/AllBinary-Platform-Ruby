@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module System; module Os
 
 class OperatingSystemFactory
-    attr_accessor :logUtil, :commonStrings, :genericOperatingSystem, :hasDetected
+    attr_accessor :lockObject, :logUtil, :commonStrings, :genericOperatingSystem, :hasDetected
 
     def jfields_org_allbinary_logic_system_os_OperatingSystemFactory
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @genericOperatingSystem = NoOperatingSystem::NO_OPERATING_SYSTEM
@@ -42,45 +43,45 @@ class OperatingSystemFactory
     
 
     def getOperatingSystemInstance()
-        java_monitor.synchronize do
-        begin
-            operatingSystems = OperatingSystems.getInstance()
-            systemProperties = SystemProperties.getInstance()
-            osName = systemProperties.getName()
-            osArch = systemProperties.getArch()
-            osVersion = systemProperties.getVersion()
-            if !(@hasDetected)
-                @logUtil.putF("osName: " + (osName).java_text, self, @commonStrings.GET_INSTANCE)
-                @hasDetected = true
-                if osName.indexOf(operatingSystems.LINUX) >= 0
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
-                        @logUtil.putF("Found a Linux OS", self, @commonStrings.GET_INSTANCE)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                operatingSystems = OperatingSystems.getInstance()
+                systemProperties = SystemProperties.getInstance()
+                osName = systemProperties.getName()
+                osArch = systemProperties.getArch()
+                osVersion = systemProperties.getVersion()
+                if !(@hasDetected)
+                    @logUtil.putF("osName: " + (osName).java_text, self, @commonStrings.GET_INSTANCE)
+                    @hasDetected = true
+                    if osName.indexOf(operatingSystems.LINUX) >= 0
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
+                            @logUtil.putF("Found a Linux OS", self, @commonStrings.GET_INSTANCE)
+                        end
+                        @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Linux::LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    elsif osName.indexOf(operatingSystems.WINDOWS) >= 0
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
+                            @logUtil.putF("Found a Windows OS", self, @commonStrings.GET_INSTANCE)
+                        end
+                        @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Windows::WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    elsif osName.indexOf(operatingSystems.SOLARIS) >= 0
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
+                            @logUtil.putF("Found a Solaris OS", self, @commonStrings.GET_INSTANCE)
+                        end
+                        @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Solaris::SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance()
+                    else
+                        raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OS Not Supported: ").append(osName).to_s)
                     end
-                    @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Linux::LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                elsif osName.indexOf(operatingSystems.WINDOWS) >= 0
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
-                        @logUtil.putF("Found a Windows OS", self, @commonStrings.GET_INSTANCE)
-                    end
-                    @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Windows::WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                elsif osName.indexOf(operatingSystems.SOLARIS) >= 0
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
-                        @logUtil.putF("Found a Solaris OS", self, @commonStrings.GET_INSTANCE)
-                    end
-                    @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Solaris::SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                else
-                    raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OS Not Supported: ").append(osName).to_s)
+                    log = ::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OperatingSystem Info: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(@genericOperatingSystem)).to_s, self, @commonStrings.GET_INSTANCE)
+                    puts((log.to_s).java_text)
+                    @logUtil.putL(log)
                 end
-                log = ::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OperatingSystem Info: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(@genericOperatingSystem)).to_s, self, @commonStrings.GET_INSTANCE)
-                puts((log.to_s).java_text)
-                @logUtil.putL(log)
+                return @genericOperatingSystem
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
+                    @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.GET_INSTANCE, e)
+                end
+                return NoOperatingSystem::NO_OPERATING_SYSTEM
             end
-            return @genericOperatingSystem
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
-                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.GET_INSTANCE, e)
-            end
-            return NoOperatingSystem::NO_OPERATING_SYSTEM
-        end
         end
     end
 

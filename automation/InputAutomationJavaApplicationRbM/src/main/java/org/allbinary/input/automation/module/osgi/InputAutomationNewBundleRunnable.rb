@@ -27,9 +27,10 @@ module ::Org; module Allbinary; module Input; module Automation; module ModulePa
 
 class InputAutomationNewBundleRunnable
     include ::Org::Allbinary::ThreadPackage::RunnableInterface
-    attr_accessor :logUtil, :commonStrings, :inputAutomationBundleActivator, :running, :fileBasicArrayList
+    attr_accessor :lockObject, :logUtil, :commonStrings, :inputAutomationBundleActivator, :running, :fileBasicArrayList
 
     def jfields_org_allbinary_input_automation_module_osgi_InputAutomationNewBundleRunnable
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @inputAutomationBundleActivator = nil unless instance_variable_defined?(:@inputAutomationBundleActivator)
@@ -52,16 +53,16 @@ class InputAutomationNewBundleRunnable
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @running
+        (@lockObject).java_monitor.synchronize do
+            return @running
         end
     end
     java_overload :isRunning, 0
     
 
     def setRunning(running)
-        java_monitor.synchronize do
-        @running = running
+        (@lockObject).java_monitor.synchronize do
+            @running = running
         end
     end
     java_overload :setRunning, 1
@@ -258,6 +259,7 @@ module ::Org; module Allbinary; module Logic; module Io; module FilePackage; mod
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Filter; autoload :BasicFileFilterUtil, "org/allbinary/logic/io/file/filter/BasicFileFilterUtil" unless const_defined?(:BasicFileFilterUtil, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonLabels, "org/allbinary/string/CommonLabels" unless const_defined?(:CommonLabels, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module TimePackage; autoload :TimeDelayHelper, "org/allbinary/time/TimeDelayHelper" unless const_defined?(:TimeDelayHelper, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end

@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event
 
 class UserEmailEventNameData
-    attr_accessor :eventNameId, :eventHandlerName
+    attr_accessor :lockObject, :eventNameId, :eventHandlerName
 
     def jfields_org_allbinary_logic_communication_smtp_event_UserEmailEventNameData
+        @lockObject = Object.new
         @eventNameId = 0 unless instance_variable_defined?(:@eventNameId)
         @eventHandlerName = nil unless instance_variable_defined?(:@eventHandlerName)
     end
@@ -38,9 +39,9 @@ class UserEmailEventNameData
     
 
     def initNextId()
-        java_monitor.synchronize do
-        @eventNameId = @@nextId
-        @@nextId = ((((@@nextId + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        (@lockObject).java_monitor.synchronize do
+            @eventNameId = @@nextId
+            @@nextId = ((((@@nextId + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -52,13 +53,13 @@ class UserEmailEventNameData
 
     # throws Exception
     def self.getInstance(userEmailEventNameString)
-        java_monitor.synchronize do
-        userEmailEventNameData = @@userNameEvenNameHashMap.get(userEmailEventNameString)
-        if userEmailEventNameData == nil
-            raise StandardError.new()
-        else
-            return userEmailEventNameData
-        end
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            userEmailEventNameData = @@userNameEvenNameHashMap.get(userEmailEventNameString)
+            if userEmailEventNameData == nil
+                raise StandardError.new()
+            else
+                return userEmailEventNameData
+            end
         end
     end
     
@@ -93,6 +94,7 @@ class UserEmailEventNameData
         @java_static_fields_started = true
         @@nextId = 0
         begin
+            const_set(:CLASS_LOCK_OBJECT, Object.new)
             @@userNameEvenNameHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             const_set(:INSTALLER, UserEmailEventNameData.new("Installer"))
             const_set(:EXCEPTION, UserEmailEventNameData.new("Exception"))
@@ -125,7 +127,7 @@ class UserEmailEventNameData
     end
 
     def self.const_missing(name)
-        if [:INSTALLER, :EXCEPTION, :LOGGEDEXCEPTION, :ERROR, :OUTOFMEMORY, :ADMINGENERATINGSTATICPAGES, :STOREERROROCCURRED, :STOREOUTOFMEMORY, :STORECREATED, :STOREOPENED, :STORECLOSED, :STOREGENERATINGSTATICPAGES, :PRODUCTISOUT, :PRODUCTISAVAILABLE, :PRODUCTISOLD, :PRODUCTISONSALE, :PRODUCTSALEISOVER, :ORDERPREPROCESSING, :ORDERPROCESSING, :ORDERCANCELLED, :ORDERPARTIALLYSHIPPED, :ORDERSHIPPED, :QUOTEREQUEST, :NEWPASSWORD].include?(name)
+        if [:CLASS_LOCK_OBJECT, :INSTALLER, :EXCEPTION, :LOGGEDEXCEPTION, :ERROR, :OUTOFMEMORY, :ADMINGENERATINGSTATICPAGES, :STOREERROROCCURRED, :STOREOUTOFMEMORY, :STORECREATED, :STOREOPENED, :STORECLOSED, :STOREGENERATINGSTATICPAGES, :PRODUCTISOUT, :PRODUCTISAVAILABLE, :PRODUCTISOLD, :PRODUCTISONSALE, :PRODUCTSALEISOVER, :ORDERPREPROCESSING, :ORDERPROCESSING, :ORDERCANCELLED, :ORDERPARTIALLYSHIPPED, :ORDERSHIPPED, :QUOTEREQUEST, :NEWPASSWORD].include?(name)
             UserEmailEventNameData.java_static_fields
             return UserEmailEventNameData.const_get(name, false) if UserEmailEventNameData.const_defined?(name, false)
             return nil

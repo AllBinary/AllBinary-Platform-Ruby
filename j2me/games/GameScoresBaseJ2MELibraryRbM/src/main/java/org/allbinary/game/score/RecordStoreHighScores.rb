@@ -25,9 +25,10 @@ require "org/allbinary/game/score/HighScores"
 module ::Org; module Allbinary; module Game; module Score
 
 class RecordStoreHighScores < HighScores
-    attr_accessor :logUtil, :commonStrings, :platformRecordIdUtil, :tsUtil, :RECORD_ID, :MAXHIGHSCORES, :gameInfo, :abeClientInformation, :recordComparatorInterface
+    attr_accessor :lockObject, :logUtil, :commonStrings, :platformRecordIdUtil, :tsUtil, :RECORD_ID, :MAXHIGHSCORES, :gameInfo, :abeClientInformation, :recordComparatorInterface
 
     def jfields_org_allbinary_game_score_RecordStoreHighScores
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @platformRecordIdUtil = ::Org::Allbinary::Persistance::PlatformRecordIdUtil.getInstance()
@@ -51,14 +52,14 @@ class RecordStoreHighScores < HighScores
     
 
     def self.getInstance(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
-        java_monitor.synchronize do
-        highScoresCanBeNull = @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable.get(highScoreName)
-        if highScoresCanBeNull == nil
-            highScores = RecordStoreHighScores.new(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
-            @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable.put(highScores.getName(), highScores)
-            return highScores
-        end
-        return highScoresCanBeNull
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            highScoresCanBeNull = @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable.get(highScoreName)
+            if highScoresCanBeNull == nil
+                highScores = RecordStoreHighScores.new(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
+                @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable.put(highScores.getName(), highScores)
+                return highScores
+            end
+            return highScoresCanBeNull
         end
     end
     
@@ -70,34 +71,34 @@ class RecordStoreHighScores < HighScores
     
 
     def addHighScore(newHighScore)
-        java_monitor.synchronize do
-        recordStore = ::Org::Allbinary::Game::Configuration::Persistance::NullRecordStore::NULL_RECORD_STORE
-        begin
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Adding HighScore: ").appendlong(((newHighScore.getScore()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s, self, @commonStrings.ADD)
-            if self.isTooManyHighScores()
-                @logUtil.putF("Removing Lowest Score", self, @commonStrings.ADD)
-                self.removeLowestHighScore()
-            end
-            recordStore = ::Javax::Microedition::Rms::RecordStore.openRecordStore(self.getRecordId(@abeClientInformation), true)
-            highScoreBytes = newHighScore.getAsBytes()
-            recordId = recordStore.addRecord(highScoreBytes, 0, highScoreBytes.length)
-            self.load()
-        rescue ::Javax::Microedition::Rms::RecordStoreException => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
-        rescue IOError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
-        ensure
+        (@lockObject).java_monitor.synchronize do
+            recordStore = ::Org::Allbinary::Game::Configuration::Persistance::NullRecordStore::NULL_RECORD_STORE
             begin
-                if recordStore != nil
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Closing RecordStore", self, @commonStrings.ADD)
-                    recordStore.closeRecordStore()
+                @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Adding HighScore: ").appendlong(((newHighScore.getScore()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s, self, @commonStrings.ADD)
+                if self.isTooManyHighScores()
+                    @logUtil.putF("Removing Lowest Score", self, @commonStrings.ADD)
+                    self.removeLowestHighScore()
                 end
+                recordStore = ::Javax::Microedition::Rms::RecordStore.openRecordStore(self.getRecordId(@abeClientInformation), true)
+                highScoreBytes = newHighScore.getAsBytes()
+                recordId = recordStore.addRecord(highScoreBytes, 0, highScoreBytes.length)
+                self.load()
             rescue ::Javax::Microedition::Rms::RecordStoreException => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
+            rescue IOError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
+            ensure
+                begin
+                    if recordStore != nil
+                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Closing RecordStore", self, @commonStrings.ADD)
+                        recordStore.closeRecordStore()
+                    end
+                rescue ::Javax::Microedition::Rms::RecordStoreException => e
+                    @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
+                end
             end
-        end
         end
     end
     java_overload :addHighScore, 1, -> { [HighScore] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
@@ -222,30 +223,30 @@ class RecordStoreHighScores < HighScores
 
     # throws Exception
     def isBestScore(newHighScore)
-        java_monitor.synchronize do
-        begin
-            if !(self.isTooManyHighScores())
-                @logUtil.putF("Slot Available for a High Score", self, "isBestScore")
-                return true
-            else
-                list = self.getList()
-                size = list.size()
-                index = 0
-                while index < size
-                    highScore = list.objectArray[index]
-                    if @recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == ::Javax::Microedition::Rms::RecordComparator::FOLLOWS
-                        @logUtil.putF("Obtained a High Score", self, "isBestScore")
-                        return true
+        (@lockObject).java_monitor.synchronize do
+            begin
+                if !(self.isTooManyHighScores())
+                    @logUtil.putF("Slot Available for a High Score", self, "isBestScore")
+                    return true
+                else
+                    list = self.getList()
+                    size = list.size()
+                    index = 0
+                    while index < size
+                        highScore = list.objectArray[index]
+                        if @recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == ::Javax::Microedition::Rms::RecordComparator::FOLLOWS
+                            @logUtil.putF("Obtained a High Score", self, "isBestScore")
+                            return true
+                        end
+                        index += 1
                     end
-                    index += 1
                 end
+                @logUtil.putF("Not a High Score", self, "isBestScore")
+                return false
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
+                raise e
             end
-            @logUtil.putF("Not a High Score", self, "isBestScore")
-            return false
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
-            raise e
-        end
         end
     end
     java_overload :isBestScore, 1, -> { [HighScore] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
@@ -282,6 +283,7 @@ class RecordStoreHighScores < HighScores
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@jfields_org_allbinary_game_score_RecordStoreHighScores_hashTable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
         rescue StandardError
             @java_static_fields_started = false
@@ -290,7 +292,7 @@ class RecordStoreHighScores < HighScores
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             RecordStoreHighScores.java_static_fields
             return RecordStoreHighScores.const_get(name, false) if RecordStoreHighScores.const_defined?(name, false)
             return nil
@@ -319,6 +321,7 @@ module ::Org; module Allbinary; module Logic; module System; module Security; mo
 module ::Org; module Allbinary; module Persistance; autoload :PlatformRecordIdUtil, "org/allbinary/persistance/PlatformRecordIdUtil" unless const_defined?(:PlatformRecordIdUtil, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonSeps, "org/allbinary/string/CommonSeps" unless const_defined?(:CommonSeps, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :ABHashtable, "org/allbinary/util/ABHashtable" unless const_defined?(:ABHashtable, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end

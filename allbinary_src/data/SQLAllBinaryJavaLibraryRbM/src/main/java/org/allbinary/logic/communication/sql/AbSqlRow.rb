@@ -53,60 +53,60 @@ class AbSqlRow < AbSqlColumn
     
 
     def getValue(value)
-        java_monitor.synchronize do
-        if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(value)
-            return @stringUtil.EMPTY_STRING
-        else
-            return value
-        end
+        (@lockObject).java_monitor.synchronize do
+            if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(value)
+                return @stringUtil.EMPTY_STRING
+            else
+                return value
+            end
         end
     end
     java_overload :getValue, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def updateWhere_j3(key, value, updatedKeyValuePairs)
-        java_monitor.synchronize do
-        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringBuffer.append(@sqlStrings.UPDATE)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(@sqlStrings.SET)
-        begin
-            keyArray = updatedKeyValuePairs.keySet().toArray()
-            size = keyArray.length
-            i = 0
-            while i < size
-                columnName = keyArray[i].to_s
-                stringBuffer.append(@commonSeps.SPACE)
-                stringBuffer.append(columnName)
-                stringBuffer.append(@EQUAL_QUOTE)
-                columnValue = updatedKeyValuePairs.get(columnName)
-                if columnValue == nil
-                    columnValue = @stringUtil.EMPTY_STRING
-                else
-                    columnValue = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(@sqlStrings.CLOSE_QUOTE, @ESCAPE_QUOTES).all(columnValue)
+        (@lockObject).java_monitor.synchronize do
+            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            stringBuffer.append(@sqlStrings.UPDATE)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(@sqlStrings.SET)
+            begin
+                keyArray = updatedKeyValuePairs.keySet().toArray()
+                size = keyArray.length
+                i = 0
+                while i < size
+                    columnName = keyArray[i].to_s
+                    stringBuffer.append(@commonSeps.SPACE)
+                    stringBuffer.append(columnName)
+                    stringBuffer.append(@EQUAL_QUOTE)
+                    columnValue = updatedKeyValuePairs.get(columnName)
+                    if columnValue == nil
+                        columnValue = @stringUtil.EMPTY_STRING
+                    else
+                        columnValue = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(@sqlStrings.CLOSE_QUOTE, @ESCAPE_QUOTES).all(columnValue)
+                    end
+                    stringBuffer.append(self.getValue(columnValue))
+                    stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
+                    if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        stringBuffer.append(@commonSeps.COMMA)
+                    end
+                    i += 1
                 end
-                stringBuffer.append(self.getValue(columnValue))
+                stringBuffer.append(@sqlStrings.WHERE)
+                stringBuffer.append(key)
+                stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
+                stringBuffer.append(self.getValue(value))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                    stringBuffer.append(@commonSeps.COMMA)
+                sqlStatement = stringBuffer.to_s
+                self.executeSQLStatement(sqlStatement)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_UPDATE_WHERE)
                 end
-                i += 1
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_UPDATE_WHERE, e)
+                end
             end
-            stringBuffer.append(@sqlStrings.WHERE)
-            stringBuffer.append(key)
-            stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
-            stringBuffer.append(self.getValue(value))
-            stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-            sqlStatement = stringBuffer.to_s
-            self.executeSQLStatement(sqlStatement)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_UPDATE_WHERE)
-            end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_UPDATE_WHERE, e)
-            end
-        end
         end
     end
     java_overload_classes(:updateWhere_j3) { [nil, nil, ::Java::Util::HashMap] }
@@ -114,66 +114,66 @@ class AbSqlRow < AbSqlColumn
 
     # throws Exception
     def updateWhere_j2(whereKeyValuePairs, updatedKeyValuePairs)
-        java_monitor.synchronize do
-        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringBuffer.append(@sqlStrings.UPDATE)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(@sqlStrings.SET)
-        begin
-            keyArray = updatedKeyValuePairs.keySet().toArray()
-            size = keyArray.length
-            i = 0
-            while i < size
-                columnName = keyArray[i].to_s
-                stringBuffer.append(@commonSeps.SPACE)
-                stringBuffer.append(columnName)
-                stringBuffer.append(@EQUAL_QUOTE)
-                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF((@COLUMN_NAME_LABEL).java_text + (columnName).java_text, self, @METHOD_UPDATE_WHERE)
-                end
-                columnValue = updatedKeyValuePairs.get(columnName)
-                if columnValue == nil
-                    columnValue = @stringUtil.EMPTY_STRING
-                else
-                    columnValue = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(@sqlStrings.CLOSE_QUOTE, @ESCAPE_QUOTES).all(columnValue)
-                end
-                stringBuffer.append(self.getValue(columnValue))
-                stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                    stringBuffer.append(@commonSeps.COMMA)
-                end
-                i += 1
-            end
-            stringBuffer.append(@sqlStrings.WHERE)
-            set = whereKeyValuePairs.keySet()
-            keyArray2 = set.toArray()
-            size2 = keyArray2.length
-            i = 0
-            while i < size2
-                key = keyArray2[i]
-                value = whereKeyValuePairs.get(key)
-                begin
-                    stringBuffer.append(key)
-                    stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
-                    stringBuffer.append(self.getValue(value))
-                    stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                    if i < ((((size2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                        stringBuffer.append(@sqlStrings.AND)
+        (@lockObject).java_monitor.synchronize do
+            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            stringBuffer.append(@sqlStrings.UPDATE)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(@sqlStrings.SET)
+            begin
+                keyArray = updatedKeyValuePairs.keySet().toArray()
+                size = keyArray.length
+                i = 0
+                while i < size
+                    columnName = keyArray[i].to_s
+                    stringBuffer.append(@commonSeps.SPACE)
+                    stringBuffer.append(columnName)
+                    stringBuffer.append(@EQUAL_QUOTE)
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                        @logUtil.putF((@COLUMN_NAME_LABEL).java_text + (columnName).java_text, self, @METHOD_UPDATE_WHERE)
                     end
+                    columnValue = updatedKeyValuePairs.get(columnName)
+                    if columnValue == nil
+                        columnValue = @stringUtil.EMPTY_STRING
+                    else
+                        columnValue = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(@sqlStrings.CLOSE_QUOTE, @ESCAPE_QUOTES).all(columnValue)
+                    end
+                    stringBuffer.append(self.getValue(columnValue))
+                    stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
+                    if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        stringBuffer.append(@commonSeps.COMMA)
+                    end
+                    i += 1
                 end
-                i += 1
+                stringBuffer.append(@sqlStrings.WHERE)
+                set = whereKeyValuePairs.keySet()
+                keyArray2 = set.toArray()
+                size2 = keyArray2.length
+                i = 0
+                while i < size2
+                    key = keyArray2[i]
+                    value = whereKeyValuePairs.get(key)
+                    begin
+                        stringBuffer.append(key)
+                        stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
+                        stringBuffer.append(self.getValue(value))
+                        stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
+                        if i < ((((size2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                            stringBuffer.append(@sqlStrings.AND)
+                        end
+                    end
+                    i += 1
+                end
+                sqlStatement = stringBuffer.to_s
+                self.executeSQLStatement(sqlStatement)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_UPDATE_WHERE)
+                end
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_UPDATE_WHERE, e)
+                end
+                raise e
             end
-            sqlStatement = stringBuffer.to_s
-            self.executeSQLStatement(sqlStatement)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_UPDATE_WHERE)
-            end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_UPDATE_WHERE, e)
-            end
-            raise e
-        end
         end
     end
     java_overload_classes(:updateWhere_j2) { [::Java::Util::HashMap, ::Java::Util::HashMap] }
@@ -188,65 +188,65 @@ class AbSqlRow < AbSqlColumn
     
 
     def deleteWhere_j2(key, value)
-        java_monitor.synchronize do
-        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringBuffer.append(@sqlStrings.DELETE)
-        stringBuffer.append(@sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(@sqlStrings.WHERE)
-        stringBuffer.append(key)
-        stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
-        stringBuffer.append(value)
-        stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-        begin
-            sqlStatement = stringBuffer.to_s
-            self.executeSQLStatement(sqlStatement)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DELETE_WHERE)
+        (@lockObject).java_monitor.synchronize do
+            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            stringBuffer.append(@sqlStrings.DELETE)
+            stringBuffer.append(@sqlStrings.FROM)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(@sqlStrings.WHERE)
+            stringBuffer.append(key)
+            stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
+            stringBuffer.append(value)
+            stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
+            begin
+                sqlStatement = stringBuffer.to_s
+                self.executeSQLStatement(sqlStatement)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DELETE_WHERE)
+                end
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, self, @METHOD_DELETE_WHERE, e)
+                end
             end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, self, @METHOD_DELETE_WHERE, e)
-            end
-        end
         end
     end
     
 
     def deleteWhere_j1(keysAndValues)
-        java_monitor.synchronize do
-        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringBuffer.append(@sqlStrings.DELETE)
-        stringBuffer.append(@sqlStrings.FROM)
-        stringBuffer.append(self.getTableName())
-        stringBuffer.append(@sqlStrings.WHERE)
-        begin
-            set = keysAndValues.keySet()
-            keyArray = set.toArray()
-            size = keyArray.length
-            i = 0
-            while i < size
-                key = keyArray[i]
-                value = JavaSemanticsText.new_string(keysAndValues.get(key))
-                stringBuffer.append(key)
-                stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
-                stringBuffer.append(self.getValue(value))
-                stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                    stringBuffer.append(@sqlStrings.AND)
+        (@lockObject).java_monitor.synchronize do
+            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            stringBuffer.append(@sqlStrings.DELETE)
+            stringBuffer.append(@sqlStrings.FROM)
+            stringBuffer.append(self.getTableName())
+            stringBuffer.append(@sqlStrings.WHERE)
+            begin
+                set = keysAndValues.keySet()
+                keyArray = set.toArray()
+                size = keyArray.length
+                i = 0
+                while i < size
+                    key = keyArray[i]
+                    value = JavaSemanticsText.new_string(keysAndValues.get(key))
+                    stringBuffer.append(key)
+                    stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
+                    stringBuffer.append(self.getValue(value))
+                    stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
+                    if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        stringBuffer.append(@sqlStrings.AND)
+                    end
+                    i += 1
                 end
-                i += 1
+                sqlStatement = stringBuffer.to_s
+                self.executeSQLStatement(sqlStatement)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DELETE_WHERE)
+                end
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, self, @METHOD_DELETE_WHERE, e)
+                end
             end
-            sqlStatement = stringBuffer.to_s
-            self.executeSQLStatement(sqlStatement)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DELETE_WHERE)
-            end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, self, @METHOD_DELETE_WHERE, e)
-            end
-        end
         end
     end
     java_overload_classes(:deleteWhere_j1) { [::Java::Util::HashMap] }

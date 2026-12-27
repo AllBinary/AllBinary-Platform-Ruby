@@ -30,8 +30,8 @@ class NullABRunnable < ABRunnable
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return false
+        (@lockObject).java_monitor.synchronize do
+            return false
         end
     end
     java_overload :isRunning, 0

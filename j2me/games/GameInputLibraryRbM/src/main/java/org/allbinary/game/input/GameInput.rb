@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Game; module Input
 
 class GameInput
-    attr_accessor :logUtil, :commonStrings, :gameKeyEventList, :removalGameKeyEventList, :isRemoveDuplicateKeyPresses
+    attr_accessor :lockObject, :logUtil, :commonStrings, :gameKeyEventList, :removalGameKeyEventList, :isRemoveDuplicateKeyPresses
 
     def jfields_org_allbinary_game_input_GameInput
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @gameKeyEventList = nil unless instance_variable_defined?(:@gameKeyEventList)
@@ -41,72 +42,72 @@ class GameInput
     
 
     def add(gameKeyEvent)
-        java_monitor.synchronize do
-        if @isRemoveDuplicateKeyPresses && @gameKeyEventList.contains(gameKeyEvent)
-            return
-        end
-        if gameKeyEvent != nil
-            @gameKeyEventList.add(gameKeyEvent)
-        else
-            @logUtil.putF("Danger Passed Null GameKeyEvent", self, @commonStrings.ADD)
-        end
+        (@lockObject).java_monitor.synchronize do
+            if @isRemoveDuplicateKeyPresses && @gameKeyEventList.contains(gameKeyEvent)
+                return
+            end
+            if gameKeyEvent != nil
+                @gameKeyEventList.add(gameKeyEvent)
+            else
+                @logUtil.putF("Danger Passed Null GameKeyEvent", self, @commonStrings.ADD)
+            end
         end
     end
     
 
     def addForRemoval(gameKeyEvent)
-        java_monitor.synchronize do
-        @removalGameKeyEventList.add(gameKeyEvent)
+        (@lockObject).java_monitor.synchronize do
+            @removalGameKeyEventList.add(gameKeyEvent)
         end
     end
     
 
     def isForRemoval(gameKeyEvent)
-        java_monitor.synchronize do
-        return @removalGameKeyEventList.contains(gameKeyEvent)
+        (@lockObject).java_monitor.synchronize do
+            return @removalGameKeyEventList.contains(gameKeyEvent)
         end
     end
     
 
     def clear()
-        java_monitor.synchronize do
-        @gameKeyEventList.clear()
+        (@lockObject).java_monitor.synchronize do
+            @gameKeyEventList.clear()
         end
     end
     
 
     def removeNonAIInputGameKeyEvents()
-        java_monitor.synchronize do
-        list = @gameKeyEventList
-        gameKeyEvent = nil
-        index = list.size()
-        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
-            gameKeyEvent = list.objectArray[index]
-            if gameKeyEvent.getSourceId() != 1
-                list.removeAt(index)
+        (@lockObject).java_monitor.synchronize do
+            list = @gameKeyEventList
+            gameKeyEvent = nil
+            index = list.size()
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
+                gameKeyEvent = list.objectArray[index]
+                if gameKeyEvent.getSourceId() != 1
+                    list.removeAt(index)
+                end
             end
-        end
         end
     end
     
 
     def update()
-        java_monitor.synchronize do
-        removeList = @removalGameKeyEventList
-        list = @gameKeyEventList
-        size = removeList.size()
-        index = 0
-        while index < size
-            anyType = removeList.objectArray[index]
-            index2 = list.size()
-            while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
-                if list.objectArray[index2] == anyType
-                    list.removeAt(index2)
+        (@lockObject).java_monitor.synchronize do
+            removeList = @removalGameKeyEventList
+            list = @gameKeyEventList
+            size = removeList.size()
+            index = 0
+            while index < size
+                anyType = removeList.objectArray[index]
+                index2 = list.size()
+                while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
+                    if list.objectArray[index2] == anyType
+                        list.removeAt(index2)
+                    end
                 end
+                index += 1
             end
-            index += 1
-        end
-        removeList.clear()
+            removeList.clear()
         end
     end
     
@@ -126,6 +127,7 @@ module ::Org; module Allbinary; module Game; module Configuration; module Featur
 module ::Org; module Allbinary; module Game; module Input; module Event; autoload :GameKeyEvent, "org/allbinary/game/input/event/GameKeyEvent" unless const_defined?(:GameKeyEvent, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 
 end; end; end; end

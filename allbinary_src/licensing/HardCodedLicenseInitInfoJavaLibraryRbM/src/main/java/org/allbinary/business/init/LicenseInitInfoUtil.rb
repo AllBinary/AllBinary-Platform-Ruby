@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Business; module Init
 
 class LicenseInitInfoUtil
-    attr_accessor :INITFILENAME, :ABOUT, :PRIVACY_POLICY, :OFFICIAL_ALLBINARY_SERVICES_SERVER
+    attr_accessor :lockObject, :INITFILENAME, :ABOUT, :PRIVACY_POLICY, :OFFICIAL_ALLBINARY_SERVICES_SERVER
 
     def jfields_org_allbinary_business_init_LicenseInitInfoUtil
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @INITFILENAME = "licenseinitdata.dat"
         @ABOUT = "about"
         @PRIVACY_POLICY = "privacy_policy"
@@ -37,7 +38,7 @@ class LicenseInitInfoUtil
     
 
     def setFilePath(filePath)
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
     
@@ -49,26 +50,26 @@ class LicenseInitInfoUtil
 
     # throws Exception
     def write(initData)
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
     
 
     # throws Exception
     def read()
-        java_monitor.synchronize do
-        return self.readAgain(0)
+        (@lockObject).java_monitor.synchronize do
+            return self.readAgain(0)
         end
     end
     
 
     # throws Exception
     def readAgain(initializeCounter)
-        java_monitor.synchronize do
-        licenseInitInfo = LicenseInitInfo.new()
-        licenseInitInfo.clearServers()
-        licenseInitInfo.addServer(@OFFICIAL_ALLBINARY_SERVICES_SERVER)
-        return licenseInitInfo
+        (@lockObject).java_monitor.synchronize do
+            licenseInitInfo = LicenseInitInfo.new()
+            licenseInitInfo.clearServers()
+            licenseInitInfo.addServer(@OFFICIAL_ALLBINARY_SERVICES_SERVER)
+            return licenseInitInfo
         end
     end
 
@@ -103,6 +104,7 @@ class LicenseInitInfoUtil
     end
 end
 
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :LicenseInitInfo, "org/allbinary/business/init/LicenseInitInfo" unless const_defined?(:LicenseInitInfo, false)
 
 begin

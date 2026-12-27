@@ -112,9 +112,10 @@ class XslHelper
     end
     # Caches a single stylesheet and recompiles it when the selected processor changes. 
     class TemplatesCache
-        attr_accessor :resolver, :processor, :templates
+        attr_accessor :lockObject, :resolver, :processor, :templates
 
         def jfields_org_allbinary_data_tree_dom_XslHelper_TemplatesCache
+            @lockObject = Object.new
             @resolver = nil unless instance_variable_defined?(:@resolver)
             @processor = nil unless instance_variable_defined?(:@processor)
             @templates = nil unless instance_variable_defined?(:@templates)
@@ -129,15 +130,15 @@ class XslHelper
 
         # throws Exception
         def get(stylesheet)
-            java_monitor.synchronize do
-            selected = XslHelper.getInstance().getProcessor()
-            if @templates == nil || @processor != selected
-                factory = selected.newTransformerFactory()
-                factory.setURIResolver(@resolver)
-                @templates = factory.newTemplates(stylesheet.call())
-                @processor = selected
-            end
-            return @templates
+            (@lockObject).java_monitor.synchronize do
+                selected = XslHelper.getInstance().getProcessor()
+                if @templates == nil || @processor != selected
+                    factory = selected.newTransformerFactory()
+                    factory.setURIResolver(@resolver)
+                    @templates = factory.newTemplates(stylesheet.call())
+                    @processor = selected
+                end
+                return @templates
             end
         end
     end

@@ -29,40 +29,40 @@ class MyGraphicItemEventService
     
 
     def self.addListener(listener)
-        java_monitor.synchronize do
-        @@listenerList.add((listener.class), listener)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@listenerList.add((listener.class), listener)
         end
     end
     
 
     def self.removeListener(listener)
-        java_monitor.synchronize do
-        @@listenerList.remove((listener.class), listener)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@listenerList.remove((listener.class), listener)
         end
     end
     
 
     # throws Exception
     def self.fire(evt)
-        java_monitor.synchronize do
-        listeners = @@listenerList.getListenerList()
-        i = 0
-        while i < listeners.length
-            if listeners[i] == listeners[i + 1].class
-                if evt.getCommand().compareTo(MyGraphicItemEventService::SELECT) == 0
-                    (listeners[i + 1]).highlight(evt)
-                elsif evt.getCommand().compareTo(MyGraphicItemEventService::DESELECT) == 0
-                    (listeners[i + 1]).deselect(evt)
-                elsif evt.getCommand().compareTo(MyGraphicItemEventService::DELETE) == 0
-                    (listeners[i + 1]).delete(evt)
-                elsif evt.getCommand().compareTo(MyGraphicItemEventService::DUPLICATE) == 0
-                    (listeners[i + 1]).duplicate(evt)
-                elsif evt.getCommand().compareTo(MyGraphicItemEventService::ROTATE) == 0
-                    (listeners[i + 1]).rotate(evt)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            listeners = @@listenerList.getListenerList()
+            i = 0
+            while i < listeners.length
+                if listeners[i] == listeners[i + 1].class
+                    if evt.getCommand().compareTo(MyGraphicItemEventService::SELECT) == 0
+                        (listeners[i + 1]).highlight(evt)
+                    elsif evt.getCommand().compareTo(MyGraphicItemEventService::DESELECT) == 0
+                        (listeners[i + 1]).deselect(evt)
+                    elsif evt.getCommand().compareTo(MyGraphicItemEventService::DELETE) == 0
+                        (listeners[i + 1]).delete(evt)
+                    elsif evt.getCommand().compareTo(MyGraphicItemEventService::DUPLICATE) == 0
+                        (listeners[i + 1]).duplicate(evt)
+                    elsif evt.getCommand().compareTo(MyGraphicItemEventService::ROTATE) == 0
+                        (listeners[i + 1]).rotate(evt)
+                    end
                 end
+                i = ((((i + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
-            i = ((((i + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        end
         end
     end
 
@@ -85,6 +85,7 @@ class MyGraphicItemEventService
         const_set(:DUPLICATE, "duplicate")
         const_set(:ROTATE, "rotate")
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@listenerList = EventListenerList.new()
         rescue StandardError
             @java_static_fields_started = false
@@ -93,7 +94,7 @@ class MyGraphicItemEventService
     end
 
     def self.const_missing(name)
-        if [:DELETE, :DESELECT, :SELECT, :DUPLICATE, :ROTATE].include?(name)
+        if [:CLASS_LOCK_OBJECT, :DELETE, :DESELECT, :SELECT, :DUPLICATE, :ROTATE].include?(name)
             MyGraphicItemEventService.java_static_fields
             return MyGraphicItemEventService.const_get(name, false) if MyGraphicItemEventService.const_defined?(name, false)
             return nil
@@ -103,6 +104,7 @@ class MyGraphicItemEventService
 end
 
 module ::Java; module Util; autoload :EventListener, "java/util/EventListener" unless const_defined?(:EventListener, false); end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :MyGraphicItemEvent, "org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEvent" unless const_defined?(:MyGraphicItemEvent, false)
 autoload :MyGraphicItemEventListener, "org/allbinary/graphics/j2me/workarea/tools/event/MyGraphicItemEventListener" unless const_defined?(:MyGraphicItemEventListener, false)
 

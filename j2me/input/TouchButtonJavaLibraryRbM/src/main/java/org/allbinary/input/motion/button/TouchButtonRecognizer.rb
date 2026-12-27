@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
 class TouchButtonRecognizer
-    attr_accessor :logUtil, :rectangleCollisionUtil, :upGameKeyEventHandler, :downGameKeyEventHandler, :lastPressedTouchButtonInput, :currentlyPressedTouchButtonSingleton, :releaseHelper
+    attr_accessor :lockObject, :logUtil, :rectangleCollisionUtil, :upGameKeyEventHandler, :downGameKeyEventHandler, :lastPressedTouchButtonInput, :currentlyPressedTouchButtonSingleton, :releaseHelper
 
     def jfields_org_allbinary_input_motion_button_TouchButtonRecognizer
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @rectangleCollisionUtil = ::Org::Allbinary::MathPackage::RectangleCollisionUtil.getInstance()
         @upGameKeyEventHandler = ::Org::Allbinary::Game::Input::Event::UpGameKeyEventHandler.getInstance()
@@ -56,17 +57,44 @@ class TouchButtonRecognizer
 
     # throws Exception
     def releaseTouchButtonInput(x, y, deviceId)
-        java_monitor.synchronize do
-        touchButtonInput = @lastPressedTouchButtonInput
-        if @currentlyPressedTouchButtonSingleton.contains(touchButtonInput)
-            @lastPressedTouchButtonInput = BasicTouchInputFactory.getInstance().NONE
-            self.processRelease(touchButtonInput, deviceId)
-            return true
-        else
+        (@lockObject).java_monitor.synchronize do
+            touchButtonInput = @lastPressedTouchButtonInput
+            if @currentlyPressedTouchButtonSingleton.contains(touchButtonInput)
+                @lastPressedTouchButtonInput = BasicTouchInputFactory.getInstance().NONE
+                self.processRelease(touchButtonInput, deviceId)
+                return true
+            else
+                list = TouchButtonFactory.getInstance().getList()
+                rectangle = nil
+                point = nil
+                touchButton = nil
+                index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                while index >= 0
+                    touchButton = list.objectArray[index]
+                    rectangle = touchButton.getRectangle()
+                    point = rectangle.getPoint()
+                    if @rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y)
+                        touchButtonInput = touchButton.getTouchButtonInput()
+                        self.processRelease(touchButtonInput, deviceId)
+                        return true
+                    end
+                    index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                end
+            end
+            return false
+        end
+    end
+    
+
+    # throws Exception
+    def pressTouchButtonInput(x, y, deviceId)
+        (@lockObject).java_monitor.synchronize do
             list = TouchButtonFactory.getInstance().getList()
             rectangle = nil
             point = nil
             touchButton = nil
+            touchButtonInput = nil
+            gameKeyEvent = nil
             index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while index >= 0
                 touchButton = list.objectArray[index]
@@ -74,46 +102,19 @@ class TouchButtonRecognizer
                 point = rectangle.getPoint()
                 if @rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y)
                     touchButtonInput = touchButton.getTouchButtonInput()
-                    self.processRelease(touchButtonInput, deviceId)
+                    if !(@currentlyPressedTouchButtonSingleton.contains(touchButtonInput))
+                        @releaseHelper.release(touchButtonInput, deviceId)
+                        @lastPressedTouchButtonInput = touchButtonInput
+                        @currentlyPressedTouchButtonSingleton.add(touchButtonInput)
+                        gameKeyEvent = touchButtonInput.getGameKeyEvent()
+                        @downGameKeyEventHandler.fireEvent(gameKeyEvent)
+                        @downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
+                    end
                     return true
                 end
                 index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
-        end
-        return false
-        end
-    end
-    
-
-    # throws Exception
-    def pressTouchButtonInput(x, y, deviceId)
-        java_monitor.synchronize do
-        list = TouchButtonFactory.getInstance().getList()
-        rectangle = nil
-        point = nil
-        touchButton = nil
-        touchButtonInput = nil
-        gameKeyEvent = nil
-        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        while index >= 0
-            touchButton = list.objectArray[index]
-            rectangle = touchButton.getRectangle()
-            point = rectangle.getPoint()
-            if @rectangleCollisionUtil.isInside(point.getX(), point.getY(), rectangle.getMaxX(), rectangle.getMaxY(), x, y)
-                touchButtonInput = touchButton.getTouchButtonInput()
-                if !(@currentlyPressedTouchButtonSingleton.contains(touchButtonInput))
-                    @releaseHelper.release(touchButtonInput, deviceId)
-                    @lastPressedTouchButtonInput = touchButtonInput
-                    @currentlyPressedTouchButtonSingleton.add(touchButtonInput)
-                    gameKeyEvent = touchButtonInput.getGameKeyEvent()
-                    @downGameKeyEventHandler.fireEvent(gameKeyEvent)
-                    @downGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
-                end
-                return true
-            end
-            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        end
-        return false
+            return false
         end
     end
 end
@@ -125,6 +126,7 @@ module ::Org; module Allbinary; module Graphics; autoload :GPoint, "org/allbinar
 module ::Org; module Allbinary; module Graphics; autoload :Rectangle, "org/allbinary/graphics/Rectangle" unless const_defined?(:Rectangle, false); end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module MathPackage; autoload :RectangleCollisionUtil, "org/allbinary/math/RectangleCollisionUtil" unless const_defined?(:RectangleCollisionUtil, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 autoload :BasicTouchInputFactory, "org/allbinary/input/motion/button/BasicTouchInputFactory" unless const_defined?(:BasicTouchInputFactory, false)
 autoload :CurrentlyPressedTouchButtonSingleton, "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton" unless const_defined?(:CurrentlyPressedTouchButtonSingleton, false)

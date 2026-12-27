@@ -23,10 +23,16 @@ module ::Org; module Allbinary; module Business; module Init; module Db
 
 #import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 class DbInitInfo < DbConnectionInfo
+    attr_accessor :lockObject
+
+    def jfields_org_allbinary_business_init_db_DbInitInfo
+        @lockObject = Object.new
+    end
     
 
     def initialize(initFileName, read)
         super()
+        jfields_org_allbinary_business_init_db_DbInitInfo
     end
     
 
@@ -40,7 +46,7 @@ class DbInitInfo < DbConnectionInfo
 
     # throws Exception
     def write()
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
     java_overload :write, 0
@@ -48,14 +54,14 @@ class DbInitInfo < DbConnectionInfo
 
     # throws Exception
     def load()
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
     java_overload :load, 0
     
 
     def setHasRead(value)
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
     java_overload :setHasRead, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end

@@ -22,9 +22,10 @@ module ::Org; module Allbinary; module Logic; module Io; module FilePackage; mod
 
 #Used to correct user input for paths
 class AbPathUtilOld
-    attr_accessor :logUtil, :abPathData, :filePathData
+    attr_accessor :lockObject, :logUtil, :abPathData, :filePathData
 
     def jfields_org_allbinary_logic_io_file_path_AbPathUtilOld
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @abPathData = ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance()
         @filePathData = ::Org::Allbinary::Logic::Io::FilePackage::FilePathData.getInstance()
@@ -208,41 +209,41 @@ class AbPathUtilOld
     
 
     def getNameFromPath(categoryPath)
-        java_monitor.synchronize do
-        endIndex = categoryPath.lastIndexOf(@abPathData.SEPARATOR)
-        if endIndex < 0
-            endIndex = categoryPath.lastIndexOf(@filePathData.SEPARATORCHAR)
-        end
-        if endIndex < 0
-            return categoryPath
-        end
-        if categoryPath.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-            categoryName = categoryPath[0...endIndex]
-            return self.getNameFromPath(categoryName)
-        else
-            categoryName = categoryPath[((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
-            return categoryName
-        end
+        (@lockObject).java_monitor.synchronize do
+            endIndex = categoryPath.lastIndexOf(@abPathData.SEPARATOR)
+            if endIndex < 0
+                endIndex = categoryPath.lastIndexOf(@filePathData.SEPARATORCHAR)
+            end
+            if endIndex < 0
+                return categoryPath
+            end
+            if categoryPath.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                categoryName = categoryPath[0...endIndex]
+                return self.getNameFromPath(categoryName)
+            else
+                categoryName = categoryPath[((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
+                return categoryName
+            end
         end
     end
     
 
     # throws Exception
     def removeNameFromPath(categoryPath)
-        java_monitor.synchronize do
-        endIndex = categoryPath.lastIndexOf(@abPathData.SEPARATOR)
-        if endIndex < 0
-            endIndex = categoryPath.lastIndexOf(@filePathData.SEPARATORCHAR)
-        end
-        if endIndex < 0
-            return ::Org::Allbinary::Logic::Io::Path::AbPath.createAbPath()
-        end
-        if categoryPath.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-            return self.removeNameFromPath(categoryPath[0...((((endIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
-        else
-            categoryName = categoryPath[0...endIndex]
-            return ::Org::Allbinary::Logic::Io::Path::AbPath.new(categoryName, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-        end
+        (@lockObject).java_monitor.synchronize do
+            endIndex = categoryPath.lastIndexOf(@abPathData.SEPARATOR)
+            if endIndex < 0
+                endIndex = categoryPath.lastIndexOf(@filePathData.SEPARATORCHAR)
+            end
+            if endIndex < 0
+                return ::Org::Allbinary::Logic::Io::Path::AbPath.createAbPath()
+            end
+            if categoryPath.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                return self.removeNameFromPath(categoryPath[0...((((endIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
+            else
+                categoryName = categoryPath[0...endIndex]
+                return ::Org::Allbinary::Logic::Io::Path::AbPath.new(categoryName, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+            end
         end
     end
 
@@ -287,6 +288,7 @@ module ::Org; module Allbinary; module Logic; module StringPackage; autoload :St
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringValidationUtil, "org/allbinary/logic/string/StringValidationUtil" unless const_defined?(:StringValidationUtil, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     AbPathUtilOld.java_static_fields

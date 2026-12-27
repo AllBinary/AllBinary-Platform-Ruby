@@ -24,9 +24,10 @@ module ::Org; module Allbinary; module Game; module Score; module Remote
 
 class RemoteHighScoresSubmissionProcessor
     include RemoteHighScoresSubmissionProcessorInterface
-    attr_accessor :logUtil, :commonStrings, :noCrypt
+    attr_accessor :lockObject, :logUtil, :commonStrings, :noCrypt
 
     def jfields_org_allbinary_game_score_remote_RemoteHighScoresSubmissionProcessor
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @noCrypt = ::Org::Allbinary::Logic::System::Security::Crypt::Jcehelper::NoCrypt.new()
@@ -39,27 +40,27 @@ class RemoteHighScoresSubmissionProcessor
     
 
     def process(remoteHighScores, abeClientInformation, highScore)
-        java_monitor.synchronize do
-        begin
-            @logUtil.putF("Begin Remote HighScores Submission", self, @commonStrings.PROCESS)
-            gameInfoData = ::Org::Allbinary::Game::GameInfoData.getInstance()
-            hashtable = abeClientInformation.toHashtable()
-            ::Org::Allbinary::Util::HashtableUtil.getInstance().putAll(highScore.getGameInfo().toHashtable(), hashtable)
-            hashtable.put(RemoteHighScoresData.getInstance().CUSTOMER_USER_NAME, "None")
-            hashtable.put(RemoteHighScoresData.getInstance().DISPLAY_NAME, highScore.getName())
-            hashtable.put(gameInfoData.SOFTWARE_INFORMATION, remoteHighScores.getSoftwareInformation().to_s)
-            hashtable.put(remoteHighScores.ASCENDING, remoteHighScores.getAscending().to_s)
-            displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
-            hashtable.put(displayInfoSingleton.ORIENTATION, ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().toStringb(displayInfoSingleton.isPortrait()))
-            hashtable.put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().to_s)
-            hashtable.put(RemoteHighScoresData.getInstance().SCORE, (highScore.getScore()).to_s)
-            if ::Org::Allbinary::Logic::Communication::Xmlrpc::XmlRpcAbeClient.isOnline
-                resultHashtable = XmlRpcRemoteHighScoresClient.new(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get(hashtable, @noCrypt)
-                remoteHighScores.update(resultHashtable)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                @logUtil.putF("Begin Remote HighScores Submission", self, @commonStrings.PROCESS)
+                gameInfoData = ::Org::Allbinary::Game::GameInfoData.getInstance()
+                hashtable = abeClientInformation.toHashtable()
+                ::Org::Allbinary::Util::HashtableUtil.getInstance().putAll(highScore.getGameInfo().toHashtable(), hashtable)
+                hashtable.put(RemoteHighScoresData.getInstance().CUSTOMER_USER_NAME, "None")
+                hashtable.put(RemoteHighScoresData.getInstance().DISPLAY_NAME, highScore.getName())
+                hashtable.put(gameInfoData.SOFTWARE_INFORMATION, remoteHighScores.getSoftwareInformation().to_s)
+                hashtable.put(remoteHighScores.ASCENDING, remoteHighScores.getAscending().to_s)
+                displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
+                hashtable.put(displayInfoSingleton.ORIENTATION, ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().toStringb(displayInfoSingleton.isPortrait()))
+                hashtable.put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().to_s)
+                hashtable.put(RemoteHighScoresData.getInstance().SCORE, (highScore.getScore()).to_s)
+                if ::Org::Allbinary::Logic::Communication::Xmlrpc::XmlRpcAbeClient.isOnline
+                    resultHashtable = XmlRpcRemoteHighScoresClient.new(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get(hashtable, @noCrypt)
+                    remoteHighScores.update(resultHashtable)
+                end
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
             end
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
-        end
         end
     end
     java_overload :process, 3
@@ -75,6 +76,7 @@ module ::Org; module Allbinary; module Logic; module Java; module Bool; autoload
 module ::Org; module Allbinary; module Logic; module System; module Security; module Crypt; module Jcehelper; autoload :NoCrypt, "org/allbinary/logic/system/security/crypt/jcehelper/NoCrypt" unless const_defined?(:NoCrypt, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :AbeClientInformationInterface, "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" unless const_defined?(:AbeClientInformationInterface, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :ABHashtable, "org/allbinary/util/ABHashtable" unless const_defined?(:ABHashtable, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :HashtableUtil, "org/allbinary/util/HashtableUtil" unless const_defined?(:HashtableUtil, false); end; end; end
 autoload :RemoteHighScores, "org/allbinary/game/score/remote/RemoteHighScores" unless const_defined?(:RemoteHighScores, false)

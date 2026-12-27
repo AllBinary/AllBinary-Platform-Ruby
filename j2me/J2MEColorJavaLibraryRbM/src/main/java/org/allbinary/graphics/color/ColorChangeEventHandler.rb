@@ -30,8 +30,8 @@ class ColorChangeEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::B
     
 
     def self.getInstance()
-        java_monitor.synchronize do
-        return @@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return @@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler
         end
     end
 
@@ -49,6 +49,7 @@ class ColorChangeEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::B
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, Object.new)
             @@jfields_org_allbinary_graphics_color_ColorChangeEventHandler_eventHandler = ColorChangeEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
@@ -57,7 +58,7 @@ class ColorChangeEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::B
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             ColorChangeEventHandler.java_static_fields
             return ColorChangeEventHandler.const_get(name, false) if ColorChangeEventHandler.const_defined?(name, false)
             return nil

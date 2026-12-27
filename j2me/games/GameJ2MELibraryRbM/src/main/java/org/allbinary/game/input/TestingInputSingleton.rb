@@ -24,9 +24,10 @@ module ::Org; module Allbinary; module Game; module Input
 
 class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
     include GameInputInterface
-    attr_accessor :inputProcessorArray, :testInputPaintable
+    attr_accessor :lockObject, :inputProcessorArray, :testInputPaintable
 
     def jfields_org_allbinary_game_input_TestingInputSingleton
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @inputProcessorArray = Array.new(InputFactory.getInstance().MAX, nil)
         @testInputPaintable = ::Org::Allbinary::Graphics::Paint::NullPaintable.getInstance()
     end
@@ -119,17 +120,17 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
 
     # throws Exception
     def processInputList(allbinaryLayerManager, list)
-        java_monitor.synchronize do
-        key = 0
-        gameKeyEvent = nil
-        size = list.size()
-        index = 0
-        while index < size
-            gameKeyEvent = (list.objectArray[index])
-            key = gameKeyEvent.getKey()
-            @inputProcessorArray[key].processEvent(allbinaryLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
-            index += 1
-        end
+        (@lockObject).java_monitor.synchronize do
+            key = 0
+            gameKeyEvent = nil
+            size = list.size()
+            index = 0
+            while index < size
+                gameKeyEvent = (list.objectArray[index])
+                key = gameKeyEvent.getKey()
+                @inputProcessorArray[key].processEvent(allbinaryLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
+                index += 1
+            end
         end
     end
     java_overload :processInputList, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
@@ -137,9 +138,9 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
 
     # throws Exception
     def processInput(allbinaryLayerManager)
-        java_monitor.synchronize do
-        self.processInputList(allbinaryLayerManager, self.getGameKeyEventList())
-        self.getGameKeyEventList().clear()
+        (@lockObject).java_monitor.synchronize do
+            self.processInputList(allbinaryLayerManager, self.getGameKeyEventList())
+            self.getGameKeyEventList().clear()
         end
     end
     java_overload :processInput, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
@@ -195,6 +196,7 @@ module ::Org; module Allbinary; module Graphics; module Paint; autoload :NullPai
 module ::Org; module Allbinary; module Graphics; module Paint; autoload :PaintableInterface, "org/allbinary/graphics/paint/PaintableInterface" unless const_defined?(:PaintableInterface, false); end; end; end; end
 module ::Org; module Allbinary; module Layer; autoload :AllBinaryLayerManager, "org/allbinary/layer/AllBinaryLayerManager" unless const_defined?(:AllBinaryLayerManager, false); end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module View; autoload :ViewPosition, "org/allbinary/view/ViewPosition" unless const_defined?(:ViewPosition, false); end; end; end
 autoload :GameInputProcessor, "org/allbinary/game/input/GameInputProcessor" unless const_defined?(:GameInputProcessor, false)

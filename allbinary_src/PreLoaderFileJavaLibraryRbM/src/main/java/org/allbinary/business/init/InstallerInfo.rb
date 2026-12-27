@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Business; module Init
 
 class InstallerInfo
-    attr_accessor :logUtil
+    attr_accessor :lockObject, :logUtil
 
     def jfields_org_allbinary_business_init_InstallerInfo
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
     end
     
@@ -35,57 +36,57 @@ class InstallerInfo
 
     # throws Exception
     def write()
-        java_monitor.synchronize do
-        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (PACKAGE).java_text, INITFILENAME)
-        begin
-            newFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
-            newFile.createNewFile()
-            dataOutputStream = ::Org::Allbinary::Logic::Io::DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
-            cryptedUserName = ::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(1).encrypt(self.getUserName()).getBytes()
-            cryptedPassword = ::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(2).encrypt(self.getPassword()).getBytes()
-            dataOutputStream.writeUTF(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.encode(cryptedUserName))
-            dataOutputStream.writeUTF(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.encode(cryptedPassword))
-            @@hasRead = false
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                @logUtil.putF("Failed", self, "write")
+        (@lockObject).java_monitor.synchronize do
+            _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (PACKAGE).java_text, INITFILENAME)
+            begin
+                newFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
+                newFile.createNewFile()
+                dataOutputStream = ::Org::Allbinary::Logic::Io::DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
+                cryptedUserName = ::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(1).encrypt(self.getUserName()).getBytes()
+                cryptedPassword = ::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(2).encrypt(self.getPassword()).getBytes()
+                dataOutputStream.writeUTF(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.encode(cryptedUserName))
+                dataOutputStream.writeUTF(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.encode(cryptedPassword))
+                @@hasRead = false
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
+                    @logUtil.putF("Failed", self, "write")
+                end
+                raise e
             end
-            raise e
-        end
         end
     end
     
 
     # throws Exception
     def read()
-        java_monitor.synchronize do
-        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (PACKAGE).java_text, INITFILENAME)
-        begin
-            file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
-            if file.isFile()
-                iFile = ::Org::Allbinary::Logic::Io::AbFileLocalInputStream.new(file)
-                iData = ::Org::Allbinary::Logic::Io::AbDataInputStream.new(iFile)
-                decryptedUserName = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                decryptedPassword = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                self.setUserName(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(1).decrypt(decryptedUserName))
-                self.setPassword(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(2).decrypt(decryptedPassword))
-            else
-                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-                    @logUtil.putF("Not a File - Failed Loading: " + (_FILEABPATH.to_s).java_text, self, "read")
+        (@lockObject).java_monitor.synchronize do
+            _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (PACKAGE).java_text, INITFILENAME)
+            begin
+                file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
+                if file.isFile()
+                    iFile = ::Org::Allbinary::Logic::Io::AbFileLocalInputStream.new(file)
+                    iData = ::Org::Allbinary::Logic::Io::AbDataInputStream.new(iFile)
+                    decryptedUserName = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedPassword = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    self.setUserName(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(1).decrypt(decryptedUserName))
+                    self.setPassword(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(2).decrypt(decryptedPassword))
+                else
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
+                        @logUtil.putF("Not a File - Failed Loading: " + (_FILEABPATH.to_s).java_text, self, "read")
+                    end
+                end
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
+                    @logUtil.putF("Failed", self, "read")
                 end
             end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                @logUtil.putF("Failed", self, "read")
-            end
-        end
         end
     end
     
 
     def self.setHasRead(value)
-        java_monitor.synchronize do
-        @@hasRead = value
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@hasRead = value
         end
     end
     
@@ -102,16 +103,16 @@ class InstallerInfo
 
     # throws Exception
     def updateIfNeeded()
-        java_monitor.synchronize do
-        if !(@@hasRead)
-            @@hasRead = true
-            self.read()
-            if @@userName == nil || @@password == nil
-                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-                    @logUtil.putF("Failed", self, "updateIfNeeded")
+        (@lockObject).java_monitor.synchronize do
+            if !(@@hasRead)
+                @@hasRead = true
+                self.read()
+                if @@userName == nil || @@password == nil
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
+                        @logUtil.putF("Failed", self, "updateIfNeeded")
+                    end
                 end
             end
-        end
         end
     end
     
@@ -185,6 +186,7 @@ class InstallerInfo
         const_set(:INITFILENAME, "installerdata.dat")
         @@hasRead = false
         begin
+            const_set(:CLASS_LOCK_OBJECT, Object.new)
             @@jfields_org_allbinary_business_init_InstallerInfo_instance = InstallerInfo.new()
             const_set(:PACKAGE, ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH)
             @@userName = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
@@ -196,7 +198,7 @@ class InstallerInfo
     end
 
     def self.const_missing(name)
-        if [:INITFILENAME, :PACKAGE].include?(name)
+        if [:CLASS_LOCK_OBJECT, :INITFILENAME, :PACKAGE].include?(name)
             InstallerInfo.java_static_fields
             return InstallerInfo.const_get(name, false) if InstallerInfo.const_defined?(name, false)
             return nil

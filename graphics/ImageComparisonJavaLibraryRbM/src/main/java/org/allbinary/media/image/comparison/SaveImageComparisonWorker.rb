@@ -23,9 +23,10 @@ module ::Org; module Allbinary; module Media; module Image; module Comparison
 
 class SaveImageComparisonWorker
     include ImageComparisonResultsListener
-    attr_accessor :logUtil, :commonStrings, :running, :imageComparisonInfoVector
+    attr_accessor :lockObject, :logUtil, :commonStrings, :running, :imageComparisonInfoVector
 
     def jfields_org_allbinary_media_image_comparison_SaveImageComparisonWorker
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @running = false unless instance_variable_defined?(:@running)
@@ -52,16 +53,16 @@ class SaveImageComparisonWorker
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @running
+        (@lockObject).java_monitor.synchronize do
+            return @running
         end
     end
     java_overload :isRunning, 0
     
 
     def setRunning(running)
-        java_monitor.synchronize do
-        @running = running
+        (@lockObject).java_monitor.synchronize do
+            @running = running
         end
     end
     java_overload :setRunning, 1
@@ -94,6 +95,7 @@ module ::Org; module Allbinary; module Logic; module Communication; module Log; 
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :AllBinaryEventObject, "org/allbinary/logic/util/event/AllBinaryEventObject" unless const_defined?(:AllBinaryEventObject, false); end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonLabels, "org/allbinary/string/CommonLabels" unless const_defined?(:CommonLabels, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module TimePackage; autoload :TimeDelayHelper, "org/allbinary/time/TimeDelayHelper" unless const_defined?(:TimeDelayHelper, false); end; end; end
 autoload :ComparisonImageInputOutput, "org/allbinary/media/image/comparison/ComparisonImageInputOutput" unless const_defined?(:ComparisonImageInputOutput, false)
 autoload :ImageComparisonResult, "org/allbinary/media/image/comparison/ImageComparisonResult" unless const_defined?(:ImageComparisonResult, false)

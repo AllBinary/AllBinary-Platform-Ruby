@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
 class BasicTouchInputFactory
-    attr_accessor :logUtil, :SPECIAL_BUTTON_SIX, :SPECIAL_BUTTON_FIVE, :SPECIAL_BUTTON_FOUR, :SPECIAL_BUTTON_THREE, :SPECIAL_BUTTON_TWO, :SPECIAL_BUTTON_ONE, :UP, :LEFT, :RIGHT, :DOWN, :NONE, :initialized, :list
+    attr_accessor :lockObject, :logUtil, :SPECIAL_BUTTON_SIX, :SPECIAL_BUTTON_FIVE, :SPECIAL_BUTTON_FOUR, :SPECIAL_BUTTON_THREE, :SPECIAL_BUTTON_TWO, :SPECIAL_BUTTON_ONE, :UP, :LEFT, :RIGHT, :DOWN, :NONE, :initialized, :list
 
     def jfields_org_allbinary_input_motion_button_BasicTouchInputFactory
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @SPECIAL_BUTTON_SIX = TouchButtonInput.new(((((::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX - 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 6")
         @SPECIAL_BUTTON_FIVE = TouchButtonInput.new(((((::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX - 31) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 5")
@@ -54,21 +55,21 @@ class BasicTouchInputFactory
     
 
     def init(inputToGameKeyMapping)
-        java_monitor.synchronize do
-        if !(@initialized)
-            @initialized = true
-            @list.add(@UP)
-            @list.add(@LEFT)
-            @list.add(@RIGHT)
-            @list.add(@DOWN)
-            @list.add(@SPECIAL_BUTTON_TWO)
-            @list.add(@SPECIAL_BUTTON_FOUR)
-            @list.add(@SPECIAL_BUTTON_THREE)
-            @list.add(@SPECIAL_BUTTON_ONE)
-            @list.add(@SPECIAL_BUTTON_FIVE)
-            @list.add(@SPECIAL_BUTTON_SIX)
-            self.updateAllList(@list, inputToGameKeyMapping)
-        end
+        (@lockObject).java_monitor.synchronize do
+            if !(@initialized)
+                @initialized = true
+                @list.add(@UP)
+                @list.add(@LEFT)
+                @list.add(@RIGHT)
+                @list.add(@DOWN)
+                @list.add(@SPECIAL_BUTTON_TWO)
+                @list.add(@SPECIAL_BUTTON_FOUR)
+                @list.add(@SPECIAL_BUTTON_THREE)
+                @list.add(@SPECIAL_BUTTON_ONE)
+                @list.add(@SPECIAL_BUTTON_FIVE)
+                @list.add(@SPECIAL_BUTTON_SIX)
+                self.updateAllList(@list, inputToGameKeyMapping)
+            end
         end
     end
     
@@ -130,6 +131,7 @@ module ::Org; module Allbinary; module Logic; autoload :NullUtil, "org/allbinary
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonLabels, "org/allbinary/string/CommonLabels" unless const_defined?(:CommonLabels, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end
 autoload :TouchButtonInput, "org/allbinary/input/motion/button/TouchButtonInput" unless const_defined?(:TouchButtonInput, false)

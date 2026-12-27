@@ -39,47 +39,47 @@ class CheatGameInputProcessor < ::Org::Allbinary::Game::Input::PlayerGameInput
     
 
     def update()
-        java_monitor.synchronize do
-        begin
-            gameLayerManager = @gameCanvas.getLayerManager()
-            list = self.getGameKeyEventList()
-            size = list.size()
-            index = 0
-            while index < size
-                anyType = list.objectArray[index]
-                key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
-                if key == @gameKeyFactory.LEVEL_DOWN.getId()
-                    CheatGameInputProcessor.inputProcessor.strafeLeft()
-                    break
-                elsif key == @gameKeyFactory.LEVEL_UP.getId()
-                    CheatGameInputProcessor.inputProcessor.strafeRight()
-                    break
+        (@lockObject).java_monitor.synchronize do
+            begin
+                gameLayerManager = @gameCanvas.getLayerManager()
+                list = self.getGameKeyEventList()
+                size = list.size()
+                index = 0
+                while index < size
+                    anyType = list.objectArray[index]
+                    key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
+                    if key == @gameKeyFactory.LEVEL_DOWN.getId()
+                        CheatGameInputProcessor.inputProcessor.strafeLeft()
+                        break
+                    elsif key == @gameKeyFactory.LEVEL_UP.getId()
+                        CheatGameInputProcessor.inputProcessor.strafeRight()
+                        break
+                    end
+                    if key == @gameKeyFactory.LEFT.getId()
+                        CheatGameInputProcessor.inputProcessor.left()
+                        break
+                    elsif key == @gameKeyFactory.RIGHT.getId()
+                        CheatGameInputProcessor.inputProcessor.right()
+                        break
+                    elsif key == @gameKeyFactory.UP.getId()
+                        CheatGameInputProcessor.inputProcessor.up()
+                        break
+                    elsif key == @gameKeyFactory.DOWN.getId()
+                        CheatGameInputProcessor.inputProcessor.down()
+                        break
+                    elsif key == @gameKeyFactory.KEY_NUM1.getId()
+                        CheatGameInputProcessor.inputProcessor.special1(gameLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
+                        break
+                    elsif key == @gameKeyFactory.KEY_NUM3.getId()
+                        CheatGameInputProcessor.inputProcessor.special2(gameLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
+                        break
+                    end
+                    index += 1
                 end
-                if key == @gameKeyFactory.LEFT.getId()
-                    CheatGameInputProcessor.inputProcessor.left()
-                    break
-                elsif key == @gameKeyFactory.RIGHT.getId()
-                    CheatGameInputProcessor.inputProcessor.right()
-                    break
-                elsif key == @gameKeyFactory.UP.getId()
-                    CheatGameInputProcessor.inputProcessor.up()
-                    break
-                elsif key == @gameKeyFactory.DOWN.getId()
-                    CheatGameInputProcessor.inputProcessor.down()
-                    break
-                elsif key == @gameKeyFactory.KEY_NUM1.getId()
-                    CheatGameInputProcessor.inputProcessor.special1(gameLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
-                    break
-                elsif key == @gameKeyFactory.KEY_NUM3.getId()
-                    CheatGameInputProcessor.inputProcessor.special2(gameLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
-                    break
-                end
-                index += 1
+                list.clear()
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.UPDATE, e)
             end
-            list.clear()
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.UPDATE, e)
-        end
         end
     end
     java_overload :update, 0

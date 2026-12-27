@@ -64,8 +64,8 @@ class NullGameCanvas < AllBinaryGameCanvas
     
 
     def isGameOver()
-        java_monitor.synchronize do
-        return false
+        (@lockObject).java_monitor.synchronize do
+            return false
         end
     end
     java_overload :isGameOver, 0
@@ -78,24 +78,24 @@ class NullGameCanvas < AllBinaryGameCanvas
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @runningNull
+        (@lockObject).java_monitor.synchronize do
+            return @runningNull
         end
     end
     java_overload :isRunning, 0
     
 
     def pause()
-        java_monitor.synchronize do
-        self.setPaused(true)
+        (@lockObject).java_monitor.synchronize do
+            self.setPaused(true)
         end
     end
     java_overload :pause, 0
     
 
     def unPause()
-        java_monitor.synchronize do
-        self.setPaused(false)
+        (@lockObject).java_monitor.synchronize do
+            self.setPaused(false)
         end
     end
     java_overload :unPause, 0

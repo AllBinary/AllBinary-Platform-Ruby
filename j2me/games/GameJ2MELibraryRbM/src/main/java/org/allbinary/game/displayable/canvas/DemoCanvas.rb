@@ -306,22 +306,22 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def pause()
-        java_monitor.synchronize do
-        self.close()
-        self.setPaused(true)
-        @gameRunnable = NullWaitGameRunnable.getInstance()
-        @gameCanvas.pause()
+        (@lockObject).java_monitor.synchronize do
+            self.close()
+            self.setPaused(true)
+            @gameRunnable = NullWaitGameRunnable.getInstance()
+            @gameCanvas.pause()
         end
     end
     java_overload :pause, 0
     
 
     def unPause()
-        java_monitor.synchronize do
-        self.open()
-        @gameCanvas.unPause()
-        @gameRunnable = @gameCanvas.gameRunnable
-        self.setPaused(false)
+        (@lockObject).java_monitor.synchronize do
+            self.open()
+            @gameCanvas.unPause()
+            @gameRunnable = @gameCanvas.gameRunnable
+            self.setPaused(false)
         end
     end
     java_overload :unPause, 0
@@ -392,8 +392,8 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def processGameOver()
-        java_monitor.synchronize do
-        @logUtil.putF("Not Implemented since not a game", self, "setGameOver")
+        (@lockObject).java_monitor.synchronize do
+            @logUtil.putF("Not Implemented since not a game", self, "setGameOver")
         end
     end
     java_overload :processGameOver, 0

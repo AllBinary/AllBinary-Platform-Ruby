@@ -62,22 +62,22 @@ class HighScoresCanvasLevelChangeInputProcessor < HighScoresCanvasInputProcessor
     
 
     def update()
-        java_monitor.synchronize do
-        list = self.getGameKeyEventList()
-        size = list.size()
-        index = 0
-        while index < size
-            anyType = list.objectArray[index]
-            key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
-            if key == ::Javax::Microedition::Lcdui::Canvas::RIGHT
-                self.getHighScoresCanvas().getGameInfo().nextGameLevel()
-            elsif key == ::Javax::Microedition::Lcdui::Canvas::LEFT
-                self.getHighScoresCanvas().getGameInfo().previousGameLevel()
+        (@lockObject).java_monitor.synchronize do
+            list = self.getGameKeyEventList()
+            size = list.size()
+            index = 0
+            while index < size
+                anyType = list.objectArray[index]
+                key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
+                if key == ::Javax::Microedition::Lcdui::Canvas::RIGHT
+                    self.getHighScoresCanvas().getGameInfo().nextGameLevel()
+                elsif key == ::Javax::Microedition::Lcdui::Canvas::LEFT
+                    self.getHighScoresCanvas().getGameInfo().previousGameLevel()
+                end
+                self.getHighScoresCanvas().executeUpdate()
+                index += 1
             end
-            self.getHighScoresCanvas().executeUpdate()
-            index += 1
-        end
-        list.clear()
+            list.clear()
         end
     end
     java_overload :update, 0

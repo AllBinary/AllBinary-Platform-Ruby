@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module System; module Security
 
 class AbKeys
-    attr_accessor :logUtil
+    attr_accessor :lockObject, :logUtil
 
     def jfields_org_allbinary_logic_system_security_AbKeys
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
     end
     
@@ -40,19 +41,19 @@ class AbKeys
 
     # throws LicensingException
     def getKey(abeClientInformation, keyName)
-        java_monitor.synchronize do
-        begin
-            @logUtil.putF("Getting Key: " + (keyName).java_text, self, "getKey")
-            if (keyName <=> "DirectX 8") == 0 || (keyName <=> "DirectX") == 0 || (keyName <=> "Low Level") == 0 || (keyName <=> "System Drivers") == 0
-                return "Temp For Input Library"
+        (@lockObject).java_monitor.synchronize do
+            begin
+                @logUtil.putF("Getting Key: " + (keyName).java_text, self, "getKey")
+                if (keyName <=> "DirectX 8") == 0 || (keyName <=> "DirectX") == 0 || (keyName <=> "Low Level") == 0 || (keyName <=> "System Drivers") == 0
+                    return "Temp For Input Library"
+                end
+                return ::Org::Allbinary::Logic::System::Security::Licensing::AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation).getKey(keyName)
+            rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
+                raise e
+            rescue StandardError => e
+                @logUtil.put("Licensing Failure", self, "getKey()", e)
+                raise ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException.new("Unknown License Failure")
             end
-            return ::Org::Allbinary::Logic::System::Security::Licensing::AbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation).getKey(keyName)
-        rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
-            raise e
-        rescue StandardError => e
-            @logUtil.put("Licensing Failure", self, "getKey()", e)
-            raise ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException.new("Unknown License Failure")
-        end
         end
     end
 
@@ -91,6 +92,7 @@ module ::Org; module Allbinary; module Logic; module Communication; module Log; 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :AbeClientInformationInterface, "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" unless const_defined?(:AbeClientInformationInterface, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :AbeLicenseInterfaceFactory, "org/allbinary/logic/system/security/licensing/AbeLicenseInterfaceFactory" unless const_defined?(:AbeLicenseInterfaceFactory, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :LicensingException, "org/allbinary/logic/system/security/licensing/LicensingException" unless const_defined?(:LicensingException, false); end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     AbKeys.java_static_fields

@@ -47,27 +47,27 @@ class HighScoresCanvasInputProcessor < ::Org::Allbinary::Game::Input::PlayerGame
     
 
     def onPressGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        HighScoresCanvasInputProcessor.superclass.java_super_method(:onPressGameKeyEvent, 1).bind(self).call(gameKeyEvent)
-        self.update()
+        (@lockObject).java_monitor.synchronize do
+            HighScoresCanvasInputProcessor.superclass.java_super_method(:onPressGameKeyEvent, 1).bind(self).call(gameKeyEvent)
+            self.update()
         end
     end
     java_overload :onPressGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onDownGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        HighScoresCanvasInputProcessor.superclass.java_super_method(:onDownGameKeyEvent, 1).bind(self).call(gameKeyEvent)
-        self.update()
+        (@lockObject).java_monitor.synchronize do
+            HighScoresCanvasInputProcessor.superclass.java_super_method(:onDownGameKeyEvent, 1).bind(self).call(gameKeyEvent)
+            self.update()
         end
     end
     java_overload :onDownGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onUpGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        HighScoresCanvasInputProcessor.superclass.java_super_method(:onUpGameKeyEvent, 1).bind(self).call(gameKeyEvent)
-        self.update()
+        (@lockObject).java_monitor.synchronize do
+            HighScoresCanvasInputProcessor.superclass.java_super_method(:onUpGameKeyEvent, 1).bind(self).call(gameKeyEvent)
+            self.update()
         end
     end
     java_overload :onUpGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end

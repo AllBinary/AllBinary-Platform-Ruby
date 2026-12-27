@@ -53,16 +53,16 @@ class SavedCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @running
+        (@lockObject).java_monitor.synchronize do
+            return @running
         end
     end
     java_overload :isRunning, 0
     
 
     def setRunning(running)
-        java_monitor.synchronize do
-        @running = running
+        (@lockObject).java_monitor.synchronize do
+            @running = running
         end
     end
     java_overload :setRunning, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end

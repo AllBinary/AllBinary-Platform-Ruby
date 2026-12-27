@@ -90,8 +90,8 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         @running = running
         if !(@running)
             @thread = ::Org::Allbinary::ThreadPackage::NullThread::NULL_THREAD
-            (self).java_monitor.synchronize do
-                @threadObjectUtil.notifyObject(self)
+            (@lockObject).java_monitor.synchronize do
+                @threadObjectUtil.notifyObject(@lockObject)
             end
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@IS_RUNNING).appendboolean(@running).to_s, self, @SET_RUNNING)
@@ -100,22 +100,22 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     
 
     def isRunning()
-        java_monitor.synchronize do
-        if @thread == @currentThread
-            return @running
-        else
-            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            stringBuffer.append(@THREAD)
-            if @thread != nil
-                stringBuffer.append(@thread.to_s)
+        (@lockObject).java_monitor.synchronize do
+            if @thread == @currentThread
+                return @running
+            else
+                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                stringBuffer.append(@THREAD)
+                if @thread != nil
+                    stringBuffer.append(@thread.to_s)
+                end
+                stringBuffer.append(@NOT_EQUAL)
+                if @currentThread != nil
+                    stringBuffer.append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(@currentThread))
+                end
+                @logUtil.putF(stringBuffer.to_s, self, @IS_RUNNING)
+                return false
             end
-            stringBuffer.append(@NOT_EQUAL)
-            if @currentThread != nil
-                stringBuffer.append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(@currentThread))
-            end
-            @logUtil.putF(stringBuffer.to_s, self, @IS_RUNNING)
-            return false
-        end
         end
     end
     java_overload :isRunning, 0
@@ -166,8 +166,8 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     # throws Exception
     def stopWaiting()
         @notified = true
-        (self).java_monitor.synchronize do
-            @threadObjectUtil.notifyObject(self)
+        (@lockObject).java_monitor.synchronize do
+            @threadObjectUtil.notifyObject(@lockObject)
         end
         self.repaint()
     end
@@ -176,14 +176,14 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
 
     # throws Exception
     def waitOnNotify(wait)
-        java_monitor.synchronize do
-        if !(@notified)
-            if wait > 0
-                @threadObjectUtil.waitObjectFor(self, wait)
-            else
-                @threadObjectUtil.waitObject(self)
+        (@lockObject).java_monitor.synchronize do
+            if !(@notified)
+                if wait > 0
+                    @threadObjectUtil.waitObjectFor(@lockObject, wait)
+                else
+                    @threadObjectUtil.waitObject(@lockObject)
+                end
             end
-        end
         end
     end
     java_overload :waitOnNotify, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end

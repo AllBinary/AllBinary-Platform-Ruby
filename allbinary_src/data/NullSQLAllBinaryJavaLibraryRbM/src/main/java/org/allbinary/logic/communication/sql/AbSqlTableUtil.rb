@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module Communication; module Sql
 
 class AbSqlTableUtil
-    attr_accessor :TABLE_LABEL, :stringUtil, :commonStrings, :commonSeps, :sqlStrings
+    attr_accessor :lockObject, :TABLE_LABEL, :stringUtil, :commonStrings, :commonSeps, :sqlStrings
 
     def jfields_org_allbinary_logic_communication_sql_AbSqlTableUtil
+        @lockObject = Object.new
         @TABLE_LABEL = "Table: "
         @stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
@@ -42,21 +43,21 @@ class AbSqlTableUtil
     
 
     def backupTable(abSqlTable)
-        java_monitor.synchronize do
-        tableName = abSqlTable.getTableName()
-        return (@TABLE_LABEL).java_text + (tableName).java_text + " Backup Failed"
+        (@lockObject).java_monitor.synchronize do
+            tableName = abSqlTable.getTableName()
+            return (@TABLE_LABEL).java_text + (tableName).java_text + " Backup Failed"
         end
     end
     
 
     def restoreTable(abSqlTable, portion)
-        java_monitor.synchronize do
-        tableName = abSqlTable.getTableName()
-        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringBuffer.append(@TABLE_LABEL)
-        stringBuffer.append(tableName)
-        stringBuffer.append(" Restoration Failed")
-        return stringBuffer.to_s
+        (@lockObject).java_monitor.synchronize do
+            tableName = abSqlTable.getTableName()
+            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            stringBuffer.append(@TABLE_LABEL)
+            stringBuffer.append(tableName)
+            stringBuffer.append(" Restoration Failed")
+            return stringBuffer.to_s
         end
     end
 

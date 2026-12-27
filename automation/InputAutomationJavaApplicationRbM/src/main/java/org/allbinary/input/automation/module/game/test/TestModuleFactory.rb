@@ -23,9 +23,10 @@ require "org/allbinary/input/automation/module/AbstractInputAutomationFactory"
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Game; module Test
 
 class TestModuleFactory < ::Org::Allbinary::Input::Automation::ModulePackage::AbstractInputAutomationFactory
-    attr_accessor :blankModuleConfigurationJPanel
+    attr_accessor :lockObject, :blankModuleConfigurationJPanel
 
     def jfields_org_allbinary_input_automation_module_game_test_TestModuleFactory
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @blankModuleConfigurationJPanel = nil unless instance_variable_defined?(:@blankModuleConfigurationJPanel)
     end
     
@@ -50,8 +51,8 @@ class TestModuleFactory < ::Org::Allbinary::Input::Automation::ModulePackage::Ab
 
     # throws Exception
     def getInstance()
-        java_monitor.synchronize do
-        return nil
+        (@lockObject).java_monitor.synchronize do
+            return nil
         end
     end
     java_overload :getInstance, 0
@@ -80,6 +81,7 @@ end
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; autoload :InputAutomationModuleData, "org/allbinary/input/automation/module/InputAutomationModuleData" unless const_defined?(:InputAutomationModuleData, false); end; end; end; end; end
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Configuration; autoload :BlankModuleConfigurationJPanel, "org/allbinary/input/automation/module/configuration/BlankModuleConfigurationJPanel" unless const_defined?(:BlankModuleConfigurationJPanel, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module ThreadPackage; autoload :RunnableInterface, "org/allbinary/thread/RunnableInterface" unless const_defined?(:RunnableInterface, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     TestModuleFactory.java_static_fields

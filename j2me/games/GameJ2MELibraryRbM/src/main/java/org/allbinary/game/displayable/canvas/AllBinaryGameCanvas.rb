@@ -309,25 +309,25 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def pause()
-        java_monitor.synchronize do
-        @gameBehavior.pause(self)
-        self.closeMenu()
-        AllBinaryGameCanvas.superclass.java_super_method(:pause, 0).bind(self).call()
-        @touchButtonFactory.toggle(self.isPaused(), ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance())
-        @tsUtil.gc()
+        (@lockObject).java_monitor.synchronize do
+            @gameBehavior.pause(self)
+            self.closeMenu()
+            AllBinaryGameCanvas.superclass.java_super_method(:pause, 0).bind(self).call()
+            @touchButtonFactory.toggle(self.isPaused(), ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance())
+            @tsUtil.gc()
         end
     end
     java_overload :pause, 0
     
 
     def unPause()
-        java_monitor.synchronize do
-        @logUtil.putF(@commonStrings.START, self, @gameStrings.UNPAUSE)
-        self.closeMenu()
-        @tsUtil.gc()
-        AllBinaryGameCanvas.superclass.java_super_method(:unPause, 0).bind(self).call()
-        @touchButtonFactory.toggle(self.isPaused(), ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance())
-        @gameBehavior.unPause(self)
+        (@lockObject).java_monitor.synchronize do
+            @logUtil.putF(@commonStrings.START, self, @gameStrings.UNPAUSE)
+            self.closeMenu()
+            @tsUtil.gc()
+            AllBinaryGameCanvas.superclass.java_super_method(:unPause, 0).bind(self).call()
+            @touchButtonFactory.toggle(self.isPaused(), ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance())
+            @gameBehavior.unPause(self)
         end
     end
     java_overload :unPause, 0
@@ -484,26 +484,26 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     # throws Exception
     def initConfigurable(abeClientInformation)
-        java_monitor.synchronize do
-        progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
-        progressCanvas.addNormalPortion(50, "Setting Configurables")
-        ::Org::Allbinary::Game::Init::GameInitializationUtil.getInstance().initGame(abeClientInformation, self, @gameInitializationInterfaceFactoryInterface)
-        gameFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance()
-        changedGameFeatureListener = ::Org::Allbinary::Game::Configuration::Event::ChangedGameFeatureListener.getInstance()
-        if changedGameFeatureListener.isChangedFeature(gameFeatureFactory.SOUND)
-            features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Sound Changing To: ").appendboolean(features.isFeature(gameFeatureFactory.SOUND)).to_s, self, "initConfigurable")
-            self.mediaInit()
-            changedGameFeatureListener.remove(gameFeatureFactory.SOUND)
-        end
-        sensorFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::SensorFeatureFactory.getInstance()
-        if changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.ORIENTATION_SENSORS) || changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.NO_ORIENTATION) || changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
-            changedGameFeatureListener.remove(sensorFeatureFactory.NO_ORIENTATION)
-            changedGameFeatureListener.remove(sensorFeatureFactory.ORIENTATION_SENSORS)
-            changedGameFeatureListener.remove(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
-        end
-        resourceLoadingLevelFactory = ::Org::Allbinary::Game::Resource::ResourceLoadingLevelFactory.getInstance()
-        self.loadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
+        (@lockObject).java_monitor.synchronize do
+            progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
+            progressCanvas.addNormalPortion(50, "Setting Configurables")
+            ::Org::Allbinary::Game::Init::GameInitializationUtil.getInstance().initGame(abeClientInformation, self, @gameInitializationInterfaceFactoryInterface)
+            gameFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance()
+            changedGameFeatureListener = ::Org::Allbinary::Game::Configuration::Event::ChangedGameFeatureListener.getInstance()
+            if changedGameFeatureListener.isChangedFeature(gameFeatureFactory.SOUND)
+                features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
+                @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Sound Changing To: ").appendboolean(features.isFeature(gameFeatureFactory.SOUND)).to_s, self, "initConfigurable")
+                self.mediaInit()
+                changedGameFeatureListener.remove(gameFeatureFactory.SOUND)
+            end
+            sensorFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::SensorFeatureFactory.getInstance()
+            if changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.ORIENTATION_SENSORS) || changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.NO_ORIENTATION) || changedGameFeatureListener.isChangedFeature(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
+                changedGameFeatureListener.remove(sensorFeatureFactory.NO_ORIENTATION)
+                changedGameFeatureListener.remove(sensorFeatureFactory.ORIENTATION_SENSORS)
+                changedGameFeatureListener.remove(sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
+            end
+            resourceLoadingLevelFactory = ::Org::Allbinary::Game::Resource::ResourceLoadingLevelFactory.getInstance()
+            self.loadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME)
         end
     end
     java_overload :initConfigurable, 1, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
@@ -661,16 +661,16 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def isGameOver()
-        java_monitor.synchronize do
-        return @gameOver
+        (@lockObject).java_monitor.synchronize do
+            return @gameOver
         end
     end
     java_overload :isGameOver, 0
     
 
     def setGameOver(gameOver)
-        java_monitor.synchronize do
-        @gameOver = gameOver
+        (@lockObject).java_monitor.synchronize do
+            @gameOver = gameOver
         end
     end
     java_overload :setGameOver, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
@@ -1090,8 +1090,8 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def notifyDonePainting()
-        (self).java_monitor.synchronize do
-            @threadObjectUtil.notifyObject(self)
+        (@lockObject).java_monitor.synchronize do
+            @threadObjectUtil.notifyObject(@lockObject)
         end
     end
     java_overload :notifyDonePainting, 0

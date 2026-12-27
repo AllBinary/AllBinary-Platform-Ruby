@@ -42,8 +42,8 @@ class ImageThreadPool < ThreadPool
     
 
     def runTask(task)
-        java_monitor.synchronize do
-        ImageThreadPool.superclass.java_super_method(:runTask, 1).bind(self).call(task)
+        (@lockObject).java_monitor.synchronize do
+            ImageThreadPool.superclass.java_super_method(:runTask, 1).bind(self).call(task)
         end
     end
     java_overload :runTask, 1, -> { [::Java::Lang::Runnable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Java::Lang::Runnable)) end

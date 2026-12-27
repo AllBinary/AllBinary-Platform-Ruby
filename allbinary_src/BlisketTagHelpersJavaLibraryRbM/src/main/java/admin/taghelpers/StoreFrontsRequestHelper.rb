@@ -25,9 +25,10 @@ require "admin/taghelpers/ModifyTable"
 module ::Admin; module Taghelpers
 
 class StoreFrontsRequestHelper < ModifyTable
-    attr_accessor :logUtil, :abeClientInformation, :pageContext, :request, :weblisketSession, :storeName, :modifyingStoreFrontInterface, :portion
+    attr_accessor :lockObject, :logUtil, :abeClientInformation, :pageContext, :request, :weblisketSession, :storeName, :modifyingStoreFrontInterface, :portion
 
     def jfields_admin_taghelpers_StoreFrontsRequestHelper
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @abeClientInformation = ::Org::Allbinary::Logic::System::Security::Licensing::ServiceClientInformationInterfaceFactory.getInstance()
         @pageContext = nil unless instance_variable_defined?(:@pageContext)
@@ -110,48 +111,48 @@ class StoreFrontsRequestHelper < ModifyTable
     
 
     def install()
-        java_monitor.synchronize do
-        begin
-            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            stringBuffer.append("Intall StoreFront Successfully: ")
-            stringBuffer.appendint(@portion.getCurrent().to_i)
-            stringBuffer.append(" of ")
-            stringBuffer.appendint(@portion.getTotal().to_i)
-            success = stringBuffer.to_s
-            @modifyingStoreFrontInterface.install(@portion.getCurrent().to_i, @portion.getTotal().to_i)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
-                @logUtil.putF(success, self, "install()")
+        (@lockObject).java_monitor.synchronize do
+            begin
+                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                stringBuffer.append("Intall StoreFront Successfully: ")
+                stringBuffer.appendint(@portion.getCurrent().to_i)
+                stringBuffer.append(" of ")
+                stringBuffer.appendint(@portion.getTotal().to_i)
+                success = stringBuffer.to_s
+                @modifyingStoreFrontInterface.install(@portion.getCurrent().to_i, @portion.getTotal().to_i)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
+                    @logUtil.putF(success, self, "install()")
+                end
+                return success
+            rescue StandardError => e
+                error = "Failed to Install storefront"
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+                    @logUtil.put(@commonStrings.EXCEPTION, self, "install()", e)
+                end
+                return error
             end
-            return success
-        rescue StandardError => e
-            error = "Failed to Install storefront"
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-                @logUtil.put(@commonStrings.EXCEPTION, self, "install()", e)
-            end
-            return error
-        end
         end
     end
     java_overload :install, 0
     
 
     def insert()
-        java_monitor.synchronize do
-        begin
-            success = "Added Successfully"
-            values = @modifyingStoreFrontInterface.toVector()
-            ::Org::Allbinary::DataPackage::Tables::Context::ModulePackage::Storefronts::StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().insert(values)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
-                @logUtil.putF(success, self, "insert()")
+        (@lockObject).java_monitor.synchronize do
+            begin
+                success = "Added Successfully"
+                values = @modifyingStoreFrontInterface.toVector()
+                ::Org::Allbinary::DataPackage::Tables::Context::ModulePackage::Storefronts::StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().insert(values)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
+                    @logUtil.putF(success, self, "insert()")
+                end
+                return success
+            rescue StandardError => e
+                error = "Failed to add storefront"
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
+                    @logUtil.put(@commonStrings.EXCEPTION, self, "insert()", e)
+                end
+                return error
             end
-            return success
-        rescue StandardError => e
-            error = "Failed to add storefront"
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
-                @logUtil.put(@commonStrings.EXCEPTION, self, "insert()", e)
-            end
-            return error
-        end
         end
     end
     java_overload :insert, 0
@@ -198,6 +199,7 @@ module ::Org; module Allbinary; module Logic; module System; module Security; mo
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :ServiceClientInformationInterfaceFactory, "org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory" unless const_defined?(:ServiceClientInformationInterfaceFactory, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 end; end
 

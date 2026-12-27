@@ -47,27 +47,27 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
     
 
     def self.getInstance(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending)
-        java_monitor.synchronize do
-        return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, true)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, true)
         end
     end
     
 
     def self.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-        java_monitor.synchronize do
-        logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-        begin
-            highScores = @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable.get(gameInfo)
-            if highScores == nil
-                highScores = RemoteHighScores.new(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-                @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable.put(gameInfo, highScores)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
+            begin
+                highScores = @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable.get(gameInfo)
+                if highScores == nil
+                    highScores = RemoteHighScores.new(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
+                    @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable.put(gameInfo, highScores)
+                end
+                return highScores
+            rescue StandardError => e
+                commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
+                logUtil.put(commonStrings.EXCEPTION, ::Org::Allbinary::Game::Score::RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings.GET_INSTANCE, e)
+                return ::Org::Allbinary::Game::Score::RemoteErrorHighScoresSingletonFactory.getInstance()
             end
-            return highScores
-        rescue StandardError => e
-            commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-            logUtil.put(commonStrings.EXCEPTION, ::Org::Allbinary::Game::Score::RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings.GET_INSTANCE, e)
-            return ::Org::Allbinary::Game::Score::RemoteErrorHighScoresSingletonFactory.getInstance()
-        end
         end
     end
     
@@ -138,6 +138,7 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@jfields_org_allbinary_game_score_remote_RemoteHighScores_hashTable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
         rescue StandardError
             @java_static_fields_started = false
@@ -146,7 +147,7 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             RemoteHighScores.java_static_fields
             return RemoteHighScores.const_get(name, false) if RemoteHighScores.const_defined?(name, false)
             return nil
@@ -167,6 +168,7 @@ module ::Org; module Allbinary; module Logic; module System; autoload :SoftwareI
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :AbeClientInformationInterface, "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" unless const_defined?(:AbeClientInformationInterface, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonLabels, "org/allbinary/string/CommonLabels" unless const_defined?(:CommonLabels, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :ABHashtable, "org/allbinary/util/ABHashtable" unless const_defined?(:ABHashtable, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :EnumerationUtil, "org/allbinary/util/EnumerationUtil" unless const_defined?(:EnumerationUtil, false); end; end; end
 autoload :RemoteHighScoresData, "org/allbinary/game/score/remote/RemoteHighScoresData" unless const_defined?(:RemoteHighScoresData, false)

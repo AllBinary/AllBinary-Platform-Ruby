@@ -40,49 +40,49 @@ class PlayerGameInput < GameInput
     
 
     def onPressGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        self.add(gameKeyEvent)
-        self.addForRemoval(gameKeyEvent)
+        (@lockObject).java_monitor.synchronize do
+            self.add(gameKeyEvent)
+            self.addForRemoval(gameKeyEvent)
         end
     end
     java_overload :onPressGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onDownGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        self.add(gameKeyEvent)
+        (@lockObject).java_monitor.synchronize do
+            self.add(gameKeyEvent)
         end
     end
     java_overload :onDownGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onDownKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        self.add(gameKeyEvent)
-        self.addForRemoval(gameKeyEvent)
+        (@lockObject).java_monitor.synchronize do
+            self.add(gameKeyEvent)
+            self.addForRemoval(gameKeyEvent)
         end
     end
     java_overload :onDownKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onDownKey(gameKeyEvent)
-        java_monitor.synchronize do
-        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.to_s).to_s, self, @gameInputStrings.ON_DOWN_GAME_KEY)
+        (@lockObject).java_monitor.synchronize do
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.to_s).to_s, self, @gameInputStrings.ON_DOWN_GAME_KEY)
         end
     end
     java_overload :onDownKey, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def onUpGameKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
-        self.addForRemoval(gameKeyEvent)
+        (@lockObject).java_monitor.synchronize do
+            self.addForRemoval(gameKeyEvent)
         end
     end
     java_overload :onUpGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onUpKeyEvent(gameKeyEvent)
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
     java_overload :onUpKeyEvent, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end

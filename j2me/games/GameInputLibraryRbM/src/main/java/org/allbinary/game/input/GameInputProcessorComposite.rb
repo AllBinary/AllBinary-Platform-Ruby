@@ -40,13 +40,13 @@ class GameInputProcessorComposite < PlayerGameInput
     
 
     def update()
-        java_monitor.synchronize do
-        begin
-            list = self.getGameKeyEventList()
-            @gameInputProcessorInterface.onInput(list)
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.UPDATE, e)
-        end
+        (@lockObject).java_monitor.synchronize do
+            begin
+                list = self.getGameKeyEventList()
+                @gameInputProcessorInterface.onInput(list)
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.UPDATE, e)
+            end
         end
     end
     java_overload :update, 0

@@ -24,11 +24,12 @@ require "java/lang/JavaString"
 module ::Org; module Allbinary; module Logic; module Communication; module Sql
 
 class AbSqlTableUtil
-    attr_accessor :logUtil, :EXTENSION, :END, :SAVING_BACKUP_PATH, :FILE_LABEL, :METHOD_RESTORE_TABLE, :METHOD_BACKUP_TABLE, :METHOD_BACKUP_FILE, :METHOD_GET_OUTPUT_STREAM, :TABLE_CREATION_SUCCESS, :DROPPED_SUCCESS, :SAVING, :APPENDING, :TABLE_LABEL, :BACKUP_SUCCESS, :ERROR_CREATING, :TOTAL_LABEL, :SECTION_LABEL, :DASH, :PORTION_RESTORED, :specialCharArray, :NEW_LINE, :stringUtil, :commonStrings, :commonSeps, :sqlStrings
+    attr_accessor :lockObject, :logUtil, :EXTENSION, :END, :SAVING_BACKUP_PATH, :FILE_LABEL, :METHOD_RESTORE_TABLE, :METHOD_BACKUP_TABLE, :METHOD_BACKUP_FILE, :METHOD_GET_OUTPUT_STREAM, :TABLE_CREATION_SUCCESS, :DROPPED_SUCCESS, :SAVING, :APPENDING, :TABLE_LABEL, :BACKUP_SUCCESS, :ERROR_CREATING, :TOTAL_LABEL, :SECTION_LABEL, :DASH, :PORTION_RESTORED, :specialCharArray, :NEW_LINE, :stringUtil, :commonStrings, :commonSeps, :sqlStrings
     alias_method :END_, :END
     alias_method :END_=, :END=
 
     def jfields_org_allbinary_logic_communication_sql_AbSqlTableUtil
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @EXTENSION = ".adb"
         @END = "')\n"
@@ -68,62 +69,62 @@ class AbSqlTableUtil
     
 
     def getOutputStream(backupPath, tableName)
-        java_monitor.synchronize do
-        begin
-            fileName = (tableName).java_text + (@EXTENSION).java_text
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SAVING).java_text + (tableName).java_text, self, @METHOD_GET_OUTPUT_STREAM)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                fileName = (tableName).java_text + (@EXTENSION).java_text
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF((@SAVING).java_text + (tableName).java_text, self, @METHOD_GET_OUTPUT_STREAM)
+                end
+                backupFilePath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(backupPath, fileName)
+                backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(backupFilePath)
+                if backupFile.exists()
+                    self.backupFile(backupFilePath, backupPath, tableName)
+                    backupFile.delete()
+                end
+                backupFile.createNewFile()
+                outputStream = ::Org::Allbinary::Logic::Io::AbFileOutputStream.new(backupFile)
+                return outputStream
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put("Create File", self, @METHOD_GET_OUTPUT_STREAM, e)
+                end
+                return nil
             end
-            backupFilePath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(backupPath, fileName)
-            backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(backupFilePath)
-            if backupFile.exists()
-                self.backupFile(backupFilePath, backupPath, tableName)
-                backupFile.delete()
-            end
-            backupFile.createNewFile()
-            outputStream = ::Org::Allbinary::Logic::Io::AbFileOutputStream.new(backupFile)
-            return outputStream
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put("Create File", self, @METHOD_GET_OUTPUT_STREAM, e)
-            end
-            return nil
-        end
         end
     end
     
 
     def backupFile(path, backupPath, tableName)
-        java_monitor.synchronize do
-        begin
-            calendar = ::Java::Util::Calendar.getInstance()
-            timeLong = calendar.getTimeInMillis()
-            time = timeLong.to_s
-            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            fileName = (tableName).java_text + (@EXTENSION).java_text
-            stringBuffer.append(backupPath)
-            stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
-            stringBuffer.append(time)
-            backupAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(@SAVING_BACKUP_PATH)
-                stringBuffer.append(backupAbPath.toFileSystemString())
-                stringBuffer.append(@FILE_LABEL)
-                stringBuffer.append(fileName)
-                @logUtil.putF(stringBuffer.to_s, self, @METHOD_BACKUP_FILE)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                calendar = ::Java::Util::Calendar.getInstance()
+                timeLong = calendar.getTimeInMillis()
+                time = timeLong.to_s
+                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                fileName = (tableName).java_text + (@EXTENSION).java_text
+                stringBuffer.append(backupPath)
+                stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
+                stringBuffer.append(time)
+                backupAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append(@SAVING_BACKUP_PATH)
+                    stringBuffer.append(backupAbPath.toFileSystemString())
+                    stringBuffer.append(@FILE_LABEL)
+                    stringBuffer.append(fileName)
+                    @logUtil.putF(stringBuffer.to_s, self, @METHOD_BACKUP_FILE)
+                end
+                ::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(backupAbPath)
+                backupFileBak = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(backupAbPath.toFileSystemString())
+                backupFileBak.createNewFile()
+                ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copy(path, backupAbPath)
+                return true
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put(@commonStrings.EXCEPTION, self, @METHOD_BACKUP_FILE, e)
+                end
+                return false
             end
-            ::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(backupAbPath)
-            backupFileBak = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(backupAbPath.toFileSystemString())
-            backupFileBak.createNewFile()
-            ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copy(path, backupAbPath)
-            return true
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@commonStrings.EXCEPTION, self, @METHOD_BACKUP_FILE, e)
-            end
-            return false
-        end
         end
     end
     
@@ -151,108 +152,108 @@ class AbSqlTableUtil
     
 
     def backupTable(abSqlTable)
-        java_monitor.synchronize do
-        tableName = abSqlTable.getTableName()
-        begin
-            count = 0
-            sqlStatement = (@sqlStrings.SELECT_ALL_FROM).java_text + (tableName).java_text
-            path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH).java_text
-            if !(::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path)))
-                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF((@ERROR_CREATING).java_text + (path).java_text, self, @METHOD_BACKUP_TABLE)
+        (@lockObject).java_monitor.synchronize do
+            tableName = abSqlTable.getTableName()
+            begin
+                count = 0
+                sqlStatement = (@sqlStrings.SELECT_ALL_FROM).java_text + (tableName).java_text
+                path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH).java_text
+                if !(::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path)))
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                        @logUtil.putF((@ERROR_CREATING).java_text + (path).java_text, self, @METHOD_BACKUP_TABLE)
+                    end
                 end
-            end
-            rset = abSqlTable.executeSQLStatement(sqlStatement)
-            rsmd = rset.getMetaData()
-            colNum = rsmd.getColumnCount()
-            _QUERY_START = ::Java::Lang::StringBuilder.new().append(@sqlStrings.INSERT_INTO).append(tableName).append(@sqlStrings.VALUES).to_s
-            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            outputStream = self.getOutputStream(path, tableName)
-            while rset.next_()
-                stringBuffer.delete(0, stringBuffer.length())
-                stringBuffer.append(_QUERY_START)
-                i = 1
-                while i < colNum
-                    value = rset.getString(i)
-                    stringBuffer.append(self.convertNewLines(value))
-                    stringBuffer.append(@sqlStrings.SINGLE_QUOTE_COMMA_SEP)
-                    i += 1
+                rset = abSqlTable.executeSQLStatement(sqlStatement)
+                rsmd = rset.getMetaData()
+                colNum = rsmd.getColumnCount()
+                _QUERY_START = ::Java::Lang::StringBuilder.new().append(@sqlStrings.INSERT_INTO).append(tableName).append(@sqlStrings.VALUES).to_s
+                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                outputStream = self.getOutputStream(path, tableName)
+                while rset.next_()
+                    stringBuffer.delete(0, stringBuffer.length())
+                    stringBuffer.append(_QUERY_START)
+                    i = 1
+                    while i < colNum
+                        value = rset.getString(i)
+                        stringBuffer.append(self.convertNewLines(value))
+                        stringBuffer.append(@sqlStrings.SINGLE_QUOTE_COMMA_SEP)
+                        i += 1
+                    end
+                    stringBuffer.append(rset.getString(colNum))
+                    stringBuffer.append(@END)
+                    sqlStatementLine = stringBuffer.to_s
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                        @logUtil.putF((@APPENDING).java_text + (sqlStatementLine).java_text, self, @METHOD_BACKUP_TABLE)
+                    end
+                    outputStream.write(sqlStatementLine.unpack("c*"))
                 end
-                stringBuffer.append(rset.getString(colNum))
-                stringBuffer.append(@END)
-                sqlStatementLine = stringBuffer.to_s
-                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF((@APPENDING).java_text + (sqlStatementLine).java_text, self, @METHOD_BACKUP_TABLE)
+                ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(outputStream)
+                return (@TABLE_LABEL).java_text + (tableName).java_text + (@BACKUP_SUCCESS).java_text
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put("Backup Table Failed\nSQL Statement", self, @METHOD_BACKUP_TABLE, e)
                 end
-                outputStream.write(sqlStatementLine.unpack("c*"))
+                return (@TABLE_LABEL).java_text + (tableName).java_text + " Backup Failed"
             end
-            ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(outputStream)
-            return (@TABLE_LABEL).java_text + (tableName).java_text + (@BACKUP_SUCCESS).java_text
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put("Backup Table Failed\nSQL Statement", self, @METHOD_BACKUP_TABLE, e)
-            end
-            return (@TABLE_LABEL).java_text + (tableName).java_text + " Backup Failed"
-        end
         end
     end
     
 
     def restoreTable(abSqlTable, portion)
-        java_monitor.synchronize do
-        tableName = abSqlTable.getTableName()
-        begin
-            path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH).java_text
-            current = portion.getCurrent().to_i
-            if current == 0
-                if ::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path))
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                        @logUtil.putF((@ERROR_CREATING).java_text + (path).java_text, self, @METHOD_RESTORE_TABLE)
+        (@lockObject).java_monitor.synchronize do
+            tableName = abSqlTable.getTableName()
+            begin
+                path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH).java_text
+                current = portion.getCurrent().to_i
+                if current == 0
+                    if ::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path))
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                            @logUtil.putF((@ERROR_CREATING).java_text + (path).java_text, self, @METHOD_RESTORE_TABLE)
+                        end
                     end
                 end
-            end
-            backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(path, (tableName).java_text + (@EXTENSION).java_text)
-            bufferedLineReader = ::Org::Allbinary::Logic::Io::BufferedLineReader.new(backupFile)
-            size = bufferedLineReader.getSize()
-            section = ((jw = ((size).java_div(portion.getTotal().to_i) + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
-            start = ((jw = (section * current)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
-            end_ = ((jw = (start + section)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
-            if end_ > size
-                end_ = size
-            end
-            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            stringBuffer.append(@TOTAL_LABEL)
-            stringBuffer.append(size)
-            stringBuffer.append(@SECTION_LABEL)
-            stringBuffer.append(start)
-            stringBuffer.append(@DASH)
-            stringBuffer.append(end_)
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF(stringBuffer.to_s, self, @METHOD_RESTORE_TABLE)
-            end
-            bufferedLineReader.readUpToLines(start)
-            line = @stringUtil.EMPTY_STRING
-            while bufferedLineReader.getCurrent() < end_ && bufferedLineReader.ready()
-                line = bufferedLineReader.readLine()
-                if line.length > 1
-                    abSqlTable.executeSQLStatement(line)
+                backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(path, (tableName).java_text + (@EXTENSION).java_text)
+                bufferedLineReader = ::Org::Allbinary::Logic::Io::BufferedLineReader.new(backupFile)
+                size = bufferedLineReader.getSize()
+                section = ((jw = ((size).java_div(portion.getTotal().to_i) + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                start = ((jw = (section * current)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                end_ = ((jw = (start + section)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                if end_ > size
+                    end_ = size
                 end
+                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                stringBuffer.append(@TOTAL_LABEL)
+                stringBuffer.append(size)
+                stringBuffer.append(@SECTION_LABEL)
+                stringBuffer.append(start)
+                stringBuffer.append(@DASH)
+                stringBuffer.append(end_)
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.putF(stringBuffer.to_s, self, @METHOD_RESTORE_TABLE)
+                end
+                bufferedLineReader.readUpToLines(start)
+                line = @stringUtil.EMPTY_STRING
+                while bufferedLineReader.getCurrent() < end_ && bufferedLineReader.ready()
+                    line = bufferedLineReader.readLine()
+                    if line.length > 1
+                        abSqlTable.executeSQLStatement(line)
+                    end
+                end
+                stringBuffer.append(@commonSeps.SPACE)
+                stringBuffer.append(@TABLE_LABEL)
+                stringBuffer.append(tableName)
+                stringBuffer.append(@PORTION_RESTORED)
+                return stringBuffer.to_s
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
+                    @logUtil.put("Restore Table Failed\nSQL Statement", self, @METHOD_RESTORE_TABLE, e)
+                end
+                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                stringBuffer.append(@TABLE_LABEL)
+                stringBuffer.append(tableName)
+                stringBuffer.append(" Restoration Failed")
+                return stringBuffer.to_s
             end
-            stringBuffer.append(@commonSeps.SPACE)
-            stringBuffer.append(@TABLE_LABEL)
-            stringBuffer.append(tableName)
-            stringBuffer.append(@PORTION_RESTORED)
-            return stringBuffer.to_s
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put("Restore Table Failed\nSQL Statement", self, @METHOD_RESTORE_TABLE, e)
-            end
-            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            stringBuffer.append(@TABLE_LABEL)
-            stringBuffer.append(tableName)
-            stringBuffer.append(" Restoration Failed")
-            return stringBuffer.to_s
-        end
         end
     end
 

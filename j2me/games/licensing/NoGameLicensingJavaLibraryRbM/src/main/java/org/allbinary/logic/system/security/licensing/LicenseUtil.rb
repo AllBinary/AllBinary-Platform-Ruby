@@ -21,6 +21,15 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
 
 class LicenseUtil
+    attr_accessor :lockObject
+
+    def jfields_org_allbinary_logic_system_security_licensing_LicenseUtil
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
+    end
+
+    def initialize
+        jfields_org_allbinary_logic_system_security_licensing_LicenseUtil
+    end
     
 
     def self.getInstance()
@@ -33,14 +42,14 @@ class LicenseUtil
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return false
+        (@lockObject).java_monitor.synchronize do
+            return false
         end
     end
     
 
     def setRunning(running)
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
     
@@ -81,6 +90,7 @@ class LicenseUtil
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :CommandListener, "javax/microedition/lcdui/CommandListener" unless const_defined?(:CommandListener, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     LicenseUtil.java_static_fields

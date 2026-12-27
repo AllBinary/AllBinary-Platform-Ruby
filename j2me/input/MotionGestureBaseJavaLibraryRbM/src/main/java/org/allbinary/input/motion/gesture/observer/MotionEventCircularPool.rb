@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; module Observer
 
 class MotionEventCircularPool
-    attr_accessor :MIN, :eventPool
+    attr_accessor :lockObject, :MIN, :eventPool
 
     def jfields_org_allbinary_input_motion_gesture_observer_MotionEventCircularPool
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @MIN = ::Org::Allbinary::Input::Motion::Gesture::TouchMotionGestureFactory.getInstance().LAST_MOTION.getId()
         @eventPool = ::Org::Allbinary::Logic::Util::Event::AllBinaryEventCircularPool.new((((((::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX - 1) - @MIN) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
@@ -42,8 +43,8 @@ class MotionEventCircularPool
 
     # throws Exception
     def getInstance(motionGestureInput)
-        java_monitor.synchronize do
-        return @eventPool.getInstance(motionGestureInput.getId() - @MIN)
+        (@lockObject).java_monitor.synchronize do
+            return @eventPool.getInstance(motionGestureInput.getId() - @MIN)
         end
     end
 end
@@ -52,6 +53,7 @@ module ::Org; module Allbinary; module Game; module Input; autoload :InputFactor
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; autoload :MotionGestureInput, "org/allbinary/input/motion/gesture/MotionGestureInput" unless const_defined?(:MotionGestureInput, false); end; end; end; end; end
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; autoload :TouchMotionGestureFactory, "org/allbinary/input/motion/gesture/TouchMotionGestureFactory" unless const_defined?(:TouchMotionGestureFactory, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :AllBinaryEventCircularPool, "org/allbinary/logic/util/event/AllBinaryEventCircularPool" unless const_defined?(:AllBinaryEventCircularPool, false); end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :MotionEventFactory, "org/allbinary/input/motion/gesture/observer/MotionEventFactory" unless const_defined?(:MotionEventFactory, false)
 autoload :MotionGestureEvent, "org/allbinary/input/motion/gesture/observer/MotionGestureEvent" unless const_defined?(:MotionGestureEvent, false)
 

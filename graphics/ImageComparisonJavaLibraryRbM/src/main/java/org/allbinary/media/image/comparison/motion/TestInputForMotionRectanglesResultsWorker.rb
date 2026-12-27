@@ -27,9 +27,10 @@ module ::Org; module Allbinary; module Media; module Image; module Comparison; m
 
 class TestInputForMotionRectanglesResultsWorker
     include MotionRectanglesResultsListener
-    attr_accessor :logUtil, :commonStrings, :index, :running, :motionRectanglesVector
+    attr_accessor :lockObject, :logUtil, :commonStrings, :index, :running, :motionRectanglesVector
 
     def jfields_org_allbinary_media_image_comparison_motion_TestInputForMotionRectanglesResultsWorker
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @index = 0 unless instance_variable_defined?(:@index)
@@ -64,16 +65,16 @@ class TestInputForMotionRectanglesResultsWorker
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @running
+        (@lockObject).java_monitor.synchronize do
+            return @running
         end
     end
     java_overload :isRunning, 0
     
 
     def setRunning(running)
-        java_monitor.synchronize do
-        @running = running
+        (@lockObject).java_monitor.synchronize do
+            @running = running
         end
     end
     java_overload :setRunning, 1
@@ -146,6 +147,7 @@ module ::Org; module Allbinary; module Logic; module Communication; module Log; 
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :AllBinaryEventObject, "org/allbinary/logic/util/event/AllBinaryEventObject" unless const_defined?(:AllBinaryEventObject, false); end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonLabels, "org/allbinary/string/CommonLabels" unless const_defined?(:CommonLabels, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module TimePackage; autoload :TimeDelayHelper, "org/allbinary/time/TimeDelayHelper" unless const_defined?(:TimeDelayHelper, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :ABHashtable, "org/allbinary/util/ABHashtable" unless const_defined?(:ABHashtable, false); end; end; end
 autoload :MotionRectangles, "org/allbinary/media/image/comparison/motion/MotionRectangles" unless const_defined?(:MotionRectangles, false)

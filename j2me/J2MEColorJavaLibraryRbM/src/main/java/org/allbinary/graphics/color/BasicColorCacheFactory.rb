@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Graphics; module Color
 
 class BasicColorCacheFactory
-    attr_accessor :hashtable
+    attr_accessor :lockObject, :hashtable
 
     def jfields_org_allbinary_graphics_color_BasicColorCacheFactory
+        @lockObject = Object.new
         @hashtable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
     end
     
@@ -44,13 +45,13 @@ class BasicColorCacheFactory
     
 
     def getAndOrCreate(integer)
-        java_monitor.synchronize do
-        basicColor = @hashtable.get(integer)
-        if basicColor == nil
-            basicColor = BasicColorFactory.getInstance().createInstance(integer.to_i)
-            @hashtable.put(integer, basicColor)
-        end
-        return basicColor
+        (@lockObject).java_monitor.synchronize do
+            basicColor = @hashtable.get(integer)
+            if basicColor == nil
+                basicColor = BasicColorFactory.getInstance().createInstance(integer.to_i)
+                @hashtable.put(integer, basicColor)
+            end
+            return basicColor
         end
     end
 

@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; module Client
 
 class AbeLicenseClient
-    attr_accessor :logUtil, :commonStrings, :MINSERVERS
+    attr_accessor :lockObject, :logUtil, :commonStrings, :MINSERVERS
 
     def jfields_org_allbinary_logic_system_security_licensing_client_AbeLicenseClient
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @MINSERVERS = 3
@@ -37,34 +38,34 @@ class AbeLicenseClient
 
     # throws Exception
     def get(abeClientInformation)
-        java_monitor.synchronize do
-        begin
-            @logUtil.putF(@commonStrings.START, self, @commonStrings.GET)
-            xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient.new(abeClientInformation)
-            abeLicenseInterface = xmlRpcAbeLicenseClient.get(nil)
-            licenseId = abeLicenseInterface.getLicenseId()
-            servers = abeLicenseInterface.getServers()
-            isNewLicenseId = false
-            isBetterServerList = false
-            stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
-            if stringValidationUtil.isEmpty(abeClientInformation.getLicenseId()) && !(abeClientInformation.isSameId(licenseId))
-                isNewLicenseId = true
+        (@lockObject).java_monitor.synchronize do
+            begin
+                @logUtil.putF(@commonStrings.START, self, @commonStrings.GET)
+                xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient.new(abeClientInformation)
+                abeLicenseInterface = xmlRpcAbeLicenseClient.get(nil)
+                licenseId = abeLicenseInterface.getLicenseId()
+                servers = abeLicenseInterface.getServers()
+                isNewLicenseId = false
+                isBetterServerList = false
+                stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
+                if stringValidationUtil.isEmpty(abeClientInformation.getLicenseId()) && !(abeClientInformation.isSameId(licenseId))
+                    isNewLicenseId = true
+                end
+                if servers.size() >= @MINSERVERS && abeClientInformation.isLargerOrDifferentServerList(servers)
+                    isBetterServerList = true
+                end
+                if isBetterServerList || isNewLicenseId
+                    initInfo = ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().read()
+                    initInfo.setLicenseId(licenseId)
+                    initInfo.setServerList(servers)
+                    ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().write(initInfo)
+                    abeClientInformation.init()
+                end
+                @logUtil.putF(@commonStrings.END_, self, @commonStrings.GET)
+                return abeLicenseInterface
+            rescue StandardError => e
+                raise e
             end
-            if servers.size() >= @MINSERVERS && abeClientInformation.isLargerOrDifferentServerList(servers)
-                isBetterServerList = true
-            end
-            if isBetterServerList || isNewLicenseId
-                initInfo = ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().read()
-                initInfo.setLicenseId(licenseId)
-                initInfo.setServerList(servers)
-                ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().write(initInfo)
-                abeClientInformation.init()
-            end
-            @logUtil.putF(@commonStrings.END_, self, @commonStrings.GET)
-            return abeLicenseInterface
-        rescue StandardError => e
-            raise e
-        end
         end
     end
 end
@@ -77,6 +78,7 @@ module ::Org; module Allbinary; module Logic; module StringPackage; autoload :St
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :AbeClientInformationInterface, "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" unless const_defined?(:AbeClientInformationInterface, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :AbeLicenseInterface, "org/allbinary/logic/system/security/licensing/AbeLicenseInterface" unless const_defined?(:AbeLicenseInterface, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 autoload :XmlRpcAbeLicenseRetrievalClient, "org/allbinary/logic/system/security/licensing/client/XmlRpcAbeLicenseRetrievalClient" unless const_defined?(:XmlRpcAbeLicenseRetrievalClient, false)
 

@@ -24,9 +24,10 @@ module ::Org; module Allbinary; module Game; module Layer; module Geographic; mo
 
 class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
     include ::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEventListenerInterface
-    attr_accessor :allBinaryTiledLayer, :geographicMapCellPositionFactory, :list, :basicColorList, :positionList, :animationInterface
+    attr_accessor :lockObject, :allBinaryTiledLayer, :geographicMapCellPositionFactory, :list, :basicColorList, :positionList, :animationInterface
 
     def jfields_org_allbinary_game_layer_geographic_map_MiniMapLayer
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @allBinaryTiledLayer = nil unless instance_variable_defined?(:@allBinaryTiledLayer)
         @geographicMapCellPositionFactory = nil unless instance_variable_defined?(:@geographicMapCellPositionFactory)
         @list = nil unless instance_variable_defined?(:@list)
@@ -65,14 +66,14 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
 
     # throws Exception
     def onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent)
-        java_monitor.synchronize do
-        colorCompositeInterface = geographicMapCellPositionEvent.getSource()
-        index = @list.indexOf(colorCompositeInterface)
-        if index >= 0
-            @list.removeAt(index)
-            @basicColorList.removeAt(index)
-            @positionList.removeAt(index)
-        end
+        (@lockObject).java_monitor.synchronize do
+            colorCompositeInterface = geographicMapCellPositionEvent.getSource()
+            index = @list.indexOf(colorCompositeInterface)
+            if index >= 0
+                @list.removeAt(index)
+                @basicColorList.removeAt(index)
+                @positionList.removeAt(index)
+            end
         end
     end
     java_overload :onRemoveGeographicMapCellPositionEvent, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent)) end
@@ -80,31 +81,31 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
 
     # throws Exception
     def onGeographicMapCellPositionEvent(geographicMapCellPositionEvent)
-        java_monitor.synchronize do
-        colorCompositeInterface = geographicMapCellPositionEvent.getSource()
-        layerIndex = -1
-        size = @list.size()
-        nextColorCompositeInterface = nil
-        index = 0
-        while index < size
-            nextColorCompositeInterface = @list.get(index)
-            if nextColorCompositeInterface == colorCompositeInterface
-                layerIndex = index
-                break
+        (@lockObject).java_monitor.synchronize do
+            colorCompositeInterface = geographicMapCellPositionEvent.getSource()
+            layerIndex = -1
+            size = @list.size()
+            nextColorCompositeInterface = nil
+            index = 0
+            while index < size
+                nextColorCompositeInterface = @list.get(index)
+                if nextColorCompositeInterface == colorCompositeInterface
+                    layerIndex = index
+                    break
+                end
+                index += 1
             end
-            index += 1
-        end
-        geographicMapCellPosition = @geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
-        point = geographicMapCellPosition.getPoint()
-        if layerIndex == -1
-            @list.add(colorCompositeInterface)
-            basicColor = colorCompositeInterface.getBasicColorP()
-            @basicColorList.add(basicColor)
-            @positionList.add(point)
-            layerIndex = ((((@basicColorList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        else
-            @positionList.set(layerIndex, point)
-        end
+            geographicMapCellPosition = @geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
+            point = geographicMapCellPosition.getPoint()
+            if layerIndex == -1
+                @list.add(colorCompositeInterface)
+                basicColor = colorCompositeInterface.getBasicColorP()
+                @basicColorList.add(basicColor)
+                @positionList.add(point)
+                layerIndex = ((((@basicColorList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            else
+                @positionList.set(layerIndex, point)
+            end
         end
     end
     java_overload :onGeographicMapCellPositionEvent, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent)) end
@@ -155,6 +156,7 @@ module ::Org; module Allbinary; module Media; module Graphics; module Geography;
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; autoload :GeographicMapCellPosition, "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" unless const_defined?(:GeographicMapCellPosition, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Event; autoload :GeographicMapCellPositionEvent, "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent" unless const_defined?(:GeographicMapCellPositionEvent, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Event; autoload :GeographicMapCellPositionEventHandler, "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler" unless const_defined?(:GeographicMapCellPositionEventHandler, false); end; end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module View; autoload :ViewPositionBase, "org/allbinary/view/ViewPositionBase" unless const_defined?(:ViewPositionBase, false); end; end; end
 
 end; end; end; end; end; end

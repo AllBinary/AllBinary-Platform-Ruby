@@ -24,9 +24,10 @@ module ::Org; module Allbinary; module Business; module User; module Modules; mo
 
 class AdminConfiguration
     include AdminConfigurationInterface
-    attr_accessor :logUtil, :commonStrings, :contextConfigurationInterface
+    attr_accessor :lockObject, :logUtil, :commonStrings, :contextConfigurationInterface
 
     def jfields_org_allbinary_business_user_modules_admin_configuration_AdminConfiguration
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @contextConfigurationInterface = nil unless instance_variable_defined?(:@contextConfigurationInterface)
@@ -90,10 +91,10 @@ class AdminConfiguration
 
     # throws Exception
     def write()
-        java_monitor.synchronize do
-        contextConfigurationDomDocumentMapping = ::Org::Allbinary::Business::Context::Configuration::ContextConfigurationDomDocumentMapping.new(self.getContextConfigurationInterface())
-        cryptFileWriter = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileWriter.new(::Org::Allbinary::Business::Context::Configuration::ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Context::Configuration::ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
-        cryptFileWriter.write(::Org::Allbinary::Business::Context::Configuration::ContextConfigurationPathUtil.getAbPath(AdminConfigurationData::CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
+        (@lockObject).java_monitor.synchronize do
+            contextConfigurationDomDocumentMapping = ::Org::Allbinary::Business::Context::Configuration::ContextConfigurationDomDocumentMapping.new(self.getContextConfigurationInterface())
+            cryptFileWriter = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileWriter.new(::Org::Allbinary::Business::Context::Configuration::ContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Context::Configuration::ContextConfigurationData.getInstance().ENCRYPTED_EXTENSION)
+            cryptFileWriter.write(::Org::Allbinary::Business::Context::Configuration::ContextConfigurationPathUtil.getAbPath(AdminConfigurationData::CONTEXTNAME), contextConfigurationDomDocumentMapping.toXmlDoc())
         end
     end
     java_overload :write, 0
@@ -122,6 +123,7 @@ module ::Org; module Allbinary; module Logic; module Communication; module Http;
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Crypt; module FilePackage; autoload :CryptFileWriter, "org/allbinary/logic/control/crypt/file/CryptFileWriter" unless const_defined?(:CryptFileWriter, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :AdminConfigurationData, "org/allbinary/business/user/modules/admin/configuration/AdminConfigurationData" unless const_defined?(:AdminConfigurationData, false)
 
 end; end; end; end; end; end; end

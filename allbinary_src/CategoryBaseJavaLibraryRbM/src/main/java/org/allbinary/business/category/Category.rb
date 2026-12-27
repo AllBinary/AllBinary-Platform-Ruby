@@ -23,9 +23,10 @@ module ::Org; module Allbinary; module Business; module Category
 
 class Category
     include CategoryInterface
-    attr_accessor :logUtil, :commonStrings, :categoryHierarchyInterface, :categoryPropertiesInterface, :childCategoryVector, :typeVector, :PROPERTIES, :CATEGORY
+    attr_accessor :lockObject, :logUtil, :commonStrings, :categoryHierarchyInterface, :categoryPropertiesInterface, :childCategoryVector, :typeVector, :PROPERTIES, :CATEGORY
 
     def jfields_org_allbinary_business_category_Category
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @categoryHierarchyInterface = nil unless instance_variable_defined?(:@categoryHierarchyInterface)
@@ -116,26 +117,26 @@ class Category
     
 
     def addChildProperty(categoryPropertiesInterface)
-        java_monitor.synchronize do
-        @typeVector.add(@PROPERTIES)
-        return @childCategoryVector.add(categoryPropertiesInterface)
+        (@lockObject).java_monitor.synchronize do
+            @typeVector.add(@PROPERTIES)
+            return @childCategoryVector.add(categoryPropertiesInterface)
         end
     end
     java_overload :addChildProperty, 1
     
 
     def addChild(categoryInterface)
-        java_monitor.synchronize do
-        self.removeDuplicateChild(categoryInterface)
-        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-            @logUtil.putF("adding", self, "addChild")
-        end
-        childCategoryHierarchyInterface = categoryInterface.getHierarchy()
-        childCategoryHierarchyInterface.setParent(self)
-        childCategoryHierarchyInterface.setRoot(self.getHierarchy().getRoot())
-        categoryInterface.setHierarchy(childCategoryHierarchyInterface)
-        @typeVector.add(@CATEGORY)
-        return @childCategoryVector.add(categoryInterface)
+        (@lockObject).java_monitor.synchronize do
+            self.removeDuplicateChild(categoryInterface)
+            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
+                @logUtil.putF("adding", self, "addChild")
+            end
+            childCategoryHierarchyInterface = categoryInterface.getHierarchy()
+            childCategoryHierarchyInterface.setParent(self)
+            childCategoryHierarchyInterface.setRoot(self.getHierarchy().getRoot())
+            categoryInterface.setHierarchy(childCategoryHierarchyInterface)
+            @typeVector.add(@CATEGORY)
+            return @childCategoryVector.add(categoryInterface)
         end
     end
     java_overload :addChild, 1
@@ -148,24 +149,24 @@ class Category
     
 
     def removeChild(categoryInterface)
-        java_monitor.synchronize do
-        removalVector = ::Org::Allbinary::Util::BasicArrayListD.new()
-        bool_return = false
-        size = @childCategoryVector.size()
-        index = 0
-        while index < size
-            if @CATEGORY == @typeVector.get(index)
-                anyType = @childCategoryVector.get(index)
-                currentCategoryInterface = anyType
-                if currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface.getProperties().getValue()) == 0
-                    removalVector.add(currentCategoryInterface)
-                    bool_return = true
+        (@lockObject).java_monitor.synchronize do
+            removalVector = ::Org::Allbinary::Util::BasicArrayListD.new()
+            bool_return = false
+            size = @childCategoryVector.size()
+            index = 0
+            while index < size
+                if @CATEGORY == @typeVector.get(index)
+                    anyType = @childCategoryVector.get(index)
+                    currentCategoryInterface = anyType
+                    if currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface.getProperties().getValue()) == 0
+                        removalVector.add(currentCategoryInterface)
+                        bool_return = true
+                    end
                 end
+                index += 1
             end
-            index += 1
-        end
-        self.removal(removalVector)
-        return bool_return
+            self.removal(removalVector)
+            return bool_return
         end
     end
     java_overload :removeChild, 1
@@ -186,33 +187,33 @@ class Category
     
 
     def removeDuplicateChild(categoryInterface)
-        java_monitor.synchronize do
-        removalVector = ::Org::Allbinary::Util::BasicArrayListD.new()
-        bool_return = false
-        size = @childCategoryVector.size()
-        index = 0
-        while index < size
-            anyType = @childCategoryVector.get(index)
-            if @PROPERTIES == @typeVector.get(index)
-                categoryPropertiesInterface = anyType
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0
-                    removalVector.add(categoryPropertiesInterface)
-                    bool_return = true
-                    break
+        (@lockObject).java_monitor.synchronize do
+            removalVector = ::Org::Allbinary::Util::BasicArrayListD.new()
+            bool_return = false
+            size = @childCategoryVector.size()
+            index = 0
+            while index < size
+                anyType = @childCategoryVector.get(index)
+                if @PROPERTIES == @typeVector.get(index)
+                    categoryPropertiesInterface = anyType
+                    if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0
+                        removalVector.add(categoryPropertiesInterface)
+                        bool_return = true
+                        break
+                    end
+                elsif @CATEGORY == @typeVector.get(index)
+                    existingCategoryInterface = anyType
+                    categoryPropertiesInterface = existingCategoryInterface.getProperties()
+                    if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0
+                        removalVector.add(existingCategoryInterface)
+                        bool_return = true
+                        break
+                    end
                 end
-            elsif @CATEGORY == @typeVector.get(index)
-                existingCategoryInterface = anyType
-                categoryPropertiesInterface = existingCategoryInterface.getProperties()
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0
-                    removalVector.add(existingCategoryInterface)
-                    bool_return = true
-                    break
-                end
+                index += 1
             end
-            index += 1
-        end
-        self.removal(removalVector)
-        return bool_return
+            self.removal(removalVector)
+            return bool_return
         end
     end
     java_overload :removeDuplicateChild, 1
@@ -258,28 +259,28 @@ class Category
 
     # throws Exception
     def isValid()
-        java_monitor.synchronize do
-        if !(@categoryPropertiesInterface.isValid())
-            return false
-        end
-        size = @childCategoryVector.size()
-        index = 0
-        while index < size
-            anyType = @childCategoryVector.get(index)
-            if @PROPERTIES == @typeVector.get(index)
-                categoryPropertiesInterface = anyType
-                if !(categoryPropertiesInterface.isValid())
-                    return false
-                end
-            elsif @CATEGORY == @typeVector.get(index)
-                categoryInterface = anyType
-                if !(categoryInterface.isValid())
-                    return false
-                end
+        (@lockObject).java_monitor.synchronize do
+            if !(@categoryPropertiesInterface.isValid())
+                return false
             end
-            index += 1
-        end
-        return true
+            size = @childCategoryVector.size()
+            index = 0
+            while index < size
+                anyType = @childCategoryVector.get(index)
+                if @PROPERTIES == @typeVector.get(index)
+                    categoryPropertiesInterface = anyType
+                    if !(categoryPropertiesInterface.isValid())
+                        return false
+                    end
+                elsif @CATEGORY == @typeVector.get(index)
+                    categoryInterface = anyType
+                    if !(categoryInterface.isValid())
+                        return false
+                    end
+                end
+                index += 1
+            end
+            return true
         end
     end
     java_overload :isValid, 0
@@ -377,6 +378,7 @@ module ::Org; module W3c; module Dom; autoload :Document, "org/w3c/dom/Document"
 module ::Org; module W3c; module Dom; autoload :Node, "org/w3c/dom/Node" unless const_defined?(:Node, false); end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     Category.java_static_fields

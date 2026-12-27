@@ -29,69 +29,69 @@ class LoggingInitInfo
 
     # throws Exception
     def self.getDoc()
-        java_monitor.synchronize do
-        path = (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (PACKAGE).java_text
-        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new(path, INITFILENAME)
-        file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
-        document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(::Org::Allbinary::Logic::Io::AbFileLocalInputStream.new(file))
-        return document
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            path = (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (PACKAGE).java_text
+            _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new(path, INITFILENAME)
+            file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
+            document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(::Org::Allbinary::Logic::Io::AbFileLocalInputStream.new(file))
+            return document
         end
     end
     
 
     # throws Exception
     def self.write()
-        java_monitor.synchronize do
-        begin
-            @@hasRead = false
-        rescue StandardError => e
-            raise e
-        end
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                @@hasRead = false
+            rescue StandardError => e
+                raise e
+            end
         end
     end
     
 
     # throws Exception
     def self.read()
-        java_monitor.synchronize do
-        begin
-            document = LoggingInitInfo.getDoc()
-            logConfigsNodeList = document.getElementsByTagName(LogConfigsData.getInstance().NAME)
-            logConfigsNode = logConfigsNodeList.item(0)
-            logConfigNodeVector = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodes(LogConfigData.getInstance().NAME, logConfigsNode.getChildNodes())
-            @@logConfigInfoList = ::Org::Allbinary::Util::BasicArrayListD.new()
-            size = logConfigNodeVector.size()
-            i = 0
-            while i < size
-                node = logConfigNodeVector.get(i)
-                logConfigInfo = LogConfig.new(node)
-                @@logConfigInfoList.add(logConfigInfo)
-                i += 1
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                document = LoggingInitInfo.getDoc()
+                logConfigsNodeList = document.getElementsByTagName(LogConfigsData.getInstance().NAME)
+                logConfigsNode = logConfigsNodeList.item(0)
+                logConfigNodeVector = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodes(LogConfigData.getInstance().NAME, logConfigsNode.getChildNodes())
+                @@logConfigInfoList = ::Org::Allbinary::Util::BasicArrayListD.new()
+                size = logConfigNodeVector.size()
+                i = 0
+                while i < size
+                    node = logConfigNodeVector.get(i)
+                    logConfigInfo = LogConfig.new(node)
+                    @@logConfigInfoList.add(logConfigInfo)
+                    i += 1
+                end
+            rescue StandardError => e
+                raise e
             end
-        rescue StandardError => e
-            raise e
-        end
         end
     end
     
 
     def self.setHasRead(value)
-        java_monitor.synchronize do
-        @@hasRead = value
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@hasRead = value
         end
     end
     
 
     # throws Exception
     def self.updateIfNeeded()
-        java_monitor.synchronize do
-        if !(@@hasRead)
-            LoggingInitInfo.read()
-            @@hasRead = true
-            if @@logConfigInfoList == nil
-                raise StandardError.new("Read Failed")
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            if !(@@hasRead)
+                LoggingInitInfo.read()
+                @@hasRead = true
+                if @@logConfigInfoList == nil
+                    raise StandardError.new("Read Failed")
+                end
             end
-        end
         end
     end
     
@@ -106,8 +106,8 @@ class LoggingInitInfo
     
 
     def self.set(logConfigInfoVector)
-        java_monitor.synchronize do
-        @@logConfigInfoList = logConfigInfoVector
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@logConfigInfoList = logConfigInfoVector
         end
     end
     
@@ -198,6 +198,7 @@ class LoggingInitInfo
         @@logConfigInfoList = nil
         @@hasRead = false
         begin
+            const_set(:CLASS_LOCK_OBJECT, Object.new)
             const_set(:PACKAGE, ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH)
         rescue StandardError
             @java_static_fields_started = false
@@ -206,7 +207,7 @@ class LoggingInitInfo
     end
 
     def self.const_missing(name)
-        if [:INITFILENAME, :PACKAGE].include?(name)
+        if [:CLASS_LOCK_OBJECT, :INITFILENAME, :PACKAGE].include?(name)
             LoggingInitInfo.java_static_fields
             return LoggingInitInfo.const_get(name, false) if LoggingInitInfo.const_defined?(name, false)
             return nil

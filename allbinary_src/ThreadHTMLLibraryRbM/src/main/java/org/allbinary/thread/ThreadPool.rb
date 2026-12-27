@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module ThreadPackage
 
 class ThreadPool
-    attr_accessor :logUtil, :commonStrings, :NULL_RUNNABLE, :threadPoolStrings, :threadObjectUtil, :isAlive, :taskQueue, :numThreads, :runningTask, :currentPriorityRunnable
+    attr_accessor :lockObject, :logUtil, :commonStrings, :NULL_RUNNABLE, :threadPoolStrings, :threadObjectUtil, :isAlive, :taskQueue, :numThreads, :runningTask, :currentPriorityRunnable
 
     def jfields_org_allbinary_thread_ThreadPool
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @NULL_RUNNABLE = NullRunnable.getInstance()
@@ -78,71 +79,71 @@ class ThreadPool
     
 
     def runTaskWithPriority(task)
-        java_monitor.synchronize do
-        if !(@isAlive)
-            self.init()
-        end
-        if task != nil
-            size = @taskQueue.size()
-            runnable = nil
-            lowerPriorityRunnable = @threadObjectUtil.NULL_PRIORITY_RUNNABLE
-            index = 0
-            while index < size
-                runnable = @taskQueue.get(index)
-                if runnable.getPriority() > task.getPriority()
-                    lowerPriorityRunnable = runnable
-                    break
+        (@lockObject).java_monitor.synchronize do
+            if !(@isAlive)
+                self.init()
+            end
+            if task != nil
+                size = @taskQueue.size()
+                runnable = nil
+                lowerPriorityRunnable = @threadObjectUtil.NULL_PRIORITY_RUNNABLE
+                index = 0
+                while index < size
+                    runnable = @taskQueue.get(index)
+                    if runnable.getPriority() > task.getPriority()
+                        lowerPriorityRunnable = runnable
+                        break
+                    end
+                    index += 1
                 end
-                index += 1
+                if lowerPriorityRunnable == @threadObjectUtil.NULL_PRIORITY_RUNNABLE
+                    @taskQueue.add(task)
+                else
+                    index = @taskQueue.indexOf(lowerPriorityRunnable)
+                    @taskQueue.addAt(index, task)
+                end
             end
-            if lowerPriorityRunnable == @threadObjectUtil.NULL_PRIORITY_RUNNABLE
-                @taskQueue.add(task)
-            else
-                index = @taskQueue.indexOf(lowerPriorityRunnable)
-                @taskQueue.addAt(index, task)
-            end
-        end
         end
     end
     
 
     def runTask(task)
-        java_monitor.synchronize do
-        if !(@isAlive)
-            self.init()
-        end
-        if task != nil
-            @taskQueue.add(task)
-        end
+        (@lockObject).java_monitor.synchronize do
+            if !(@isAlive)
+                self.init()
+            end
+            if task != nil
+                @taskQueue.add(task)
+            end
         end
     end
     
 
     # throws InterruptedException
     def getTask()
-        java_monitor.synchronize do
-        if @taskQueue.isEmpty()
-            return @NULL_RUNNABLE
-        end
-        return @taskQueue.removeAt(0)
+        (@lockObject).java_monitor.synchronize do
+            if @taskQueue.isEmpty()
+                return @NULL_RUNNABLE
+            end
+            return @taskQueue.removeAt(0)
         end
     end
     
 
     def clear()
-        java_monitor.synchronize do
-        @taskQueue.clear()
+        (@lockObject).java_monitor.synchronize do
+            @taskQueue.clear()
         end
     end
     
 
     def close()
-        java_monitor.synchronize do
-        if @isAlive
-            @isAlive = false
-            @taskQueue.clear()
-            @currentPriorityRunnable = @threadObjectUtil.NULL_PRIORITY_RUNNABLE
-        end
+        (@lockObject).java_monitor.synchronize do
+            if @isAlive
+                @isAlive = false
+                @taskQueue.clear()
+                @currentPriorityRunnable = @threadObjectUtil.NULL_PRIORITY_RUNNABLE
+            end
         end
     end
     

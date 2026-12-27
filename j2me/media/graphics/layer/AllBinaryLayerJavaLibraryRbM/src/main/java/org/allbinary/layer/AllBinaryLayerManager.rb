@@ -22,9 +22,10 @@ require "org/allbinary/layer/LayerManager"
 module ::Org; module Allbinary; module Layer
 
 class AllBinaryLayerManager < LayerManager
-    attr_accessor :layerManagerEventHandler, :createLayerManagerEvent, :deleteLayerManagerEvent, :basicLayerProcessorArray
+    attr_accessor :lockObject, :layerManagerEventHandler, :createLayerManagerEvent, :deleteLayerManagerEvent, :basicLayerProcessorArray
 
     def jfields_org_allbinary_layer_AllBinaryLayerManager
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @layerManagerEventHandler = ::Org::Allbinary::Layer::Event::LayerManagerEventHandler.getInstance()
         @createLayerManagerEvent = ::Org::Allbinary::Layer::Event::LayerManagerEvent.new(self, @layerManagerEventHandler.CREATE)
         @deleteLayerManagerEvent = ::Org::Allbinary::Layer::Event::LayerManagerEvent.new(self, @layerManagerEventHandler.DELETE)
@@ -99,16 +100,16 @@ class AllBinaryLayerManager < LayerManager
 
     # throws Exception
     def remove(layerInterface)
-        java_monitor.synchronize do
-        @deleteLayerManagerEvent.setLayerInterface(layerInterface)
-        @layerManagerEventHandler.fireDeleteEvent(@deleteLayerManagerEvent)
-        layerProcessorInterface = nil
-        index = @basicLayerProcessorArray.length
-        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
-            layerProcessorInterface = @basicLayerProcessorArray[index]
-            layerProcessorInterface.getLayerManager().remove(layerInterface)
-        end
-        AllBinaryLayerManager.superclass.java_super_method(:remove, 1).bind(self).call(layerInterface)
+        (@lockObject).java_monitor.synchronize do
+            @deleteLayerManagerEvent.setLayerInterface(layerInterface)
+            @layerManagerEventHandler.fireDeleteEvent(@deleteLayerManagerEvent)
+            layerProcessorInterface = nil
+            index = @basicLayerProcessorArray.length
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
+                layerProcessorInterface = @basicLayerProcessorArray[index]
+                layerProcessorInterface.getLayerManager().remove(layerInterface)
+            end
+            AllBinaryLayerManager.superclass.java_super_method(:remove, 1).bind(self).call(layerInterface)
         end
     end
     java_overload :remove, 1, -> { [AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
@@ -145,6 +146,7 @@ end
 
 module ::Org; module Allbinary; module Layer; module Event; autoload :LayerManagerEvent, "org/allbinary/layer/event/LayerManagerEvent" unless const_defined?(:LayerManagerEvent, false); end; end; end; end
 module ::Org; module Allbinary; module Layer; module Event; autoload :LayerManagerEventHandler, "org/allbinary/layer/event/LayerManagerEventHandler" unless const_defined?(:LayerManagerEventHandler, false); end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false)
 autoload :LayerManagerNoDebug, "org/allbinary/layer/LayerManagerNoDebug" unless const_defined?(:LayerManagerNoDebug, false)
 autoload :LayerProcessor, "org/allbinary/layer/LayerProcessor" unless const_defined?(:LayerProcessor, false)

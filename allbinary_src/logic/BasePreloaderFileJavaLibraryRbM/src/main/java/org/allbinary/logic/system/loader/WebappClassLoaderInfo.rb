@@ -28,15 +28,15 @@ class WebappClassLoaderInfo
     
 
     def self.setLoader(classLoader)
-        java_monitor.synchronize do
-        @@classLoader = classLoader
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@classLoader = classLoader
         end
     end
     
 
     def self.getLoader()
-        java_monitor.synchronize do
-        return @@classLoader
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return @@classLoader
         end
     end
 
@@ -54,6 +54,7 @@ class WebappClassLoaderInfo
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@classLoader = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
         rescue StandardError
             @java_static_fields_started = false
@@ -62,7 +63,7 @@ class WebappClassLoaderInfo
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             WebappClassLoaderInfo.java_static_fields
             return WebappClassLoaderInfo.const_get(name, false) if WebappClassLoaderInfo.const_defined?(name, false)
             return nil
@@ -72,6 +73,7 @@ class WebappClassLoaderInfo
 end
 
 module ::Org; module Allbinary; module Logic; autoload :NullUtil, "org/allbinary/logic/NullUtil" unless const_defined?(:NullUtil, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 require "java/lang/ClassLoader"
 
 begin

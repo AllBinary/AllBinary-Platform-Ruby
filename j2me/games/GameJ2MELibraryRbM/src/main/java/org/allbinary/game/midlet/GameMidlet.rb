@@ -24,9 +24,10 @@ module ::Org; module Allbinary; module Game; module Midlet
 
 class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
     include ::Javax::Microedition::Lcdui::CommandListener
-    attr_accessor :enumerationUtil, :basicColorFactory, :features, :midletStrings, :myCommandsFactory, :gameStrings, :gameAdStateFactory, :gameStateFactory, :tsUtil, :DISPLAYABLE, :COMMAND_NAME, :NO_COMMAND, :NO_DISPLAYABLE, :COMMAND_ACTION, :PAUSE_APP_BACKGROUND, :UN_PAUSE_APP_BACKGROUND, :aboutCommandProcessor, :webCommandProcessor, :gameMidletStateFactory, :gameStartTimeHelper, :fullScreenUtil, :debugInterface, :allbinaryGameCanvasRunnableInterface, :thread, :loadGameForm, :isFullScreen, :resized, :startedBefore
+    attr_accessor :lockObject, :enumerationUtil, :basicColorFactory, :features, :midletStrings, :myCommandsFactory, :gameStrings, :gameAdStateFactory, :gameStateFactory, :tsUtil, :DISPLAYABLE, :COMMAND_NAME, :NO_COMMAND, :NO_DISPLAYABLE, :COMMAND_ACTION, :PAUSE_APP_BACKGROUND, :UN_PAUSE_APP_BACKGROUND, :aboutCommandProcessor, :webCommandProcessor, :gameMidletStateFactory, :gameStartTimeHelper, :fullScreenUtil, :debugInterface, :allbinaryGameCanvasRunnableInterface, :thread, :loadGameForm, :isFullScreen, :resized, :startedBefore
 
     def jfields_org_allbinary_game_midlet_GameMidlet
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @enumerationUtil = ::Org::Allbinary::Util::EnumerationUtil.getInstance()
         @basicColorFactory = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance()
         @features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
@@ -210,236 +211,236 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
     
 
     def commandAction(command, displayable)
-        java_monitor.synchronize do
-        begin
-            displayableAsString = @NO_DISPLAYABLE
-            if displayable != nil
-                displayableAsString = displayable.to_s
-            end
-            label = @NO_COMMAND
-            if command != nil
-                label = command.getLabel()
-            end
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@COMMAND_NAME).append(label).append(@DISPLAYABLE).append(displayableAsString).to_s, self, @COMMAND_ACTION)
-            gameCommandsFactory = ::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance()
-            allbinaryGameCanvasRunnableInterface = @allbinaryGameCanvasRunnableInterface
-            gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface
-            if command == gameCommandsFactory.SHOW_GAME_CANVAS
-                if self.getDisplay().getCurrent() != gameCanvasRunnableInterface && allbinaryGameCanvasRunnableInterface.getType() != ::Org::Allbinary::Game::Displayable::Canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE.getType()
+        (@lockObject).java_monitor.synchronize do
+            begin
+                displayableAsString = @NO_DISPLAYABLE
+                if displayable != nil
+                    displayableAsString = displayable.to_s
+                end
+                label = @NO_COMMAND
+                if command != nil
+                    label = command.getLabel()
+                end
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@COMMAND_NAME).append(label).append(@DISPLAYABLE).append(displayableAsString).to_s, self, @COMMAND_ACTION)
+                gameCommandsFactory = ::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance()
+                allbinaryGameCanvasRunnableInterface = @allbinaryGameCanvasRunnableInterface
+                gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface
+                if command == gameCommandsFactory.SHOW_GAME_CANVAS
+                    if self.getDisplay().getCurrent() != gameCanvasRunnableInterface && allbinaryGameCanvasRunnableInterface.getType() != ::Org::Allbinary::Game::Displayable::Canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE.getType()
+                        self.setDisplay(gameCanvasRunnableInterface)
+                    end
+                    self.unPauseAppBackground(false)
+                elsif command == gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS
+                    menuListener = displayable
+                    menuListener.close()
                     self.setDisplay(gameCanvasRunnableInterface)
-                end
-                self.unPauseAppBackground(false)
-            elsif command == gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS
-                menuListener = displayable
-                menuListener.close()
-                self.setDisplay(gameCanvasRunnableInterface)
-                self.unPauseAppBackground(false)
-            elsif command == gameCommandsFactory.EXIT_COMMAND
-                if GameMidletEventHandler.getInstance().getEventListenerInterfaceListP().size() == 0
-                    self.exitProgress(true)
-                end
-                GameMidletEventHandler.getInstance().fireEvent(DemoGameMidletEvent.new(self, DemoGameMidletStateFactory.getInstance().NONE))
-            elsif command == gameCommandsFactory.EXIT_WITHOUT_PROGRESS_COMMAND
-                self.exitProgress(false)
-            elsif command == gameCommandsFactory.START_COMMAND || command == gameCommandsFactory.RESTART_COMMAND || command == gameCommandsFactory.CONTINUE_COMMAND
-                if @gameMidletStateFactory.getCurrentGameState() != @gameStateFactory.PLAYING_GAME_STATE || command == gameCommandsFactory.RESTART_COMMAND
-                    if @gameStartTimeHelper.isTimeTNT()
-                        if command == gameCommandsFactory.START_COMMAND && self.isDemoLoading()
-                            @logUtil.putF("Trying to Start Game Before Loading Complete", self, @midletStrings.COMMAND_ACTION)
+                    self.unPauseAppBackground(false)
+                elsif command == gameCommandsFactory.EXIT_COMMAND
+                    if GameMidletEventHandler.getInstance().getEventListenerInterfaceListP().size() == 0
+                        self.exitProgress(true)
+                    end
+                    GameMidletEventHandler.getInstance().fireEvent(DemoGameMidletEvent.new(self, DemoGameMidletStateFactory.getInstance().NONE))
+                elsif command == gameCommandsFactory.EXIT_WITHOUT_PROGRESS_COMMAND
+                    self.exitProgress(false)
+                elsif command == gameCommandsFactory.START_COMMAND || command == gameCommandsFactory.RESTART_COMMAND || command == gameCommandsFactory.CONTINUE_COMMAND
+                    if @gameMidletStateFactory.getCurrentGameState() != @gameStateFactory.PLAYING_GAME_STATE || command == gameCommandsFactory.RESTART_COMMAND
+                        if @gameStartTimeHelper.isTimeTNT()
+                            if command == gameCommandsFactory.START_COMMAND && self.isDemoLoading()
+                                @logUtil.putF("Trying to Start Game Before Loading Complete", self, @midletStrings.COMMAND_ACTION)
+                            else
+                                @startedBefore = true
+                                self.createGame()
+                                @gameMidletStateFactory.setCurrentGameState(@gameStateFactory.PLAYING_GAME_STATE)
+                            end
                         else
-                            @startedBefore = true
-                            self.createGame()
-                            @gameMidletStateFactory.setCurrentGameState(@gameStateFactory.PLAYING_GAME_STATE)
+                            @logUtil.putF("Starting Game Too Often", self, @midletStrings.COMMAND_ACTION)
                         end
                     else
-                        @logUtil.putF("Starting Game Too Often", self, @midletStrings.COMMAND_ACTION)
+                        @logUtil.putF("Already in playing state", self, @COMMAND_ACTION)
                     end
-                else
-                    @logUtil.putF("Already in playing state", self, @COMMAND_ACTION)
-                end
-            elsif command == gameCommandsFactory.BUY_COMMAND
-                inApplicationPurchaseFactory = ::Org::Allbinary::Logic::System::Security::Licensing::InApplicationPurchaseFactory.getInstance()
-                list = ::Org::Allbinary::Logic::System::Security::Licensing::LockableFeatureFactory.getInstance().getList()
-                lockableFeature = list.get(0)
-                if list.size() > 0 && !(inApplicationPurchaseFactory.isPurchased(lockableFeature))
-                    inApplicationPurchaseFactory.purchase(lockableFeature)
-                else
-                    ::Org::Allbinary::Game::Input::TextNotificationUtil.getInstance().fireSuccess("Already Purchased")
-                end
-            elsif command == gameCommandsFactory.QUIT_COMMAND
-                if @gameStartTimeHelper.isTimeTNT()
-                    if displayable.is_a?(::Org::Allbinary::Game::Score::Displayable::HighScoreTextBox)
-                        menuListener = displayable
-                        menuListener.close()
+                elsif command == gameCommandsFactory.BUY_COMMAND
+                    inApplicationPurchaseFactory = ::Org::Allbinary::Logic::System::Security::Licensing::InApplicationPurchaseFactory.getInstance()
+                    list = ::Org::Allbinary::Logic::System::Security::Licensing::LockableFeatureFactory.getInstance().getList()
+                    lockableFeature = list.get(0)
+                    if list.size() > 0 && !(inApplicationPurchaseFactory.isPurchased(lockableFeature))
+                        inApplicationPurchaseFactory.purchase(lockableFeature)
+                    else
+                        ::Org::Allbinary::Game::Input::TextNotificationUtil.getInstance().fireSuccess("Already Purchased")
                     end
-                    self.stopGameCanvasRunnableInterface()
-                    @gameMidletStateFactory.setCurrentGameState(@gameStateFactory.NO_GAME_STATE)
-                    self.setDemo()
-                end
-            elsif command == @myCommandsFactory.RESUME_COMMAND
-                self.unPauseAppBackground(false)
-            elsif command == @myCommandsFactory.PAUSE_COMMAND
-                self.pauseAppBackground(false)
-            elsif command == @myCommandsFactory.SET_DISPLAYABLE
-                self.pauseAppBackground(false)
-                self.setDisplay(displayable)
-            elsif command == gameCommandsFactory.SET_MENU_DISPLAYABLE
-                self.pauseAppBackground(false)
-                menuListener = displayable
-                menuListener.open()
-                self.setDisplay(displayable)
-            elsif command == gameCommandsFactory.START_TRACE
-                @debugInterface.start()
-                gameCanvas = allbinaryGameCanvasRunnableInterface
-                gameCanvas.addCommand(gameCommandsFactory.STOP_TRACE)
-                gameCanvas.removeCommand(gameCommandsFactory.START_TRACE)
-            elsif command == gameCommandsFactory.STOP_TRACE
-                self.pauseAppBackground(false)
-                @debugInterface.stop()
-                self.unPauseAppBackground(false)
-                gameCanvas = allbinaryGameCanvasRunnableInterface
-                gameCanvas.addCommand(gameCommandsFactory.START_TRACE)
-                gameCanvas.removeCommand(gameCommandsFactory.STOP_TRACE)
-            elsif command == gameCommandsFactory.DEFAULT_OPTIONS
-                tempDisplayable = displayable
-                if tempDisplayable.is_a?(::Org::Allbinary::Game::Configuration::GameOptionsForm)
-                    ::Org::Allbinary::Game::Configuration::Feature::GameFeatureFormUtil.getInstance().setDefault(tempDisplayable)
-                end
-            elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingInstructionsCanvas::DISPLAY
-                tempDisplayable = displayable
-                if tempDisplayable.is_a?(::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas)
-                    gameInputMappingCanvas = tempDisplayable
-                    gameInputMappingCanvas.update()
-                end
-                self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getInputMappingInstructionsCanvas())
-            elsif ::Org::Allbinary::Game::Score::HighScoreCommandsFactory.getInstance().isHighScoreCommand(command)
-                tempDisplayable = displayable
-                if tempDisplayable.is_a?(::Org::Allbinary::Game::Score::Displayable::HighScoresCanvas)
-                    highScoresCanvas = tempDisplayable
-                    highScoresCanvas.updateCommand(command)
-                end
-            elsif command == ::Org::Allbinary::Game::Score::HighScoreCommands.getInstance().DISPLAY
-                self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.createHighScoresCanvas())
-            elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingInstructionsCanvas::CLOSE
-                menuListener = displayable
-                menuListener.close()
-                self.commandAction(::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas::DISPLAY, ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS)
-            elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas::DISPLAY
-                if ::Org::Allbinary::J2MEUtil.isHTML()
+                elsif command == gameCommandsFactory.QUIT_COMMAND
+                    if @gameStartTimeHelper.isTimeTNT()
+                        if displayable.is_a?(::Org::Allbinary::Game::Score::Displayable::HighScoreTextBox)
+                            menuListener = displayable
+                            menuListener.close()
+                        end
+                        self.stopGameCanvasRunnableInterface()
+                        @gameMidletStateFactory.setCurrentGameState(@gameStateFactory.NO_GAME_STATE)
+                        self.setDemo()
+                    end
+                elsif command == @myCommandsFactory.RESUME_COMMAND
+                    self.unPauseAppBackground(false)
+                elsif command == @myCommandsFactory.PAUSE_COMMAND
                     self.pauseAppBackground(false)
-                end
-                self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getInputMappingCanvas())
-            elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas::DEFAULT
-                tempDisplayable = displayable
-                if tempDisplayable.is_a?(::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas)
-                    gameInputMappingCanvas = tempDisplayable
-                    gameInputMappingCanvas.setDefault()
-                end
-            elsif command == ::Org::Allbinary::Game::Configuration::InGameOptionsForm::DISPLAY
-                self.pauseAppBackground(false)
-                progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
-                progressCanvas.addNormalPortion(50, "In Game Options")
-                layerManager = self.createGameLayerManager()
-                inGameOptionsFormFactory = ::Org::Allbinary::Game::Configuration::InGameOptionsFormFactory.getInstance()
-                inGameOptionsFormFactory.init(self, ::Org::Allbinary::Game::Configuration::InGameFeatures.new(), "Options In Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor())
-                inGameOptionsForm = inGameOptionsFormFactory.get()
-                inGameOptionsForm.setItemStateListener(allbinaryGameCanvasRunnableInterface)
-                self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm)
-            elsif command == ::Org::Allbinary::Game::Configuration::InGameOptionsForm::DEFAULT
-                inGameOptionsForm = ::Org::Allbinary::Game::Configuration::InGameOptionsFormFactory.getInstance().get()
-                ::Org::Allbinary::Game::Configuration::Feature::GameFeatureFormUtil.getInstance().setDefault(inGameOptionsForm)
-            elsif command == gameCommandsFactory.DISPLAY_OPTIONS
-                ::Org::Allbinary::Media::Audio::AllBinaryMediaManager.setMuted(true)
-                self.stopAll()
-                mainFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::MainFeatureFactory.getInstance()
-                @isFullScreen = @features.isFeature(mainFeatureFactory.FULL_SCREEN)
-                ::Org::Allbinary::Graphics::ResizableListenerHandler.getInstance().fireEvent(true)
-                self.setResized(false)
-                self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getGameOptionsForm())
-            elsif command == gameCommandsFactory.CLOSE_OPTIONS
-                ::Org::Allbinary::Graphics::ResizableListenerHandler.getInstance().fireEvent(false)
-                self.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
-                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                stringBuffer.append("Close isFullScreen/change: ")
-                stringBuffer.appendboolean(@isFullScreen)
-                stringBuffer.appendboolean(@fullScreenUtil.isScreenChange(@isFullScreen))
-                stringBuffer.append(" isResized: ")
-                stringBuffer.appendboolean(self.isResized())
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringBuffer.to_s, self, @COMMAND_ACTION)
-                if self.isResized() || @fullScreenUtil.isScreenChange(@isFullScreen)
+                elsif command == @myCommandsFactory.SET_DISPLAYABLE
+                    self.pauseAppBackground(false)
+                    self.setDisplay(displayable)
+                elsif command == gameCommandsFactory.SET_MENU_DISPLAYABLE
+                    self.pauseAppBackground(false)
+                    menuListener = displayable
+                    menuListener.open()
+                    self.setDisplay(displayable)
+                elsif command == gameCommandsFactory.START_TRACE
+                    @debugInterface.start()
+                    gameCanvas = allbinaryGameCanvasRunnableInterface
+                    gameCanvas.addCommand(gameCommandsFactory.STOP_TRACE)
+                    gameCanvas.removeCommand(gameCommandsFactory.START_TRACE)
+                elsif command == gameCommandsFactory.STOP_TRACE
+                    self.pauseAppBackground(false)
+                    @debugInterface.stop()
+                    self.unPauseAppBackground(false)
+                    gameCanvas = allbinaryGameCanvasRunnableInterface
+                    gameCanvas.addCommand(gameCommandsFactory.START_TRACE)
+                    gameCanvas.removeCommand(gameCommandsFactory.STOP_TRACE)
+                elsif command == gameCommandsFactory.DEFAULT_OPTIONS
+                    tempDisplayable = displayable
+                    if tempDisplayable.is_a?(::Org::Allbinary::Game::Configuration::GameOptionsForm)
+                        ::Org::Allbinary::Game::Configuration::Feature::GameFeatureFormUtil.getInstance().setDefault(tempDisplayable)
+                    end
+                elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingInstructionsCanvas::DISPLAY
+                    tempDisplayable = displayable
+                    if tempDisplayable.is_a?(::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas)
+                        gameInputMappingCanvas = tempDisplayable
+                        gameInputMappingCanvas.update()
+                    end
+                    self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getInputMappingInstructionsCanvas())
+                elsif ::Org::Allbinary::Game::Score::HighScoreCommandsFactory.getInstance().isHighScoreCommand(command)
+                    tempDisplayable = displayable
+                    if tempDisplayable.is_a?(::Org::Allbinary::Game::Score::Displayable::HighScoresCanvas)
+                        highScoresCanvas = tempDisplayable
+                        highScoresCanvas.updateCommand(command)
+                    end
+                elsif command == ::Org::Allbinary::Game::Score::HighScoreCommands.getInstance().DISPLAY
+                    self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.createHighScoresCanvas())
+                elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingInstructionsCanvas::CLOSE
+                    menuListener = displayable
+                    menuListener.close()
+                    self.commandAction(::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas::DISPLAY, ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS)
+                elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas::DISPLAY
+                    if ::Org::Allbinary::J2MEUtil.isHTML()
+                        self.pauseAppBackground(false)
+                    end
+                    self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getInputMappingCanvas())
+                elsif command == ::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas::DEFAULT
+                    tempDisplayable = displayable
+                    if tempDisplayable.is_a?(::Org::Allbinary::Game::Displayable::Canvas::GameInputMappingCanvas)
+                        gameInputMappingCanvas = tempDisplayable
+                        gameInputMappingCanvas.setDefault()
+                    end
+                elsif command == ::Org::Allbinary::Game::Configuration::InGameOptionsForm::DISPLAY
+                    self.pauseAppBackground(false)
+                    progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
+                    progressCanvas.addNormalPortion(50, "In Game Options")
+                    layerManager = self.createGameLayerManager()
+                    inGameOptionsFormFactory = ::Org::Allbinary::Game::Configuration::InGameOptionsFormFactory.getInstance()
+                    inGameOptionsFormFactory.init(self, ::Org::Allbinary::Game::Configuration::InGameFeatures.new(), "Options In Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor())
+                    inGameOptionsForm = inGameOptionsFormFactory.get()
+                    inGameOptionsForm.setItemStateListener(allbinaryGameCanvasRunnableInterface)
+                    self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm)
+                elsif command == ::Org::Allbinary::Game::Configuration::InGameOptionsForm::DEFAULT
+                    inGameOptionsForm = ::Org::Allbinary::Game::Configuration::InGameOptionsFormFactory.getInstance().get()
+                    ::Org::Allbinary::Game::Configuration::Feature::GameFeatureFormUtil.getInstance().setDefault(inGameOptionsForm)
+                elsif command == gameCommandsFactory.DISPLAY_OPTIONS
+                    ::Org::Allbinary::Media::Audio::AllBinaryMediaManager.setMuted(true)
+                    self.stopAll()
+                    mainFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::MainFeatureFactory.getInstance()
+                    @isFullScreen = @features.isFeature(mainFeatureFactory.FULL_SCREEN)
+                    ::Org::Allbinary::Graphics::ResizableListenerHandler.getInstance().fireEvent(true)
+                    self.setResized(false)
+                    self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getGameOptionsForm())
+                elsif command == gameCommandsFactory.CLOSE_OPTIONS
+                    ::Org::Allbinary::Graphics::ResizableListenerHandler.getInstance().fireEvent(false)
+                    self.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
+                    stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                    stringBuffer.append("Close isFullScreen/change: ")
+                    stringBuffer.appendboolean(@isFullScreen)
+                    stringBuffer.appendboolean(@fullScreenUtil.isScreenChange(@isFullScreen))
+                    stringBuffer.append(" isResized: ")
+                    stringBuffer.appendboolean(self.isResized())
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringBuffer.to_s, self, @COMMAND_ACTION)
+                    if self.isResized() || @fullScreenUtil.isScreenChange(@isFullScreen)
+                        self.updateFullScreen()
+                    end
+                    ::Org::Allbinary::Media::Audio::AllBinaryMediaManager.setMuted(false)
+                elsif command == gameCommandsFactory.DISPLAY_LOAD_FORM
+                    self.pauseAppBackground(false)
+                    keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
+                    keyValuePersistance.clear()
+                    keyValuePersistance.loadAll(@abeClientInformation)
+                    if self.getLoadGameForm() == ::Org::Allbinary::Graphics::Displayable::Screen::CommandForm.getNullCommandForm()
+                        layerManager = self.createGameLayerManager()
+                        self.setLoadGameForm(::Org::Allbinary::Game::Configuration::LoadGameForm.new(self, "Load Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor()))
+                    else
+                        self.getLoadGameForm().update()
+                    end
+                    self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getLoadGameForm())
+                elsif command == gameCommandsFactory.LOAD_FILE
+                    loadGameForm = self.getLoadGameForm()
+                    index = loadGameForm.getSelectedId()
+                    if index != -1
+                        keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
+                        self.setStartStateHashtable(keyValuePersistance.get(index))
+                        menuListener = self.getLoadGameForm()
+                        menuListener.close()
+                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Input::Motion::Gesture::Observer::BasicMotionGesturesHandler.getInstance().to_s, self, @COMMAND_ACTION)
+                        self.commandAction(gameCommandsFactory.START_COMMAND, ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS)
+                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Input::Motion::Gesture::Observer::BasicMotionGesturesHandler.getInstance().to_s, self, @COMMAND_ACTION)
+                    end
+                elsif command == gameCommandsFactory.DELETE_FILE
+                    loadGameForm = self.getLoadGameForm()
+                    index = loadGameForm.getSelectedText()
+                    if index != -1
+                        keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
+                        keyValuePersistance.delete(@abeClientInformation, index)
+                        keyValuePersistance.clear()
+                        keyValuePersistance.loadAllSize(@abeClientInformation, 1)
+                        self.getLoadGameForm().update()
+                    end
+                elsif command == gameCommandsFactory.SAVE
+                    keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
+                    self.pauseAppBackground(false)
+                    keyValuePersistance.save(@abeClientInformation, self.getCurrentStateHashtable())
+                    self.unPauseAppBackground(false)
+                elsif command == ::Org::Allbinary::Game::Score::Displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND
+                    @logUtil.putF("Submitted Score", self, @COMMAND_ACTION)
+                    if displayable.is_a?(::Org::Allbinary::Game::Score::Displayable::HighScoreTextBox)
+                        highScoreTextBox = displayable
+                        highScoreTextBox.submitted = true
+                    end
+                    allbinaryGameCanvasRunnableInterface.setHighScoreSubmitted(true)
+                    self.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
+                elsif command == gameCommandsFactory.DISPLAY_ABOUT
+                    @aboutCommandProcessor.process(self, gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getAboutCanvas())
+                elsif command == gameCommandsFactory.OPEN_WEB_URL
+                    @webCommandProcessor.process(self, gameCommandsFactory.OPEN_WEB_URL, ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS)
+                elsif command == gameCommandsFactory.TOGGLE_KEYBOARD
+                    virtualKeyboardEventHandler = ::Org::Allbinary::Input::Event::VirtualKeyboardEventHandler.getInstance()
+                    virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.SHOW_EVENT)
+                elsif @tsUtil.compareTo(command.getLabel(), gameCommandsFactory.TOGGLE_FULLSCREEN.getLabel()) == 0
+                    mainFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::MainFeatureFactory.getInstance()
+                    isFullScreen = @features.isFeature(mainFeatureFactory.FULL_SCREEN)
+                    if isFullScreen
+                        @features.removeDefault(mainFeatureFactory.FULL_SCREEN)
+                    else
+                        @features.addDefault(mainFeatureFactory.FULL_SCREEN)
+                    end
                     self.updateFullScreen()
                 end
-                ::Org::Allbinary::Media::Audio::AllBinaryMediaManager.setMuted(false)
-            elsif command == gameCommandsFactory.DISPLAY_LOAD_FORM
-                self.pauseAppBackground(false)
-                keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
-                keyValuePersistance.clear()
-                keyValuePersistance.loadAll(@abeClientInformation)
-                if self.getLoadGameForm() == ::Org::Allbinary::Graphics::Displayable::Screen::CommandForm.getNullCommandForm()
-                    layerManager = self.createGameLayerManager()
-                    self.setLoadGameForm(::Org::Allbinary::Game::Configuration::LoadGameForm.new(self, "Load Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor()))
-                else
-                    self.getLoadGameForm().update()
+            rescue StandardError => e
+                @logUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.EXCEPTION_LABEL).append(command.getLabel()).to_s, self, @midletStrings.COMMAND_ACTION, e)
+                if command != ::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance().EXIT_COMMAND
+                    self.exitProgress(false)
                 end
-                self.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getLoadGameForm())
-            elsif command == gameCommandsFactory.LOAD_FILE
-                loadGameForm = self.getLoadGameForm()
-                index = loadGameForm.getSelectedId()
-                if index != -1
-                    keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
-                    self.setStartStateHashtable(keyValuePersistance.get(index))
-                    menuListener = self.getLoadGameForm()
-                    menuListener.close()
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Input::Motion::Gesture::Observer::BasicMotionGesturesHandler.getInstance().to_s, self, @COMMAND_ACTION)
-                    self.commandAction(gameCommandsFactory.START_COMMAND, ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS)
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Input::Motion::Gesture::Observer::BasicMotionGesturesHandler.getInstance().to_s, self, @COMMAND_ACTION)
-                end
-            elsif command == gameCommandsFactory.DELETE_FILE
-                loadGameForm = self.getLoadGameForm()
-                index = loadGameForm.getSelectedText()
-                if index != -1
-                    keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
-                    keyValuePersistance.delete(@abeClientInformation, index)
-                    keyValuePersistance.clear()
-                    keyValuePersistance.loadAllSize(@abeClientInformation, 1)
-                    self.getLoadGameForm().update()
-                end
-            elsif command == gameCommandsFactory.SAVE
-                keyValuePersistance = ::Org::Allbinary::Game::Configuration::Persistance::GamePersistanceSingleton.getInstance()
-                self.pauseAppBackground(false)
-                keyValuePersistance.save(@abeClientInformation, self.getCurrentStateHashtable())
-                self.unPauseAppBackground(false)
-            elsif command == ::Org::Allbinary::Game::Score::Displayable::HighScoreUtil::SUBMIT_TEXTBOX_COMMAND
-                @logUtil.putF("Submitted Score", self, @COMMAND_ACTION)
-                if displayable.is_a?(::Org::Allbinary::Game::Score::Displayable::HighScoreTextBox)
-                    highScoreTextBox = displayable
-                    highScoreTextBox.submitted = true
-                end
-                allbinaryGameCanvasRunnableInterface.setHighScoreSubmitted(true)
-                self.commandAction(gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
-            elsif command == gameCommandsFactory.DISPLAY_ABOUT
-                @aboutCommandProcessor.process(self, gameCommandsFactory.SET_MENU_DISPLAYABLE, self.getAboutCanvas())
-            elsif command == gameCommandsFactory.OPEN_WEB_URL
-                @webCommandProcessor.process(self, gameCommandsFactory.OPEN_WEB_URL, ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS)
-            elsif command == gameCommandsFactory.TOGGLE_KEYBOARD
-                virtualKeyboardEventHandler = ::Org::Allbinary::Input::Event::VirtualKeyboardEventHandler.getInstance()
-                virtualKeyboardEventHandler.fireEvent(virtualKeyboardEventHandler.SHOW_EVENT)
-            elsif @tsUtil.compareTo(command.getLabel(), gameCommandsFactory.TOGGLE_FULLSCREEN.getLabel()) == 0
-                mainFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::MainFeatureFactory.getInstance()
-                isFullScreen = @features.isFeature(mainFeatureFactory.FULL_SCREEN)
-                if isFullScreen
-                    @features.removeDefault(mainFeatureFactory.FULL_SCREEN)
-                else
-                    @features.addDefault(mainFeatureFactory.FULL_SCREEN)
-                end
-                self.updateFullScreen()
             end
-        rescue StandardError => e
-            @logUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.EXCEPTION_LABEL).append(command.getLabel()).to_s, self, @midletStrings.COMMAND_ACTION, e)
-            if command != ::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance().EXIT_COMMAND
-                self.exitProgress(false)
-            end
-        end
         end
     end
     java_overload :commandAction, 2, -> { [::Javax::Microedition::Lcdui::Command, ::Javax::Microedition::Lcdui::Displayable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Displayable)) end
@@ -713,6 +714,7 @@ module ::Org; module Allbinary; module TimePackage; autoload :TimeDelayHelper, "
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :EnumerationUtil, "org/allbinary/util/EnumerationUtil" unless const_defined?(:EnumerationUtil, false); end; end; end
 module ::Org; module Allbinary; module Logic; autoload :StdUtil, "org/allbinary/logic/StdUtil" unless const_defined?(:StdUtil, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :ABHashtable, "org/allbinary/util/ABHashtable" unless const_defined?(:ABHashtable, false); end; end; end
 autoload :DemoGameMidletEvent, "org/allbinary/game/midlet/DemoGameMidletEvent" unless const_defined?(:DemoGameMidletEvent, false)
 autoload :DemoGameMidletStateFactory, "org/allbinary/game/midlet/DemoGameMidletStateFactory" unless const_defined?(:DemoGameMidletStateFactory, false)

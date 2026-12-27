@@ -29,44 +29,44 @@ class MyCanvasEventService
     
 
     def self.addListener(listener)
-        java_monitor.synchronize do
-        @@listenerList.add((listener.class), listener)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@listenerList.add((listener.class), listener)
         end
     end
     
 
     def self.removeListener(listener)
-        java_monitor.synchronize do
-        @@listenerList.remove((listener.class), listener)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@listenerList.remove((listener.class), listener)
         end
     end
     
 
     # throws Exception
     def self.fire(evt)
-        java_monitor.synchronize do
-        listeners = @@listenerList.getListenerList()
-        i = 0
-        while i < listeners.length
-            if listeners[i] == listeners[i + 1].class
-                if evt.getCommand().compareTo(MyCanvasEventService::DELETE) == 0
-                    (listeners[i + 1]).delete(evt)
-                elsif evt.getCommand().compareTo(MyCanvasEventService::DUPLICATE) == 0
-                    (listeners[i + 1]).duplicate(evt)
-                elsif evt.getCommand().compareTo(MyCanvasEventService::SELECT) == 0
-                    (listeners[i + 1]).select(evt)
-                elsif evt.getCommand().compareTo(MyCanvasEventService::ROTATE) == 0
-                    (listeners[i + 1]).rotate(evt)
-                elsif evt.getCommand().compareTo(MyCanvasEventService::EXPLODE) == 0
-                    (listeners[i + 1]).explode(evt)
-                elsif evt.getCommand().compareTo(MyCanvasEventService::AUTOEXPLODE) == 0
-                    (listeners[i + 1]).autoExplode(evt)
-                elsif evt.getCommand().compareTo(MyCanvasEventService::CENTER) == 0
-                    (listeners[i + 1]).center(evt)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            listeners = @@listenerList.getListenerList()
+            i = 0
+            while i < listeners.length
+                if listeners[i] == listeners[i + 1].class
+                    if evt.getCommand().compareTo(MyCanvasEventService::DELETE) == 0
+                        (listeners[i + 1]).delete(evt)
+                    elsif evt.getCommand().compareTo(MyCanvasEventService::DUPLICATE) == 0
+                        (listeners[i + 1]).duplicate(evt)
+                    elsif evt.getCommand().compareTo(MyCanvasEventService::SELECT) == 0
+                        (listeners[i + 1]).select(evt)
+                    elsif evt.getCommand().compareTo(MyCanvasEventService::ROTATE) == 0
+                        (listeners[i + 1]).rotate(evt)
+                    elsif evt.getCommand().compareTo(MyCanvasEventService::EXPLODE) == 0
+                        (listeners[i + 1]).explode(evt)
+                    elsif evt.getCommand().compareTo(MyCanvasEventService::AUTOEXPLODE) == 0
+                        (listeners[i + 1]).autoExplode(evt)
+                    elsif evt.getCommand().compareTo(MyCanvasEventService::CENTER) == 0
+                        (listeners[i + 1]).center(evt)
+                    end
                 end
+                i = ((((i + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
-            i = ((((i + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        end
         end
     end
 
@@ -91,6 +91,7 @@ class MyCanvasEventService
         const_set(:AUTOEXPLODE, "autoExplode")
         const_set(:CENTER, "center")
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@listenerList = EventListenerList.new()
         rescue StandardError
             @java_static_fields_started = false
@@ -99,7 +100,7 @@ class MyCanvasEventService
     end
 
     def self.const_missing(name)
-        if [:DELETE, :DUPLICATE, :SELECT, :ROTATE, :EXPLODE, :AUTOEXPLODE, :CENTER].include?(name)
+        if [:CLASS_LOCK_OBJECT, :DELETE, :DUPLICATE, :SELECT, :ROTATE, :EXPLODE, :AUTOEXPLODE, :CENTER].include?(name)
             MyCanvasEventService.java_static_fields
             return MyCanvasEventService.const_get(name, false) if MyCanvasEventService.const_defined?(name, false)
             return nil
@@ -109,6 +110,7 @@ class MyCanvasEventService
 end
 
 module ::Java; module Util; autoload :EventListener, "java/util/EventListener" unless const_defined?(:EventListener, false); end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :MyCanvasEvent, "org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEvent" unless const_defined?(:MyCanvasEvent, false)
 autoload :MyCanvasEventListener, "org/allbinary/graphics/j2me/workarea/canvas/event/MyCanvasEventListener" unless const_defined?(:MyCanvasEventListener, false)
 

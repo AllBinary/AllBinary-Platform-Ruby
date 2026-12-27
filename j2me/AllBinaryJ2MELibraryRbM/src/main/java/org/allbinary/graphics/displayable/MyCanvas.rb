@@ -26,9 +26,10 @@ module ::Org; module Allbinary; module Graphics; module Displayable
 class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
     include DisplayableInterface
     include ::Org::Allbinary::Graphics::Displayable::Command::MyCommandInterface
-    attr_accessor :logUtil, :commonStrings, :canvasStrings, :stringUtil, :displayInfo, :name, :childNameList, :commandStack, :commandListener, :paused, :touchME
+    attr_accessor :lockObject, :logUtil, :commonStrings, :canvasStrings, :stringUtil, :displayInfo, :name, :childNameList, :commandStack, :commandListener, :paused, :touchME
 
     def jfields_org_allbinary_graphics_displayable_MyCanvas
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @canvasStrings = CanvasStrings.getInstance()
@@ -86,41 +87,41 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
     
 
     def isCommand(command)
-        java_monitor.synchronize do
-        return @commandStack.contains(command)
+        (@lockObject).java_monitor.synchronize do
+            return @commandStack.contains(command)
         end
     end
     java_overload :isCommand, 1, -> { [::Javax::Microedition::Lcdui::Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
     
 
     def addCommand(command)
-        java_monitor.synchronize do
-        if !(@commandStack.contains(command))
-            @commandStack.push(command)
-            MyCanvas.superclass.java_super_method(:addCommand, 1).bind(self).call(command)
-        end
+        (@lockObject).java_monitor.synchronize do
+            if !(@commandStack.contains(command))
+                @commandStack.push(command)
+                MyCanvas.superclass.java_super_method(:addCommand, 1).bind(self).call(command)
+            end
         end
     end
     java_overload :addCommand, 1, -> { [::Javax::Microedition::Lcdui::Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
     
 
     def removeCommand(command)
-        java_monitor.synchronize do
-        @commandStack.removeElement(command)
-        MyCanvas.superclass.java_super_method(:removeCommand, 1).bind(self).call(command)
+        (@lockObject).java_monitor.synchronize do
+            @commandStack.removeElement(command)
+            MyCanvas.superclass.java_super_method(:removeCommand, 1).bind(self).call(command)
         end
     end
     java_overload :removeCommand, 1, -> { [::Javax::Microedition::Lcdui::Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
     
 
     def removeAllCommands()
-        java_monitor.synchronize do
-        size = @commandStack.size()
-        index = 0
-        while index < size
-            MyCanvas.superclass.java_super_method(:removeCommand, 1).bind(self).call(@commandStack.pop())
-            index += 1
-        end
+        (@lockObject).java_monitor.synchronize do
+            size = @commandStack.size()
+            index = 0
+            while index < size
+                MyCanvas.superclass.java_super_method(:removeCommand, 1).bind(self).call(@commandStack.pop())
+                index += 1
+            end
         end
     end
     java_overload :removeAllCommands, 0
@@ -140,8 +141,8 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
     
 
     def isPaused()
-        java_monitor.synchronize do
-        return @paused
+        (@lockObject).java_monitor.synchronize do
+            return @paused
         end
     end
     java_overload :isPaused, 0
@@ -154,22 +155,22 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
     
 
     def pause()
-        java_monitor.synchronize do
-        @logUtil.putF(@commonStrings.START, self, @canvasStrings.PAUSE)
-        self.removePauseCommand()
-        self.addCommand(::Org::Allbinary::Graphics::Displayable::Command::MyCommandsFactory.getInstance().RESUME_COMMAND)
-        self.setPaused(true)
+        (@lockObject).java_monitor.synchronize do
+            @logUtil.putF(@commonStrings.START, self, @canvasStrings.PAUSE)
+            self.removePauseCommand()
+            self.addCommand(::Org::Allbinary::Graphics::Displayable::Command::MyCommandsFactory.getInstance().RESUME_COMMAND)
+            self.setPaused(true)
         end
     end
     java_overload :pause, 0
     
 
     def unPause()
-        java_monitor.synchronize do
-        @logUtil.putF(@commonStrings.START, self, @canvasStrings.UN_PAUSE)
-        self.removeCommand(::Org::Allbinary::Graphics::Displayable::Command::MyCommandsFactory.getInstance().RESUME_COMMAND)
-        self.addCommand(::Org::Allbinary::Graphics::Displayable::Command::MyCommandsFactory.getInstance().PAUSE_COMMAND)
-        self.setPaused(false)
+        (@lockObject).java_monitor.synchronize do
+            @logUtil.putF(@commonStrings.START, self, @canvasStrings.UN_PAUSE)
+            self.removeCommand(::Org::Allbinary::Graphics::Displayable::Command::MyCommandsFactory.getInstance().RESUME_COMMAND)
+            self.addCommand(::Org::Allbinary::Graphics::Displayable::Command::MyCommandsFactory.getInstance().PAUSE_COMMAND)
+            self.setPaused(false)
         end
     end
     java_overload :unPause, 0
@@ -260,6 +261,7 @@ module ::Org; module Allbinary; module Media; module Audio; autoload :Sound, "or
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Logic; autoload :StdUtil, "org/allbinary/logic/StdUtil" unless const_defined?(:StdUtil, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :ABStack, "org/allbinary/util/ABStack" unless const_defined?(:ABStack, false); end; end; end
 autoload :CanvasStrings, "org/allbinary/graphics/displayable/CanvasStrings" unless const_defined?(:CanvasStrings, false)
 autoload :DisplayInfoSingleton, "org/allbinary/graphics/displayable/DisplayInfoSingleton" unless const_defined?(:DisplayInfoSingleton, false)

@@ -30,8 +30,8 @@ class DestroyedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     
 
     def self.getInstance()
-        java_monitor.synchronize do
-        return @@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return @@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance
         end
     end
     
@@ -51,18 +51,18 @@ class DestroyedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     
 
     def removeAllListeners()
-        java_monitor.synchronize do
-        @list.clear()
-        DestroyedEventHandler.superclass.java_super_method(:removeAllListeners, 0).bind(self).call()
+        (@lockObject).java_monitor.synchronize do
+            @list.clear()
+            DestroyedEventHandler.superclass.java_super_method(:removeAllListeners, 0).bind(self).call()
         end
     end
     java_overload :removeAllListeners, 0
     
 
     def removeListener(eventListenerInterface)
-        java_monitor.synchronize do
-        @list.remove(eventListenerInterface)
-        DestroyedEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
+        (@lockObject).java_monitor.synchronize do
+            @list.remove(eventListenerInterface)
+            DestroyedEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
         end
     end
     java_overload :removeListener, 1, -> { [::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
@@ -105,6 +105,7 @@ class DestroyedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@jfields_org_allbinary_game_combat_destroy_event_DestroyedEventHandler_instance = DestroyedEventHandler.new()
         rescue StandardError
             @java_static_fields_started = false
@@ -113,7 +114,7 @@ class DestroyedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             DestroyedEventHandler.java_static_fields
             return DestroyedEventHandler.const_get(name, false) if DestroyedEventHandler.const_defined?(name, false)
             return nil
@@ -126,6 +127,7 @@ module ::Org; module Allbinary; module Game; module Layer; module Special; autol
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :AllBinaryEventObject, "org/allbinary/logic/util/event/AllBinaryEventObject" unless const_defined?(:AllBinaryEventObject, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :EventListenerInterface, "org/allbinary/logic/util/event/EventListenerInterface" unless const_defined?(:EventListenerInterface, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Util; module Event; autoload :EventStrings, "org/allbinary/logic/util/event/EventStrings" unless const_defined?(:EventStrings, false); end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListD, "org/allbinary/util/BasicArrayListD" unless const_defined?(:BasicArrayListD, false); end; end; end
 autoload :DestroyedEvent, "org/allbinary/game/combat/destroy/event/DestroyedEvent" unless const_defined?(:DestroyedEvent, false)

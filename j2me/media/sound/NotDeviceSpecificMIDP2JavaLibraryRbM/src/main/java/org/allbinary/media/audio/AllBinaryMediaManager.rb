@@ -78,10 +78,10 @@ class AllBinaryMediaManager
 
     # throws MediaException
     def self.playTone(frequency, time, volume)
-        java_monitor.synchronize do
-        if ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance().isFeature(::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance().SOUND)
-            ::Javax::Microedition::Media::Manager.playTone(frequency, time, volume)
-        end
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            if ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance().isFeature(::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance().SOUND)
+                ::Javax::Microedition::Media::Manager.playTone(frequency, time, volume)
+            end
         end
     end
 
@@ -90,6 +90,7 @@ class AllBinaryMediaManager
         @java_static_fields_started = true
         const_set(:THIS, "AllBinaryMediaManagerNoMIPD2")
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
         rescue StandardError
             @java_static_fields_started = false
             raise
@@ -97,7 +98,7 @@ class AllBinaryMediaManager
     end
 
     def self.const_missing(name)
-        if [:THIS].include?(name)
+        if [:CLASS_LOCK_OBJECT, :THIS].include?(name)
             AllBinaryMediaManager.java_static_fields
             return AllBinaryMediaManager.const_get(name, false) if AllBinaryMediaManager.const_defined?(name, false)
             return nil
@@ -119,6 +120,7 @@ module ::Org; module Allbinary; module Game; module Configuration; module Featur
 module ::Org; module Allbinary; module Graphics; module Canvas; module Transition; module Progress; autoload :ProgressCanvasFactory, "org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory" unless const_defined?(:ProgressCanvasFactory, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :NoPlayer, "org/allbinary/media/audio/NoPlayer" unless const_defined?(:NoPlayer, false)
 autoload :Sounds, "org/allbinary/media/audio/Sounds" unless const_defined?(:Sounds, false)
 autoload :SoundsFactoryInterface, "org/allbinary/media/audio/SoundsFactoryInterface" unless const_defined?(:SoundsFactoryInterface, false)

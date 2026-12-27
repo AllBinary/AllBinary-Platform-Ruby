@@ -22,9 +22,10 @@ require "org/allbinary/globals/UrlGlobalsInterface"
 module ::Org; module Allbinary; module Globals
 
 class WebAppUrlGlobals < UrlGlobalsInterface
-    attr_accessor :path, :isWebappPathSet
+    attr_accessor :lockObject, :path, :isWebappPathSet
 
     def jfields_org_allbinary_globals_WebAppUrlGlobals
+        @lockObject = Object.new
         @path = nil unless instance_variable_defined?(:@path)
         @isWebappPathSet = false
     end
@@ -48,9 +49,9 @@ class WebAppUrlGlobals < UrlGlobalsInterface
     
 
     def setWebappPath(path)
-        java_monitor.synchronize do
-        path = path
-        @isWebappPathSet = true
+        (@lockObject).java_monitor.synchronize do
+            path = path
+            @isWebappPathSet = true
         end
     end
     java_overload :setWebappPath, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end

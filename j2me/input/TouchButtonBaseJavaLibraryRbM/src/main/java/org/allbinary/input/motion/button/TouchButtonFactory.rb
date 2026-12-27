@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
 class TouchButtonFactory
-    attr_accessor :LIST, :list, :savedList, :saved
+    attr_accessor :lockObject, :LIST, :list, :savedList, :saved
 
     def jfields_org_allbinary_input_motion_button_TouchButtonFactory
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @LIST = ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance()
         @list = @LIST
         @savedList = @LIST
@@ -48,25 +49,25 @@ class TouchButtonFactory
     
 
     def toggle(save, list)
-        java_monitor.synchronize do
-        if list != ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance()
-            @savedList = list
-            if !(@saved)
-                @list = @savedList
-            end
-        else
-            if save
+        (@lockObject).java_monitor.synchronize do
+            if list != ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance()
+                @savedList = list
                 if !(@saved)
-                    @saved = true
-                    @savedList = @list
-                    @list = @LIST
-                else
+                    @list = @savedList
                 end
             else
-                @list = @savedList
-                @saved = false
+                if save
+                    if !(@saved)
+                        @saved = true
+                        @savedList = @list
+                        @list = @LIST
+                    else
+                    end
+                else
+                    @list = @savedList
+                    @saved = false
+                end
             end
-        end
         end
     end
     
@@ -107,6 +108,7 @@ end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayListUtil, "org/allbinary/util/BasicArrayListUtil" unless const_defined?(:BasicArrayListUtil, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     TouchButtonFactory.java_static_fields

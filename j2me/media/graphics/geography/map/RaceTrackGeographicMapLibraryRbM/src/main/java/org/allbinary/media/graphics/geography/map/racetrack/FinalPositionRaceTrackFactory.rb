@@ -27,15 +27,15 @@ class FinalPositionRaceTrackFactory
     
 
     def self.getInstance()
-        java_monitor.synchronize do
-        return (jp = @@index; @@index = ((((@@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return (jp = @@index; @@index = ((((@@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)
         end
     end
     
 
     def self.reset()
-        java_monitor.synchronize do
-        @@index = FinalPositionRaceTrackFactory::FIRST_POSITION
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            @@index = FinalPositionRaceTrackFactory::FIRST_POSITION
         end
     end
 
@@ -54,6 +54,7 @@ class FinalPositionRaceTrackFactory
         @java_static_fields_started = true
         const_set(:FIRST_POSITION, 1)
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@index = FinalPositionRaceTrackFactory::FIRST_POSITION
         rescue StandardError
             @java_static_fields_started = false
@@ -62,7 +63,7 @@ class FinalPositionRaceTrackFactory
     end
 
     def self.const_missing(name)
-        if [:FIRST_POSITION].include?(name)
+        if [:CLASS_LOCK_OBJECT, :FIRST_POSITION].include?(name)
             FinalPositionRaceTrackFactory.java_static_fields
             return FinalPositionRaceTrackFactory.const_get(name, false) if FinalPositionRaceTrackFactory.const_defined?(name, false)
             return nil
@@ -70,6 +71,8 @@ class FinalPositionRaceTrackFactory
         super
     end
 end
+
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     FinalPositionRaceTrackFactory.java_static_fields

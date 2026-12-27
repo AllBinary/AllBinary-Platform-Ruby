@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; module Handler
 
 class UserEmailEventHandler
-    attr_accessor :emailVector, :emailInfo, :userEmailEventNameData
+    attr_accessor :lockObject, :emailVector, :emailInfo, :userEmailEventNameData
 
     def jfields_org_allbinary_logic_communication_smtp_event_handler_UserEmailEventHandler
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @emailVector = nil unless instance_variable_defined?(:@emailVector)
         @emailInfo = nil unless instance_variable_defined?(:@emailInfo)
         @userEmailEventNameData = nil unless instance_variable_defined?(:@userEmailEventNameData)
@@ -38,31 +39,31 @@ class UserEmailEventHandler
 
     # throws Exception
     def receiveEmailInfo(userEmailEventNameData, emailInfo)
-        java_monitor.synchronize do
-        @userEmailEventNameData = userEmailEventNameData
-        @emailInfo = emailInfo
-        self.fireEmailEvent()
+        (@lockObject).java_monitor.synchronize do
+            @userEmailEventNameData = userEmailEventNameData
+            @emailInfo = emailInfo
+            self.fireEmailEvent()
         end
     end
     
 
     def addListener_j1_1(vector)
-        java_monitor.synchronize do
-        size = vector.size()
-        index = 0
-        while index < size
-            userEmailEventListenerInterface = vector.get(index)
-            self.addListener(userEmailEventListenerInterface)
-            index += 1
-        end
+        (@lockObject).java_monitor.synchronize do
+            size = vector.size()
+            index = 0
+            while index < size
+                userEmailEventListenerInterface = vector.get(index)
+                self.addListener(userEmailEventListenerInterface)
+                index += 1
+            end
         end
     end
     java_overload_classes(:addListener_j1_1) { [::Org::Allbinary::Util::BasicArrayList] }
     
 
     def addListener_j1_2(emailEventListenerInterface)
-        java_monitor.synchronize do
-        @emailVector.add(emailEventListenerInterface)
+        (@lockObject).java_monitor.synchronize do
+            @emailVector.add(emailEventListenerInterface)
         end
     end
     java_overload_classes(:addListener_j1_2) { [::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventListenerInterface] }
@@ -92,23 +93,23 @@ class UserEmailEventHandler
     
 
     def removeListener(emailEventListenerInterface)
-        java_monitor.synchronize do
-        @emailVector.remove(emailEventListenerInterface)
+        (@lockObject).java_monitor.synchronize do
+            @emailVector.remove(emailEventListenerInterface)
         end
     end
     
 
     # throws Exception
     def fireEmailEvent()
-        java_monitor.synchronize do
-        emailEvent = ::Org::Allbinary::Logic::Communication::Smtp::Event::EmailEvent.new(self, @userEmailEventNameData, @emailInfo, 0)
-        size = @emailVector.size()
-        index = 0
-        while index < size
-            emailEventListenerInterface = @emailVector.get(index)
-            emailEventListenerInterface.onEmailSendRequest(emailEvent)
-            index += 1
-        end
+        (@lockObject).java_monitor.synchronize do
+            emailEvent = ::Org::Allbinary::Logic::Communication::Smtp::Event::EmailEvent.new(self, @userEmailEventNameData, @emailInfo, 0)
+            size = @emailVector.size()
+            index = 0
+            while index < size
+                emailEventListenerInterface = @emailVector.get(index)
+                emailEventListenerInterface.onEmailSendRequest(emailEvent)
+                index += 1
+            end
         end
     end
 end
@@ -120,6 +121,7 @@ module ::Org; module Allbinary; module Logic; module Communication; module Smtp;
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; autoload :UserEmailEventListenerInterface, "org/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface" unless const_defined?(:UserEmailEventListenerInterface, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; autoload :UserEmailEventNameData, "org/allbinary/logic/communication/smtp/event/UserEmailEventNameData" unless const_defined?(:UserEmailEventNameData, false); end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Info; autoload :EmailInfo, "org/allbinary/logic/communication/smtp/info/EmailInfo" unless const_defined?(:EmailInfo, false); end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 end; end; end; end; end; end; end
 

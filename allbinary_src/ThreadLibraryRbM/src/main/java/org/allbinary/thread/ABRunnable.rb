@@ -23,9 +23,10 @@ module ::Org; module Allbinary; module ThreadPackage
 
 class ABRunnable
     include RunnableInterface
-    attr_accessor :running
+    attr_accessor :lockObject, :running
 
     def jfields_org_allbinary_thread_ABRunnable
+        @lockObject = SynchObject.new()
         @running = false
     end
 
@@ -40,16 +41,16 @@ class ABRunnable
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @running
+        (@lockObject).java_monitor.synchronize do
+            return @running
         end
     end
     java_overload :isRunning, 0
     
 
     def setRunning(running)
-        java_monitor.synchronize do
-        @running = running
+        (@lockObject).java_monitor.synchronize do
+            @running = running
         end
     end
     java_overload :setRunning, 1
@@ -66,6 +67,7 @@ class ABRunnable
     java_overload :getType, 0
 end
 
+autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false)
 require "java/lang/Thread"
 
 end; end; end

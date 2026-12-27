@@ -46,35 +46,35 @@ class ImageComparisonWorker < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     
 
     def isRunning()
-        java_monitor.synchronize do
-        return @running
+        (@lockObject).java_monitor.synchronize do
+            return @running
         end
     end
     java_overload :isRunning, 0
     
 
     def setRunning(running)
-        java_monitor.synchronize do
-        @running = running
+        (@lockObject).java_monitor.synchronize do
+            @running = running
         end
     end
     java_overload :setRunning, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def onCaptureEvent(capturedImageWorkerResultsEvent)
-        java_monitor.synchronize do
-        @bufferedImageVector.add(capturedImageWorkerResultsEvent)
-        if @bufferedImageVector.size() > 1
-            self.run()
-        end
+        (@lockObject).java_monitor.synchronize do
+            @bufferedImageVector.add(capturedImageWorkerResultsEvent)
+            if @bufferedImageVector.size() > 1
+                self.run()
+            end
         end
     end
     java_overload :onCaptureEvent, 1, -> { [::Org::Allbinary::Input::Media::Image::Capture::CapturedImageWorkerResultsEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Media::Image::Capture::CapturedImageWorkerResultsEvent)) end
     
 
     def onEvent(allBinaryEventObject)
-        java_monitor.synchronize do
-        self.onCaptureEvent(allBinaryEventObject)
+        (@lockObject).java_monitor.synchronize do
+            self.onCaptureEvent(allBinaryEventObject)
         end
     end
     java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end

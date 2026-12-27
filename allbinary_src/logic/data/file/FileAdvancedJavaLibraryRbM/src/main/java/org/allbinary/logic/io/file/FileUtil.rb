@@ -23,9 +23,10 @@ module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
 #data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
 class FileUtil
-    attr_accessor :logUtil, :directory, :logConfigTypeFactory, :commonStrings, :streamUtil, :WRITE_LABEL, :DATA_LABEL, :WRITE_METHOD
+    attr_accessor :lockObject, :logUtil, :directory, :logConfigTypeFactory, :commonStrings, :streamUtil, :WRITE_LABEL, :DATA_LABEL, :WRITE_METHOD
 
     def jfields_org_allbinary_logic_io_file_FileUtil
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @directory = ::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.getInstance()
         @logConfigTypeFactory = ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance()
@@ -428,95 +429,95 @@ class FileUtil
 
     # throws Exception
     def copy_j2_2(fromAbPath, to)
-        java_monitor.synchronize do
-        _COPY = "copy"
-        begin
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
-                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                stringBuffer.append("Copying AbPaths from: ")
-                stringBuffer.append(fromAbPath.to_s)
-                stringBuffer.append(" to: ")
-                stringBuffer.append(to.to_s)
-                @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), _COPY)
-            end
-            if fromAbPath == nil
-                raise StandardError.new("Cannot Copy From A Null Location")
-            end
-            if to == nil
-                raise StandardError.new("Cannot Copy To A Null Location")
-            end
-            fromLocationFile = AbFile.createAbFileFromAbPath(fromAbPath)
-            toLocationFile = AbFile.createAbFileFromAbPath(to)
-            if fromLocationFile.isFile()
-                if toLocationFile.isDirectory()
-                    file = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
-                    self.copyFile(fromLocationFile, file)
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
-                        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                        stringBuffer.append("Copied file=")
-                        stringBuffer.append(fromLocationFile.getName())
-                        stringBuffer.append(" from: ")
-                        stringBuffer.append(fromLocationFile.getPath())
-                        stringBuffer.append(" to: ")
-                        stringBuffer.append(toLocationFile.getPath())
-                        @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), _COPY)
-                    end
-                else
-                    self.copyFile(fromLocationFile, toLocationFile)
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
-                        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                        stringBuffer.append("Copied file with new name ")
-                        stringBuffer.append(" from: ")
-                        stringBuffer.append(fromLocationFile.getPath())
-                        stringBuffer.append(" to: ")
-                        stringBuffer.append(toLocationFile.getPath())
-                        @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), _COPY)
-                    end
+        (@lockObject).java_monitor.synchronize do
+            _COPY = "copy"
+            begin
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
+                    stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                    stringBuffer.append("Copying AbPaths from: ")
+                    stringBuffer.append(fromAbPath.to_s)
+                    stringBuffer.append(" to: ")
+                    stringBuffer.append(to.to_s)
+                    @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), _COPY)
                 end
-            elsif fromLocationFile.isDirectory() && toLocationFile.isDirectory()
-                if fromAbPath.toFileSystemString().charAt(((((fromAbPath.toFileSystemString().length() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) == ::File::SEPARATOR
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
-                        @logUtil.putF("Copying subdirectories", FileUtil.getInstance(), _COPY)
-                    end
-                    fileArray = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
-                    index = 0
-                    while index < fileArray.length
-                        file = fileArray[index]
-                        if file.isFile()
-                            aFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
-                            self.copyFile(file, aFile)
-                        elsif file.isDirectory()
-                            self.copyDirectory(file, toLocationFile)
-                        else
-                            raise StandardError.new("File Copy Error")
+                if fromAbPath == nil
+                    raise StandardError.new("Cannot Copy From A Null Location")
+                end
+                if to == nil
+                    raise StandardError.new("Cannot Copy To A Null Location")
+                end
+                fromLocationFile = AbFile.createAbFileFromAbPath(fromAbPath)
+                toLocationFile = AbFile.createAbFileFromAbPath(to)
+                if fromLocationFile.isFile()
+                    if toLocationFile.isDirectory()
+                        file = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
+                        self.copyFile(fromLocationFile, file)
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
+                            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                            stringBuffer.append("Copied file=")
+                            stringBuffer.append(fromLocationFile.getName())
+                            stringBuffer.append(" from: ")
+                            stringBuffer.append(fromLocationFile.getPath())
+                            stringBuffer.append(" to: ")
+                            stringBuffer.append(toLocationFile.getPath())
+                            @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), _COPY)
                         end
-                        index += 1
+                    else
+                        self.copyFile(fromLocationFile, toLocationFile)
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
+                            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                            stringBuffer.append("Copied file with new name ")
+                            stringBuffer.append(" from: ")
+                            stringBuffer.append(fromLocationFile.getPath())
+                            stringBuffer.append(" to: ")
+                            stringBuffer.append(toLocationFile.getPath())
+                            @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), _COPY)
+                        end
                     end
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
-                        @logUtil.putF("Copied subdirectories", FileUtil.getInstance(), _COPY)
-                    end
-                else
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
-                        @logUtil.putF("Copyinhg directory", FileUtil.getInstance(), _COPY)
-                    end
-                    self.copyDirectory(fromLocationFile, toLocationFile)
-                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
-                        @logUtil.putF("Copied directory", FileUtil.getInstance(), _COPY)
+                elsif fromLocationFile.isDirectory() && toLocationFile.isDirectory()
+                    if fromAbPath.toFileSystemString().charAt(((((fromAbPath.toFileSystemString().length() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) == ::File::SEPARATOR
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
+                            @logUtil.putF("Copying subdirectories", FileUtil.getInstance(), _COPY)
+                        end
+                        fileArray = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
+                        index = 0
+                        while index < fileArray.length
+                            file = fileArray[index]
+                            if file.isFile()
+                                aFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
+                                self.copyFile(file, aFile)
+                            elsif file.isDirectory()
+                                self.copyDirectory(file, toLocationFile)
+                            else
+                                raise StandardError.new("File Copy Error")
+                            end
+                            index += 1
+                        end
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
+                            @logUtil.putF("Copied subdirectories", FileUtil.getInstance(), _COPY)
+                        end
+                    else
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
+                            @logUtil.putF("Copyinhg directory", FileUtil.getInstance(), _COPY)
+                        end
+                        self.copyDirectory(fromLocationFile, toLocationFile)
+                        if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
+                            @logUtil.putF("Copied directory", FileUtil.getInstance(), _COPY)
+                        end
                     end
                 end
+                return true
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILEERROR)
+                    stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+                    stringBuffer.append("Error Copying fromAbPath: ")
+                    stringBuffer.append(fromAbPath.to_s)
+                    stringBuffer.append(" to: ")
+                    stringBuffer.append(to.to_s)
+                    @logUtil.put(stringBuffer.to_s, FileUtil.getInstance(), _COPY, e)
+                end
+                raise e
             end
-            return true
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILEERROR)
-                stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                stringBuffer.append("Error Copying fromAbPath: ")
-                stringBuffer.append(fromAbPath.to_s)
-                stringBuffer.append(" to: ")
-                stringBuffer.append(to.to_s)
-                @logUtil.put(stringBuffer.to_s, FileUtil.getInstance(), _COPY, e)
-            end
-            raise e
-        end
         end
     end
     java_overload_classes(:copy_j2_2) { [::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath] }

@@ -73,8 +73,8 @@ class AndroidMediaPlayerWrapper < BasicPlayer
     
 
     def addPlayerListener(playerListener)
-        java_monitor.synchronize do
-        AndroidMediaPlayerWrapper.superclass.java_super_method(:addPlayerListener, 1).bind(self).call(playerListener)
+        (@lockObject).java_monitor.synchronize do
+            AndroidMediaPlayerWrapper.superclass.java_super_method(:addPlayerListener, 1).bind(self).call(playerListener)
         end
     end
     java_overload :addPlayerListener, 1, -> { [::Javax::Microedition::Media::PlayerListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Media::PlayerListener)) end
@@ -109,17 +109,17 @@ class AndroidMediaPlayerWrapper < BasicPlayer
 
     # throws MediaException
     def start()
-        java_monitor.synchronize do
-        begin
-            if @mediaPlayer.isPlaying()
-                @mediaPlayer.pause()
-                @mediaPlayer.seekTo(0)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                if @mediaPlayer.isPlaying()
+                    @mediaPlayer.pause()
+                    @mediaPlayer.seekTo(0)
+                end
+                @mediaPlayer.start()
+                AndroidMediaPlayerWrapper.superclass.java_super_method(:start, 0).bind(self).call()
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.START_METHOD_NAME, e)
             end
-            @mediaPlayer.start()
-            AndroidMediaPlayerWrapper.superclass.java_super_method(:start, 0).bind(self).call()
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.START_METHOD_NAME, e)
-        end
         end
     end
     java_overload :start, 0
@@ -127,14 +127,14 @@ class AndroidMediaPlayerWrapper < BasicPlayer
 
     # throws MediaException
     def stop()
-        java_monitor.synchronize do
-        begin
-            @mediaPlayer.stop()
-            @mediaPlayer.prepare()
-            AndroidMediaPlayerWrapper.superclass.java_super_method(:stop, 0).bind(self).call()
-        rescue StandardError => e
-            @logUtil.put(@commonStrings.EXCEPTION, self, "stop", e)
-        end
+        (@lockObject).java_monitor.synchronize do
+            begin
+                @mediaPlayer.stop()
+                @mediaPlayer.prepare()
+                AndroidMediaPlayerWrapper.superclass.java_super_method(:stop, 0).bind(self).call()
+            rescue StandardError => e
+                @logUtil.put(@commonStrings.EXCEPTION, self, "stop", e)
+            end
         end
     end
     java_overload :stop, 0

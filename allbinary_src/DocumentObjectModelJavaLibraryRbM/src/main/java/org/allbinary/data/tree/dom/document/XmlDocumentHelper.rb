@@ -30,9 +30,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; module Document
 
 class XmlDocumentHelper
-    attr_accessor :logUtil, :INDENT_NUMBER, :indent, :ignoreDeclaration
+    attr_accessor :lockObject, :logUtil, :INDENT_NUMBER, :indent, :ignoreDeclaration
 
     def jfields_org_allbinary_data_tree_dom_document_XmlDocumentHelper
+        @lockObject = Object.new
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @INDENT_NUMBER = "indent-number"
         @indent = 0 unless instance_variable_defined?(:@indent)
@@ -52,9 +53,9 @@ class XmlDocumentHelper
     
 
     def init(indent, ignoreDeclaration)
-        java_monitor.synchronize do
-        @indent = indent
-        @ignoreDeclaration = ignoreDeclaration
+        (@lockObject).java_monitor.synchronize do
+            @indent = indent
+            @ignoreDeclaration = ignoreDeclaration
         end
     end
     
@@ -79,7 +80,7 @@ class XmlDocumentHelper
     def createTransformer_j0()
         currentIndent = 0
         currentIgnoreDeclaration = false
-        (self).java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
             currentIndent = @indent
             currentIgnoreDeclaration = @ignoreDeclaration
         end

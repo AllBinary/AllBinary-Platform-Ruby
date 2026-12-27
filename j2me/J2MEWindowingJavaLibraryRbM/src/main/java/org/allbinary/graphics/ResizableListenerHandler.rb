@@ -21,6 +21,15 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Graphics
 
 class ResizableListenerHandler
+    attr_accessor :lockObject
+
+    def jfields_org_allbinary_graphics_ResizableListenerHandler
+        @lockObject = Object.new
+    end
+
+    def initialize
+        jfields_org_allbinary_graphics_ResizableListenerHandler
+    end
     
 
     def self.getInstance()
@@ -38,7 +47,7 @@ class ResizableListenerHandler
 
     # throws Exception
     def fireEvent(value)
-        java_monitor.synchronize do
+        (@lockObject).java_monitor.synchronize do
         end
     end
 

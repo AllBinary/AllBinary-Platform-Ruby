@@ -24,9 +24,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module Util; module Cache
 
 class BaseCircularPool
-    attr_accessor :circularIndexUtil, :OBJECT_ARRAY
+    attr_accessor :lockObject, :circularIndexUtil, :OBJECT_ARRAY
 
     def jfields_org_allbinary_logic_util_cache_BaseCircularPool
+        @lockObject = Object.new
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL
         @OBJECT_ARRAY = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT_ARRAY
     end
@@ -38,10 +39,10 @@ class BaseCircularPool
 
     # throws Exception
     def getNextInstance()
-        java_monitor.synchronize do
-        anyType = @OBJECT_ARRAY[@circularIndexUtil.getIndex()]
-        @circularIndexUtil.next_()
-        return anyType
+        (@lockObject).java_monitor.synchronize do
+            anyType = @OBJECT_ARRAY[@circularIndexUtil.getIndex()]
+            @circularIndexUtil.next_()
+            return anyType
         end
     end
     

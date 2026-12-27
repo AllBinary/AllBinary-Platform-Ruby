@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Game; module Terrain
 
 class TerrainEventCircularStaticPool
-    attr_accessor :EVENT_POOL
+    attr_accessor :lockObject, :EVENT_POOL
 
     def jfields_org_allbinary_game_terrain_TerrainEventCircularStaticPool
+        @lockObject = Object.new
         @EVENT_POOL = ::Org::Allbinary::Logic::Util::Event::AllBinaryEventCircularPool.new(20)
     end
 
@@ -44,10 +45,10 @@ class TerrainEventCircularStaticPool
 
     # throws Exception
     def getNext(basicTerrainInfo)
-        java_monitor.synchronize do
-        trackingEvent = @EVENT_POOL.getNextInstance()
-        trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
-        return trackingEvent
+        (@lockObject).java_monitor.synchronize do
+            trackingEvent = @EVENT_POOL.getNextInstance()
+            trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
+            return trackingEvent
         end
     end
 

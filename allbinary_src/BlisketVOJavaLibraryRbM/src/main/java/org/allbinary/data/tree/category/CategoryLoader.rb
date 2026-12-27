@@ -41,71 +41,71 @@ class CategoryLoader < CategoryModifierTree
     
 
     def getDoc(categoryInterface)
-        java_monitor.synchronize do
-        begin
-            if categoryInterface.getProperties().getPath(categoryInterface.getHierarchy()) != nil
-                if categoryInterface.getHierarchy().getLevel() == 1
-                    rootAbFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(categoryInterface.getRootFilePath())
-                    if !(rootAbFile.isDirectory())
-                        rootAbFile.mkdirs()
+        (@lockObject).java_monitor.synchronize do
+            begin
+                if categoryInterface.getProperties().getPath(categoryInterface.getHierarchy()) != nil
+                    if categoryInterface.getHierarchy().getLevel() == 1
+                        rootAbFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(categoryInterface.getRootFilePath())
                         if !(rootAbFile.isDirectory())
-                            raise StandardError.new("Could Not Create Directory")
+                            rootAbFile.mkdirs()
+                            if !(rootAbFile.isDirectory())
+                                raise StandardError.new("Could Not Create Directory")
+                            end
+                            self.save(categoryInterface)
                         end
-                        self.save(categoryInterface)
                     end
+                    fileAbPath = categoryInterface.getFilePath()
+                    cryptFileReader = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Category::CategoryData.getInstance().ENCRYPTED_EXTENSION)
+                    document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(cryptFileReader.get(fileAbPath))
+                    return document
+                else
+                    raise StandardError.new("Null Category")
                 end
-                fileAbPath = categoryInterface.getFilePath()
-                cryptFileReader = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Category::CategoryData.getInstance().ENCRYPTED_EXTENSION)
-                document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(cryptFileReader.get(fileAbPath))
-                return document
-            else
-                raise StandardError.new("Null Category")
-            end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                begin
-                    categoryInterface.log()
-                rescue StandardError => e2
-                    @logUtil.put("Could Not Log Category", self, "getDoc", e)
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    begin
+                        categoryInterface.log()
+                    rescue StandardError => e2
+                        @logUtil.put("Could Not Log Category", self, "getDoc", e)
+                    end
+                    @logUtil.put(@commonStrings.FAILURE, self, "getDoc", e)
                 end
-                @logUtil.put(@commonStrings.FAILURE, self, "getDoc", e)
+                return nil
             end
-            return nil
-        end
         end
     end
     java_overload :getDoc, 1, -> { [::Org::Allbinary::Business::Category::CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
     
 
     def get_j1_1(categoryInterface)
-        java_monitor.synchronize do
-        begin
-            document = self.getDoc(categoryInterface)
-            categoryNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, document.getChildNodes())
-            return self.addProperties(categoryInterface, categoryNode.getChildNodes())
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                document = self.getDoc(categoryInterface)
+                categoryNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, document.getChildNodes())
+                return self.addProperties(categoryInterface, categoryNode.getChildNodes())
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+                end
+                return nil
             end
-            return nil
-        end
         end
     end
     java_overload_classes(:get_j1_1) { [::Org::Allbinary::Business::Category::CategoryInterface] }
     
 
     def get_j1_2(document)
-        java_monitor.synchronize do
-        begin
-            categoryNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, document.getChildNodes())
-            loadedCategoryInterface = @categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
-            return self.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                categoryNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, document.getChildNodes())
+                loadedCategoryInterface = @categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
+                return self.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+                end
+                return nil
             end
-            return nil
-        end
         end
     end
     java_overload_classes(:get_j1_2) { [::Org::W3c::Dom::Document] }
@@ -137,59 +137,59 @@ class CategoryLoader < CategoryModifierTree
     
 
     def getAll_j1_1(categoryInterface)
-        java_monitor.synchronize do
-        begin
-            document = self.getDoc(categoryInterface)
-            return self.getAll(document)
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                document = self.getDoc(categoryInterface)
+                return self.getAll(document)
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+                end
+                return nil
             end
-            return nil
-        end
         end
     end
     java_overload_classes(:getAll_j1_1) { [::Org::Allbinary::Business::Category::CategoryInterface] }
     
 
     def getAll_j1_2(document)
-        java_monitor.synchronize do
-        begin
-            categoryNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, document.getChildNodes())
-            loadedCategoryInterface = @categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
-            return self.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                categoryNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, document.getChildNodes())
+                loadedCategoryInterface = @categoryFactoryInterface.getRootInstanceFromNode(categoryNode)
+                return self.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+                end
+                return nil
             end
-            return nil
-        end
         end
     end
     java_overload_classes(:getAll_j1_2) { [::Org::W3c::Dom::Document] }
     
 
     def getAll_j2(parentCategoryInterface, categoryNodeList)
-        java_monitor.synchronize do
-        begin
-            if categoryNodeList != nil
-                index = 0
-                while index < categoryNodeList.getLength()
-                    categoryNode = categoryNodeList.item(index)
-                    if categoryNode != nil && categoryNode.getNodeName().compareTo(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME) == 0
-                        categoryInterface = @categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
-                        parentCategoryInterface.addChild(categoryInterface)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                if categoryNodeList != nil
+                    index = 0
+                    while index < categoryNodeList.getLength()
+                        categoryNode = categoryNodeList.item(index)
+                        if categoryNode != nil && categoryNode.getNodeName().compareTo(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME) == 0
+                            categoryInterface = @categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
+                            parentCategoryInterface.addChild(categoryInterface)
+                        end
+                        index += 1
                     end
-                    index += 1
                 end
+                return parentCategoryInterface
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+                end
+                return nil
             end
-            return parentCategoryInterface
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
-            end
-            return nil
-        end
         end
     end
     java_overload_classes(:getAll_j2) { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::W3c::Dom::NodeList] }
@@ -222,26 +222,26 @@ class CategoryLoader < CategoryModifierTree
     
 
     def addProperties(loadedCategoryInterface, categoryNodeList)
-        java_monitor.synchronize do
-        begin
-            if categoryNodeList != nil
-                index = 0
-                while index < categoryNodeList.getLength()
-                    categoryNode = categoryNodeList.item(index)
-                    if categoryNode != nil && categoryNode.getNodeName().compareTo(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME) == 0
-                        categoryPropertiesInterface = ::Org::Allbinary::Business::Category::Properties::CategoryProperties.new(categoryNode)
-                        loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                if categoryNodeList != nil
+                    index = 0
+                    while index < categoryNodeList.getLength()
+                        categoryNode = categoryNodeList.item(index)
+                        if categoryNode != nil && categoryNode.getNodeName().compareTo(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME) == 0
+                            categoryPropertiesInterface = ::Org::Allbinary::Business::Category::Properties::CategoryProperties.new(categoryNode)
+                            loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
+                        end
+                        index += 1
                     end
-                    index += 1
                 end
+                return loadedCategoryInterface
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
+                    @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
+                end
+                return nil
             end
-            return loadedCategoryInterface
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.GET, e)
-            end
-            return nil
-        end
         end
     end
     java_overload :addProperties, 2, -> { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::W3c::Dom::NodeList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::NodeList)) end

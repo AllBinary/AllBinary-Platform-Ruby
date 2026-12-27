@@ -82,30 +82,30 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
 
     # throws Exception
     def fireDeleteEvent(eventObject)
-        java_monitor.synchronize do
-        index = @list.size()
-        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
-            begin
-                layerManagerEventListener = @list.objectArray[index]
-                layerManagerEventListener.onDeleteLayerManagerEvent(eventObject)
-            rescue StandardError => e
-                @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+        (@lockObject).java_monitor.synchronize do
+            index = @list.size()
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
+                begin
+                    layerManagerEventListener = @list.objectArray[index]
+                    layerManagerEventListener.onDeleteLayerManagerEvent(eventObject)
+                rescue StandardError => e
+                    @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+                end
             end
-        end
-        eventListenerInterfaceList = @eventListenerInterfaceList
-        eventListenerInterface = nil
-        layerManagerEventListenerInterface = nil
-        listenerIndex = 0
-        while listenerIndex < eventListenerInterfaceList.size()
-            begin
-                eventListenerInterface = eventListenerInterfaceList.objectArray[listenerIndex]
-                layerManagerEventListenerInterface = (eventListenerInterface)
-                layerManagerEventListenerInterface.onDeleteLayerManagerEvent(eventObject)
-            rescue StandardError => e
-                @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+            eventListenerInterfaceList = @eventListenerInterfaceList
+            eventListenerInterface = nil
+            layerManagerEventListenerInterface = nil
+            listenerIndex = 0
+            while listenerIndex < eventListenerInterfaceList.size()
+                begin
+                    eventListenerInterface = eventListenerInterfaceList.objectArray[listenerIndex]
+                    layerManagerEventListenerInterface = (eventListenerInterface)
+                    layerManagerEventListenerInterface.onDeleteLayerManagerEvent(eventObject)
+                rescue StandardError => e
+                    @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
+                end
+                listenerIndex = ((((listenerIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
-            listenerIndex = ((((listenerIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-        end
         end
     end
     java_overload :fireDeleteEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end

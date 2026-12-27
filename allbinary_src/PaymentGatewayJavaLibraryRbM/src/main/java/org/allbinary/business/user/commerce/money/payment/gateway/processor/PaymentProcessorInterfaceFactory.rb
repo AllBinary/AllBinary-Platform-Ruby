@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment; module Gateway; module Processor
 
 class PaymentProcessorInterfaceFactory
-    attr_accessor :logUtil
+    attr_accessor :lockObject, :logUtil
 
     def jfields_org_allbinary_business_user_commerce_money_payment_gateway_processor_PaymentProcessorInterfaceFactory
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
     end
     
@@ -40,23 +41,23 @@ class PaymentProcessorInterfaceFactory
 
     # throws Exception
     def getInstance(transformInfoInterface)
-        java_monitor.synchronize do
-        begin
-            paymentTransactionInterface = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::Transaction::PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
-            gatewayName = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
-            if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(gatewayName))
-                paymentType = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::PaymentTypeUtil.getInstance().get(gatewayName)
-                paymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
-                return paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                paymentTransactionInterface = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::Transaction::PaymentTransactionInterfaceRequestFactory.getInstance().getInstance(transformInfoInterface)
+                gatewayName = paymentTransactionInterface.getOrderHistory().getPaymentMethod()
+                if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(gatewayName))
+                    paymentType = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::PaymentTypeUtil.getInstance().get(gatewayName)
+                    paymentProcessorInterfaceFactoryInterface = paymentType.getPaymentProcessorInterfaceFactoryInterface()
+                    return paymentProcessorInterfaceFactoryInterface.getInstance(transformInfoInterface, paymentTransactionInterface)
+                end
+                raise StandardError.new("Error Getting PaymentProcessorInterface")
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENTERROR)
+                    commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
+                    @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
+                end
+                raise e
             end
-            raise StandardError.new("Error Getting PaymentProcessorInterface")
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENTERROR)
-                commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            end
-            raise e
-        end
         end
     end
 
@@ -101,6 +102,7 @@ module ::Org; module Allbinary; module Logic; module Visual; module Transform; m
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :PaymentProcessorInterface, "org/allbinary/business/user/commerce/money/payment/gateway/processor/PaymentProcessorInterface" unless const_defined?(:PaymentProcessorInterface, false)
 autoload :PaymentProcessorInterfaceFactoryInterface, "org/allbinary/business/user/commerce/money/payment/gateway/processor/PaymentProcessorInterfaceFactoryInterface" unless const_defined?(:PaymentProcessorInterfaceFactoryInterface, false)
 

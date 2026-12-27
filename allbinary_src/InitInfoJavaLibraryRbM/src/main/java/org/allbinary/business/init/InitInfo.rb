@@ -21,9 +21,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Business; module Init
 
 class InitInfo
-    attr_accessor :TESTING, :MAINPATH, :TESTHTMLPATH, :testing, :mainPath, :testHtmlPath, :hasRead
+    attr_accessor :lockObject, :TESTING, :MAINPATH, :TESTHTMLPATH, :testing, :mainPath, :testHtmlPath, :hasRead
 
     def jfields_org_allbinary_business_init_InitInfo
+        @lockObject = Object.new
         @TESTING = "TESTING"
         @MAINPATH = "MAINPATH"
         @TESTHTMLPATH = "TESTHTMLPATH"
@@ -46,44 +47,44 @@ class InitInfo
 
     # throws InitException
     def set_j0()
-        java_monitor.synchronize do
-        begin
-            initInfoEntity = InitInfoEntity.new()
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("created entity", "InitInfo", "set()")
-            end
-            if !(initInfoEntity.is())
+        (@lockObject).java_monitor.synchronize do
+            begin
+                initInfoEntity = InitInfoEntity.new()
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("adding", "InitInfo", "set()")
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("created entity", "InitInfo", "set()")
                 end
-                initInfoEntity.add()
-            else
-                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("update", "InitInfo", "set()")
+                if !(initInfoEntity.is())
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
+                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("adding", "InitInfo", "set()")
+                    end
+                    initInfoEntity.add()
+                else
+                    if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
+                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("update", "InitInfo", "set()")
+                    end
+                    initInfoEntity.update()
                 end
-                initInfoEntity.update()
+                @hasRead = false
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "set()", e)
+                end
             end
-            @hasRead = false
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "set()", e)
-            end
-        end
         end
     end
     
 
     def set_j1(hashMap)
-        java_monitor.synchronize do
-        begin
-            @testing = hashMap.get(@TESTING)
-            @mainPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(hashMap.get(@MAINPATH), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-            @testHtmlPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(hashMap.get(@TESTHTMLPATH), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "set()", e)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                @testing = hashMap.get(@TESTING)
+                @mainPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(hashMap.get(@MAINPATH), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+                @testHtmlPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(hashMap.get(@TESTHTMLPATH), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "set()", e)
+                end
             end
-        end
         end
     end
     java_overload_classes(:set_j1) { [::Java::Util::HashMap] }
@@ -96,43 +97,43 @@ class InitInfo
     
 
     def get()
-        java_monitor.synchronize do
-        begin
-            @testing = nil
-            @mainPath = nil
-            @testHtmlPath = nil
-            initInfoEntity = InitInfoEntity.new()
-            initInfoEntity.get()
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "set()", e)
+        (@lockObject).java_monitor.synchronize do
+            begin
+                @testing = nil
+                @mainPath = nil
+                @testHtmlPath = nil
+                initInfoEntity = InitInfoEntity.new()
+                initInfoEntity.get()
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "set()", e)
+                end
+                return
             end
-            return
-        end
         end
     end
     
 
     def setHasRead(value)
-        java_monitor.synchronize do
-        @hasRead = value
+        (@lockObject).java_monitor.synchronize do
+            @hasRead = value
         end
     end
     
 
     def updateIfNeeded()
-        java_monitor.synchronize do
-        begin
-            if !(@hasRead)
-                @hasRead = true
-                self.get()
+        (@lockObject).java_monitor.synchronize do
+            begin
+                if !(@hasRead)
+                    @hasRead = true
+                    self.get()
+                end
+            rescue StandardError => e
+                if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "updateIfNeeded()", e)
+                end
+                return
             end
-        rescue StandardError => e
-            if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("error", "InitInfo", "updateIfNeeded()", e)
-            end
-            return
-        end
         end
     end
     

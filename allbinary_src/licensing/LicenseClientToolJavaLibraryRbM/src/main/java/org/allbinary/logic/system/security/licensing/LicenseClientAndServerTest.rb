@@ -22,9 +22,10 @@ require "java/lang/JavaArithmetic"
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
 
 class LicenseClientAndServerTest
-    attr_accessor :logUtil, :vector
+    attr_accessor :lockObject, :logUtil, :vector
 
     def jfields_org_allbinary_logic_system_security_licensing_LicenseClientAndServerTest
+        @lockObject = ::Org::Allbinary::ThreadPackage::SynchObject.new()
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @vector = BasicArrayListD.new()
     end
@@ -50,43 +51,43 @@ class LicenseClientAndServerTest
     
 
     def test()
-        java_monitor.synchronize do
-        stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        begin
-            list = BasicArrayListD.new()
-            _TESTING = "Testing with new licence:<br/>"
-            _PROCESSING = "Processing: <br/>"
-            _END_ = "<br/>End<br/>"
-            _RESULT = "Test Result: "
-            size = @vector.size()
-            index = 0
-            while index < size
-                stringBuffer.append(_TESTING)
-                serverName = @vector.get(index)
-                begin
-                    licenseInitInfo = ::Org::Allbinary::Business::Init::LicenseInitInfo.new()
-                    licenseInitInfo.addServer(serverName)
-                    ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
-                    abeClientInformation = AbeClientInformationInterfaceFactory.getInstance()
-                    xmlRpcAbeLicenseClient = ::Org::Allbinary::Logic::System::Security::Licensing::Client::XmlRpcAbeLicenseRetrievalClient.new(abeClientInformation)
-                    abeLicenseInterface = xmlRpcAbeLicenseClient.get(nil)
-                    if abeLicenseInterface != nil
-                        stringBuffer.append(_PROCESSING)
-                        stringBuffer.append(abeLicenseInterface.to_s)
+        (@lockObject).java_monitor.synchronize do
+            stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
+            begin
+                list = BasicArrayListD.new()
+                _TESTING = "Testing with new licence:<br/>"
+                _PROCESSING = "Processing: <br/>"
+                _END_ = "<br/>End<br/>"
+                _RESULT = "Test Result: "
+                size = @vector.size()
+                index = 0
+                while index < size
+                    stringBuffer.append(_TESTING)
+                    serverName = @vector.get(index)
+                    begin
+                        licenseInitInfo = ::Org::Allbinary::Business::Init::LicenseInitInfo.new()
+                        licenseInitInfo.addServer(serverName)
+                        ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
+                        abeClientInformation = AbeClientInformationInterfaceFactory.getInstance()
+                        xmlRpcAbeLicenseClient = ::Org::Allbinary::Logic::System::Security::Licensing::Client::XmlRpcAbeLicenseRetrievalClient.new(abeClientInformation)
+                        abeLicenseInterface = xmlRpcAbeLicenseClient.get(nil)
+                        if abeLicenseInterface != nil
+                            stringBuffer.append(_PROCESSING)
+                            stringBuffer.append(abeLicenseInterface.to_s)
+                        end
+                        stringBuffer.append(_END_)
+                        @logUtil.putF((_RESULT).java_text + (stringBuffer.to_s).java_text, self, "test")
+                        stringBuffer.delete(0, stringBuffer.length())
+                    rescue StandardError => e
+                        list.add(serverName)
+                        @logUtil.put("Test Error: " + (stringBuffer.to_s).java_text, self, "test", e)
                     end
-                    stringBuffer.append(_END_)
-                    @logUtil.putF((_RESULT).java_text + (stringBuffer.to_s).java_text, self, "test")
-                    stringBuffer.delete(0, stringBuffer.length())
-                rescue StandardError => e
-                    list.add(serverName)
-                    @logUtil.put("Test Error: " + (stringBuffer.to_s).java_text, self, "test", e)
+                    index += 1
                 end
-                index += 1
+                @logUtil.putF("Total Servers Failed: " + (list.size()).to_s + " Failed Servers: " + (list.to_s).java_text, self, "test")
+            rescue StandardError => e
+                @logUtil.put("Test Error: " + (stringBuffer.to_s).java_text, self, "test", e)
             end
-            @logUtil.putF("Total Servers Failed: " + (list.size()).to_s + " Failed Servers: " + (list.to_s).java_text, self, "test")
-        rescue StandardError => e
-            @logUtil.put("Test Error: " + (stringBuffer.to_s).java_text, self, "test", e)
-        end
         end
     end
     
@@ -111,6 +112,7 @@ module ::Org; module Allbinary; module Logic; module System; module Security; mo
 module ::Org; module Allbinary; module Globals; autoload :PATH_GLOBALS, "org/allbinary/globals/PATH_GLOBALS" unless const_defined?(:PATH_GLOBALS, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 autoload :AbeClientInformationInterface, "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" unless const_defined?(:AbeClientInformationInterface, false)
 autoload :AbeLicenseInterface, "org/allbinary/logic/system/security/licensing/AbeLicenseInterface" unless const_defined?(:AbeLicenseInterface, false)
 autoload :PrintLicenseInitInfo, "org/allbinary/logic/system/security/licensing/PrintLicenseInitInfo" unless const_defined?(:PrintLicenseInitInfo, false)

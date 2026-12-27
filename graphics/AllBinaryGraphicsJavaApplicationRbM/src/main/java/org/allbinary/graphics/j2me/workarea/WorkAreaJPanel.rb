@@ -41,9 +41,10 @@ class WorkAreaJPanel < JPanel
     include ::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventListener
     include ::Java::Util::EventListener
     include ::Java::Lang::Runnable
-    attr_accessor :logUtil, :canvasJPanelList, :canvasHolderJPanel, :name, :selectedFrame, :propertiesJPanel, :workAreaJTreeJPanel, :isPlaying, :innerJPanel
+    attr_accessor :lockObject, :logUtil, :canvasJPanelList, :canvasHolderJPanel, :name, :selectedFrame, :propertiesJPanel, :workAreaJTreeJPanel, :isPlaying, :innerJPanel
 
     def jfields_org_allbinary_graphics_j2me_workarea_WorkAreaJPanel
+        @lockObject = Array.new(0, nil)
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @canvasJPanelList = nil unless instance_variable_defined?(:@canvasJPanelList)
         @canvasHolderJPanel = nil unless instance_variable_defined?(:@canvasHolderJPanel)
@@ -169,24 +170,24 @@ class WorkAreaJPanel < JPanel
     
 
     def play()
-        java_monitor.synchronize do
-        @isPlaying = true
+        (@lockObject).java_monitor.synchronize do
+            @isPlaying = true
         end
     end
     java_overload :play, 0
     
 
     def stop()
-        java_monitor.synchronize do
-        @isPlaying = false
+        (@lockObject).java_monitor.synchronize do
+            @isPlaying = false
         end
     end
     java_overload :stop, 0
     
 
     def isPlaying()
-        java_monitor.synchronize do
-        return @isPlaying
+        (@lockObject).java_monitor.synchronize do
+            return @isPlaying
         end
     end
     java_overload :isPlaying, 0
@@ -318,18 +319,18 @@ class WorkAreaJPanel < JPanel
     
 
     def select_j1_1(index)
-        java_monitor.synchronize do
-        if index < @canvasJPanelList.size()
-            canvasJPanel = @canvasJPanelList.get(index)
-            if canvasJPanel != nil
-                @canvasHolderJPanel.removeAll()
-                @canvasHolderJPanel.add(canvasJPanel)
-                @selectedFrame = index
-                canvasJPanel.changed()
-                @canvasHolderJPanel.repaint()
-                canvasJPanel.repaint()
+        (@lockObject).java_monitor.synchronize do
+            if index < @canvasJPanelList.size()
+                canvasJPanel = @canvasJPanelList.get(index)
+                if canvasJPanel != nil
+                    @canvasHolderJPanel.removeAll()
+                    @canvasHolderJPanel.add(canvasJPanel)
+                    @selectedFrame = index
+                    canvasJPanel.changed()
+                    @canvasHolderJPanel.repaint()
+                    canvasJPanel.repaint()
+                end
             end
-        end
         end
     end
     

@@ -74,11 +74,11 @@ class UploadMediaSingleton
     
 
     def self.getInstance()
-        java_monitor.synchronize do
-        if @@uploadMedia == nil
-            @@uploadMedia = UploadMediaSingleton.new()
-        end
-        return @@uploadMedia
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            if @@uploadMedia == nil
+                @@uploadMedia = UploadMediaSingleton.new()
+            end
+            return @@uploadMedia
         end
     end
     
@@ -147,6 +147,7 @@ class UploadMediaSingleton
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
             @@uploadMedia = nil
         rescue StandardError
             @java_static_fields_started = false
@@ -155,7 +156,7 @@ class UploadMediaSingleton
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             UploadMediaSingleton.java_static_fields
             return UploadMediaSingleton.const_get(name, false) if UploadMediaSingleton.const_defined?(name, false)
             return nil
@@ -174,6 +175,7 @@ module ::Org; module Allbinary; module Logic; module Visual; module Media; autol
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     UploadMediaSingleton.java_static_fields

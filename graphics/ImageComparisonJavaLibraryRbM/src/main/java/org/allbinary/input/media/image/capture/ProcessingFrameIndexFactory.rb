@@ -27,8 +27,8 @@ class ProcessingFrameIndexFactory
     
 
     def self.next_()
-        java_monitor.synchronize do
-        return (jp = @@currentFrame; @@currentFrame = ((jw = (@@currentFrame + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808); jp)
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            return (jp = @@currentFrame; @@currentFrame = ((jw = (@@currentFrame + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808); jp)
         end
     end
 
@@ -47,6 +47,7 @@ class ProcessingFrameIndexFactory
         @java_static_fields_started = true
         @@currentFrame = 0
         begin
+            const_set(:CLASS_LOCK_OBJECT, ::Org::Allbinary::ThreadPackage::SynchObject.new())
         rescue StandardError
             @java_static_fields_started = false
             raise
@@ -54,7 +55,7 @@ class ProcessingFrameIndexFactory
     end
 
     def self.const_missing(name)
-        if [].include?(name)
+        if [:CLASS_LOCK_OBJECT].include?(name)
             ProcessingFrameIndexFactory.java_static_fields
             return ProcessingFrameIndexFactory.const_get(name, false) if ProcessingFrameIndexFactory.const_defined?(name, false)
             return nil
@@ -62,6 +63,8 @@ class ProcessingFrameIndexFactory
         super
     end
 end
+
+module ::Org; module Allbinary; module ThreadPackage; autoload :SynchObject, "org/allbinary/thread/SynchObject" unless const_defined?(:SynchObject, false); end; end; end
 
 begin
     ProcessingFrameIndexFactory.java_static_fields

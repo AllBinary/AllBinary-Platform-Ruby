@@ -36,16 +36,16 @@ class GameNotificationEventHandler < ::Org::Allbinary::Logic::Util::Event::Handl
     
 
     def removeAllListeners()
-        java_monitor.synchronize do
-        eventListenerInterface = ::Org::Allbinary::Logic::Util::Event::NullEventListener::NULL_EVENT_LISTENER
-        list = @eventListenerInterfaceList
-        if list.size() > 0
-            eventListenerInterface = list.objectArray[0]
-        end
-        GameNotificationEventHandler.superclass.java_super_method(:removeAllListeners, 0).bind(self).call()
-        if eventListenerInterface != ::Org::Allbinary::Logic::Util::Event::NullEventListener::NULL_EVENT_LISTENER
-            self.addListenerInterface(eventListenerInterface)
-        end
+        (@lockObject).java_monitor.synchronize do
+            eventListenerInterface = ::Org::Allbinary::Logic::Util::Event::NullEventListener::NULL_EVENT_LISTENER
+            list = @eventListenerInterfaceList
+            if list.size() > 0
+                eventListenerInterface = list.objectArray[0]
+            end
+            GameNotificationEventHandler.superclass.java_super_method(:removeAllListeners, 0).bind(self).call()
+            if eventListenerInterface != ::Org::Allbinary::Logic::Util::Event::NullEventListener::NULL_EVENT_LISTENER
+                self.addListenerInterface(eventListenerInterface)
+            end
         end
     end
     java_overload :removeAllListeners, 0

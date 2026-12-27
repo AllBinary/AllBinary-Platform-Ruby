@@ -34,19 +34,19 @@ class LogConfigTypes
     
 
     def self.init()
-        java_monitor.synchronize do
-        begin
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
-            LogConfigTypeFactory.getInstance()
-            loggingInitInfo = ::Org::Allbinary::Logic::Communication::Log::Config::LoggingInitInfo.new()
-            logConfigTypeVector = loggingInitInfo.getTypeList()
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Number Of Log Configs: " + (loggingInitInfo.getNumberOfLogConfigs()).java_text, "LogConfigTypes", "init()")
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Number Of Log Config Type Names: " + (logConfigTypeVector.size()).to_s, "LogConfigTypes", "init()")
-            LogConfigTypes::LOGGING.addAllList(logConfigTypeVector)
-            LogConfigTypes::LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
-        rescue StandardError => e
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
-        end
+        (CLASS_LOCK_OBJECT).java_monitor.synchronize do
+            begin
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
+                LogConfigTypeFactory.getInstance()
+                loggingInitInfo = ::Org::Allbinary::Logic::Communication::Log::Config::LoggingInitInfo.new()
+                logConfigTypeVector = loggingInitInfo.getTypeList()
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Number Of Log Configs: " + (loggingInitInfo.getNumberOfLogConfigs()).java_text, "LogConfigTypes", "init()")
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Number Of Log Config Type Names: " + (logConfigTypeVector.size()).to_s, "LogConfigTypes", "init()")
+                LogConfigTypes::LOGGING.addAllList(logConfigTypeVector)
+                LogConfigTypes::LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
+            rescue StandardError => e
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
+            end
         end
     end
     
@@ -78,6 +78,7 @@ class LogConfigTypes
         @java_static_fields_started = true
         const_set(:JSP_ERROR_NO_FUNCTION, "in JSP Not In Function")
         begin
+            const_set(:CLASS_LOCK_OBJECT, Object.new)
             const_set(:LOGGING, ::Org::Allbinary::Util::BasicArrayListD.new())
             static_init
         rescue StandardError
@@ -87,7 +88,7 @@ class LogConfigTypes
     end
 
     def self.const_missing(name)
-        if [:JSP_ERROR_NO_FUNCTION, :LOGGING].include?(name)
+        if [:CLASS_LOCK_OBJECT, :JSP_ERROR_NO_FUNCTION, :LOGGING].include?(name)
             LogConfigTypes.java_static_fields
             return LogConfigTypes.const_get(name, false) if LogConfigTypes.const_defined?(name, false)
             return nil
