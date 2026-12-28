@@ -24,12 +24,12 @@ module ::Org; module Allbinary; module Game; module Ag; module Layer; module Hud
 
 class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic::Notification::GameNotificationHud
     include ::Org::Allbinary::Graphics::Font::UpdateMyFontInterface
-    attr_accessor :gameTickTimeDelayHelper, :EMPTY_STRING, :displayInfo, :timeDelayHelper, :circularIndexUtil, :gameNotification, :permanentGameNotification, :setAndRemoveProcessor, :nextUnremoveableProcessor, :processor, :PERMANENT_GAME_NOTIFICATION, :lastString, :string, :point, :width
+    attr_accessor :gameTickTimeDelayHelper, :EMPTY_STRING, :displayInfo_pPlayerGameNotificationHud, :timeDelayHelper, :circularIndexUtil, :gameNotification, :permanentGameNotification, :setAndRemoveProcessor, :nextUnremoveableProcessor, :processor, :PERMANENT_GAME_NOTIFICATION, :lastString, :string, :point, :width
 
     def jfields_org_allbinary_game_ag_layer_hud_basic_PlayerGameNotificationHud
         @gameTickTimeDelayHelper = ::Org::Allbinary::TimePackage::GameTickTimeDelayHelperFactory.getInstance()
         @EMPTY_STRING = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
-        @displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
+        @displayInfo_pPlayerGameNotificationHud = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         @timeDelayHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(0)
         @circularIndexUtil = nil unless instance_variable_defined?(:@circularIndexUtil)
         @gameNotification = ::Org::Allbinary::Game::Ag::Layer::Hud::Basic::Notification::GameNotification.new()
@@ -127,7 +127,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
 
     # throws Exception
     def setAndRemoveProcess()
-        self.setX((@displayInfo.getLastWidth() - @width) >> 1)
+        self.setX((@displayInfo_pPlayerGameNotificationHud.getLastWidth() - @width) >> 1)
         @point.setX(self.getX())
         @point.setY(self.getY())
         time = @gameNotification.timeList.removeAt(0)
@@ -154,7 +154,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
     # throws Exception
     def setNextUnremoveableProcess()
         index = @circularIndexUtil.getIndex()
-        self.setX((@displayInfo.getLastWidth() - @width) >> 1)
+        self.setX((@displayInfo_pPlayerGameNotificationHud.getLastWidth() - @width) >> 1)
         @point.setX(self.getX())
         @point.setY(self.getY())
         time = @permanentGameNotification.timeList.objectArray[index]

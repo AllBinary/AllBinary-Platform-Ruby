@@ -22,11 +22,11 @@ require "org/allbinary/game/health/HealthBarAnimation"
 module ::Org; module Allbinary; module Game; module Health
 
 class HealthBarThreedAnimation < HealthBarAnimation
-    attr_accessor :rectangle, :basicColorFactory, :object3dProcessor
+    attr_accessor :rectangle, :basicColorFactory_pHealthBarThreedAnimation, :object3dProcessor
 
     def jfields_org_allbinary_game_health_HealthBarThreedAnimation
         @rectangle = nil unless instance_variable_defined?(:@rectangle)
-        @basicColorFactory = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance()
+        @basicColorFactory_pHealthBarThreedAnimation = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance()
         @object3dProcessor = ::Org::Allbinary::Graphics::Threed::Min3d::Renderer::Object3dProcessorUtil.getInstance().getInstanceObject3dProcessor()
     end
     
@@ -34,7 +34,7 @@ class HealthBarThreedAnimation < HealthBarAnimation
     def initialize(layerInterface, location)
         super(layerInterface, location)
         jfields_org_allbinary_game_health_HealthBarThreedAnimation
-        @basicColor = @basicColorFactory.GREEN
+        @basicColor = @basicColorFactory_pHealthBarThreedAnimation.GREEN
         @colorP = @basicColor.to_i
         @rectangle = ::Min3d::ObjectPrimitives::Rectangle.new(0, 0, 1, 1, @basicColor)
         @rectangle.setDoubleSidedEnabled(true)

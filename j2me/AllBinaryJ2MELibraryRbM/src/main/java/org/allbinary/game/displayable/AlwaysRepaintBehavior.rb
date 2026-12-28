@@ -22,10 +22,10 @@ require "org/allbinary/game/displayable/RepaintBehavior"
 module ::Org; module Allbinary; module Game; module Displayable
 
 class AlwaysRepaintBehavior < RepaintBehavior
-    attr_accessor :NAME
+    attr_accessor :NAME_pAlwaysRepaintBehavior
 
     def jfields_org_allbinary_game_displayable_AlwaysRepaintBehavior
-        @NAME = "AlwaysRepaintBehavior"
+        @NAME_pAlwaysRepaintBehavior = "AlwaysRepaintBehavior"
     end
 
     def initialize
@@ -45,7 +45,7 @@ class AlwaysRepaintBehavior < RepaintBehavior
         if features.isFeature(openGLFeatureFactory.OPENGL)
             ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance().process()
         else
-            thread = ::Java::Lang::JavaThread.new(RepaintRunnable.new(canvas), @NAME)
+            thread = ::Java::Lang::JavaThread.new(RepaintRunnable.new(canvas), @NAME_pAlwaysRepaintBehavior)
             thread.start()
         end
     end

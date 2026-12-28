@@ -22,11 +22,11 @@ require "org/allbinary/animation/image/ImageSegmentAnimation"
 module ::Org; module Allbinary; module Animation; module Image
 
 class TopToBottomImageAnimation < ImageSegmentAnimation
-    attr_accessor :currentHeight, :anchor
+    attr_accessor :currentHeight, :anchor_pTopToBottomImageAnimation
 
     def jfields_org_allbinary_animation_image_TopToBottomImageAnimation
         @currentHeight = 0 unless instance_variable_defined?(:@currentHeight)
-        @anchor = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT
+        @anchor_pTopToBottomImageAnimation = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT
     end
     
 
@@ -76,7 +76,7 @@ class TopToBottomImageAnimation < ImageSegmentAnimation
     
 
     def paintXY(graphics, x, y)
-        graphics.drawRegion(self.getImage(), self.getStartX(), self.getStartY(), self.getDrawWidth(), @currentHeight, ::Javax::Microedition::Lcdui::Game::Sprite::TRANS_NONE, x, y, @anchor)
+        graphics.drawRegion(self.getImage(), self.getStartX(), self.getStartY(), self.getDrawWidth(), @currentHeight, ::Javax::Microedition::Lcdui::Game::Sprite::TRANS_NONE, x, y, @anchor_pTopToBottomImageAnimation)
     end
     java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end

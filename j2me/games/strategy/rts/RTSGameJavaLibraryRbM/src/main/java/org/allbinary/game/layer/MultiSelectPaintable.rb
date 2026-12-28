@@ -22,14 +22,14 @@ require "org/allbinary/game/layer/SelectionHudPaintable"
 module ::Org; module Allbinary; module Game; module Layer
 
 class MultiSelectPaintable < SelectionHudPaintable
-    attr_accessor :rootNameList, :totalCharArray, :rootNamesString, :TOTAL, :backgroundColor, :totalWidth, :textLine2Y
+    attr_accessor :rootNameList, :totalCharArray, :rootNamesString, :TOTAL, :backgroundColor_pMultiSelectPaintable, :totalWidth, :textLine2Y
 
     def jfields_org_allbinary_game_layer_MultiSelectPaintable
         @rootNameList = ::Org::Allbinary::Util::BasicArrayListD.new()
         @totalCharArray = ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_CHAR_ARRAY
         @rootNamesString = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
         @TOTAL = "Total Selected: "
-        @backgroundColor = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().GREY.to_i
+        @backgroundColor_pMultiSelectPaintable = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().GREY.to_i
         @totalWidth = 0 unless instance_variable_defined?(:@totalWidth)
         @textLine2Y = 0 unless instance_variable_defined?(:@textLine2Y)
     end
@@ -85,7 +85,7 @@ class MultiSelectPaintable < SelectionHudPaintable
     
 
     def paint(graphics)
-        graphics.setColor(@backgroundColor)
+        graphics.setColor(@backgroundColor_pMultiSelectPaintable)
         graphics.drawRect(self.getX(), @y, self.getWidth(), self.getHeight())
         graphics.setColor(self.getColor())
         graphics.drawString(@TOTAL, @textX, @y, 0)

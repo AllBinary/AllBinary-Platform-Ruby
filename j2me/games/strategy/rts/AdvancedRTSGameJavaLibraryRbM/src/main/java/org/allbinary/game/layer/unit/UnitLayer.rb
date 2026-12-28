@@ -26,13 +26,13 @@ module ::Org; module Allbinary; module Game; module Layer; module Unit
 class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     include ::Org::Allbinary::Game::Layer::Building::Event::BuildingEventListenerInterface
     include ::Org::Allbinary::Game::Tracking::TrackingEventListenerInterface
-    attr_accessor :basicColorFactory, :groupCommonFactory, :layerPartialCellPositionsUtil, :layerDistanceUtil, :angleFactory, :cellPositionFactory, :maxResourceLoad, :vehicleProperties, :accelerationBasicDecimal, :decelerationBasicDecimal, :trackingEvent, :damageFloaters, :damageFloatersPaintableInterface, :healthBar, :moveSoundInterface, :initResourceAnimation, :resourceAnimation, :initPathAnimation, :pathAnimation, :captionAnimationHelper, :decalAnimation, :waypointLayerInterfaceFactoryInterface, :resourceLoad, :weaponRange, :rtsLogHelper, :rotationAnimationInterfaceP, :movementAngle, :steeringInsideGeographicMapCellPosition, :sensorGeographicMapCellPositionList, :CAPITAL_EVENT
+    attr_accessor :basicColorFactory, :groupCommonFactory, :layerPartialCellPositionsUtil, :layerDistanceUtil_pUnitLayer, :angleFactory, :cellPositionFactory, :maxResourceLoad, :vehicleProperties, :accelerationBasicDecimal, :decelerationBasicDecimal, :trackingEvent, :damageFloaters, :damageFloatersPaintableInterface, :healthBar, :moveSoundInterface, :initResourceAnimation, :resourceAnimation, :initPathAnimation, :pathAnimation, :captionAnimationHelper, :decalAnimation, :waypointLayerInterfaceFactoryInterface, :resourceLoad, :weaponRange, :rtsLogHelper, :rotationAnimationInterfaceP, :movementAngle, :steeringInsideGeographicMapCellPosition, :sensorGeographicMapCellPositionList, :CAPITAL_EVENT
 
     def jfields_org_allbinary_game_layer_unit_UnitLayer
         @basicColorFactory = ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance()
         @groupCommonFactory = ::Org::Allbinary::Game::Identification::GroupCommonFactory.getInstance()
         @layerPartialCellPositionsUtil = ::Org::Allbinary::Game::Layer::Geographic::Map::LayerPartialCellPositionsUtil.getInstance()
-        @layerDistanceUtil = ::Org::Allbinary::MathPackage::LayerDistanceUtil.getInstance()
+        @layerDistanceUtil_pUnitLayer = ::Org::Allbinary::MathPackage::LayerDistanceUtil.getInstance()
         @angleFactory = ::Org::Allbinary::MathPackage::AngleFactory.getInstance()
         @cellPositionFactory = ::Org::Allbinary::Graphics::CellPositionFactory.getInstance()
         @maxResourceLoad = 0 unless instance_variable_defined?(:@maxResourceLoad)
@@ -225,7 +225,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         while index >= 0
             geographicMapCellPositionBasicArrayList = pathsList.get(index)
             geographicMapCellPosition = geographicMapCellPositionBasicArrayList.get(((((geographicMapCellPositionBasicArrayList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-            currentDistance = @layerDistanceUtil.getDistanceAt(self, geographicMapCellPosition.getMidPoint())
+            currentDistance = @layerDistanceUtil_pUnitLayer.getDistanceAt(self, geographicMapCellPosition.getMidPoint())
             if currentDistance < shortestDistance
                 shortestDistance = currentDistance
                 closestIndex = index

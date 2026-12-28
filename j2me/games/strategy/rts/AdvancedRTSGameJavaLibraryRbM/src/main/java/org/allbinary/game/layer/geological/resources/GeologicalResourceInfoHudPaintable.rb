@@ -22,10 +22,10 @@ require "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable"
 module ::Org; module Allbinary; module Game; module Layer; module Geological; module Resources
 
 class GeologicalResourceInfoHudPaintable < ::Org::Allbinary::Game::Layer::Waypoint::WaypointInfoHudPaintable
-    attr_accessor :keyvalueDrawString, :fontHeight
+    attr_accessor :keyvalueDrawString_pGeologicalResourceInfoHudPaintable, :fontHeight
 
     def jfields_org_allbinary_game_layer_geological_resources_GeologicalResourceInfoHudPaintable
-        @keyvalueDrawString = nil unless instance_variable_defined?(:@keyvalueDrawString)
+        @keyvalueDrawString_pGeologicalResourceInfoHudPaintable = nil unless instance_variable_defined?(:@keyvalueDrawString_pGeologicalResourceInfoHudPaintable)
         @fontHeight = 0
     end
     
@@ -33,7 +33,7 @@ class GeologicalResourceInfoHudPaintable < ::Org::Allbinary::Game::Layer::Waypoi
     def initialize()
         super()
         jfields_org_allbinary_game_layer_geological_resources_GeologicalResourceInfoHudPaintable
-        @keyvalueDrawString = ::Org::Allbinary::Graphics::Draw::KeyValueDrawCharArray.new(RESOURCES, @textX)
+        @keyvalueDrawString_pGeologicalResourceInfoHudPaintable = ::Org::Allbinary::Graphics::Draw::KeyValueDrawCharArray.new(RESOURCES, @textX)
     end
     
 
@@ -55,14 +55,14 @@ class GeologicalResourceInfoHudPaintable < ::Org::Allbinary::Game::Layer::Waypoi
             geographicMapCellPosition = list.get(index)
             total = ((((total + geographicMapCellPosition.getGeologicalResource().getTotal()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        @keyvalueDrawString.update(self.getPrimitiveLongUtil().getCharArray(total), self.getPrimitiveLongUtil().getCurrentTotalDigits())
+        @keyvalueDrawString_pGeologicalResourceInfoHudPaintable.update(self.getPrimitiveLongUtil().getCharArray(total), self.getPrimitiveLongUtil().getCurrentTotalDigits())
     end
     java_overload :updateSelectionInfo, 0
     
 
     def paint(graphics)
         GeologicalResourceInfoHudPaintable.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
-        @keyvalueDrawString.paint(graphics, (((((@y + @fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        @keyvalueDrawString_pGeologicalResourceInfoHudPaintable.paint(graphics, (((((@y + @fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     end
     java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 

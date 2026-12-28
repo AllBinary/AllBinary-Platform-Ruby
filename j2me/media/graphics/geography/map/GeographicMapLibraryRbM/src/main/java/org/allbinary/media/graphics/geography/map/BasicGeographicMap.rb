@@ -25,13 +25,13 @@ module ::Org; module Allbinary; module Media; module Graphics; module Geography;
 
 class BasicGeographicMap < SimpleGeographicMap
     include GeographicMapInterface
-    attr_accessor :mathUtil, :geographicMapCellPositionFactory, :geographicMapCellPositionFactoryInterface, :geographicMapCellTypeFactory
+    attr_accessor :mathUtil, :geographicMapCellPositionFactory, :geographicMapCellPositionFactoryInterface, :geographicMapCellTypeFactory_pBasicGeographicMap
 
     def jfields_org_allbinary_media_graphics_geography_map_BasicGeographicMap
         @mathUtil = ::Org::Allbinary::Logic::MathPackage::MathUtil.getInstance()
         @geographicMapCellPositionFactory = nil unless instance_variable_defined?(:@geographicMapCellPositionFactory)
         @geographicMapCellPositionFactoryInterface = nil unless instance_variable_defined?(:@geographicMapCellPositionFactoryInterface)
-        @geographicMapCellTypeFactory = nil unless instance_variable_defined?(:@geographicMapCellTypeFactory)
+        @geographicMapCellTypeFactory_pBasicGeographicMap = nil unless instance_variable_defined?(:@geographicMapCellTypeFactory_pBasicGeographicMap)
     end
     
 
@@ -40,7 +40,7 @@ class BasicGeographicMap < SimpleGeographicMap
         jfields_org_allbinary_media_graphics_geography_map_BasicGeographicMap
         @geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
         @geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(self)
-        @geographicMapCellTypeFactory = geographicMapCellTypeFactory
+        @geographicMapCellTypeFactory_pBasicGeographicMap = geographicMapCellTypeFactory
     end
     
 
@@ -256,7 +256,7 @@ class BasicGeographicMap < SimpleGeographicMap
     
 
     def getGeographicMapCellTypeFactory()
-        return @geographicMapCellTypeFactory
+        return @geographicMapCellTypeFactory_pBasicGeographicMap
     end
     java_overload :getGeographicMapCellTypeFactory, 0
     
