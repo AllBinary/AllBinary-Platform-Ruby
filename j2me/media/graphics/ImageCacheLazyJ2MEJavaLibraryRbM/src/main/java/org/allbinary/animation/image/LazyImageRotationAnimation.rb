@@ -54,7 +54,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
 
             def paintXY(graphics, x, y)
                 begin
-                    ::Org::Allbinary::Image::ImageCacheFactory.getInstance().insertFirst(self)
+                    ::Org::Allbinary::Image::ImageCacheFactory.getInstance().insertFirst(@java_enclosing_instance)
                     @lazyImageRotationAnimation.animation = @lazyImageRotationAnimation.NULL_INDEX_ANIMATION
                 rescue StandardError => e
                     logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
@@ -66,7 +66,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
 
             def paintThreedXYZ(graphics, x, y, z)
                 begin
-                    ::Org::Allbinary::Image::ImageCacheFactory.getInstance().insertFirst(self)
+                    ::Org::Allbinary::Image::ImageCacheFactory.getInstance().insertFirst(@java_enclosing_instance)
                     @lazyImageRotationAnimation.animation = @lazyImageRotationAnimation.NULL_INDEX_ANIMATION
                 rescue StandardError => e
                     logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
